@@ -72,7 +72,7 @@ What it saves you is the choosing. Better answers are not promised. We gave 16 o
 | Agent | How it is connected | Checked |
 |---|---|---|
 | Claude Code | prompt hook, or the plugin | run for real |
-| Codex | prompt hook | each half seen in a real run: the hook delivers the note, and with the note pasted in, Codex opens and uses the guide inside its sandbox. Not yet both in one run |
+| Codex | prompt hook | run for real |
 | Antigravity | prompt hook | each half seen in a real run: the hook delivers the note, and Antigravity has used a guide it found through the older skill folder. Not yet both in one run |
 | Hermes | prompt hook | Hermes' own hook code gets the note, and with the note pasted into a real run it opens and uses the guide. Not yet both in one run |
 | Gemini CLI | prompt hook | from its documentation; the settings file is covered by tests. We could not run it: Google turned our personal account away and pointed to Antigravity |
@@ -106,7 +106,7 @@ No. You install skill-reflex once. The agent opens a guide only when it fits the
 
 ### Does it work with Codex, Gemini CLI and Cursor?
 
-It connects to them, and to Copilot CLI, OpenCode, Antigravity and Hermes. Only Claude Code has been run for real from start to end so far; see [Which agents](#which-agents).
+It connects to them, and to Copilot CLI, OpenCode, Antigravity and Hermes. Claude Code and Codex have been run for real from start to end; see [Which agents](#which-agents).
 
 ### Does it cost anything or use an API key?
 
