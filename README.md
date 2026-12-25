@@ -1,0 +1,168 @@
+# skill-reflex
+
+For people who do not want to choose skills, ever. You type as usual; your AI gets the right guide for that message, or silence.
+
+**Any AI agent.** Paste this into the one you use:
+
+> Install https://github.com/Jom-San/skill-reflex for me and use it from now on.
+
+**Claude Code, without a terminal**
+
+1. `/plugin marketplace add Jom-San/skill-reflex`
+2. `/plugin install skill-reflex@skill-reflex`
+3. Type as usual.
+
+**Terminal: connects every agent it finds**
+
+1. `git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app`
+2. `python3 ~/.skill-reflex/app/skill_reflex.py install`
+3. Open your agent and type as usual. (Codex: type `/hooks` once and trust it.)
+
+**ChatGPT, Gemini or Claude in the browser**
+
+1. Copy: `Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:`
+2. Add your task after it.
+3. Send. The app must be able to open links.
+
+[ภาษาไทย](#ภาษาไทย)
+
+## What you will notice
+
+You write:
+
+```text
+Turn these meeting notes into a 6 slide deck for the quarterly review.
+```
+
+Your agent also sees a short note (you do not):
+
+```text
+[skill-reflex] Skills in the local library that may fit this message:
+- summarize-meeting (for meeting transcript minutes summarize)
+- pptx (for slides presentation deck pptx)
+- baoyu-slide-deck
+```
+
+It opens what fits, uses it to catch what it would have missed, and ends with one line naming the guides it used. Write "thanks" or "keep going" and nothing is added at all.
+
+## Why this and not something else
+
+| | How you get a skill | Best for |
+|---|---|---|
+| skill-reflex | It looks at each message and offers up to three guides. Nothing to choose or install per skill. Any kind of work, not only code. | People who will never sit down to pick skills. |
+| [autoskills](https://github.com/midudev/autoskills) | It looks at your project's technologies and recommends skills from its own registry; you review and install. | Teams that want fixed, reviewed skills in a lockfile. For that, use it instead of this. |
+| [skills](https://github.com/vercel-labs/skills) | You name or search for a skill and it installs it, for dozens of agents. | When you already know which skill you want. |
+
+They also work together: skills you installed yourself are searched first.
+
+## How well it works
+
+Another AI wrote 90 messages the tool had never seen, half in English and half in Thai, 60 jobs and 30 bits of small talk. A few small fixes came after this count. We judged each suggestion by its description.
+
+- 48 of the 60 jobs got at least one guide that fits. Most of the others got silence.
+- 21 of 79 suggestions did not fit.
+- 26 of the 30 small talk messages got silence.
+
+What it saves you is the choosing. Better answers are not promised. We gave 16 ordinary jobs to a large and a small model, 24 pairs in all, and let another model compare the results without knowing which had a guide. It preferred the one with a guide 15 times, the one without 8 times, and saw no difference once. That is a small sample, not proof. The guided runs took about a quarter longer. In earlier rounds guides did not help with short social posts and small games, so the tool stays silent there.
+
+## Which agents
+
+| Agent | How it is connected | Checked |
+|---|---|---|
+| Claude Code | prompt hook, or the plugin | run for real |
+| Codex | prompt hook | from its documentation; the config file is covered by tests |
+| Gemini CLI | prompt hook | from its documentation; the settings file is covered by tests |
+| Cursor, Copilot CLI, OpenCode, Antigravity | skill in `~/.agents/skills` | from their documentation |
+| Hermes | skill in `~/.hermes/skills` | from its documentation |
+| Chat apps in the browser | `catalog.md` by link | not yet tested in each app |
+
+With a prompt hook, every message is looked at. With a skill folder, the agent decides when to look. Not yet: Windows, and any agent not in this table (point it to [AGENTS.md](AGENTS.md)).
+
+## Safety and privacy
+
+- Guides are text written by strangers. The note to the agent says so, and says they grant no permission.
+- A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading keys, hidden characters). It is a filter, not proof. Read a guide before you trust it with something important.
+- In Claude Code, `install` also allows two commands without asking: this tool's `show` and `find`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
+- Only text files are downloaded. Nothing from those repositories is installed or run by this tool.
+- Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads, plus the words you give to `live`. A GitHub token, if you have one, goes only to `api.github.com`.
+- No model is called to make the suggestion. It takes about a tenth of a second.
+
+## Undo
+
+`python3 ~/.skill-reflex/app/skill_reflex.py uninstall` disconnects every agent and removes the library. Then delete `~/.skill-reflex`. For the plugin: `/plugin uninstall skill-reflex`, then delete `~/.skill-reflex`. Files it edited keep a copy of the version before the last change, ending in `.before-skill-reflex`.
+
+## Details
+
+A list of public guides comes with the tool, so it works from the first message. In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it reads 45 repositories; with `gh auth login` or `GITHUB_TOKEN` it reads all it finds.
+
+Python 3.9 or newer, no packages. macOS and Linux.
+
+| Command | |
+|---|---|
+| `find <words>` / `show <name>` | search the library / print a guide |
+| `live <words>` | search GitHub repositories now |
+| `add owner/repo` | take this repository in and keep it updated |
+| `status` / `sync` | what is in the library / refresh now |
+| `install [agent]` / `uninstall [agent]` | all agents, or only `claude`, `codex`, `gemini`, `shared`, `hermes` |
+
+Settings are optional, in `~/.skill-reflex/config.json`:
+
+| Key | Default | |
+|---|---|---|
+| `suggest` | 3 | most suggestions for one message |
+| `block` | `[]` | repositories (`owner/repo`) to leave out |
+| `pin` | `[]` | repositories always taken in; stars and age do not matter, an open licence does |
+| `local_roots` | `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` | your own skills, searched first |
+| `max_skills`, `per_repo`, `min_stars`, `max_age_days` | 1200, 45, 300, 400 | size and quality of the library |
+| `refresh_minutes` | 60 | 0 turns the refresh off |
+
+**Another language.** English and Thai are built in. In any other language the agent gets one line telling it to search with English words. To add a language, put a file in `lang/`, for example `lang/es.json`, and send a pull request:
+
+```json
+{
+ "_ask": "\\b(puedes|haz|crea|escribe|arregla|necesito)\\b",
+ "\\b(diapositivas|presentaci[oó]n)\\b": "slides presentation deck pptx",
+ "\\b(hoja de c[aá]lculo)\\b": "spreadsheet xlsx excel"
+}
+```
+
+Each line is a pattern and the English words it stands for. `_ask` is what a request looks like; without a match the tool stays silent.
+
+**Limits.** It matches words, it does not understand the message. The first time an agent opens a guide that is not in the library yet, it is fetched from GitHub, so that needs a connection. Unusual wording gets no suggestion, and some suggestions will not fit; the agent is told to skip those.
+
+## Licence
+
+MIT. Guides are not included here: the list holds names, short descriptions and links, and every guide keeps the licence of its own repository.
+
+## ภาษาไทย
+
+สำหรับคนที่ขี้เกียจเลือก skill เอง พิมพ์งานตามปกติ แล้ว AI จะได้คู่มือที่ตรงกับงานนั้นเอง ถ้าไม่มีอันไหนตรงก็เงียบ
+
+**AI ตัวไหนก็ได้** วางประโยคนี้ลงไป:
+
+> ช่วยติดตั้ง https://github.com/Jom-San/skill-reflex ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป
+
+**Claude Code ไม่ต้องเปิดเทอร์มินัล**
+
+1. `/plugin marketplace add Jom-San/skill-reflex`
+2. `/plugin install skill-reflex@skill-reflex`
+3. พิมพ์งานตามปกติ
+
+**ใช้เทอร์มินัล ต่อให้ครบทุกตัวที่เจอในเครื่อง**
+
+1. `git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app`
+2. `python3 ~/.skill-reflex/app/skill_reflex.py install`
+3. เปิด AI แล้วพิมพ์งานตามปกติ (Codex ให้พิมพ์ `/hooks` แล้วกดยอมรับหนึ่งครั้ง)
+
+**ChatGPT, Gemini หรือ Claude บนเว็บ**
+
+1. ก็อป: `อ่าน https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md เลือกอันที่ตรงกับงาน แล้วทำงานนี้:`
+2. พิมพ์งานต่อท้าย
+3. กดส่ง (แอปต้องเปิดลิงก์ได้)
+
+เรื่องที่ควรรู้
+
+- เสนอครั้งละไม่เกินสามอัน คำทักทายหรือคำสั่งสั้น ๆ อย่าง "ทำต่อเลย" จะไม่มีอะไรเพิ่มเข้าไป
+- ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด
+- คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองช่วยคัด แต่ไม่ได้รับประกันว่าปลอดภัยทุกอัน เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ
+- เลิกใช้: `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วลบโฟลเดอร์ `~/.skill-reflex`

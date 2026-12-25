@@ -1,0 +1,32 @@
+name: catalogue
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: catalogue
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SKILL_REFLEX_HOME: ${{ runner.temp }}/library
+        run: |
+          python skill_reflex.py sync
+          python skill_reflex.py catalog
+          python -m unittest discover -s tests
+      - name: Commit if changed
+        run: |
+          git diff --quiet -- catalog.md starter.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Rebuild the catalogue' -- catalog.md starter.json
+          git push

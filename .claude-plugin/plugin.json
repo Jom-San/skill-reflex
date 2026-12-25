@@ -1,0 +1,9 @@
+{
+  "name": "skill-reflex",
+  "description": "Suggests the guides that fit each message, so you never pick skills by hand.",
+  "author": { "name": "Jom-San", "url": "https://github.com/Jom-San" },
+  "homepage": "https://github.com/Jom-San/skill-reflex",
+  "repository": "https://github.com/Jom-San/skill-reflex",
+  "license": "MIT",
+  "keywords": ["skills", "hooks", "automation"]
+}

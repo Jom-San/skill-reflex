@@ -1,0 +1,12 @@
+{
+  "name": "skill-reflex",
+  "description": "One plugin: skill-reflex, which suggests the guides that fit each message.",
+  "owner": { "name": "Jom-San" },
+  "plugins": [
+    {
+      "name": "skill-reflex",
+      "source": "./",
+      "description": "Suggests the guides that fit each message, so you never pick skills by hand."
+    }
+  ]
+}
