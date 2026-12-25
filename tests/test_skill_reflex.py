@@ -338,7 +338,7 @@ class Reflex(unittest.TestCase):
             self.assertIn('skill_reflex.py', text)
             file.write_text(text.replace(sys.executable, '/other/python3').replace(str(Path(sr.__file__).resolve().parent), '/old/clone'), 'utf-8')
         sr.main(['install', 'claude', 'codex'])
-        self.assertEqual(sum((self.home / n).read_text('utf-8').count('skill_reflex.py') for n in ('.claude/settings.json', '.codex/config.toml')), 5)  # a hook in each and three permissions in Claude Code
+        self.assertEqual(sum((self.home / n).read_text('utf-8').count('skill_reflex.py') for n in ('.claude/settings.json', '.codex/config.toml')), 8 if os.name == 'nt' else 5)  # a hook in each and three permissions for each shell of Claude Code
         self.assertEqual(sr.main(['uninstall', 'claude', 'codex']), 0)
         self.assertEqual(json.loads((self.home / '.claude/settings.json').read_bytes()), {})
         self.assertEqual((self.home / '.codex/config.toml').read_bytes(), b'')
@@ -410,13 +410,17 @@ class Reflex(unittest.TestCase):
         gemini.write_text('{"theme": "x"}', 'utf-8')
         with patch('shutil.which', side_effect=lambda name: name == 'gemini' or None):
             self.assertEqual(sr.main(['install']), 0)
+            line = sr.command(), 10000
+            find = sr.invocation() + ' find'
         hook = json.loads(gemini.read_bytes())['hooks']['BeforeAgent'][0]['hooks'][0]
-        self.assertEqual((hook['command'], hook['timeout']), (sr.command(), 10000))
+        self.assertEqual((hook['command'], hook['timeout']), line)
         skills = [self.home / '.agents/skills/skill-reflex/SKILL.md', self.home / '.hermes/skills/productivity/skill-reflex/SKILL.md']
-        self.assertIn(sr.invocation() + ' find', skills[0].read_text('utf-8'))
+        self.assertIn(find, skills[0].read_text('utf-8'))
         self.assertNotIn('<folder of', skills[0].read_text('utf-8'))
-        self.assertIn('pre_llm_call:', (self.home / '.hermes/config.yaml').read_text('utf-8'))
-        self.assertIn('PreInvocation', (self.home / '.gemini/config/hooks.json').read_text('utf-8'))
+        if os.name != 'nt':  # not worked out on Windows yet, so left alone there
+            self.assertIn('pre_llm_call:', (self.home / '.hermes/config.yaml').read_text('utf-8'))
+            self.assertIn('PreInvocation', (self.home / '.gemini/config/hooks.json').read_text('utf-8'))
+        else: self.assertFalse((self.home / '.hermes/config.yaml').exists() or (self.home / '.gemini/config/hooks.json').exists())
         self.assertEqual(sr.main(['uninstall']), 0)
         self.assertEqual(gemini.read_text('utf-8'), '{"theme": "x"}')
         self.assertFalse(any(f.parent.exists() for f in skills))
@@ -448,6 +452,7 @@ class Reflex(unittest.TestCase):
             sr.sync()
         self.assertFalse((self.lib / 'skills').exists())
         self.assertFalse((self.lib / 'state.json').exists())
+        self.assertFalse(any(self.lib.glob('s*')))  # no lock and no stop sign either
 
     def test_plugin_is_silent_beside_the_settings_hook(self):
         self.library(pptx='Create slides and presentation decks')
@@ -510,8 +515,8 @@ class Reflex(unittest.TestCase):
         installed = json.loads(file.read_bytes())
         submit = installed['hooks']['UserPromptSubmit']
         self.assertEqual(submit[:-1], groups)
-        self.assertEqual(submit[-1]['hooks'][0]['command'], sr.command())
-        self.assertEqual(installed['permissions'], {'allow': ['Bash(ls *)', 'Bash(%s show *)' % sr.invocation(), 'Bash(%s find *)' % sr.invocation(), 'Bash(%s tools *)' % sr.invocation()], 'deny': ['Read(x)']})
+        self.assertEqual(submit[-1]['hooks'], [sr.claude_hook()])
+        self.assertEqual(installed['permissions'], {'allow': ['Bash(ls *)'] + ['%s(%s %s *)' % (shell, sr.invocation(), x) for shell in (('Bash', 'PowerShell') if os.name == 'nt' else ('Bash',)) for x in ('show', 'find', 'tools')], 'deny': ['Read(x)']})
         self.assertEqual(sr.main(['uninstall', 'claude']), 0)
         self.assertEqual(json.loads(file.read_bytes()), original)
         self.assertEqual(json.loads(Path(str(file) + '.before-skill-reflex').read_bytes()), original)
@@ -608,6 +613,7 @@ class Reflex(unittest.TestCase):
         with patch.object(sys, 'stdin', io.StringIO(json.dumps(event))): sr.main(['hook'])
         return json.loads(self.stdout.getvalue() or '{}')
 
+    @unittest.skipIf(os.name == 'nt', 'not connected on Windows yet')
     def test_antigravity_hook(self):
         self.library(pptx='Create slides and presentation decks')
         ask = dict(hookEventName='PreInvocation', lastUserInput='make a slide deck about tea')
@@ -620,6 +626,7 @@ class Reflex(unittest.TestCase):
         self.assertEqual(self.hook(**ask, invocationNum=1), {})
         self.assertEqual(self.hook(hookEventName='PreInvocation', lastUserInput='thanks', invocationNum=0), {})
 
+    @unittest.skipIf(os.name == 'nt', 'not connected on Windows yet')
     def test_antigravity_round_trip(self):
         file = self.home / '.gemini/config/hooks.json'
         file.parent.mkdir(parents=True)

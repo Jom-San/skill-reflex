@@ -151,6 +151,14 @@ def suspect(name, text):
 
 
 def sync(only=(), quiet=False, seconds=0):
+    try: _sync(only, quiet, seconds)
+    finally:
+        if (HOME / 'stop').exists():  # uninstalled meanwhile: now the lock is closed, leave nothing behind
+            for n in ('stop', 'sync.lock'): (HOME / n).unlink(missing_ok=True)
+            if not any(HOME.iterdir()): HOME.rmdir()
+
+
+def _sync(only, quiet, seconds):
     """With `seconds`, only the guides of the list that came with the tool, for that long; the next refresh does the rest."""
     from concurrent.futures import ThreadPoolExecutor
     HOME.mkdir(parents=True, exist_ok=True)
@@ -200,7 +208,7 @@ def sync(only=(), quiet=False, seconds=0):
             downloads = list(ex.map(raw, todo))  # Finish all requests before replacing any clean copy.
             tried = [x for x in downloads if x is not None]
             if sum(map(bool, tried)) * 2 < len(tried) or todo and not tried: raise RuntimeError('most downloads failed; keeping the library as it is')
-            if not (HOME / 'sync.lock').exists(): raise RuntimeError('uninstalled while refreshing')
+            if (HOME / 'stop').exists() or not (HOME / 'sync.lock').exists(): raise RuntimeError('uninstalled while refreshing')
             for w, data in zip(todo, downloads):
                 if not data or len(data) >= 80_000: continue
                 text = data.decode('utf-8', 'replace')
@@ -559,7 +567,7 @@ def present(app):
 def clear():
     """Removes what this tool made in its folder, and nothing else."""
     try: (HOME / 'sync.lock').unlink(missing_ok=True)  # a running refresh sees this and stops
-    except PermissionError: pass  # Windows keeps an open file
+    except PermissionError: (HOME / 'stop').touch()  # Windows keeps an open file: the refresh looks for this one too
     for n in load('state.json', {}):
         d = HOME / 'skills' / n
         if NAME.fullmatch(n) and (d / 'SKILL.md').exists():
