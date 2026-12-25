@@ -67,7 +67,7 @@ It opens what fits, uses it to catch what it would have missed, and ends with on
 
 ## A lazy order, with and without it
 
-We gave 16 short orders ("need that little number on the bell icon, make it", "ทำป้ายประกาศหน้าร้านว่าหยุดปีใหม่ให้ที") to Claude Sonnet 5.6 twice, once with the brief and once without. Another company's model compared the answers without knowing which was which. It preferred the answer with the brief 14 times and the one without it once, and saw no difference once. The answers with the brief took longer, 21 seconds instead of 12 on average, and were about a third longer. That is one small test with one model, not proof.
+We gave 32 short orders ("a poster for our garage sale saturday", "คิดโปรร้านซักผ้าให้หน่อย เงียบมาก"), none of them used while building the tool, to Claude Sonnet 5.6 twice, once with the brief and once without. Another company's model compared the answers without knowing which was which. It preferred the answer with the brief 23 times and the one without it 8 times, and saw no difference once. The answers with the brief took longer, 20 seconds instead of 14 on average, and were about a third longer. That is one small test with one model, not proof. An earlier test with 16 other orders gave 14 to 1; the larger one is the fairer number.
 
 When does it speak? Two other AI companies wrote 164 fresh messages. The brief came with 63 of the 80 jobs, and stayed away from 61 of the 84 messages that needed none (small talk, questions, follow-ups, corrections). A few small fixes came after that count.
 
@@ -223,7 +223,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 เรื่องที่ควรรู้
 
-- สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้หาศัพท์ที่ถูก หาข้อมูลเมื่อจำเป็น นึกภาพงานตอนเสร็จ แล้วทำจนจบ เทียบแบบปิดชื่อ 16 งาน แบบมีตัวช่วยชนะ 14 แพ้ 1 เสมอ 1 (ช้าลงจาก 12 เป็น 21 วินาที)
+- สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้หาศัพท์ที่ถูก หาข้อมูลเมื่อจำเป็น นึกภาพงานตอนเสร็จ แล้วทำจนจบ เทียบแบบปิดชื่อกับคำสั่งใหม่ 32 งาน แบบมีตัวช่วยชนะ 23 แพ้ 8 เสมอ 1 (ช้าลงจาก 14 เป็น 20 วินาที)
 - บอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุดของงานนั้น เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
 - เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำสั่งสั้น ๆ อย่าง "ทำต่อเลย" จะไม่มีอะไรเพิ่มเข้าไป
 - ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด
