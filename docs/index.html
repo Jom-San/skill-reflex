@@ -219,7 +219,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <div class="points">
   <div><h3 data-t="w1">Nothing to choose</h3><p class="soft" data-t="w1t">Install it once. It searches a library of public guides for you, and looks at your own skills first.</p></div>
   <div><h3 data-t="w2">Quiet when nothing fits</h3><p class="soft" data-t="w2t">At most three guides for a message. Say “thanks” or “keep going” and it adds nothing.</p></div>
-  <div><h3 data-t="w3">Your messages stay with you</h3><p class="soft" data-t="w3t">Matching happens on your computer in about a tenth of a second. This tool calls no model and never sends your messages anywhere.</p></div>
+  <div><h3 data-t="w3">Your messages stay with you</h3><p class="soft" data-t="w3t">Matching happens on your computer in one to two tenths of a second. This tool calls no model and never sends your messages anywhere.</p></div>
  </div>
  <p class="else" data-t="else">Sometimes another tool is the better choice. For fixed, reviewed skills in a team project, use <a href="https://github.com/midudev/autoskills">autoskills</a>. If you already know which skill you want, use <a href="https://github.com/vercel-labs/skills">skills</a>.</p>
 </section>
@@ -241,13 +241,13 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 
 <section class="agents">
  <div class="wrap">
-  <h2 data-t="ag">It connects to eight agents. One has been run for real.</h2>
+  <h2 data-t="ag">It connects to eight agents. Two have been run for real.</h2>
   <table>
    <thead><tr><th scope="col" data-t="ta">Agent</th><th scope="col" data-t="tb">How far it is checked</th></tr></thead>
    <tbody>
-    <tr class="real"><th scope="row">Claude Code</th><td><b data-t="a1">Run for real</b></td></tr>
-    <tr><th scope="row">Codex, Gemini CLI</th><td data-t="a2">Built from their documentation. The settings file is covered by tests.</td></tr>
-    <tr><th scope="row">Cursor, Copilot CLI, OpenCode, Antigravity, Hermes</th><td data-t="a3">Built from their documentation. Here the agent decides when to look.</td></tr>
+    <tr class="real"><th scope="row">Claude Code, Codex</th><td><b data-t="a1">Run for real</b></td></tr>
+    <tr><th scope="row">Antigravity, Hermes</th><td data-t="a2">Each half seen in a real run: the note arrives, and the agent uses the guide. Not yet both in one run.</td></tr>
+    <tr><th scope="row">Gemini CLI, Cursor, Copilot CLI, OpenCode</th><td data-t="a3">Built from their documentation. Not yet run.</td></tr>
     <tr><th scope="row" data-t="a4h">Chat apps in the browser</th><td data-t="a4">By link to a catalogue. Not yet tested in each app.</td></tr>
    </tbody>
   </table>
@@ -291,14 +291,14 @@ const th = {
  why: '<span class="k">Claude Code</span> <span class="k">เลือกจากสกิล</span><span class="k">ที่คุณติดตั้งไว้</span> <span class="k">ตัวนี้เลือกจากอีก</span><span class="k">ราว 1,150 อัน</span><span class="k">ที่คุณยังไม่ได้ติดตั้ง</span>',
  w1: 'ไม่ต้องเลือกอะไรเลย', w1t: 'ติดตั้งครั้งเดียว มันค้นคู่มือสาธารณะให้เอง และดูสกิลที่คุณมีอยู่แล้วก่อนเสมอ',
  w2: 'ไม่มีเล่มไหนตรงก็เงียบ', w2t: 'เสนอไม่เกินครั้งละสามเล่ม พิมพ์แค่ “ขอบคุณ” หรือ “ทำต่อเลย” ก็ไม่มีอะไรเพิ่มเข้าไป',
- w3: 'ข้อความของคุณอยู่ในเครื่อง', w3t: 'จับคู่ในเครื่องของคุณเอง ใช้เวลาราวหนึ่งในสิบวินาที เครื่องมือนี้ไม่เรียกโมเดล และไม่ส่งข้อความของคุณออกไปไหน',
+ w3: 'ข้อความของคุณอยู่ในเครื่อง', w3t: 'จับคู่ในเครื่องของคุณเอง ใช้เวลาราวหนึ่งถึงสองในสิบวินาที เครื่องมือนี้ไม่เรียกโมเดล และไม่ส่งข้อความของคุณออกไปไหน',
  else: 'บางงานใช้เครื่องมืออื่นดีกว่า ถ้าทีมต้องการสกิลชุดตายตัวที่ตรวจแล้ว ให้ใช้ <a href="https://github.com/midudev/autoskills">autoskills</a> ถ้ารู้อยู่แล้วว่าอยากได้สกิลไหน ให้ใช้ <a href="https://github.com/vercel-labs/skills">skills</a>',
  num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'เราให้ AI อีกตัวเขียนข้อความ 90 ข้อที่เครื่องมือไม่เคยเห็น ครึ่งหนึ่งอังกฤษ ครึ่งหนึ่งไทย แล้วตัดสินแต่ละคำแนะนำจากคำอธิบายของคู่มือ หลังนับแล้วมีการแก้เล็กน้อยเพิ่ม',
  n1: '<span class="k">งาน 60 ข้อ ได้คู่มือที่ตรง</span><span class="k">อย่างน้อยหนึ่งเล่ม 48 ข้อ</span>', n2: 'เสนอคู่มือ 79 ครั้ง ไม่ตรงงาน 21 ครั้ง', n3: '<span class="k">คุยเล่น 30 ข้อความ</span> <span class="k">เงียบถูกต้อง 26 ข้อความ</span>',
  key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<span class="k">สิ่งที่ประหยัดได้คือการไม่ต้องเลือกเอง</span> <span class="k">ไม่ได้สัญญาว่าคำตอบจะดีขึ้น</span>',
  pairs: 'เราให้โมเดลอีกตัวเทียบคำตอบ 24 คู่โดยไม่บอกว่าอันไหนใช้คู่มือ มันชอบอันที่ใช้คู่มือ 15 ครั้ง ชอบอันที่ไม่ใช้ 8 ครั้ง และเห็นว่าไม่ต่างกัน 1 ครั้ง ตัวอย่างนี้ยังน้อย ไม่ใช่ข้อพิสูจน์ และงานที่ใช้คู่มือกินเวลานานขึ้นราวหนึ่งในสี่',
- ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วหนึ่งตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
- a2: 'ทำตามเอกสารของเขา และมีชุดทดสอบไฟล์ตั้งค่า', a3: 'ทำตามเอกสารของเขา แบบนี้ AI จะตัดสินใจเองว่าจะค้นตอนไหน', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'ยังใช้บน Windows ไม่ได้',
+ ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสองตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
+ a2: 'เห็นทำงานจริงทีละครึ่ง: โน้ตไปถึง และ AI ใช้คู่มือเป็น ยังไม่ได้ลองรวดเดียวจบ', a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'ยังใช้บน Windows ไม่ได้',
  q: 'คำถามที่พบบ่อย',
  q1: 'สกิลคืออะไร', q1t: '<p>คู่มือสั้น ๆ ที่เขียนให้ AI อ่าน อยู่ในไฟล์ชื่อ <code>SKILL.md</code> มีคนแบ่งปันไว้บน GitHub และ AI จะเปิดอ่านเฉพาะเล่มที่ตรงกับงาน</p>',
  q2: 'ปลอดภัยไหม', q2t: '<p>คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองคอยกันไฟล์ที่มีสัญญาณอันตรายที่รู้จัก เช่น คำสั่งซ่อน หรือการพยายามอ่านรหัส แต่ตัวกรองไม่ใช่ข้อพิสูจน์ งานสำคัญควรอ่านคู่มือก่อนเชื่อ</p><p>เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ และบอก AI ไว้ด้วยว่าคู่มือไม่ได้ให้สิทธิ์ทำอะไรแทนคุณ</p>',
@@ -309,7 +309,7 @@ const th = {
  end: 'ฟรี และเปิดโค้ดทั้งหมด', endt: 'อ่านโค้ด บอกเราเมื่อมันเลือกพลาด หรือเพิ่มภาษาของคุณได้ ถ้ามันช่วยให้ไม่ต้องเลือกสกิลเอง กดดาวให้สักดวง คนอื่นจะหาเจอง่ายขึ้น', gh: 'ดูบน GitHub',
  foot: 'ทำโดย Jom-San สัญญาอนุญาต MIT หน้านี้ไม่มีตัวติดตาม'
 }
-// Recorded from `skill_reflex.py hook` at commit a00e201, bundled list only. Do not edit by hand: run the message again.
+// Recorded from `skill_reflex.py hook` at commit d5def47, bundled list only. Do not edit by hand: run the message again.
 const slides = [['summarize-meeting', 'meeting transcript minutes summarize'], ['baoyu-slide-deck', 'slides presentation deck pptx'], ['frontend-slides', 'slides presentation deck pptx']]
 const law = [['general-counsel-advisor', 'legal contract review counsel']], tests = [['tdd', 'tdd test testing'], ['security-review', 'security review auth']], page = [['taste-skill', 'frontend design website taste']]
 const runs = {
