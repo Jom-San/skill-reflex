@@ -54,20 +54,20 @@ You write:
 Turn these meeting notes into a 6 slide deck for the quarterly review.
 ```
 
-Your agent also sees a short note (you do not):
+Your agent also sees a short note (you do not). It holds the brief, which tells it to find the right terms, picture the finished result, check facts and finish the job, and the names of a few guides:
 
 ```text
-[skill-reflex] Skills in the local library that may fit this message:
+[skill-reflex] How to take this order. The person may write in everyday words ...
+Public guides whose words match. If one is for exactly this job, open it before you write anything. If none is, skip them all.
 - summarize-meeting (for meeting transcript minutes summarize)
 - pptx (for slides presentation deck pptx)
-- baoyu-slide-deck
 ```
 
 It opens what fits, uses it to catch what it would have missed, and ends with one line naming the guides it used. Write "thanks" or "keep going" and nothing is added at all.
 
 ## A lazy order, with and without it
 
-We gave 32 short orders ("a poster for our garage sale saturday", "คิดโปรร้านซักผ้าให้หน่อย เงียบมาก"), none of them used while building the tool, to Claude Sonnet 5.6 twice, once with the brief and once without. Another company's model compared the answers without knowing which was which. It preferred the answer with the brief 23 times and the one without it 8 times, and saw no difference once. The answers with the brief took longer, 20 seconds instead of 14 on average, and were about a third longer. That is one small test with one model, not proof. An earlier test with 16 other orders gave 14 to 1; the larger one is the fairer number.
+We gave 32 short orders ("a poster for our garage sale saturday", "คิดโปรร้านซักผ้าให้หน่อย เงียบมาก"), none of them used while building the tool, to Claude Sonnet 5.6 twice, once with the brief and once without. Another company's model compared the answers without knowing which was which. It preferred the answer with the brief 23 times and the one without it 8 times, and saw no difference once. The answers with the brief took longer, 20 seconds instead of 14 on average, and were about a third longer. With the larger Claude Opus 5.6 the same 32 orders gave 27 to 4, with one tie, in 61 seconds instead of 40. These are small tests, not proof.
 
 When does it speak? Two other AI companies wrote 164 fresh messages. The brief came with 63 of the 80 jobs, and stayed away from 61 of the 84 messages that needed none (small talk, questions, follow-ups, corrections). A few small fixes came after that count.
 
@@ -75,7 +75,7 @@ When does it speak? Two other AI companies wrote 164 fresh messages. The brief c
 
 | | How you get a skill | Best for |
 |---|---|---|
-| skill-reflex | It looks at each message and offers up to three guides. Nothing to choose or install per skill. Any kind of work, not only code. | People who will never sit down to pick skills. |
+| skill-reflex | It adds a short brief to each order and names up to three guides that may fit. Nothing to choose or install per skill. Any kind of work, not only code. | People who will never sit down to pick skills. |
 | [autoskills](https://github.com/midudev/autoskills) | It looks at your project's technologies and recommends skills from its own registry; you review and install. | Teams that want fixed, reviewed skills in a lockfile. For that, use it instead of this. |
 | [skills](https://github.com/vercel-labs/skills) | You name or search for a skill and it installs it, for dozens of agents. | When you already know which skill you want. |
 
@@ -83,15 +83,15 @@ They also work together: skills you installed yourself are searched first.
 
 ## How well it works
 
-Another AI wrote 180 messages the tool had never seen, half in English and half in Thai: 144 everyday jobs, from shop signs to school quizzes, and 36 bits of small talk. A model from another company judged each suggestion by its description.
+The brief is the part that makes answers better: 27 to 4 on Claude Opus 5.6 and 23 to 8 on Claude Sonnet 5.6, on 32 orders neither had seen (above).
 
-- 36 of the 144 jobs got at least one guide that fits. Before the library grew on 25 December 2026 it was 17. Most of the others got no guide, and the brief instead.
-- 29 of 67 suggestions did not fit.
-- All 36 small talk messages got silence.
+Guides are a smaller help, and we measured that too:
 
-The public guides are strong on code, design, documents and business, and thin on everyday life. An earlier, easier exam gave 48 of 60; this one is closer to what people really type.
+- We wrote 56 short guides of our own for everyday jobs and put each one on trial: same orders, same brief, with and without the guide, judged blind by a model from another company. On 168 orders the guide won 86 times and lost 73, with 9 ties. That is too close to a coin toss, so none of them is in the tool.
+- Your agent now decides whether a guide fits; the word match only proposes. In the version before this one the word match decided, and 29 of its 67 suggestions did not fit. We have not counted the new way on this version yet.
+- On 48 bits of small talk written by two other AI companies, it stayed silent 48 times.
 
-The skills alone save you the choosing; they do not promise better answers. We gave 16 ordinary jobs to a large and a small model, 24 pairs in all, and let another model compare the results without knowing which had a guide. It preferred the one with a guide 15 times, the one without 8 times, and saw no difference once. That is a small sample, not proof. The guided runs took about a quarter longer. In earlier rounds guides did not help with short social posts and small games, so the tool stays silent there.
+Public guides are strong on code, design, documents and business. For everyday writing, such as cards, flyers and short messages, a good model with the brief did as well without a guide. All of these are small tests, not proof.
 
 ## Which agents
 
@@ -229,7 +229,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 เรื่องที่ควรรู้
 
-- สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้หาศัพท์ที่ถูก หาข้อมูลเมื่อจำเป็น นึกภาพงานตอนเสร็จ แล้วทำจนจบ เทียบแบบปิดชื่อกับคำสั่งใหม่ 32 งาน แบบมีตัวช่วยชนะ 23 แพ้ 8 เสมอ 1 (ช้าลงจาก 14 เป็น 20 วินาที)
+- สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้หาศัพท์ที่ถูก หาข้อมูลเมื่อจำเป็น นึกภาพงานตอนเสร็จ แล้วทำจนจบ เทียบแบบปิดชื่อกับคำสั่งใหม่ 32 งาน แบบมีตัวช่วยชนะ 27 แพ้ 4 เสมอ 1 กับ Claude Opus 5.6 และชนะ 23 แพ้ 8 เสมอ 1 กับ Claude Sonnet 5.6 (ช้าลงราวครึ่งหนึ่ง)
 - บอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุดของงานนั้น เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
 - เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำสั่งสั้น ๆ อย่าง "ทำต่อเลย" จะไม่มีอะไรเพิ่มเข้าไป
 - ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด

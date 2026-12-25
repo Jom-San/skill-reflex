@@ -216,8 +216,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 </div>
 
 <section class="score"><div class="wrap">
- <h2 data-t="big"><b>23<i>–8</i></b>Better answers to lazy orders.</h2>
-  <p data-t="pairs">We gave 32 short orders it had never seen to Claude Sonnet 5.6 with and without the brief. A model from another company, not told which was which, preferred the brief 23 times, the other 8 times, and saw no difference once. The answers took 20 seconds instead of 14. One small test, not proof. For skills alone, an earlier test of 24 pairs gave 15 to 8.</p>
+ <h2 data-t="big"><b>27<i>–4</i></b>Better answers to lazy orders.</h2>
+  <p data-t="pairs">We gave 32 short orders it had never seen to Claude Opus 5.6 with and without the brief. A model from another company, not told which was which, preferred the brief 27 times, the other 4 times, and saw no difference once. The smaller Claude Sonnet 5.6 gave 23 to 8. Answers take about half again as long. Small tests, not proof.</p>
 </div></section>
 
 <div class="demo">
@@ -254,11 +254,11 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 
 <section class="numbers wrap" style="padding-top:0">
  <h2 data-t="num">It misses sometimes. Here is how often.</h2>
- <p class="intro soft" data-t="numt">Another AI wrote 180 messages the tool had never seen, half in English and half in Thai. A model from another company judged each suggestion. Public guides are still thin on everyday life; the other jobs get the brief instead.</p>
+ <p class="intro soft" data-t="numt">Each dot is one test message. Your agent decides for itself whether a guide fits. For most everyday jobs it needs none, and the brief does the work.</p>
  <div class="rows">
-  <div class="row"><h3 data-t="n1">36 of 144 everyday jobs got a guide that fits.</h3><div class="dots" data-on="36" data-all="144" aria-hidden="true"></div></div>
-  <div class="row"><h3 data-t="n2">29 of 67 suggestions did not fit.</h3><div class="dots" data-on="38" data-all="67" aria-hidden="true"></div></div>
-  <div class="row"><h3 data-t="n3">36 of 36 small talk messages got silence.</h3><div class="dots silent" data-on="36" data-all="36" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n1">27 of 32 lazy orders got a better answer on Claude Opus 5.6.</h3><div class="dots" data-on="27" data-all="32" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n2">23 of 32 on the smaller Claude Sonnet 5.6.</h3><div class="dots" data-on="23" data-all="32" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n3">48 of 48 small talk messages got silence.</h3><div class="dots silent" data-on="48" data-all="48" aria-hidden="true"></div></div>
  </div>
  <p class="key soft" data-t="key">Filled dot: it did what you would want. Empty dot: a miss.</p>
 </section>
@@ -319,10 +319,10 @@ const th = {
  w2: 'เขียนคำสั่งให้เก่ง', w2t: 'มันบอก AI ให้หาศัพท์ที่ถูกเอง นึกภาพงานตอนเสร็จ เช็กข้อเท็จจริงเมื่อจำเป็น แล้วทำจนจบ',
  w3: 'รู้จักเครื่องมือ', w3t: 'งาน 3 มิติ ตัดคลิป เปิดร้าน มันบอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุด งานอื่น AI ไปหาบน GitHub ให้เอง และไม่ติดตั้งอะไรถ้าคุณไม่ตกลง',
  else: 'บางงานใช้เครื่องมืออื่นดีกว่า ถ้าทีมต้องการสกิลชุดตายตัวที่ตรวจแล้ว ให้ใช้ <a href="https://github.com/midudev/autoskills">autoskills</a> ถ้ารู้อยู่แล้วว่าอยากได้สกิลไหน ให้ใช้ <a href="https://github.com/vercel-labs/skills">skills</a>',
- num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'เราให้ AI อีกตัวเขียนข้อความ 180 ข้อที่เครื่องมือไม่เคยเห็น ครึ่งหนึ่งอังกฤษ ครึ่งหนึ่งไทย แล้วให้โมเดลของอีกค่ายตัดสิน คู่มือสาธารณะยังมีเรื่องชีวิตประจำวันน้อย งานที่เหลือจะได้ตัวช่วยเติมคำสั่งแทน',
- n1: '<span class="k">งานทั่วไป 144 ข้อ</span> <span class="k">ได้คู่มือที่ตรง 36 ข้อ</span>', n2: 'เสนอคู่มือ 67 ครั้ง ไม่ตรงงาน 29 ครั้ง', n3: '<span class="k">คุยเล่น 36 ข้อความ</span> <span class="k">เงียบถูกทั้ง 36</span>',
- key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<b>23<i>–8</i></b><span class="k">สั่งแบบขี้เกียจ</span> <span class="k">คำตอบดีกว่าเดิม</span>',
- pairs: 'เราให้ Claude Sonnet 5.6 ทำคำสั่งสั้น ๆ 32 ข้อที่ไม่เคยเห็นมาก่อน แบบมีและไม่มีตัวช่วยเติมคำสั่ง แล้วให้โมเดลของอีกค่ายเทียบโดยไม่บอกว่าอันไหนเป็นอันไหน มันชอบแบบมีตัวช่วย 23 ครั้ง ไม่มี 8 ครั้ง ไม่ต่างกัน 1 ครั้ง แต่ใช้เวลา 20 วินาทีจากเดิม 14 เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์ ส่วนสกิลอย่างเดียว ทดสอบก่อนหน้านี้ 24 คู่ ได้ 15 ต่อ 8',
+ num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'หนึ่งจุดคือหนึ่งข้อความทดสอบ AI ของคุณตัดสินใจเองว่าคู่มือตรงกับงานไหม งานทั่วไปส่วนใหญ่ไม่ต้องใช้คู่มือ ตัวช่วยเติมคำสั่งทำหน้าที่แทน',
+ n1: '<span class="k">สั่งสั้น ๆ 32 ข้อ</span> <span class="k">ดีขึ้น 27 ข้อ กับ Claude Opus 5.6</span>', n2: '<span class="k">รุ่นเล็กกว่า Claude Sonnet 5.6</span> <span class="k">ดีขึ้น 23 จาก 32 ข้อ</span>', n3: '<span class="k">คุยเล่น 48 ข้อความ</span> <span class="k">เงียบถูกทั้ง 48</span>',
+ key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<b>27<i>–4</i></b><span class="k">สั่งแบบขี้เกียจ</span> <span class="k">คำตอบดีกว่าเดิม</span>',
+ pairs: 'เราให้ Claude Opus 5.6 ทำคำสั่งสั้น ๆ 32 ข้อที่ไม่เคยเห็นมาก่อน แบบมีและไม่มีตัวช่วยเติมคำสั่ง แล้วให้โมเดลของอีกค่ายเทียบโดยไม่บอกว่าอันไหนเป็นอันไหน มันชอบแบบมีตัวช่วย 27 ครั้ง ไม่มี 4 ครั้ง ไม่ต่างกัน 1 ครั้ง ส่วน Claude Sonnet 5.6 ที่เล็กกว่าได้ 23 ต่อ 8 ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์',
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
  a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'Windows: ทดสอบการต่อบนเครื่องจริงทุกครั้งแล้ว แต่ยังไม่ได้ลองใช้กับ AI ตั้งแต่ต้นจนจบ',
  q: 'คำถามที่พบบ่อย',
