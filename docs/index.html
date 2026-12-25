@@ -31,7 +31,7 @@
  "image": "https://jom-san.github.io/skill-reflex/og.png",
  "sameAs": "https://github.com/Jom-San/skill-reflex",
  "applicationCategory": "DeveloperApplication",
- "operatingSystem": "macOS, Linux",
+ "operatingSystem": "macOS, Linux, Windows",
  "softwareRequirements": "Python 3.9 or newer",
  "license": "https://github.com/Jom-San/skill-reflex/blob/main/LICENSE",
  "isAccessibleForFree": true,
@@ -201,7 +201,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
    <output id="line" data-t="line">Install https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> for me and use it from now on.</output>
    <button class="go" id="copy" type="button" data-t="copy">Copy</button>
   </div>
-  <p class="soft"><span data-t="needs">No API key. macOS and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a></p>
+  <p class="soft"><span data-t="needs">No API key. macOS, Windows and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a></p>
  </div>
  <p class="sr" role="status" id="said"></p>
 </div>
@@ -274,7 +274,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
     <tr><th scope="row" data-t="a4h">Chat apps in the browser</th><td data-t="a4">By link to a catalogue. Not yet tested in each app.</td></tr>
    </tbody>
   </table>
-  <p class="soft" data-t="win">Windows does not work yet.</p>
+  <p class="soft" data-t="win">Windows: the connection is tested on a real machine every time. No agent has been run there from start to end yet.</p>
  </div>
 </section>
 
@@ -285,7 +285,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <details><summary data-t="q2">Is it safe?</summary><div data-t="q2t"><p>The guides are text written by strangers. A filter holds back files with known bad signs, such as hidden instructions or attempts to read keys. It is a filter, not proof, so read a guide before you trust it with something important.</p><p>This tool installs and runs nothing from those guides, and it tells your agent that they grant no permission.</p></div></details>
   <details><summary data-t="q3">Does it cost anything?</summary><div data-t="q3t"><p>No. It is free and needs no API key. A guide your agent opens does use some of its context, like any other text it reads.</p></div></details>
   <details><summary data-t="q4">Does it send my prompts anywhere?</summary><div data-t="q4t"><p>No. Matching happens on your computer. GitHub sees only fixed search queries and file downloads, plus two to four search words your agent picks when a job needs a tool, such as “receipt printer”.</p></div></details>
-  <details id="other"><summary data-t="q5">What are the other ways to install?</summary><div data-t="q5t"><p><b>Claude Code, without a terminal.</b> Type these two lines:</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>Terminal.</b> This connects every agent it finds:</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p>In Codex, type <code>/hooks</code> once and trust it.</p><p><b>ChatGPT, Gemini or Claude in the browser.</b> Paste this, then add your task. The app must be able to open links:</p><p><code>Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:</code></p></div></details>
+  <details id="other"><summary data-t="q5">What are the other ways to install?</summary><div data-t="q5t"><p><b>Claude Code, without a terminal.</b> Type these two lines:</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>Terminal.</b> This connects every agent it finds:</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows, in PowerShell.</b></p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\.skill-reflex\app"</code></li><li><code>py -3 "$HOME\.skill-reflex\app\skill_reflex.py" install</code></li></ol><p>In Codex, type <code>/hooks</code> once and trust it.</p><p><b>ChatGPT, Gemini or Claude in the browser.</b> Paste this, then add your task. The app must be able to open links:</p><p><code>Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:</code></p></div></details>
   <details><summary data-t="q6">How do I remove it?</summary><div data-t="q6t"><p>Run <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code>, then delete the folder <code>~/.skill-reflex</code>. For the plugin, type <code>/plugin uninstall skill-reflex</code>, then delete the same folder.</p></div></details>
  </div>
 </section>
@@ -307,7 +307,7 @@ const th = {
  skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งนิดเดียว<br>จบงาน',
  what: 'ตัวช่วยฟรีของคนขี้เกียจ ใช้กับ Claude Code, Codex, Antigravity, Hermes และ AI ตัวอื่น พิมพ์สั้น ๆ คำบ้าน ๆ ก็พอ มันเลือกสกิล เติมคำสั่งให้ครบ และบอกเครื่องมือฟรีที่ใช้กับงานนั้นให้ AI เอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
- needs: 'ไม่ต้องมี API key ใช้ได้บน macOS และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น',
+ needs: 'ไม่ต้องมี API key ใช้ได้บน macOS, Windows และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น',
  film: '<span class="k">สั่งประโยคเดียว</span> <span class="k">ได้เว็บจริง</span>', filmt: '“ทำเว็บร้านกาแฟให้หน่อย เอาสวยๆ” สั่งแค่นี้จริง ๆ Claude Opus 5.6 ที่ใช้ skill-reflex ทำเว็บนี้ให้ในรอบแรก ใช้เวลาไม่ถึงสองนาทีครึ่ง Opus ตัวเดียวก็ทำออกมาสวยเหมือนกัน คลิปนี้จึงแค่ให้เห็นว่าใช้จริงเป็นยังไง ส่วนผลเทียบอยู่ด้านล่าง', filma: '<a href="example/th.html">เปิดเว็บจริงดู</a>',
  demo: '<span class="k">คุณพิมพ์</span> <span class="k">มันหาคู่มือให้</span>', p0: 'สัญญาเช่า', p1: 'สไลด์ประชุม', p2: 'เว็บร้านเบเกอรี่', p3: 'เทสต์ล็อกอิน',
  note: 'ผลจริงจากเครื่องมือ บันทึกเมื่อ 25 ธันวาคม 2026 จากรายการที่แถมมาให้ ตัวอย่างนี้แสดงว่ามันเลือกอะไร ไม่ได้แปลว่าคำตอบจะดีขึ้น',
@@ -322,13 +322,13 @@ const th = {
  key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<b>14<i>–1</i></b><span class="k">สั่งแบบขี้เกียจ</span> <span class="k">คำตอบดีกว่าเดิม</span>',
  pairs: 'เราให้ Claude Sonnet 5.6 ทำคำสั่งสั้น ๆ 16 ข้อ แบบมีและไม่มีตัวช่วยเติมคำสั่ง แล้วให้โมเดลของอีกค่ายเทียบโดยไม่บอกว่าอันไหนเป็นอันไหน มันชอบแบบมีตัวช่วย 14 ครั้ง ไม่มี 1 ครั้ง ไม่ต่างกัน 1 ครั้ง แต่ใช้เวลา 21 วินาทีจากเดิม 12 เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์ ส่วนสกิลอย่างเดียว ทดสอบก่อนหน้านี้ 24 คู่ ได้ 15 ต่อ 8',
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
- a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'ยังใช้บน Windows ไม่ได้',
+ a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'Windows: ทดสอบการต่อบนเครื่องจริงทุกครั้งแล้ว แต่ยังไม่ได้ลองใช้กับ AI ตั้งแต่ต้นจนจบ',
  q: 'คำถามที่พบบ่อย',
  q1: 'สกิลคืออะไร', q1t: '<p>คู่มือสั้น ๆ ที่เขียนให้ AI อ่าน อยู่ในไฟล์ชื่อ <code>SKILL.md</code> มีคนแบ่งปันไว้บน GitHub และ AI จะเปิดอ่านเฉพาะเล่มที่ตรงกับงาน</p>',
  q2: 'ปลอดภัยไหม', q2t: '<p>คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองคอยกันไฟล์ที่มีสัญญาณอันตรายที่รู้จัก เช่น คำสั่งซ่อน หรือการพยายามอ่านรหัส แต่ตัวกรองไม่ใช่ข้อพิสูจน์ งานสำคัญควรอ่านคู่มือก่อนเชื่อ</p><p>เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ และบอก AI ไว้ด้วยว่าคู่มือไม่ได้ให้สิทธิ์ทำอะไรแทนคุณ</p>',
  q3: 'เสียเงินไหม', q3t: '<p>ไม่เสีย ใช้ฟรีและไม่ต้องมี API key แต่คู่มือที่ AI เปิดอ่านจะกินพื้นที่ความจำของแชตไปบ้าง เหมือนข้อความอื่นที่มันอ่าน</p>',
  q4: 'ส่งข้อความของฉันออกไปไหนไหม', q4t: '<p>ไม่ส่ง การจับคู่ทำในเครื่องของคุณ GitHub เห็นแค่คำค้นชุดตายตัวกับการดาวน์โหลดไฟล์ และคำค้นสองถึงสี่คำที่ AI เลือกเองตอนงานต้องใช้เครื่องมือ เช่น receipt printer</p>',
- q5: 'ติดตั้งวิธีอื่นได้ไหม', q5t: '<p><b>Claude Code ไม่ต้องเปิดเทอร์มินัล</b> พิมพ์สองบรรทัดนี้</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>เทอร์มินัล</b> ต่อให้ครบทุกตัวที่เจอในเครื่อง</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p>ถ้าใช้ Codex ให้พิมพ์ <code>/hooks</code> แล้วกดยอมรับหนึ่งครั้ง</p><p><b>ChatGPT, Gemini หรือ Claude บนเว็บ</b> วางบรรทัดนี้แล้วพิมพ์งานต่อท้าย แอปต้องเปิดลิงก์ได้</p><p><code>อ่าน https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md เลือกอันที่ตรงกับงาน แล้วทำงานนี้:</code></p>',
+ q5: 'ติดตั้งวิธีอื่นได้ไหม', q5t: '<p><b>Claude Code ไม่ต้องเปิดเทอร์มินัล</b> พิมพ์สองบรรทัดนี้</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>เทอร์มินัล</b> ต่อให้ครบทุกตัวที่เจอในเครื่อง</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows</b> เปิด PowerShell</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\\.skill-reflex\\app"</code></li><li><code>py -3 "$HOME\\.skill-reflex\\app\\skill_reflex.py" install</code></li></ol><p>ถ้าใช้ Codex ให้พิมพ์ <code>/hooks</code> แล้วกดยอมรับหนึ่งครั้ง</p><p><b>ChatGPT, Gemini หรือ Claude บนเว็บ</b> วางบรรทัดนี้แล้วพิมพ์งานต่อท้าย แอปต้องเปิดลิงก์ได้</p><p><code>อ่าน https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md เลือกอันที่ตรงกับงาน แล้วทำงานนี้:</code></p>',
  q6: 'เลิกใช้ยังไง', q6t: '<p>รัน <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code> แล้วลบโฟลเดอร์ <code>~/.skill-reflex</code> ถ้าติดตั้งแบบปลั๊กอิน ให้พิมพ์ <code>/plugin uninstall skill-reflex</code> แล้วลบโฟลเดอร์เดียวกัน</p>',
  end: 'ฟรี และเปิดโค้ดทั้งหมด', endt: 'อ่านโค้ด บอกเราเมื่อมันเลือกพลาด หรือเพิ่มภาษาของคุณได้ ถ้ามันช่วยให้ไม่ต้องเลือกสกิลเอง กดดาวให้สักดวง คนอื่นจะหาเจอง่ายขึ้น', gh: 'ดูบน GitHub',
  foot: 'ทำโดย Jom-San สัญญาอนุญาต MIT หน้านี้ไม่มีตัวติดตาม'

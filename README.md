@@ -32,6 +32,14 @@ The website in this film is the real result of that one order, made by Claude Op
 2. `python3 ~/.skill-reflex/app/skill_reflex.py install`
 3. Open your agent and type as usual. (Codex: type `/hooks` once and trust it. Hermes: start `hermes` in a terminal once and answer `y`.)
 
+**Windows, in PowerShell**
+
+1. `git clone https://github.com/Jom-San/skill-reflex "$HOME\.skill-reflex\app"`
+2. `py -3 "$HOME\.skill-reflex\app\skill_reflex.py" install`
+3. Open your agent and type as usual.
+
+No Git or Python yet? Run `winget install Git.Git` and `winget install Python.Python.3.13` first, then open a new window.
+
 **ChatGPT, Gemini or Claude in the browser**
 
 1. Copy: `Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:`
@@ -95,12 +103,12 @@ The skills alone save you the choosing; they do not promise better answers. We g
 | Cursor, Copilot CLI, OpenCode | skill in `~/.agents/skills` | from their documentation |
 | Chat apps in the browser | `catalog.md` by link | not yet tested in each app |
 
-With a prompt hook, every message is looked at. With a skill folder, the agent decides when to look. `agy -p` (Antigravity without a screen) stops without an answer when a command is not allowed, so there the tool stays silent unless `--settings` on that command line allows `skill_reflex.py`. Not yet: Windows, and any agent not in this table (point it to [AGENTS.md](AGENTS.md)).
+With a prompt hook, every message is looked at. With a skill folder, the agent decides when to look. `agy -p` (Antigravity without a screen) stops without an answer when a command is not allowed, so there the tool stays silent unless `--settings` on that command line allows `skill_reflex.py`. On Windows it connects Claude Code, Codex and Gemini CLI. The exact lines they run are started on a real Windows machine in every test, in cmd, PowerShell, Git Bash and without a shell, also from a folder with spaces and Thai letters; no agent has been run there from start to end yet, and Antigravity and Hermes are not connected there. Not yet: any agent not in this table (point it to [AGENTS.md](AGENTS.md)).
 
 ## Safety and privacy
 
 - Guides are text written by strangers. The note to the agent says so, and says they grant no permission.
-- A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading keys, hidden characters). It is a filter, not proof. Read a guide before you trust it with something important.
+- A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading or sending keys, switching checks off, hiding things from you, hidden characters). Several of these checks follow ideas from [AgentShield](https://github.com/affaan-m/agentshield) (MIT). It is a filter, not proof. Read a guide before you trust it with something important.
 - In Claude Code, `install` also allows three commands without asking: this tool's `show`, `find` and `tools`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
 - Only text files are downloaded. Nothing from those repositories is installed or run by this tool.
 - Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads, plus the words given to `live` and `tools`. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
@@ -136,7 +144,9 @@ No. Matching happens on your computer; see [Safety and privacy](#safety-and-priv
 
 A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it reads 45 repositories; with `gh auth login` or `GITHUB_TOKEN` it reads all it finds.
 
-Python 3.9 or newer, no packages. macOS and Linux.
+Python 3.9 or newer, no packages. macOS, Linux and Windows.
+
+**It learns.** In Claude Code it counts, on your computer, which of its suggestions your agent really opened. One that was offered four times and never opened is put aside for ninety days. It keeps topics and names of guides, never your words. `"learn": false` turns it off.
 
 | Command | |
 |---|---|
@@ -154,6 +164,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 | `suggest` | 3 | most suggestions for one message |
 | `brief` | `true` | the brief for short orders |
 | `tools` | `true` | the free tools for the job |
+| `learn` | `true` | put aside what your agent never opens |
 | `block` | `[]` | repositories (`owner/repo`) to leave out |
 | `pin` | `[]` | repositories always taken in; stars and age do not matter, an open licence does |
 | `local_roots` | `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` | your own skills, searched first |
@@ -197,6 +208,12 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 1. `git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app`
 2. `python3 ~/.skill-reflex/app/skill_reflex.py install`
 3. เปิด AI แล้วพิมพ์งานตามปกติ (Codex ให้พิมพ์ `/hooks` แล้วกดยอมรับหนึ่งครั้ง ส่วน Hermes ให้เปิด `hermes` ในเทอร์มินัลแล้วตอบ `y` หนึ่งครั้ง)
+
+**Windows** เปิด PowerShell
+
+1. `git clone https://github.com/Jom-San/skill-reflex "$HOME\.skill-reflex\app"`
+2. `py -3 "$HOME\.skill-reflex\app\skill_reflex.py" install`
+3. เปิด AI แล้วพิมพ์งานตามปกติ
 
 **ChatGPT, Gemini หรือ Claude บนเว็บ**
 

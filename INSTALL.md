@@ -2,13 +2,22 @@
 
 The user asked you to install skill-reflex. Do exactly this and nothing more.
 
-1. Check that `git` and Python 3.9 or newer are there: `git --version` and `python3 --version`. If one is missing, tell the user and stop.
+1. Check that `git` and Python 3.9 or newer are there: `git --version` and `python3 --version` (Windows: `py -3 --version` or `python --version`). If one is missing, tell the user and stop.
 2. Get it and connect it:
 
    ```bash
    git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app
    python3 ~/.skill-reflex/app/skill_reflex.py install
    ```
+
+   On Windows, in PowerShell or Git Bash:
+
+   ```
+   git clone https://github.com/Jom-San/skill-reflex "$HOME/.skill-reflex/app"
+   py -3 "$HOME/.skill-reflex/app/skill_reflex.py" install
+   ```
+
+   Without `py`, use `python`. The same change of name goes for every line below.
 
    If `~/.skill-reflex/app` is already there, run `git -C ~/.skill-reflex/app pull --ff-only` and then the second line.
    If a sandbox stops you from writing in the home folder, show the user these two lines to run themselves.
