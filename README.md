@@ -8,6 +8,10 @@ skill-reflex is a free, open-source helper for lazy people. You type a few words
 
 For small talk and plain questions it mostly stays silent.
 
+<p align="center"><a href="https://jom-san.github.io/skill-reflex/"><img src="docs/demo.gif" width="300" alt="The order 'make a website for my coffee shop, make it pretty' gets a skill, a brief and tools, then the finished website"></a></p>
+
+The website in this film is the real result of that one order, made by Claude Opus 5.6 on the first try: [English](https://jom-san.github.io/skill-reflex/example/en.html), [ไทย](https://jom-san.github.io/skill-reflex/example/th.html).
+
 [Install](#install) · [Why this](#why-this-and-not-something-else) · [Questions](#questions) · [ภาษาไทย](#ภาษาไทย)
 
 ## Install

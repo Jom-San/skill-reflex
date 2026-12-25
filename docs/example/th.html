@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ชั้นกาแฟ</title>
+<meta name="claude:search" content="เว็บไซต์ร้านกาแฟภาษาไทย เลือกเครื่องดื่มแล้วดูภาพตัดขวางของแก้วว่ามีอะไรอยู่ในแต่ละชั้น พร้อมเมนู คำที่ใช้สั่ง และข้อมูลร้าน Coffee shop website, cafe landing page with an interactive layered glass and menu.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Chonburi&display=swap">
+<style>
+/* Layout: a flat color field with one big cross-section glass; its color follows the chosen drink and returns at the end of the page. Single theme by choice. */
+:root {
+  --ground: #9CCBAA;      /* set by the chosen drink */
+  --paper: #FBFCFA;
+  --ink: #2A1210;         /* espresso */
+  --ink-soft: #6A4F49;
+  --line: #DDE2DB;
+  --milk: #FFF8EC;
+  --display: "Chonburi", "Noto Serif Thai", "Thonburi", serif;
+  --body: "Anuphan", "Noto Sans Thai", "Sukhumvit Set", "Thonburi", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.7; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap {
+  max-width: 1200px; margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* hero */
+.hero { background: var(--ground); transition: background-color .7s ease; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.25rem; }
+.brand { font-family: var(--display); font-size: 1.5rem; line-height: 1.5; text-decoration: none; }
+.bar nav { display: flex; gap: 1.5rem; }
+.bar nav a { font-weight: 500; text-decoration: none; padding-block: .5rem; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.stage {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-areas: "say glass" "pick glass"; grid-template-rows: auto 1fr;
+  gap: 2.25rem 3rem; padding-block: 1.5rem 3rem;
+}
+.say { grid-area: say; display: grid; gap: 1.25rem; align-content: end; padding-top: 2rem; }
+.say h1 { font-size: clamp(2.75rem, 6.6vw, 5.5rem); line-height: 1.32; }
+.say p { max-width: 30em; font-size: 1.1875rem; }
+.pick { grid-area: pick; display: grid; gap: 1.75rem; align-content: start; }
+.drinks { display: flex; flex-wrap: wrap; gap: .625rem; }
+.drinks button {
+  font: 500 1rem/1.5 var(--body); color: var(--ink); background: transparent; cursor: pointer;
+  border: 1.5px solid var(--ink); border-radius: 99px; padding: .55rem 1.1rem;
+}
+.drinks button:hover { background: rgb(255 255 255 / .35); }
+.drinks button[aria-pressed="true"] { background: var(--ink); color: var(--milk); }
+.now { display: grid; gap: .25rem; max-width: 30em; min-height: 7.5rem; align-content: start; }
+.now h2 { font-size: 1.75rem; line-height: 1.5; }
+.glass { grid-area: glass; align-self: end; }
+.glass svg { display: block; width: 100%; max-width: 540px; margin-inline: auto; height: auto; }
+.glass text { font: 500 16px var(--body); fill: var(--ink); }
+
+/* menu */
+.menu { padding-block: 5.5rem; display: grid; gap: 4rem; }
+.head { display: grid; gap: .5rem; }
+.head h2, .visit h2, .words h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.4; }
+.note { color: var(--ink-soft); }
+.group { display: grid; gap: 1.75rem; border-top: 1.5px solid var(--ink); padding-top: 1.5rem; }
+.group h3 { font-size: 1.5rem; line-height: 1.5; }
+.items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 2.5rem; }
+.item { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1.1rem; align-items: end; }
+.item svg { display: block; width: 76px; height: 104px; }
+.item .top { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; font-weight: 600; font-size: 1.125rem; }
+.item .price { font-variant-numeric: tabular-nums; }
+.item p { color: var(--ink-soft); font-size: .9688rem; line-height: 1.6; }
+
+/* ordering words */
+.words { background: var(--ink); color: var(--milk); padding-block: 5.5rem; }
+.words .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; }
+.words dl { display: grid; }
+.words dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .25rem 2rem; align-items: baseline; padding-block: 1.1rem; border-bottom: 1px solid rgb(255 248 236 / .25); }
+.words dl div:first-child { padding-top: 0; }
+.words dt { font-family: var(--display); font-size: 1.75rem; line-height: 1.5; color: var(--ground); transition: color .7s ease; }
+
+/* visit */
+.visit { background: var(--ground); transition: background-color .7s ease; padding-block: 5.5rem 2rem; }
+.visit .wrap { display: grid; gap: 3rem; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.facts dt { font-weight: 600; }
+.facts dd { font-size: 1.125rem; overflow-wrap: anywhere; }
+.blank { border-bottom: 1.5px dashed var(--ink); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; border-top: 1.5px solid var(--ink); padding-top: 1.25rem; }
+
+@media (max-width: 900px) {
+  .items, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .words .wrap { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+@media (max-width: 720px) {
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "pick" "glass"; grid-template-rows: none; gap: 1.5rem; padding-block: .5rem 2rem; }
+  .say { padding-top: .5rem; gap: .75rem; }
+  .now { min-height: 8.5rem; }
+  .bar nav { gap: 1.1rem; }
+  .menu, .words { padding-block: 3.5rem; }
+  .visit { padding-top: 3.5rem; }
+}
+@media (max-width: 560px) {
+  .items, .facts { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .words dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero, .visit, .words dt { transition: none; }
+}
+</style>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#top" data-shop="name"></a>
+      <nav aria-label="เมนูหลัก">
+        <a href="#menu">เมนู</a>
+        <a href="#words">วิธีสั่ง</a>
+        <a href="#visit">มาที่ร้าน</a>
+      </nav>
+    </div>
+    <div class="stage">
+      <div class="say">
+        <h1>เห็นทุกชั้น<br>ก่อนจิบแรก</h1>
+        <p>เลือกแก้วที่สนใจ แล้วดูว่าข้างในมีอะไรบ้าง</p>
+      </div>
+      <div class="pick">
+        <div class="drinks" id="drinks" role="group" aria-label="เลือกเครื่องดื่ม"></div>
+        <div class="now" aria-live="polite">
+          <h2 id="nowName"></h2>
+          <p id="nowText"></p>
+        </div>
+      </div>
+      <div class="glass" id="glass"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="menu wrap" id="menu">
+    <div class="head">
+      <h2>เมนู</h2>
+      <p class="note" id="priceNote"></p>
+    </div>
+    <div id="groups" style="display:grid;gap:3.5rem"></div>
+  </section>
+
+  <section class="words" id="words">
+    <div class="wrap">
+      <h2>พูดแค่นี้<br>บาริสต้าก็เข้าใจ</h2>
+      <dl>
+        <div><dt>หวานน้อย</dt><dd>ลดน้ำเชื่อมหรือนมข้นลง ได้รสกาแฟชัดขึ้น</dd></div>
+        <div><dt>แยกน้ำแข็ง</dt><dd>เหมาะกับซื้อกลับ รสไม่จืดระหว่างทาง</dd></div>
+        <div><dt>เพิ่มช็อต</dt><dd>เติมเอสเพรสโซ่อีกหนึ่งช็อต สำหรับเช้าที่ต้องตื่นจริงๆ</dd></div>
+        <div><dt>ไม่ต้องคน</dt><dd>เสิร์ฟแบบแยกชั้น ให้คุณคนเองตอนพร้อมดื่ม</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="visit" id="visit">
+  <div class="wrap">
+    <h2>แวะมานั่งที่ร้าน</h2>
+    <dl class="facts" id="facts"></dl>
+    <div class="foot"><span data-shop="name"></span><a href="#top">กลับไปเลือกแก้ว</a></div>
+  </div>
+</footer>
+
+<script>
+/* ===== แก้ข้อมูลร้านตรงนี้ ===== */
+const SHOP = {
+  name: "ชั้นกาแฟ",
+  address: "",
+  hours: "",
+  phone: "",
+  social: "",
+  mapUrl: "",                       // ลิงก์ Google Maps
+  priceNote: "ราคาตัวอย่าง หน่วยเป็นบาท"   // ใส่ราคาจริงแล้วเปลี่ยนเป็น "ราคาเป็นบาท"
+};
+
+const SHOT = "#32150C", MILK = "#FBF1E2";
+/* layers เรียงจากก้นแก้วขึ้นบน: [ชื่อ, สี, สัดส่วน] */
+const ICED = [
+  { name: "เอสเย็น", price: 65, bg: "#9CCBAA", short: "เอสเพรสโซ่ นมข้นหวาน นมข้นจืด",
+    text: "กาแฟเย็นแบบไทย เข้ม หวาน มัน คนให้นมข้นที่ก้นแก้วขึ้นมาก่อนดื่ม",
+    layers: [["นมข้นหวาน", "#F2D9A0", .17], ["เอสเพรสโซ่ผสมนม", "#A5653A", .55], ["นมข้นจืด", MILK, .28]] },
+  { name: "อเมริกาโน่ส้ม", price: 75, bg: "#A9D3EE", short: "เอสเพรสโซ่ น้ำส้ม",
+    text: "เปรี้ยวหวานจากน้ำส้มตัดกับกาแฟเข้ม สดชื่น เหมาะกับบ่ายที่ร้อน",
+    layers: [["น้ำส้ม", "#F7981D", .64], ["เอสเพรสโซ่", SHOT, .36]] },
+  { name: "ลาเต้เย็น", price: 65, bg: "#F5AFA8", short: "เอสเพรสโซ่ นมสด",
+    text: "นมสดเป็นหลัก กาแฟอยู่ด้านบน นุ่มและดื่มง่าย",
+    layers: [["นมสด", MILK, .64], ["เอสเพรสโซ่", "#54290F", .36]] },
+  { name: "โอเลี้ยง", price: 45, bg: "#F6CC4B", short: "กาแฟโบราณ น้ำเชื่อม",
+    text: "กาแฟดำเย็นแบบโบราณ ชงผ่านถุงผ้า หอมคั่วเข้ม หวานติดปลายลิ้น",
+    layers: [["น้ำเชื่อม", "#A35A22", .16], ["กาแฟชงถุงผ้า", "#210D07", .84]] },
+  { name: "มัทฉะช็อต", price: 85, bg: "#D6C3EE", short: "มัทฉะ นมสด เอสเพรสโซ่",
+    text: "นม ชาเขียว และกาแฟในแก้วเดียว ขมหอมสองแบบ มีนมคอยประคอง",
+    layers: [["นมสด", MILK, .4], ["มัทฉะ", "#7C9F3F", .33], ["เอสเพรสโซ่", SHOT, .27]] },
+  { name: "กาแฟมะพร้าว", price: 75, bg: "#79C6C0", short: "เอสเพรสโซ่ น้ำมะพร้าว",
+    text: "น้ำมะพร้าวหวานอ่อนๆ กับเอสเพรสโซ่ เบาสบายและไม่มีนม",
+    layers: [["น้ำมะพร้าว", "#E9F1E8", .66], ["เอสเพรสโซ่", SHOT, .34]] }
+];
+const HOT = [
+  { name: "เอสเพรสโซ่", price: 50, short: "ช็อตเดียว เข้มเต็มคำ", layers: [["", SHOT, .86], ["", "#C08A4E", .14]], fill: .45 },
+  { name: "อเมริกาโน่", price: 55, short: "เอสเพรสโซ่ น้ำร้อน", layers: [["", "#3B1A0D", .92], ["", "#A66F3B", .08]] },
+  { name: "คาปูชิโน่", price: 60, short: "เอสเพรสโซ่ นมร้อน ฟองนมหนา", layers: [["", "#54290F", .33], ["", "#C79A6B", .3], ["", MILK, .37]] }
+];
+const NOCOFFEE = [
+  { name: "ชาไทยเย็น", price: 55, short: "ชาไทย นมข้นหวาน นมข้นจืด", layers: [["", "#D9702B", .76], ["", MILK, .24]], ice: true },
+  { name: "มัทฉะลาเต้เย็น", price: 75, short: "มัทฉะ นมสด", layers: [["", MILK, .6], ["", "#7C9F3F", .4]], ice: true },
+  { name: "โกโก้เย็น", price: 60, short: "โกโก้เข้ม นมสด", layers: [["", MILK, .3], ["", "#5B2F22", .7]], ice: true }
+];
+
+const $ = id => document.getElementById(id);
+
+/* ---- ข้อมูลร้าน ---- */
+document.querySelectorAll('[data-shop="name"]').forEach(el => el.textContent = SHOP.name);
+$("priceNote").textContent = SHOP.priceNote;
+[["ที่อยู่", SHOP.address, "ใส่ที่อยู่ร้าน", SHOP.mapUrl], ["เวลาเปิด", SHOP.hours, "ใส่วันและเวลาเปิด"],
+ ["โทร", SHOP.phone, "ใส่เบอร์โทร"], ["LINE / Instagram", SHOP.social, "ใส่ชื่อบัญชี"]].forEach(([k, v, hint, url]) => {
+  const box = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+  dt.textContent = k;
+  const val = document.createElement(v && url ? "a" : "span");
+  if (v && url) { val.href = url; val.target = "_blank"; val.rel = "noopener"; }
+  val.textContent = v || hint;
+  if (!v) val.className = "blank";
+  dd.append(val); box.append(dt, dd); $("facts").append(box);
+});
+
+/* ---- แก้วเล็กในเมนู ---- */
+function stopsFor(layers) {            // ไล่จากบนลงล่าง
+  let at = 0, out = [];
+  [...layers].reverse().forEach(([, color, part]) => {
+    out.push([Math.min(at + .025, 1), color]); at += part; out.push([Math.max(at - .025, 0), color]);
+  });
+  out[0][0] = 0; out[out.length - 1][0] = 1;
+  return out.map(([o, c]) => `<stop offset="${o.toFixed(3)}" stop-color="${c}"/>`).join("");
+}
+let uid = 0;
+function mini(d, hot) {
+  const id = "m" + uid++;
+  const shape = hot ? "M8 40H60L55 86Q54 94 46 94H22Q14 94 13 86Z" : "M12 8H64L58 90Q57 96 51 96H25Q19 96 18 90Z";
+  const bottom = hot ? 94 : 96, full = hot ? 47 : 76, h = full * (d.fill || 1), y = bottom - h;
+  const ice = hot ? "" : `<g fill="#fff" fill-opacity=".42"><rect x="21" y="23" width="15" height="15" rx="3" transform="rotate(-14 28 30)"/><rect x="39" y="27" width="15" height="15" rx="3" transform="rotate(16 46 34)"/></g>`;
+  const handle = hot ? `<path d="M59 49H64Q72 49 72 58T64 72H57" fill="none" stroke="#2A1210" stroke-width="2"/>` : "";
+  return `<svg viewBox="0 0 76 104" aria-hidden="true"><defs><clipPath id="${id}c"><path d="${shape}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1">${stopsFor(d.layers)}</linearGradient></defs>
+  ${handle}<path d="${shape}" fill="#EEF3EE"/><g clip-path="url(#${id}c)"><rect x="0" y="${y}" width="76" height="${h}" fill="url(#${id}g)"/>${ice}</g><path d="${shape}" fill="none" stroke="#2A1210" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+[["กาแฟเย็น", ICED], ["กาแฟร้อน", HOT, true], ["ไม่มีกาแฟ", NOCOFFEE]].forEach(([title, list, hot]) => {
+  $("groups").insertAdjacentHTML("beforeend", `<div class="group"><h3>${title}</h3><ul class="items">${list.map(d =>
+    `<li class="item">${mini(d, hot)}<div><div class="top"><span>${d.name}</span><span class="price">${d.price}</span></div><p>${d.short}</p></div></li>`).join("")}</ul></div>`);
+});
+
+/* ---- แก้วใหญ่ ---- */
+const TOP = 96, BOTTOM = 494, H = BOTTOM - TOP, SLOTS = 3;
+const body = "M56 36H264L244 474Q242 494 222 494H98Q78 494 76 474Z";
+$("glass").innerHTML = `<svg viewBox="0 0 450 530" role="img" aria-labelledby="glassTitle"><title id="glassTitle"></title>
+<defs><clipPath id="gc"><path d="${body}"/></clipPath><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">${'<stop/>'.repeat(SLOTS * 2)}</linearGradient></defs>
+<ellipse cx="160" cy="500" rx="118" ry="13" fill="#2A1210" fill-opacity=".18"/>
+<path d="${body}" fill="#fff" fill-opacity=".38"/>
+<g clip-path="url(#gc)"><rect x="40" y="${TOP}" width="240" height="${H}" fill="url(#gg)"/>
+<g fill="#fff" fill-opacity=".3" stroke="#fff" stroke-opacity=".5" stroke-width="2">
+<rect x="80" y="80" width="62" height="62" rx="11" transform="rotate(-13 111 111)"/>
+<rect x="164" y="74" width="62" height="62" rx="11" transform="rotate(17 195 105)"/>
+<rect x="120" y="150" width="58" height="58" rx="11" transform="rotate(31 149 179)"/>
+<rect x="186" y="160" width="50" height="50" rx="10" transform="rotate(-8 211 185)"/></g>
+<path d="M80 36H98L112 494H96Z" fill="#fff" fill-opacity=".28"/></g>
+<path d="${body}" fill="none" stroke="#2A1210" stroke-width="3.5" stroke-linejoin="round"/>
+<g id="labels"></g></svg>`;
+
+const stopEls = [...document.querySelectorAll("#gg stop")];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+/* ให้ทุกแก้วมีจำนวนช่องเท่ากัน จะได้ไล่สีต่อกันลื่น */
+function slots(d) {
+  const l = [...d.layers].reverse().map(x => ({ c: rgb(x[1]), p: x[2] }));
+  while (l.length < SLOTS) l.push({ c: l[l.length - 1].c, p: 0 });
+  return l;
+}
+function paint(s) {
+  let at = 0;
+  s.forEach((x, i) => {
+    const a = at, b = at + x.p, pad = Math.min(.02, x.p / 2), col = `rgb(${x.c.map(Math.round)})`;
+    [[i ? a + pad : 0, 0], [i < SLOTS - 1 ? b - pad : 1, 1]].forEach(([o, k]) => {
+      stopEls[i * 2 + k].setAttribute("offset", o.toFixed(4));
+      stopEls[i * 2 + k].setAttribute("stop-color", col);
+    });
+    at = b;
+  });
+}
+function labels(d) {
+  let y = BOTTOM;
+  $("labels").innerHTML = d.layers.map(([name, , part]) => {
+    const h = part * H, mid = y - h / 2; y -= h;
+    const edge = 264 - (mid - 36) * 20 / 438;
+    return `<path d="M${edge - 14} ${mid}H290" stroke="#2A1210" stroke-width="1.5"/><circle cx="${edge - 14}" cy="${mid}" r="4" fill="#fff" stroke="#2A1210" stroke-width="1.5"/><text x="298" y="${mid + 5}">${name}</text>`;
+  }).join("");
+}
+let current = slots(ICED[0]), frame = 0;
+function choose(i, still) {
+  const d = ICED[i], from = current, to = slots(d);
+  document.documentElement.style.setProperty("--ground", d.bg);
+  $("nowName").textContent = d.name;
+  $("nowText").textContent = d.text;
+  $("glassTitle").textContent = `${d.name} จากก้นแก้วขึ้นบน: ${d.layers.map(l => l[0]).join(", ")}`;
+  [...$("drinks").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  labels(d);
+  cancelAnimationFrame(frame);
+  if (still || matchMedia("(prefers-reduced-motion: reduce)").matches) { current = to; paint(to); return; }
+  const start = performance.now();
+  (function step(now) {
+    const t = Math.min(1, Math.max(0, (now - start) / 700)), e = 1 - Math.pow(1 - t, 3);
+    current = to.map((x, k) => ({ p: from[k].p + (x.p - from[k].p) * e, c: x.c.map((v, n) => from[k].c[n] + (v - from[k].c[n]) * e) }));
+    paint(current);
+    if (t < 1) frame = requestAnimationFrame(step);
+  })(start);
+}
+ICED.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.id = "drink-" + i; b.textContent = d.name;
+  b.addEventListener("click", () => choose(i));
+  $("drinks").append(b);
+});
+choose(0, true);
+</script>

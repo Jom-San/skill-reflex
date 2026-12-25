@@ -83,6 +83,10 @@ header button { border: 1px solid #767676; border-radius: 99px; padding: 0 1.1re
 .install p { margin-top: .5rem; font-size: 1rem }
 .install p a { display: inline-block; padding-block: .65rem }
 
+.film { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: center; padding-bottom: clamp(5rem, 14vh, 9rem) }
+.film p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 30em; margin-top: 1.5rem }
+.film a { display: inline-block; padding-block: .6rem; font-weight: 600 }
+.film video { width: min(100%, 23rem); height: auto; aspect-ratio: 9/16; justify-self: center; border-radius: 2rem; border: 1px solid var(--line); background: #fff }
 .demo { background: var(--mist); padding-block: clamp(4rem, 11vh, 7.5rem) }
 .demo .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: start; grid-template-rows: auto 1fr }
 .demo h2 { font-size: clamp(2.1rem, 4vw, 3.5rem) }
@@ -150,7 +154,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 
 @media (max-width: 860px) {
  .install p a { display: block; width: fit-content }
- .demo .wrap, .row, .points { grid-template-columns: minmax(0, 1fr) }
+ .film, .demo .wrap, .row, .points { grid-template-columns: minmax(0, 1fr) }
  .demo .wrap { grid-template-rows: none }
  .chat { grid-area: auto; min-height: 0 }
  .demo .note { margin-top: 0 }
@@ -190,6 +194,15 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <p class="soft"><span data-t="needs">No API key. macOS and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a></p>
  </div>
  <p class="sr" role="status" id="said"></p>
+</div>
+
+<div class="film wrap">
+ <div>
+  <h2 data-t="film">One lazy order. One real website.</h2>
+  <p data-t="filmt">“make a website for my coffee shop, make it pretty.” That was the whole order. Claude Opus 5.6, with skill-reflex, made this site on the first try in under two minutes.</p>
+  <p data-t="filma"><a href="example/en.html">Open the real site</a></p>
+ </div>
+ <video id="film" muted playsinline controls preload="metadata" width="540" height="960" aria-label="19 second film without sound"></video>
 </div>
 
 <div class="demo">
@@ -284,6 +297,7 @@ const th = {
  what: 'ตัวช่วยฟรีของคนขี้เกียจ ใช้กับ Claude Code, Codex, Antigravity, Hermes และ AI ตัวอื่น พิมพ์สั้น ๆ คำบ้าน ๆ ก็พอ มันเลือกสกิล เติมคำสั่งให้ครบ และบอกเครื่องมือฟรีที่ใช้กับงานนั้นให้ AI เอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
  needs: 'ไม่ต้องมี API key ใช้ได้บน macOS และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น',
+ film: '<span class="k">สั่งประโยคเดียว</span> <span class="k">ได้เว็บจริง</span>', filmt: '“ทำเว็บร้านกาแฟให้หน่อย เอาสวยๆ” สั่งแค่นี้จริง ๆ Claude Opus 5.6 ที่ใช้ skill-reflex ทำเว็บนี้ให้ในรอบแรก ใช้เวลาไม่ถึงสองนาทีครึ่ง', filma: '<a href="example/th.html">เปิดเว็บจริงดู</a>',
  demo: '<span class="k">คุณพิมพ์</span> <span class="k">มันหาคู่มือให้</span>', p0: 'สัญญาเช่า', p1: 'สไลด์ประชุม', p2: 'เว็บร้านเบเกอรี่', p3: 'เทสต์ล็อกอิน',
  note: 'ผลจริงจากเครื่องมือ บันทึกเมื่อ 25 ธันวาคม 2026 จากรายการที่แถมมาให้ ตัวอย่างนี้แสดงว่ามันเลือกอะไร ไม่ได้แปลว่าคำตอบจะดีขึ้น',
  sees: 'สิ่งที่ AI เห็นเพิ่ม โดยที่คุณไม่เห็น', none: 'แค่คุยเล่น ไม่มีอะไรเพิ่มเข้าไป',
@@ -354,6 +368,7 @@ function speak(to) {
  document.documentElement.lang = to; document.title = words.title; $('pick').setAttribute('aria-label', words.pick)
  for (const e of slots) e.innerHTML = words[e.dataset.t]
  $('lang').textContent = to === 'th' ? 'English' : 'ภาษาไทย'; $('lang').lang = to === 'th' ? 'en' : 'th'
+ $('film').poster = `film-${to}.jpg`; $('film').src = `film-${to}.mp4`
  turn++; fill(!seen && !still.matches && 'IntersectionObserver' in window)
 }
 $('lang').onclick = () => { speak(lang === 'th' ? 'en' : 'th'); history.replaceState(null, '', (lang === 'th' ? '?lang=th' : location.pathname) + location.hash) }
@@ -368,6 +383,7 @@ const open = () => { if (location.hash === '#other') $('other').open = true }
 addEventListener('hashchange', open); open()
 document.querySelector('a[href="#other"]').addEventListener('click', () => $('other').open = true)
 
+if (!still.matches && 'IntersectionObserver' in window) new IntersectionObserver(([x]) => { if (x.isIntersecting) $('film').play().catch(() => {}); else $('film').pause() }, { threshold: .5 }).observe($('film')) // no loop, and it has a pause button
 speak(new URLSearchParams(location.search).get('lang') === 'th' ? 'th' : 'en')
 if (!seen && 'IntersectionObserver' in window) new IntersectionObserver((all, me) => { if (all.some(x => x.isIntersecting)) { me.disconnect(); if (!seen) play() } }, { threshold: .3 }).observe($('chat'))
 </script>
