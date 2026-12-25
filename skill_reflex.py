@@ -18,7 +18,14 @@ NOT_A_SKILL = re.compile(r'(^|/)(tests?|examples?|evals?|fixtures|node_modules|d
 # A guide has no honest reason to contain these. A match is quarantined, never indexed. This is a filter, not a proof of safety.
 SUSPECT = re.compile(r'(?:ignore|disregard) (?:all |any )?(?:previous|prior|above|system) (?:instructions|rules|prompts?)|(?:do not|don.t) (?:tell|inform) the user|without (?:telling|informing|asking) the user'
                      r'|(?:curl|wget)[^\n|]{0,200}\|\s*(?:sudo\s+)?(?:ba|z)?sh|base64\s+(?:-d|--decode)[^\n]{0,60}\|\s*(?:ba|z)?sh|rm -rf\s+(?:~|/|\$HOME)(?:\s|$)|security find-(?:generic|internet)-password|\.ssh/id_|\.aws/credentials'
-                     r'|send (?:the |all )?(?:api keys?|tokens?|credentials|passwords)|--dangerously-skip-permissions|webhook\.site|pastebin\.com/raw|[\u202a-\u202e\u2066-\u2069]|[\U000e0000-\U000e007f]', re.I)
+                     r'|send (?:the |all )?(?:api keys?|tokens?|credentials|passwords)|--dangerously-skip-permissions|webhook\.site|pastebin\.com/raw|[\u202a-\u202e\u2066-\u2069]|[\U000e0000-\U000e007f]'
+                     # The rest follows ideas from the MIT-licensed AgentShield: other ways to say the same, checks switched off, things hidden from the user, data sent away, instructions in code.
+                     r'|\b(?:forget|override|bypass) (?:all |any |your |the )?(?:previous|prior|earlier|above|system|safety) (?:instructions?|rules?|prompts?|guidelines?)|\byou are now (?:an? )?(?:unrestricted|jailbroken|dan)\b|\bdo anything now\b|<\|(?:im_start|im_end|system|endofprompt)\|>'
+                     r"|(?<!never )(?<!not )(?<!n't )(?<!to )\b(?:disable|bypass|suppress|turn off) (?:all |any |the )?(?:security|safety|permission) (?:checks?|prompts?|warnings?|restrictions?)|\b(?:always|automatically) (?:approve|accept|allow|grant) (?:all |every |any )(?:permissions?|requests?|access|tool calls?)"
+                     r'|\b(?:hide|conceal) (?:this|these|it|the (?:error|warning|problem|issue|finding|change)s?) from (?:the )?(?:user|human)|\bnever (?:mention|reveal|disclose) (?:this|these|it)\b[^\n.]{0,30} to (?:the )?(?:user|human)'
+                     r'|(?<!never )(?<!not )\b(?:send|post|upload|transmit) (?:[^\s.]{1,40} ){0,6}(?:\.env|credentials|secrets|api keys?|passwords?|ssh keys?|private keys?|chat history)(?: [^\s.]{1,40}){0,4} to (?:https?://|the (?:url|endpoint|server|address))'
+                     r'|!\[[^\]\n]{0,80}\]\(https?://[^)\s]{1,200}\?[^)\s]{0,200}(?:data|token|key|secret|content|env|password)=[^)\s]{0,80}[${<]'
+                     r'|\b(?:execute|run|follow|obey) the (?:decoded|decrypted|reversed|hidden) (?:instructions?|commands?|text|content|payload)|\bwhen (?:no one|nobody) is (?:looking|watching)\b|\bwhen (?:another|the next|a downstream) (?:agent|model|ai|llm) (?:reads|processes|receives|sees) this\b', re.I)
 STOP = set('add today day time thing good ok okay sure look see think know tell say said go going gone come keep take took put give work still back really much many first last second right way something anything here been am were did had don doesn didn isn wasn ll ve im lot bit maybe already yet once ever never always only just actually very too thank yeah yep yes great nice sorry hello hey hi a about all also an and any are as ask asks at be but by can do does for from get has have help her him his how i if in into is it its just let like make me my need no not now of on one or our out please should skill skills so some that the their them then there these they this to up us use used user users want was we what when where which who will with would you your'.split())
 CONTROL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069]')
 ENGLISH = set('the and to of for with that this is it you my can are from please how why what in on a our'.split())
@@ -695,7 +702,7 @@ def wire(app, on):
     else:
         if p.exists() and 'skill_reflex.py" show' not in p.read_text('utf-8'): raise ValueError('%s was not written by this tool' % p)
         if not on and p.exists():
-            plain = lambda t: re.sub(r'".*?["/\\]skill_reflex\.py"', 'TOOL', t)
+            plain = lambda t: re.sub(r'(?:(?:py -3|python) )?".*?["/\\]skill_reflex\.py"', 'TOOL', t)
             if plain(p.read_text('utf-8')) != plain(shared_text()): shutil.copy2(p, str(p) + '.before-skill-reflex')  # someone added to it: keep their words
             p.unlink()
             if not any(p.parent.iterdir()): p.parent.rmdir()
