@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.9', '3.13']
+        python: ['3.9', '3']  # the oldest one supported and always the newest release
     runs-on: ubuntu-latest
     container: python:${{ matrix.python }}
     steps:
