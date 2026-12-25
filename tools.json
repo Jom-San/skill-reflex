@@ -1,0 +1,508 @@
+[
+ {
+  "job": "3D scenes and models",
+  "words": "\\b3d (?:world|scene|model|character|asset|print)|\\bblender\\b|สามมิติ|3 ?มิติ|3d",
+  "tools": [
+   {
+    "repo": "ahujasid/mcp-for-blender",
+    "does": "lets the agent drive Blender"
+   },
+   {
+    "repo": "Tencent-Hunyuan/Hunyuan3D-2",
+    "does": "one photo to a 3D model",
+    "note": "own licence, not for the EU, the UK or South Korea; needs a strong graphics card"
+   },
+   {
+    "repo": "VAST-AI-Research/UniRig",
+    "does": "adds a skeleton so it can move"
+   },
+   {
+    "repo": "facebookresearch/map-anything",
+    "does": "photos or video to a 3D scene",
+    "note": "the default model is for non-commercial use"
+   }
+  ]
+ },
+ {
+  "job": "3D printing and CAD",
+  "words": "\\bcad\\b|3d print|\\bstl\\b|พิมพ์ 3d|พิมพ์สามมิติ",
+  "tools": [
+   {
+    "repo": "FreeCAD/FreeCAD",
+    "does": "parametric CAD"
+   },
+   {
+    "repo": "openscad/openscad",
+    "does": "models written as code"
+   },
+   {
+    "repo": "CadQuery/cadquery",
+    "does": "CAD in Python"
+   },
+   {
+    "repo": "OrcaSlicer/OrcaSlicer",
+    "does": "prepares the print"
+   }
+  ]
+ },
+ {
+  "job": "video editing",
+  "words": "\\bvideos?\\b(?!.{0,20}(?:call|meeting))|\\bclips?\\b|\\breels?\\b|วิดีโอ|คลิป|ตัดต่อ",
+  "tools": [
+   {
+    "repo": "FFmpeg/FFmpeg",
+    "does": "cut, join, convert"
+   },
+   {
+    "repo": "remotion-dev/remotion",
+    "does": "videos made with code",
+    "note": "own licence, larger companies pay"
+   },
+   {
+    "repo": "Zulko/moviepy",
+    "does": "editing in Python"
+   },
+   {
+    "repo": "openai/whisper",
+    "does": "subtitles from speech"
+   }
+  ]
+ },
+ {
+  "job": "speech to text",
+  "words": "transcri|subtitle|speech to text|\\bcaptions? for (?:a |the |my )?(?:video|clip)|ถอดเสียง|ซับไตเติ|ถอดคำพูด",
+  "tools": [
+   {
+    "repo": "openai/whisper",
+    "does": "speech to text in many languages"
+   },
+   {
+    "repo": "ggml-org/whisper.cpp",
+    "does": "the same, fast on a laptop"
+   },
+   {
+    "repo": "m-bain/whisperX",
+    "does": "word timing and who spoke"
+   }
+  ]
+ },
+ {
+  "job": "text to speech",
+  "words": "text to speech|\\btts\\b|voice ?over|narrat|เสียงพากย์|อ่านออกเสียง",
+  "tools": [
+   {
+    "repo": "hexgrad/kokoro",
+    "does": "small natural voices"
+   },
+   {
+    "repo": "resemble-ai/chatterbox",
+    "does": "expressive voices"
+   },
+   {
+    "repo": "OHF-Voice/piper1-gpl",
+    "does": "fast and offline"
+   }
+  ]
+ },
+ {
+  "job": "picture clean-up",
+  "words": "remove (?:the )?background|upscale|\\bphotos?\\b.{0,20}(?:clean|edit|sharp|restore)|ลบพื้นหลัง|ตัดพื้นหลัง|ภาพชัด|รูปชัด",
+  "tools": [
+   {
+    "repo": "danielgatis/rembg",
+    "does": "removes backgrounds"
+   },
+   {
+    "repo": "xinntao/Real-ESRGAN",
+    "does": "makes pictures larger and sharper"
+   },
+   {
+    "repo": "ImageMagick/ImageMagick",
+    "does": "resize and convert many at once"
+   }
+  ]
+ },
+ {
+  "job": "making pictures",
+  "words": "generate (?:an? )?(?:image|picture)|ai (?:image|art)|เจนรูป|สร้างรูปด้วย",
+  "tools": [
+   {
+    "repo": "Comfy-Org/ComfyUI",
+    "does": "picture models on your own computer, step by step"
+   },
+   {
+    "repo": "invoke-ai/InvokeAI",
+    "does": "the same with a painting screen"
+   }
+  ]
+ },
+ {
+  "job": "drawing and layout",
+  "words": "\\bposter|\\blogo\\b|\\bflyer|\\bbanner|\\bicons?\\b|โปสเตอร์|โลโก้|แบนเนอร์|ไอคอน",
+  "tools": [
+   {
+    "repo": "penpot/penpot",
+    "does": "design tool in the browser"
+   },
+   {
+    "repo": "excalidraw/excalidraw",
+    "does": "quick sketches"
+   },
+   {
+    "repo": "lucide-icons/lucide",
+    "does": "clean free icons"
+   }
+  ]
+ },
+ {
+  "job": "diagrams",
+  "words": "\\bdiagram|flow ?chart|\\bmind ?map|แผนผัง|ผังงาน|ไดอะแกรม",
+  "tools": [
+   {
+    "repo": "mermaid-js/mermaid",
+    "does": "diagrams from text"
+   },
+   {
+    "repo": "excalidraw/excalidraw",
+    "does": "hand-drawn look"
+   },
+   {
+    "repo": "jgraph/drawio",
+    "does": "full editor"
+   },
+   {
+    "repo": "d2lang/d2",
+    "does": "diagrams from text"
+   }
+  ]
+ },
+ {
+  "job": "slides",
+  "words": "\\bslides?\\b|presentation|\\bpptx?\\b|\\bdeck\\b|สไลด์|สไล|พรีเซน",
+  "tools": [
+   {
+    "repo": "marp-team/marp",
+    "does": "slides from Markdown"
+   },
+   {
+    "repo": "hakimel/reveal.js",
+    "does": "slides as a web page"
+   },
+   {
+    "repo": "slidevjs/slidev",
+    "does": "slides for developers"
+   },
+   {
+    "repo": "scanny/python-pptx",
+    "does": "real PowerPoint files"
+   }
+  ]
+ },
+ {
+  "job": "documents and PDF",
+  "words": "\\bpdfs?\\b|\\bocr\\b|\\bdocx\\b|scanned|พีดีเอฟ|แปลงไฟล์|สแกน",
+  "tools": [
+   {
+    "repo": "microsoft/markitdown",
+    "does": "office files and PDF to text for an AI"
+   },
+   {
+    "repo": "docling-project/docling",
+    "does": "tables and layout from PDF"
+   },
+   {
+    "repo": "ocrmypdf/OCRmyPDF",
+    "does": "makes scans searchable"
+   },
+   {
+    "repo": "jgm/pandoc",
+    "does": "converts between formats"
+   }
+  ]
+ },
+ {
+  "job": "data and charts",
+  "words": "\\bcsv\\b|\\bdashboard|\\bcharts?\\b|\\bdata ?set|spreadsheet|กราฟ|แดชบอร์ด|ตารางข้อมูล",
+  "tools": [
+   {
+    "repo": "duckdb/duckdb",
+    "does": "questions on big files, no server"
+   },
+   {
+    "repo": "pandas-dev/pandas",
+    "does": "tables in Python"
+   },
+   {
+    "repo": "apache/echarts",
+    "does": "charts on a web page"
+   },
+   {
+    "repo": "metabase/metabase",
+    "does": "dashboards for a team"
+   }
+  ]
+ },
+ {
+  "job": "websites",
+  "words": "\\bweb ?(?:site|page)|landing page|home ?page|เว็บ",
+  "tools": [
+   {
+    "repo": "withastro/astro",
+    "does": "fast content sites"
+   },
+   {
+    "repo": "shadcn-ui/ui",
+    "does": "good-looking ready parts"
+   },
+   {
+    "repo": "tailwindlabs/tailwindcss",
+    "does": "styling"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "does": "checks speed and access"
+   }
+  ]
+ },
+ {
+  "job": "moving web pages",
+  "words": "\\banimat|parallax|scroll effect|แอนิเมชั่?น|ขยับ|เลื่อนแล้ว",
+  "tools": [
+   {
+    "repo": "greensock/GSAP",
+    "does": "timelines and scroll scenes"
+   },
+   {
+    "repo": "motiondivision/motion",
+    "does": "movement for React and plain pages"
+   },
+   {
+    "repo": "mrdoob/three.js",
+    "does": "3D in the browser"
+   },
+   {
+    "repo": "airbnb/lottie-web",
+    "does": "plays designer animations"
+   }
+  ]
+ },
+ {
+  "job": "phone apps",
+  "words": "\\b(?:mobile|phone|ios|android|iphone) app|แอปมือถือ|แอพมือถือ|แอปไอโฟน",
+  "tools": [
+   {
+    "repo": "expo/expo",
+    "does": "one app for iPhone and Android"
+   },
+   {
+    "repo": "flutter/flutter",
+    "does": "the same, in Dart"
+   },
+   {
+    "repo": "mobile-dev-inc/Maestro",
+    "does": "tests that tap through the app"
+   }
+  ]
+ },
+ {
+  "job": "games",
+  "words": "\\b(?:make|build|create|design)\\b.{0,30}\\bgames?\\b|ทำเกม|สร้างเกม",
+  "tools": [
+   {
+    "repo": "godotengine/godot",
+    "does": "full 2D and 3D engine"
+   },
+   {
+    "repo": "phaserjs/phaser",
+    "does": "games in the browser"
+   },
+   {
+    "repo": "mapeditor/tiled",
+    "does": "draws levels"
+   }
+  ]
+ },
+ {
+  "job": "collecting data from sites",
+  "words": "\\bscrap(?:e|ing)|crawl|collect .{0,20}(?:sites?|pages?)|ดึงข้อมูลจากเว็บ",
+  "tools": [
+   {
+    "repo": "microsoft/playwright",
+    "does": "drives a real browser"
+   },
+   {
+    "repo": "unclecode/crawl4ai",
+    "does": "pages to clean text"
+   },
+   {
+    "repo": "firecrawl/firecrawl",
+    "does": "whole sites to clean text"
+   }
+  ]
+ },
+ {
+  "job": "automation",
+  "words": "\\bautomat|every (?:day|morning|week).{0,30}(?:send|check|run)|อัตโนมัติ|ทุกวัน.{0,20}ให้",
+  "tools": [
+   {
+    "repo": "n8n-io/n8n",
+    "does": "connects apps in steps you can see",
+    "note": "own licence, free for your own use"
+   },
+   {
+    "repo": "activepieces/activepieces",
+    "does": "the same, simpler"
+   }
+  ]
+ },
+ {
+  "job": "testing a site",
+  "words": "\\b(?:test|tests|testing)\\b.{0,30}(?:site|page|app|login|button)|เทสต์เว็บ|ทดสอบเว็บ",
+  "tools": [
+   {
+    "repo": "microsoft/playwright",
+    "does": "clicks through like a person"
+   },
+   {
+    "repo": "dequelabs/axe-core",
+    "does": "finds access problems"
+   },
+   {
+    "repo": "grafana/k6",
+    "does": "many visitors at once"
+   }
+  ]
+ },
+ {
+  "job": "security check",
+  "words": "\\bsecur|vulnerab|leaked (?:key|secret)|ความปลอดภัย|ช่องโหว่",
+  "tools": [
+   {
+    "repo": "gitleaks/gitleaks",
+    "does": "finds keys left in code"
+   },
+   {
+    "repo": "aquasecurity/trivy",
+    "does": "known holes in what you use"
+   },
+   {
+    "repo": "semgrep/semgrep",
+    "does": "risky code patterns"
+   }
+  ]
+ },
+ {
+  "job": "back end and login",
+  "words": "\\bback ?end|\\blog ?in\\b.{0,20}(?:system|page|for)|\\bdatabase|หลังบ้าน|ฐานข้อมูล|ระบบสมาชิก|ระบบล็อกอิน",
+  "tools": [
+   {
+    "repo": "supabase/supabase",
+    "does": "database, login and files together"
+   },
+   {
+    "repo": "appwrite/appwrite",
+    "does": "the same, easy to host yourself"
+   }
+  ]
+ },
+ {
+  "job": "online shop",
+  "words": "online (?:shop|store)|e-?commerce|\\bcheckout|ร้านค้าออนไลน์|ขายของออนไลน์|ตะกร้าสินค้า",
+  "tools": [
+   {
+    "repo": "medusajs/medusa",
+    "does": "shop engine you own"
+   },
+   {
+    "repo": "saleor/saleor",
+    "does": "large shops"
+   },
+   {
+    "repo": "woocommerce/woocommerce",
+    "does": "shop on WordPress"
+   }
+  ]
+ },
+ {
+  "job": "maps",
+  "words": "\\b(?:interactive|store|route) map|\\bmaps? (?:of|with|on)|แผนที่",
+  "tools": [
+   {
+    "repo": "Leaflet/Leaflet",
+    "does": "simple maps on a page"
+   },
+   {
+    "repo": "maplibre/maplibre-gl-js",
+    "does": "smooth vector maps"
+   }
+  ]
+ },
+ {
+  "job": "AI on your own computer",
+  "words": "local (?:ai|llm|model)|\\bollama|run .{0,20}model.{0,20}(?:computer|laptop|offline)|ai ในเครื่อง|โมเดลในเครื่อง",
+  "tools": [
+   {
+    "repo": "ollama/ollama",
+    "does": "runs models with one command"
+   },
+   {
+    "repo": "open-webui/open-webui",
+    "does": "a chat page for them"
+   },
+   {
+    "repo": "ggml-org/llama.cpp",
+    "does": "the engine underneath"
+   }
+  ]
+ },
+ {
+  "job": "music and sound",
+  "words": "\\bmusic\\b|\\bpodcast|\\baudio\\b|ทำเพลง|พอดแคสต์|แต่งเสียง",
+  "tools": [
+   {
+    "repo": "audacity/audacity",
+    "does": "records and edits"
+   },
+   {
+    "repo": "adefossez/demucs",
+    "does": "splits voice from music"
+   },
+   {
+    "repo": "spotify/basic-pitch",
+    "does": "audio to notes"
+   }
+  ]
+ },
+ {
+  "job": "newsletters and email design",
+  "words": "email template|newsletter|เทมเพลตอีเมล|จดหมายข่าว",
+  "tools": [
+   {
+    "repo": "mjmlio/mjml",
+    "does": "email that looks right everywhere"
+   },
+   {
+    "repo": "resend/react-email",
+    "does": "email from ready parts"
+   },
+   {
+    "repo": "knadh/listmonk",
+    "does": "sends newsletters from your own server"
+   }
+  ]
+ },
+ {
+  "job": "backups and moving files",
+  "words": "\\bback ?ups?\\b|sync .{0,20}(?:files|folder|drive)|สำรองข้อมูล|แบ็กอัพ",
+  "tools": [
+   {
+    "repo": "restic/restic",
+    "does": "encrypted backups"
+   },
+   {
+    "repo": "rclone/rclone",
+    "does": "copies to any cloud drive"
+   }
+  ]
+ }
+]

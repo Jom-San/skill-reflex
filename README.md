@@ -1,6 +1,12 @@
 # skill-reflex: automatic skill picker for Claude Code, Codex, Gemini CLI and other AI agents
 
-skill-reflex is a free, open-source tool that picks Agent Skills (`SKILL.md` guides) for you. You type as usual; it looks at each message and points your AI agent to the guides that fit, or stays silent. It is for people who do not want to choose skills, ever.
+skill-reflex is a free, open-source helper for lazy people. You type a few words, as badly as you like. It looks at each message and quietly hands your AI agent three things:
+
+- **The skills that fit.** Agent Skills (`SKILL.md` guides), picked for you from a large public library.
+- **A proper brief.** The agent is told to work out the right terms, picture the finished result, look things up when facts matter, and finish the job without asking you to explain.
+- **The free tools people combine for that kind of job.** A 3D world, a video, a shop, a game: which open-source tools go together, and the small print. Nothing is installed without your yes.
+
+For small talk and plain questions it mostly stays silent.
 
 [Install](#install) · [Why this](#why-this-and-not-something-else) · [Questions](#questions) · [ภาษาไทย](#ภาษาไทย)
 
@@ -47,6 +53,12 @@ Your agent also sees a short note (you do not):
 
 It opens what fits, uses it to catch what it would have missed, and ends with one line naming the guides it used. Write "thanks" or "keep going" and nothing is added at all.
 
+## A lazy order, with and without it
+
+We gave 16 short orders ("need that little number on the bell icon, make it", "ทำป้ายประกาศหน้าร้านว่าหยุดปีใหม่ให้ที") to Claude Sonnet 5.6 twice, once with the brief and once without. Another company's model compared the answers without knowing which was which. It preferred the answer with the brief 14 times and the one without it once, and saw no difference once. The answers with the brief took longer, 21 seconds instead of 12 on average, and were about a third longer. That is one small test with one model, not proof.
+
+When does it speak? Two other AI companies wrote 164 fresh messages. The brief came with 63 of the 80 jobs, and stayed away from 61 of the 84 messages that needed none (small talk, questions, follow-ups, corrections). A few small fixes came after that count.
+
 ## Why this and not something else
 
 | | How you get a skill | Best for |
@@ -65,7 +77,7 @@ Another AI wrote 90 messages the tool had never seen, half in English and half i
 - 21 of 79 suggestions did not fit.
 - 26 of the 30 small talk messages got silence.
 
-What it saves you is the choosing. Better answers are not promised. We gave 16 ordinary jobs to a large and a small model, 24 pairs in all, and let another model compare the results without knowing which had a guide. It preferred the one with a guide 15 times, the one without 8 times, and saw no difference once. That is a small sample, not proof. The guided runs took about a quarter longer. In earlier rounds guides did not help with short social posts and small games, so the tool stays silent there.
+The skills alone save you the choosing; they do not promise better answers. We gave 16 ordinary jobs to a large and a small model, 24 pairs in all, and let another model compare the results without knowing which had a guide. It preferred the one with a guide 15 times, the one without 8 times, and saw no difference once. That is a small sample, not proof. The guided runs took about a quarter longer. In earlier rounds guides did not help with short social posts and small games, so the tool stays silent there.
 
 ## Which agents
 
@@ -135,6 +147,8 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 | Key | Default | |
 |---|---|---|
 | `suggest` | 3 | most suggestions for one message |
+| `brief` | `true` | the brief for short orders |
+| `tools` | `true` | the free tools for the job |
 | `block` | `[]` | repositories (`owner/repo`) to leave out |
 | `pin` | `[]` | repositories always taken in; stars and age do not matter, an open licence does |
 | `local_roots` | `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` | your own skills, searched first |
@@ -151,7 +165,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 }
 ```
 
-Each line is a pattern and the English words it stands for. `_ask` is what a request looks like; without a match the tool stays silent.
+Each line is a pattern and the English words it stands for. `_ask` is what a request looks like; without a match the tool stays silent. `_question`, `_do` and `_go_on` are optional: a plain question, words that make it an order after all, and follow-ups such as "make it shorter". They keep the brief away. Tools for a kind of job are in `tools.json`; every day abandoned ones are dropped.
 
 **Limits.** It matches words, it does not understand the message. A guide that is not in the library yet is fetched from GitHub when it is opened, so that needs a connection. Unusual wording gets no suggestion, and some suggestions will not fit; the agent is told to skip those.
 
@@ -187,7 +201,9 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 เรื่องที่ควรรู้
 
-- เสนอครั้งละไม่เกินสามอัน คำทักทายหรือคำสั่งสั้น ๆ อย่าง "ทำต่อเลย" จะไม่มีอะไรเพิ่มเข้าไป
+- สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้หาศัพท์ที่ถูก หาข้อมูลเมื่อจำเป็น นึกภาพงานตอนเสร็จ แล้วทำจนจบ เทียบแบบปิดชื่อ 16 งาน แบบมีตัวช่วยชนะ 14 แพ้ 1 เสมอ 1 (ช้าลงจาก 12 เป็น 21 วินาที)
+- บอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุดของงานนั้น เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
+- เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำสั่งสั้น ๆ อย่าง "ทำต่อเลย" จะไม่มีอะไรเพิ่มเข้าไป
 - ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด
 - คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองช่วยคัด แต่ไม่ได้รับประกันว่าปลอดภัยทุกอัน เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ
 - เลิกใช้: `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วลบโฟลเดอร์ `~/.skill-reflex`

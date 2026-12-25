@@ -218,11 +218,39 @@ class Reflex(unittest.TestCase):
             self.assertEqual(sr.hint(text), '')
         self.assertEqual(self.names('このPDFを要約してください、お願いします'), ['pdf'])
 
+    def test_short_orders_get_a_brief(self):
+        self.library()
+        for text in ('make a thing that pops up when people leave my site', 'fix the menu on phone its broken', 'can you make a poster for the sale',
+                     'อยากได้กล่องเด้งๆ บอกลูกค้าว่าลดราคา', 'ทำสไลเสนองานพรุ่งนี้ให้หน่อย', 'ช่วยทำให้หน่อยได้ไหม'):
+            with self.subTest(text=text): self.assertIn(sr.BRIEF, sr.hint(text))
+        for text in ('what is an API?', 'why is the sky blue', 'ok, keep going', 'make it shorter', 'ขอสั้นกว่านี้อีกหน่อย', 'nice work today', 'API คืออะไร', 'ฝนจะตกไหมวันนี้', 'ทำไมท้องฟ้าเป็นสีฟ้า', 'โอเค ทำต่อเลย', 'ขอบคุณครับ',
+                     'Write a page. ' + 'The header is blue and holds the logo on the left. ' * 12):
+            with self.subTest(text=text): self.assertNotIn(sr.BRIEF, sr.hint(text))
+        sr.save('config.json', {'brief': False})
+        self.assertNotIn(sr.BRIEF, sr.hint('can you make a poster for the sale'))
+
+    def test_tools_for_the_job(self):
+        self.library()
+        for text, repo in (('อยากทำโลก 3D จากรูปถ่ายให้หน่อย', 'ahujasid/mcp-for-blender'), ('ตัดคลิปให้หน่อย', 'FFmpeg/FFmpeg'), ('make a small game with a cat', 'phaserjs/phaser')):
+            with self.subTest(text=text):
+                self.assertIn(repo, sr.hint(text))
+                self.assertIn('Do not install', sr.hint(text))
+        for text in ('what is a pdf?', 'I liked the video', 'ขอบคุณสำหรับคลิป', 'ช่วยเขียนเมลหาลูกค้าหน่อย'):
+            with self.subTest(text=text): self.assertNotIn('Free tools', sr.hint(text))
+        sr.save('config.json', {'tools': False})
+        self.assertNotIn('Free tools', sr.hint('make a small game with a cat'))
+
+    def test_tools_file_is_valid(self):
+        for kit in json.loads((Path(sr.__file__).parent / 'tools.json').read_text('utf-8')):
+            re.compile(kit['words'])
+            self.assertTrue(1 < len(kit['tools']) < 6 and kit['job'])
+            for tool in kit['tools']: self.assertTrue(sr.REPO.fullmatch(tool['repo']) and len(tool['does']) < 70, tool)
+
     def test_language_files_are_valid(self):
         for file in (Path(sr.__file__).parent / 'lang').glob('*.json'):
             for pattern, english in json.loads(file.read_text('utf-8'), object_pairs_hook=sr.unique_keys).items():
                 re.compile(pattern)
-                self.assertTrue(english.isascii() or pattern == '_ask', pattern)
+                self.assertTrue(english.isascii() or pattern.startswith('_'), pattern)
 
     def test_blank_lines_do_not_slow_the_patterns(self):
         self.library()
@@ -625,7 +653,7 @@ class Reflex(unittest.TestCase):
             self.fetch.side_effect = lambda url, tok='': b''  # no network
             self.assertEqual(sr.main(['install', 'codex']), 0)
             self.assertIn('No guides fetched yet', self.stdout.getvalue())
-            self.assertEqual(self.hook(**ask), {})  # nothing on disk: nothing is offered
+            self.assertNotIn('- pptx', self.hook(**ask)['hookSpecificOutput']['additionalContext'])  # nothing on disk: nothing is offered
             self.assertIn('- pptx', sr.hint(ask['prompt']))  # the plugin's agent can download it
             self.fetch.side_effect = self.get
             self.assertEqual(sr.main(['install', 'codex']), 0)
