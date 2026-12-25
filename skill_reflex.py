@@ -4,7 +4,7 @@
 Keeps a local library of public SKILL.md files from GitHub, refreshes it by itself, and tells the
 agent which ones fit each message, or stays silent. Python 3.9+, standard library only, no model calls.
 """
-import argparse, collections, json, math, os, re, shutil, subprocess, sys, time, urllib.parse
+import argparse, collections, hashlib, json, math, os, re, shlex, shutil, subprocess, sys, time, urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -146,7 +146,8 @@ def suspect(name, text):
     return SUSPECT.search(text) or SUSPECT.search(re.sub('[._-]+', ' ', name) + '\n' + published(meta(text)[1]))
 
 
-def sync(only=(), quiet=False):
+def sync(only=(), quiet=False, seconds=0):
+    """With `seconds`, only the guides of the list that came with the tool, for that long; the next refresh does the rest."""
     from concurrent.futures import ThreadPoolExecutor
     HOME.mkdir(parents=True, exist_ok=True)
     # Keep the same inode. Closing the descriptor releases the lock even after a crash.
@@ -171,8 +172,8 @@ def sync(only=(), quiet=False):
                 x = api('repos/' + r, tok)
                 if not usable(x, c, pinned=True): raise RuntimeError('repository missing or no recognised open licence: ' + r)
                 R.append(x)
-        else: R = repos(c, tok)
-        if not R: raise RuntimeError('GitHub returned nothing; keeping the library as it is')
+        else: R = [] if seconds else repos(c, tok)
+        if not R and not seconds: raise RuntimeError('GitHub returned nothing; keeping the library as it is')
         if not tok and not only: R = R[:45]  # 60 requests an hour without a sign-in
         want, taken = [], set()
         with ThreadPoolExecutor(6) as ex:
@@ -182,15 +183,22 @@ def sync(only=(), quiet=False):
                         if n in taken or not NAME.fullmatch(n) or not safe_path(p) or not safe_path(x['default_branch']): continue
                         taken.add(n); want.append((n, x['full_name'], x['stargazers_count'], x['default_branch'], p, sha))
                 if len(want) >= c['max_skills'] and not only: break
-        if not want: raise RuntimeError('GitHub listed no guides; keeping the library as it is')
-        want = want if only else want[:c['max_skills']]; todo = [w for w in want if state.get(w[0], {}).get('sha') != w[5] or not (HOME / 'skills' / w[0] / 'SKILL.md').exists()]; new = 0
-        raw = lambda w: get(raw_url(w[1], w[3], w[4]))
-        with ThreadPoolExecutor(8) as ex:
+        if not want and not seconds: raise RuntimeError('GitHub listed no guides; keeping the library as it is')
+        gaps = [(r['name'], r['repo'], r['stars'], r['branch'], r['path'], '') for r in sorted(starter(), key=lambda r: -r['stars']) if r['name'] not in taken and r['name'] not in bad and r['repo'] not in c['block']]
+        want = want if only else (want + gaps)[:c['max_skills']]; todo = [w for w in want if w[5] and state.get(w[0], {}).get('sha') != w[5] or not (HOME / 'skills' / w[0] / 'SKILL.md').exists()]; new = 0
+
+        def raw(w):
+            if seconds and time.time() - t0 > seconds: return None
+            try: return get(raw_url(w[1], w[3], w[4]))
+            except RuntimeError:
+                if w[5]: raise
+        with ThreadPoolExecutor(16 if seconds else 8) as ex:
             downloads = list(ex.map(raw, todo))  # Finish all requests before replacing any clean copy.
-            if sum(map(bool, downloads)) * 2 < len(todo): raise RuntimeError('most downloads failed; keeping the library as it is')
+            tried = [x for x in downloads if x is not None]
+            if sum(map(bool, tried)) * 2 < len(tried) or todo and not tried: raise RuntimeError('most downloads failed; keeping the library as it is')
             if not (HOME / 'sync.lock').exists(): raise RuntimeError('uninstalled while refreshing')
             for w, data in zip(todo, downloads):
-                if len(data) >= 80_000: continue
+                if not data or len(data) >= 80_000: continue
                 text = data.decode('utf-8', 'replace')
                 n, r, stars, branch, p, sha = w; m = suspect(n, text)
                 if m: bad[n] = {'repo': r, 'path': p, 'matched': m[0][:80]}; continue  # an earlier clean copy stays in use
@@ -199,10 +207,10 @@ def sync(only=(), quiet=False):
                 if d.resolve() != HOME.resolve() / 'skills' / n: raise RuntimeError('linked skill directory: ' + n)
                 atomic_write(d / 'SKILL.md', data)
                 bad.pop(n, None)
-                state[n] = {'repo': r, 'branch': branch, 'path': p, 'sha': sha, 'stars': stars, 'updated': time.strftime('%Y-%m-%d')}; new += 1
+                state[n] = {'repo': r, 'branch': branch, 'path': p, 'sha': sha or hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest(), 'stars': stars, 'updated': time.strftime('%Y-%m-%d')}; new += 1
         for w in want:
             if w[0] in state and state[w[0]]['repo'] == w[1]: state[w[0]]['stars'] = w[2]
-        save('state.json', state); save('repos.json', seen); save('quarantine.json', bad); save('last.json', {'at': time.time(), 'changed': new} if not only else load('last.json', {})); total, dup = index()
+        save('state.json', state); save('repos.json', seen); save('quarantine.json', bad); save('last.json', {'at': time.time(), 'changed': new} if not only and not seconds else load('last.json', {})); total, dup = index()
         if only:
             settings = load('config.json', {}); settings['pin'] = sorted(set(settings.get('pin', [])) | set(only))
             save('config.json', settings)
@@ -229,7 +237,7 @@ def index():
         seen.add(f.parent.name); items.append({'name': f.parent.name.lower(), 'about': CONTROL.sub(' ', d)[:600], 'file': str(f), 'stars': None if stars == float('inf') else stars, 'repo': state.get(f.parent.name, {}).get('repo') if stars != float('inf') else 'local'})
     seen.update(load('quarantine.json', {}))
     items += [x for x in starter() if x['name'] not in seen and x['repo'] not in c['block']]  # the list that came with the tool fills the gaps
-    items.sort(key=lambda x: (x['repo'] != 'local', -(x['stars'] or 0)))
+    items.sort(key=lambda x: (x['repo'] != 'local', x['file'].startswith('https:'), -(x['stars'] or 0)))
     vec = [collections.Counter(words(i['name'].replace('-', ' ')) * 3 + words(i['about'])) for i in items]; df = collections.Counter(w for v in vec for w in v); N = len(vec) or 1
     norm = []
     for v in vec:
@@ -249,7 +257,7 @@ def starter():
     """Names, one line and a link for each guide, so that suggestions work in the first minute. `show` fetches the text."""
     try: rows = json.loads((HERE / 'starter.json').read_text('utf-8'))
     except (OSError, ValueError): return []
-    return [{'name': n, 'about': about, 'file': raw_url(repo, branch, path), 'stars': stars, 'repo': repo} for n, repo, branch, path, stars, about in rows if NAME.fullmatch(n) and REPO.fullmatch(repo) and safe_path(path)]
+    return [{'name': n, 'about': about, 'file': raw_url(repo, branch, path), 'stars': stars, 'repo': repo, 'branch': branch, 'path': path} for n, repo, branch, path, stars, about in rows if NAME.fullmatch(n) and REPO.fullmatch(repo) and safe_path(path)]
 
 
 def catalog():
@@ -322,7 +330,8 @@ def find(text, n=8):
     return [x[:2] for x in next(rank([' '.join([text, *topics(text)[0]])]))[:n]]
 
 
-def hint(text):
+def hint(text, remote=True):
+    """`remote`: also guides that `show` still has to download. An agent whose sandbox has no network (Codex) could not open those."""
     text = re.sub(r'(?s)```.*?```|https?://\S+', ' ', text)
     if len(text) > 1200: text = text[:700] + ' ' + text[-500:]  # pasted material: the request is at either end
     if len(text.strip()) < 8 or text.lstrip().startswith('/'): return ''
@@ -332,7 +341,7 @@ def hint(text):
     for i, ranked in enumerate(rank(groups + [' '.join(raw)], raw)):
         # A lone product name must be in the skill's own name; the message's other words count only when two of them are.
         need, floor = (2, 1.16) if i == len(groups) else (1, .39) if ' ' not in groups[i] else (0, 1.16)
-        ranked = [x for x in ranked if x[2] >= need]
+        ranked = [x for x in ranked if x[2] >= need and (remote or not x[1].get('file', '').startswith('https:'))]
         if ranked: lists.append([(*x[:2], (groups + [''])[i]) for x in ranked[:2] if x[0] >= max(floor, ranked[0][0] * .8)])
     lists = [x for x in lists if x]
     lists.sort(key=lambda x: -x[0][0])
@@ -361,6 +370,16 @@ def refresh_if_old(force=False):
 
 # ---------------------------------------------------------------- hooks
 
+def agy_would_stop():
+    """`agy -p` ends without any answer when a tool is refused, and it cannot ask. There the note comes only when that command line allows this tool."""
+    pid = str(os.getppid())
+    for _ in range(3):  # the shell that runs the hook, then agy
+        pid, _, args = subprocess.run(['ps', '-o', 'ppid=,args=', '-p', pid], capture_output=True, text=True).stdout.strip().partition(' ')
+        if re.search(r'(?:^|/)agy\s', args): return bool(re.search(r'\s--?(?:p|print|prompt)(?:[\s=]|$)', args)) and not re.search(r'skill_reflex\.py|--dangerously-skip-permissions', args)
+        if not pid: break
+    return False
+
+
 def hook(plugin=False):
     """Never blocks or breaks the chat: any failure means no suggestion."""
     try:
@@ -368,9 +387,14 @@ def hook(plugin=False):
         if plugin:  # the settings hook speaks when both are installed
             old = re.search(r'\\"([^"]*skill_reflex\.py)\\" hook', settings_file('claude').read_text('utf-8') if settings_file('claude').exists() else '')
             if old and Path(json.loads('"%s"' % old[1])).exists(): return 0
-        text = data.get('prompt')
-        out = hint(text) if isinstance(text, str) else ''  # a session that starts has no prompt yet; it only begins the refresh
-        if out: print(json.dumps({'hookSpecificOutput': {'hookEventName': 'BeforeAgent' if data.get('hook_event_name') == 'BeforeAgent' else 'UserPromptSubmit', 'additionalContext': out}}))
+        event = data.get('hook_event_name') or data.get('hookEventName')
+        if event == 'PreInvocation': text = None if data.get('invocationNum') or agy_would_stop() else data.get('lastUserInput')  # it calls before every model step; 0 is the user's message
+        elif event == 'pre_llm_call': text = (data.get('extra') or {}).get('user_message')  # Hermes
+        else: text = data.get('prompt')
+        if isinstance(text, list): text = ' '.join(x.get('text') or '' for x in text if isinstance(x, dict))  # Hermes, with a picture attached
+        out = hint(text, remote=plugin) if isinstance(text, str) else ''  # a session that starts has no prompt yet; it only begins the refresh
+        if out: print(json.dumps({'injectSteps': [{'systemMessage': {'systemMessage': out}}]} if event == 'PreInvocation' else {'context': out} if event == 'pre_llm_call' else
+                                 {'hookSpecificOutput': {'hookEventName': 'BeforeAgent' if event == 'BeforeAgent' else 'UserPromptSubmit', 'additionalContext': out}}))
         refresh_if_old()
     except Exception: pass  # noqa: BLE001
     return 0
@@ -405,7 +429,7 @@ def unique_keys(pairs):
     return obj
 
 
-AGENTS = {'claude': 'Claude Code', 'codex': 'Codex', 'gemini': 'Gemini CLI', 'shared': 'Cursor, Copilot CLI, OpenCode, Antigravity', 'hermes': 'Hermes'}  # the first three have a prompt hook, the others read a skill folder
+AGENTS = {'claude': 'Claude Code', 'codex': 'Codex', 'gemini': 'Gemini CLI', 'antigravity': 'Antigravity', 'hermes': 'Hermes', 'shared': 'Cursor, Copilot CLI, OpenCode'}  # all but the last have a prompt hook; that one is a skill folder
 
 
 def settings_file(app):
@@ -413,12 +437,14 @@ def settings_file(app):
     if app == 'claude': return home('CLAUDE_CONFIG_DIR', '.claude') / 'settings.json'
     if app == 'codex': return home('CODEX_HOME', '.codex') / 'config.toml'
     if app == 'gemini': return Path.home() / '.gemini/settings.json'
-    return (home('HERMES_HOME', '.hermes') / 'skills/productivity' if app == 'hermes' else Path.home() / '.agents/skills') / 'skill-reflex/SKILL.md'
+    if app == 'antigravity': return Path.home() / '.gemini/config/hooks.json'
+    if app == 'hermes': return home('HERMES_HOME', '.hermes') / 'config.yaml'
+    return Path.home() / '.agents/skills/skill-reflex/SKILL.md'
 
 
 def present(app):
-    folders = {'claude': ['.claude'], 'codex': ['.codex'], 'gemini': [], 'hermes': ['.hermes'], 'shared': ['.cursor', '.copilot', '.config/opencode', '.gemini/config', '.gemini/antigravity', '.gemini/antigravity-cli']}[app]
-    return any((Path.home() / f).is_dir() for f in folders) or any(map(shutil.which, {'shared': ('cursor', 'cursor-agent', 'copilot', 'opencode', 'agy')}.get(app, (app,)))) or app in ('claude', 'codex') and settings_file(app).parent.is_dir()
+    folders = {'claude': ['.claude'], 'codex': ['.codex'], 'gemini': [], 'hermes': ['.hermes'], 'antigravity': ['.gemini/config', '.gemini/antigravity', '.gemini/antigravity-cli'], 'shared': ['.cursor', '.copilot', '.config/opencode']}[app]
+    return any((Path.home() / f).is_dir() for f in folders) or any(map(shutil.which, {'antigravity': ('agy',), 'shared': ('cursor', 'cursor-agent', 'copilot', 'opencode')}.get(app, (app,)))) or app in ('claude', 'codex') and settings_file(app).parent.is_dir()
 
 
 def clear():
@@ -437,12 +463,56 @@ def clear():
 def shared_text(): return (HERE / 'skills/skill-reflex/SKILL.md').read_text('utf-8').replace('python3 <folder of skill-reflex>/skill_reflex.py', invocation())
 
 
+def exact(path, old, new, change):
+    """The user's own bytes again when nothing but this tool's part differs from the copy kept beside the file."""
+    kept = Path(str(path.resolve()) + '.before-skill-reflex')
+    if new == old or not kept.exists(): return new
+    kept = kept.read_bytes().decode()
+    try:
+        if change(kept, False) != kept: return new  # the copy holds an older hook of this tool
+        return kept if change(kept, True) == old or path.suffix == '.json' and json.loads(kept) == json.loads(new) else new
+    except ValueError: return new
+
+
+def hermes_yaml(old, on):
+    """config.yaml without a YAML reader: one marked block goes in or out, and a layout that is not plain is refused."""
+    nl = '\r\n' if '\r\n' in old else '\n'
+    ours = re.search(r'(?ms)^%s start\r?\n.*?^%s end(?:\r?\n|\Z)' % (MARK, MARK), old)
+    if ours:
+        if not re.search(r'skill_reflex\.py\S* hook"\r?\n +timeout: 10\r?\n%s end' % MARK, ours[0]): raise ValueError('modified skill-reflex block in config.yaml')
+        old = old[:ours.start()] + old[ours.end():]
+    elif re.search(r'(?m)^%s (start|end)\s*$' % MARK, old): raise ValueError('modified skill-reflex block in config.yaml')
+    if not on: return old
+    item = lambda pad: ['%s- command: %s' % (pad, json.dumps(' '.join(map(shlex.quote, (sys.executable, str(Path(__file__).resolve())))) + ' hook', ensure_ascii=False)), pad + '  timeout: 10']
+    lines = old.splitlines(keepends=True); top = [i for i, x in enumerate(lines) if re.match(r'''["']?hooks["']?\s*:''', x)]
+    refuse = ValueError('config.yaml has a layout this tool does not edit; add this by hand:\nhooks:\n  pre_llm_call:\n' + '\n'.join(item('    ')))
+    if any(re.match(r'(---|\.\.\.|[{%\[])', x) for x in lines) or len(top) > 1: raise refuse
+    if not top: at, block = len(lines), ['hooks:', '  pre_llm_call:'] + item('    ')
+    else:
+        if not re.match(r'hooks:\s*(#.*)?$', lines[top[0]]): raise refuse
+        inside = []
+        for i in range(top[0] + 1, len(lines)):
+            if re.match(r'\s*(#.*)?$', lines[i]): continue
+            if not lines[i].startswith(' '): break
+            inside.append((i, len(lines[i]) - len(lines[i].lstrip(' ')), lines[i].strip()))
+        if not inside: at, block = top[0] + 1, ['  pre_llm_call:'] + item('    ')
+        else:
+            pad = inside[0][1]; mine = [k for k, x in enumerate(inside) if x[1] == pad and re.match(r'''["']?pre_llm_call\b''', x[2])]
+            if not mine: at, block = top[0] + 1, [' ' * pad + 'pre_llm_call:'] + item(' ' * (pad + 2))
+            else:
+                k = mine[0]; first = inside[k + 1] if k + 1 < len(inside) else (0, 0, '')
+                if len(mine) > 1 or not re.match(r'pre_llm_call:\s*(#.*)?$', inside[k][2]) or not first[2].startswith('- ') or first[1] < pad: raise refuse
+                at, block = inside[k][0] + 1, item(' ' * first[1])
+    if at and not lines[at - 1].endswith('\n'): lines[at - 1] += nl
+    return ''.join(lines[:at] + [x + nl for x in [MARK + ' start', *block, MARK + ' end']] + lines[at:])
+
+
 def wire(app, on):
     p = settings_file(app)
     if app in ('claude', 'gemini'):
         event, timeout = ('UserPromptSubmit', 10) if app == 'claude' else ('BeforeAgent', 10000)  # Gemini CLI counts in milliseconds
 
-        def change(old):
+        def change(old, on=on):
             d = json.loads(old or '{}', object_pairs_hook=unique_keys)
             if not isinstance(d, dict) or not isinstance(d.get('hooks', {}), dict): raise ValueError('%s is not in the expected form' % p)
             h = d.setdefault('hooks', {})
@@ -468,8 +538,25 @@ def wire(app, on):
                     d['permissions'].pop('allow', None)
                     if not d['permissions']: del d['permissions']
             return json.dumps(d, ensure_ascii=False, indent=2) + '\n'
+    elif app == 'antigravity':
+        def change(old, on=on):
+            d = json.loads(old or '{}', object_pairs_hook=unique_keys)
+            if not isinstance(d, dict): raise ValueError('%s is not in the expected form' % p)
+            ours = d.get('skill-reflex')
+            if ours is not None and not re.fullmatch(r'\{"PreInvocation": \[\{"type": "command", "command": "\\".*[/\\]skill_reflex\.py\\" hook[^"]*", "timeout": 10\}\]\}', json.dumps(ours, ensure_ascii=False)): raise ValueError('%s: modified skill-reflex entry' % p)
+            if on: d['skill-reflex'] = {'PreInvocation': [{'type': 'command', 'command': command(), 'timeout': 10}]}
+            elif ours is None: return old
+            else: del d['skill-reflex']
+            return json.dumps(d, ensure_ascii=False, indent=2) + '\n'
+    elif app == 'hermes':
+        def change(old, on=on): return hermes_yaml(old, on)
+        skill = p.parent / 'skills/productivity/skill-reflex/SKILL.md'  # how this tool used to connect; Hermes did not open it by itself
+        if skill.exists() and 'skill_reflex.py" show' in skill.read_text('utf-8'):
+            change(p.read_bytes().decode() if p.exists() else '')  # refuse before anything is removed
+            skill.unlink()
+            if not any(skill.parent.iterdir()): skill.parent.rmdir()
     elif app == 'codex':
-        def change(old):
+        def change(old, on=on):
             block = '%s start\n[[hooks.UserPromptSubmit]]\nhooks = [{ type = "command", command = %s, timeout = 10 }]\n%s end' % (MARK, json.dumps(command()), MARK)
             nl = '\r\n' if '\r\n' in old else '\n'
             block = block.replace('\n', nl)
@@ -496,8 +583,8 @@ def wire(app, on):
             if not any(p.parent.iterdir()): p.parent.rmdir()
             return print('%s: removed from %s' % (AGENTS[app], p))
 
-        def change(old): return shared_text() if on else old
-    changed = edit(p, change, on)
+        def change(old, on=on): return shared_text() if on else old
+    changed = edit(p, change if on else lambda old: exact(p, old, change(old), change), on)
     print('%s: %s %s' % (AGENTS[app], ('connected in' if on else 'removed from') if changed else 'nothing to change in', p))
 
 
@@ -510,9 +597,14 @@ def setup(apps, on):
     if not on:
         if not apps and not failed: clear(); print('Removed the library in %s as well.' % HOME)
     elif len(failed) < len(found):
-        index()  # the guides already on this machine and the list that came with the tool work at once
-        if 'changed' not in load('last.json', {}): refresh_if_old(force=True)
+        index()
+        if 'changed' not in load('last.json', {}):
+            print('Fetching guides from GitHub, at most a minute ...', flush=True)
+            try: sync(seconds=45)
+            except RuntimeError as e: print('No guides fetched yet (%s). Suggestions start when the refresh in the background has them.' % e)
+            refresh_if_old(force=True)
         if 'codex' in found: print('Codex runs a new hook only after you trust it: type /hooks there once.')
+        if 'hermes' in found: print('Hermes runs a new hook only after you allow it: start `hermes` in a terminal once and answer y.')
         print('Ready. Open your agent and type as usual. Try this first:\n\n  %s\n' % FIRST)
     if failed: raise RuntimeError('not changed: ' + ', '.join(AGENTS[a] for a in failed))
 
@@ -534,7 +626,7 @@ def main(argv=None):
         elif o.do == 'show':
             rows = {r['name']: r for r in load('index.json', [])}
             for n in o.words:
-                r = rows.get(n.lower().split(':')[-1]); print('### %s (%s)\n%s\n' % (r['name'], r['repo'], CONTROL.sub('', read(r))) if r else 'No skill named %s' % n)
+                r = rows.get(re.split('[:/]', n.lower())[-1]); print('### %s (%s)\n%s\n' % (r['name'], r['repo'], CONTROL.sub('', read(r))) if r else 'No skill named %s' % n)
         elif o.do == 'catalog': catalog()
         elif o.do == 'add':
             sync(o.words)

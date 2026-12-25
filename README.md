@@ -20,7 +20,7 @@ skill-reflex is a free, open-source tool that picks Agent Skills (`SKILL.md` gui
 
 1. `git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app`
 2. `python3 ~/.skill-reflex/app/skill_reflex.py install`
-3. Open your agent and type as usual. (Codex: type `/hooks` once and trust it.)
+3. Open your agent and type as usual. (Codex: type `/hooks` once and trust it. Hermes: start `hermes` in a terminal once and answer `y`.)
 
 **ChatGPT, Gemini or Claude in the browser**
 
@@ -72,13 +72,14 @@ What it saves you is the choosing. Better answers are not promised. We gave 16 o
 | Agent | How it is connected | Checked |
 |---|---|---|
 | Claude Code | prompt hook, or the plugin | run for real |
-| Codex | prompt hook | from its documentation; the config file is covered by tests |
-| Gemini CLI | prompt hook | from its documentation; the settings file is covered by tests |
-| Cursor, Copilot CLI, OpenCode, Antigravity | skill in `~/.agents/skills` | from their documentation |
-| Hermes | skill in `~/.hermes/skills` | from its documentation |
+| Codex | prompt hook | each half seen in a real run: the hook delivers the note, and with the note pasted in, Codex opens and uses the guide inside its sandbox. Not yet both in one run |
+| Antigravity | prompt hook | each half seen in a real run: the hook delivers the note, and Antigravity has used a guide it found through the older skill folder. Not yet both in one run |
+| Hermes | prompt hook | Hermes' own hook code gets the note, and with the note pasted into a real run it opens and uses the guide. Not yet both in one run |
+| Gemini CLI | prompt hook | from its documentation; the settings file is covered by tests. We could not run it: Google turned our personal account away and pointed to Antigravity |
+| Cursor, Copilot CLI, OpenCode | skill in `~/.agents/skills` | from their documentation |
 | Chat apps in the browser | `catalog.md` by link | not yet tested in each app |
 
-With a prompt hook, every message is looked at. With a skill folder, the agent decides when to look. Not yet: Windows, and any agent not in this table (point it to [AGENTS.md](AGENTS.md)).
+With a prompt hook, every message is looked at. With a skill folder, the agent decides when to look. `agy -p` (Antigravity without a screen) stops without an answer when a command is not allowed, so there the tool stays silent unless `--settings` on that command line allows `skill_reflex.py`. Not yet: Windows, and any agent not in this table (point it to [AGENTS.md](AGENTS.md)).
 
 ## Safety and privacy
 
@@ -105,7 +106,7 @@ No. You install skill-reflex once. The agent opens a guide only when it fits the
 
 ### Does it work with Codex, Gemini CLI and Cursor?
 
-It connects to them, and to Copilot CLI, OpenCode, Antigravity and Hermes. Only Claude Code has been run for real so far; see [Which agents](#which-agents).
+It connects to them, and to Copilot CLI, OpenCode, Antigravity and Hermes. Only Claude Code has been run for real from start to end so far; see [Which agents](#which-agents).
 
 ### Does it cost anything or use an API key?
 
@@ -117,7 +118,7 @@ No. Matching happens on your computer; see [Safety and privacy](#safety-and-priv
 
 ## Details
 
-A list of public guides comes with the tool, so it works from the first message. In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it reads 45 repositories; with `gh auth login` or `GITHUB_TOKEN` it reads all it finds.
+A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it reads 45 repositories; with `gh auth login` or `GITHUB_TOKEN` it reads all it finds.
 
 Python 3.9 or newer, no packages. macOS and Linux.
 
@@ -127,7 +128,7 @@ Python 3.9 or newer, no packages. macOS and Linux.
 | `live <words>` | search GitHub repositories now |
 | `add owner/repo` | take this repository in and keep it updated |
 | `status` / `sync` | what is in the library / refresh now |
-| `install [agent]` / `uninstall [agent]` | all agents, or only `claude`, `codex`, `gemini`, `shared`, `hermes` |
+| `install [agent]` / `uninstall [agent]` | all agents, or only `claude`, `codex`, `gemini`, `antigravity`, `hermes`, `shared` |
 
 Settings are optional, in `~/.skill-reflex/config.json`:
 
@@ -152,7 +153,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 
 Each line is a pattern and the English words it stands for. `_ask` is what a request looks like; without a match the tool stays silent.
 
-**Limits.** It matches words, it does not understand the message. The first time an agent opens a guide that is not in the library yet, it is fetched from GitHub, so that needs a connection. Unusual wording gets no suggestion, and some suggestions will not fit; the agent is told to skip those.
+**Limits.** It matches words, it does not understand the message. A guide that is not in the library yet is fetched from GitHub when it is opened, so that needs a connection. Unusual wording gets no suggestion, and some suggestions will not fit; the agent is told to skip those.
 
 ## Licence
 
@@ -176,7 +177,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 1. `git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app`
 2. `python3 ~/.skill-reflex/app/skill_reflex.py install`
-3. เปิด AI แล้วพิมพ์งานตามปกติ (Codex ให้พิมพ์ `/hooks` แล้วกดยอมรับหนึ่งครั้ง)
+3. เปิด AI แล้วพิมพ์งานตามปกติ (Codex ให้พิมพ์ `/hooks` แล้วกดยอมรับหนึ่งครั้ง ส่วน Hermes ให้เปิด `hermes` ในเทอร์มินัลแล้วตอบ `y` หนึ่งครั้ง)
 
 **ChatGPT, Gemini หรือ Claude บนเว็บ**
 
