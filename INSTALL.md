@@ -17,7 +17,7 @@ The user asked you to install skill-reflex. Do exactly this and nothing more.
 
 What it changes, and only for the agents it finds:
 
-- Claude Code `~/.claude/settings.json`, Codex `~/.codex/config.toml`, Gemini CLI `~/.gemini/settings.json`, Antigravity `~/.gemini/config/hooks.json`, Hermes `~/.hermes/config.yaml`: one hook is added. In Claude Code also two permission lines, so that `show` and `find` of this tool (reading only) do not ask each time. The file as it was is kept beside it with the ending `.before-skill-reflex`.
+- Claude Code `~/.claude/settings.json`, Codex `~/.codex/config.toml`, Gemini CLI `~/.gemini/settings.json`, Antigravity `~/.gemini/config/hooks.json`, Hermes `~/.hermes/config.yaml`: one hook is added. In Claude Code also three permission lines, so that `show`, `find` and `tools` of this tool (reading only) do not ask each time. The file as it was is kept beside it with the ending `.before-skill-reflex`.
 - Cursor, Copilot CLI, OpenCode: one file, `~/.agents/skills/skill-reflex/SKILL.md`.
 - Its own library in `~/.skill-reflex`, filled from public GitHub repositories.
 

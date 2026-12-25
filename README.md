@@ -4,7 +4,7 @@ skill-reflex is a free, open-source helper for lazy people. You type a few words
 
 - **The skills that fit.** Agent Skills (`SKILL.md` guides), picked for you from a large public library.
 - **A proper brief.** The agent is told to work out the right terms, picture the finished result, look things up when facts matter, and finish the job without asking you to explain.
-- **The free tools people combine for that kind of job.** A 3D world, a video, a shop, a game: which open-source tools go together, and the small print. Nothing is installed without your yes.
+- **The free tools people combine for that kind of job.** A 3D world, a video, a shop, a game: which open-source tools go together, and the small print. For any other job your agent looks for one on GitHub right then: free, still maintained, used by many. Nothing is installed without your yes; after it, the agent does the setup.
 
 For small talk and plain questions it mostly stays silent.
 
@@ -97,9 +97,9 @@ With a prompt hook, every message is looked at. With a skill folder, the agent d
 
 - Guides are text written by strangers. The note to the agent says so, and says they grant no permission.
 - A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading keys, hidden characters). It is a filter, not proof. Read a guide before you trust it with something important.
-- In Claude Code, `install` also allows two commands without asking: this tool's `show` and `find`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
+- In Claude Code, `install` also allows three commands without asking: this tool's `show`, `find` and `tools`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
 - Only text files are downloaded. Nothing from those repositories is installed or run by this tool.
-- Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads, plus the words you give to `live`. A GitHub token, if you have one, goes only to `api.github.com`.
+- Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads, plus the words given to `live` and `tools`. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
 - No model is called to make the suggestion. It takes one to two tenths of a second.
 
 ## Undo
@@ -137,7 +137,8 @@ Python 3.9 or newer, no packages. macOS and Linux.
 | Command | |
 |---|---|
 | `find <words>` / `show <name>` | search the library / print a guide |
-| `live <words>` | search GitHub repositories now |
+| `tools <words>` | free tools for a job, from GitHub now |
+| `live <words>` | search GitHub for skills now |
 | `add owner/repo` | take this repository in and keep it updated |
 | `status` / `sync` | what is in the library / refresh now |
 | `install [agent]` / `uninstall [agent]` | all agents, or only `claude`, `codex`, `gemini`, `antigravity`, `hermes`, `shared` |

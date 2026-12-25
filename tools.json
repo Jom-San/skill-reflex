@@ -20,6 +20,10 @@
     "repo": "facebookresearch/map-anything",
     "does": "photos or video to a 3D scene",
     "note": "the default model is for non-commercial use"
+   },
+   {
+    "link": "https://polyhaven.com",
+    "does": "free textures, models and lighting"
    }
   ]
  },

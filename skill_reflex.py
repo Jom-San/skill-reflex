@@ -282,7 +282,7 @@ def fresh_tools(tok):
     for kit in old:
         tools = []
         for t in kit['tools']:
-            try: d = api('repos/' + t['repo'], tok)
+            try: d = api('repos/' + t['repo'], tok) if t.get('repo') else {}
             except RuntimeError: d = {}  # not reachable now: keep it, ask again tomorrow
             if d.get('archived'): print('%s: %s is archived, left out' % (kit['job'], t['repo'])); continue
             tools.append(t)
@@ -359,15 +359,29 @@ def question(text):
     return False
 
 
+def find_tools(query, n=6):
+    """Free tools for any job, from GitHub now: used by many, still maintained, open licence. Only the words given here are sent."""
+    ws = re.findall(r'[A-Za-z0-9+#.-]+', query)[:5]; since = time.strftime('%Y-%m-%d', time.gmtime(time.time() - cfg()['max_age_days'] * 86400)); got = {}
+    while ws and len(got) < 3:  # too many words find nothing: drop the last one and look again
+        q = '%s in:name,description,topics stars:>%d pushed:>%s archived:false' % (' '.join(ws), cfg()['min_stars'], since)
+        for d in api('search/repositories?per_page=20&sort=stars&q=' + urllib.parse.quote(q), token()).get('items', []):
+            lic = (d.get('license') or {}).get('spdx_id') or 'NOASSERTION'
+            if REPO.fullmatch(d['full_name']) and not re.search(r'(?i)awesome|tutorial|course|interview|roadmap|cheat', d['full_name'] + ' ' + (d.get('description') or '')[:60]):
+                got.setdefault(d['full_name'], (d['stargazers_count'], 'licence: check' if lic == 'NOASSERTION' else lic, published(d.get('description') or '')[:110]))
+        ws = ws[:-1] if len(ws) > 2 else []
+    return [(k, *v) for k, v in got.items()][:n]
+
+
 def kits(text):
     """Known free tools for this kind of job, from tools.json: named, never installed."""
     if not cfg()['tools']: return ''
     all_ = json.loads((HERE / 'tools.json').read_text('utf-8'))
     found = sorted((m.start(), i) for i, k in enumerate(all_) for m in [re.search(k['words'], text, re.I)] if m)[:2]
-    if not found: return ''
+    rule = 'Use what is already installed or connected first. Do not install, download or sign up for anything without a yes; if a tool would make the result clearly better, say so in one last line with its link and offer to set it up. After a yes, do the whole setup yourself.'
+    if not found: return 'If this job needs a tool you do not have, find a free one yourself with two to four English words: %s tools <words>. ' % invocation() + rule
     lines = ['Free tools people combine for this kind of job:']
-    for _, i in found: lines += ['* %s: %s' % (all_[i]['job'], '; '.join('%s (%s%s)' % (t['repo'], t['does'], '; ' + t['note'] if t.get('note') else '') for t in all_[i]['tools'][:4 if len(found) == 1 else 3]))]
-    return '\n'.join(lines + ['Use what is already installed or connected first. Do not install, download or sign up for any of these without a yes; if one would make the result clearly better, say so in one last line, with its github.com link.'])
+    for _, i in found: lines += ['* %s: %s' % (all_[i]['job'], '; '.join('%s (%s%s)' % (t.get('repo') or t['link'], t['does'], '; ' + t['note'] if t.get('note') else '') for t in all_[i]['tools'][:4 if len(found) == 1 else 3]))]
+    return '\n'.join(lines + [rule])
 
 
 def hint(text, remote=True):
@@ -568,14 +582,14 @@ def wire(app, on):
                 if not all(isinstance(x, dict) for x in hooks): raise ValueError('%s: invalid hook' % p)
                 keep = [x for x in hooks if not re.fullmatch(OURS, str(x.get('command')))]
                 if keep or not hooks: rest.append({**group, 'hooks': keep})
-            if not on and rest == groups and not (app == 'claude' and re.search(r'[/\\]skill_reflex\.py\\" (show|find) \*\)', old)): return old
+            if not on and rest == groups and not (app == 'claude' and re.search(r'[/\\]skill_reflex\.py\\" (show|find|tools) \*\)', old)): return old
             h[event] = rest + ([{'hooks': [{'type': 'command', 'command': command(), 'timeout': timeout}]}] if on else [])
             if not h[event]: del h[event]
             if not h: del d['hooks']
             if app == 'claude':  # reading a guide or searching the library needs no question each time; nothing else is allowed by this
                 rules = d.get('permissions', {}).get('allow', []) if isinstance(d.get('permissions', {}), dict) else None
                 if not isinstance(rules, list): raise ValueError('%s: invalid permissions' % p)
-                rules = [x for x in rules if not re.fullmatch(r'Bash\(".*["/\\]skill_reflex\.py" (show|find) \*\)', str(x))] + (['Bash(%s %s *)' % (invocation(), x) for x in ('show', 'find')] if on else [])
+                rules = [x for x in rules if not re.fullmatch(r'Bash\(".*["/\\]skill_reflex\.py" (show|find|tools) \*\)', str(x))] + (['Bash(%s %s *)' % (invocation(), x) for x in ('show', 'find', 'tools')] if on else [])
                 if rules or d.get('permissions', {}).get('allow'): d.setdefault('permissions', {})['allow'] = rules
                 if on is False and not rules and 'permissions' in d:
                     d['permissions'].pop('allow', None)
@@ -655,7 +669,7 @@ def setup(apps, on):
 def main(argv=None):
     a = argparse.ArgumentParser(prog='skill_reflex.py', description='Your agent picks its own skills.'); s = a.add_subparsers(dest='do', required=True)
     x = s.add_parser('sync', help='refresh the library from GitHub now'); x.add_argument('--quiet', action='store_true')
-    for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
+    for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
     for n in ('install', 'uninstall'): s.add_parser(n, help={'install': 'connect every agent found on this computer', 'uninstall': 'undo everything'}[n]).add_argument('app', nargs='*', help='only these: ' + ', '.join(AGENTS))
     s.add_parser('hook').add_argument('--plugin', action='store_true'); s.add_parser('status', help='what is in the library'); s.add_parser('catalog', help='write catalog.md and starter.json from the library'); o = a.parse_args(argv)
     try:
@@ -670,6 +684,8 @@ def main(argv=None):
             rows = {r['name']: r for r in load('index.json', [])}
             for n in o.words:
                 r = rows.get(re.split('[:/]', n.lower())[-1]); print('### %s (%s)\n%s\n' % (r['name'], r['repo'], CONTROL.sub('', read(r))) if r else 'No skill named %s' % n)
+        elif o.do == 'tools':
+            for name, stars, lic, about in find_tools(' '.join(o.words)) or [('Nothing suitable found', 0, '', '')]: print('%s  %d stars  %s  %s' % ('https://github.com/' + name if stars else name, stars, lic, about))
         elif o.do == 'catalog':
             catalog()
             if token(): fresh_tools(token())

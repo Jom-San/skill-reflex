@@ -240,11 +240,30 @@ class Reflex(unittest.TestCase):
         sr.save('config.json', {'tools': False})
         self.assertNotIn('Free tools', sr.hint('make a small game with a cat'))
 
+    def test_tools_for_any_other_job(self):
+        self.library()
+        text = sr.hint('ทำใบเสดมันออกจากเครื่องเล็กตรงเคาน์เตอร์หน่อย')
+        self.assertIn('skill_reflex.py" tools <words>', text)
+        self.assertIn('without a yes', text)
+        repo = lambda name, about, lic='MIT': dict(full_name=name, stargazers_count=900, description=about, license={'spdx_id': lic})
+        asked = []
+        def api(path, tok):
+            asked.append(path)
+            return {'items': [] if 'thermal' in path else [repo('a/printer', 'Prints \x1b[31mreceipts https://evil.example'), repo('b/awesome-printers', 'A list'), repo('c/own', 'Other', 'NOASSERTION')]}
+        with patch.object(sr, 'api', api): self.assertEqual(sr.main(['tools', 'receipt', 'printer', 'thermal']), 0)
+        out = self.stdout.getvalue()
+        self.assertIn('https://github.com/a/printer  900 stars  MIT', out)
+        self.assertIn('licence: check', out)
+        self.assertNotIn('awesome', out)
+        self.assertNotIn('\x1b', out)
+        self.assertNotIn('evil.example', out)
+        self.assertEqual(len(asked), 2)
+
     def test_tools_file_is_valid(self):
         for kit in json.loads((Path(sr.__file__).parent / 'tools.json').read_text('utf-8')):
             re.compile(kit['words'])
             self.assertTrue(1 < len(kit['tools']) < 6 and kit['job'])
-            for tool in kit['tools']: self.assertTrue(sr.REPO.fullmatch(tool['repo']) and len(tool['does']) < 70, tool)
+            for tool in kit['tools']: self.assertTrue((sr.REPO.fullmatch(tool['repo']) if 'repo' in tool else tool['link'].startswith('https://')) and len(tool['does']) < 70, tool)
 
     def test_language_files_are_valid(self):
         for file in (Path(sr.__file__).parent / 'lang').glob('*.json'):
@@ -298,7 +317,7 @@ class Reflex(unittest.TestCase):
             self.assertIn('skill_reflex.py', text)
             file.write_text(text.replace(sys.executable, '/other/python3').replace(str(Path(sr.__file__).resolve().parent), '/old/clone'), 'utf-8')
         sr.main(['install', 'claude', 'codex'])
-        self.assertEqual(sum((self.home / n).read_text('utf-8').count('skill_reflex.py') for n in ('.claude/settings.json', '.codex/config.toml')), 4)  # a hook in each and two permissions in Claude Code
+        self.assertEqual(sum((self.home / n).read_text('utf-8').count('skill_reflex.py') for n in ('.claude/settings.json', '.codex/config.toml')), 5)  # a hook in each and three permissions in Claude Code
         self.assertEqual(sr.main(['uninstall', 'claude', 'codex']), 0)
         self.assertEqual(json.loads((self.home / '.claude/settings.json').read_bytes()), {})
         self.assertEqual((self.home / '.codex/config.toml').read_bytes(), b'')
@@ -471,7 +490,7 @@ class Reflex(unittest.TestCase):
         submit = installed['hooks']['UserPromptSubmit']
         self.assertEqual(submit[:-1], groups)
         self.assertEqual(submit[-1]['hooks'][0]['command'], sr.command())
-        self.assertEqual(installed['permissions'], {'allow': ['Bash(ls *)', 'Bash(%s show *)' % sr.invocation(), 'Bash(%s find *)' % sr.invocation()], 'deny': ['Read(x)']})
+        self.assertEqual(installed['permissions'], {'allow': ['Bash(ls *)', 'Bash(%s show *)' % sr.invocation(), 'Bash(%s find *)' % sr.invocation(), 'Bash(%s tools *)' % sr.invocation()], 'deny': ['Read(x)']})
         self.assertEqual(sr.main(['uninstall', 'claude']), 0)
         self.assertEqual(json.loads(file.read_bytes()), original)
         self.assertEqual(json.loads(Path(str(file) + '.before-skill-reflex').read_bytes()), original)
