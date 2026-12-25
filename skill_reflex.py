@@ -9,8 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get('SKILL_REFLEX_HOME') or Path.home() / '.skill-reflex')
-CFG = {'max_skills': 1200, 'min_stars': 300, 'per_repo': 45, 'refresh_minutes': 60, 'suggest': 3, 'brief': True, 'tools': True, 'learn': True, 'max_age_days': 400, 'local_roots': ['~/.claude/skills', '~/.agents/skills', '~/.codex/skills'], 'pin': [], 'block': []}
-QUERIES = ('topic:agent-skills', 'topic:claude-skills', 'topic:claude-code-skills', 'skills claude in:name,description stars:>800', 'agent skill in:name stars:>1500')
+CFG = {'max_skills': 1800, 'min_stars': 300, 'per_repo': 45, 'refresh_minutes': 60, 'suggest': 3, 'brief': True, 'tools': True, 'learn': True, 'max_age_days': 400, 'local_roots': ['~/.claude/skills', '~/.agents/skills', '~/.codex/skills'], 'pin': [], 'block': []}
+QUERIES = ('topic:agent-skills', 'topic:claude-skills', 'topic:claude-code-skills', 'skills claude in:name,description stars:>800', 'agent skill in:name stars:>1500', 'skills in:name stars:>1500', 'topic:skills stars:>700')
 LICENSES = {'MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'CC-BY-4.0', 'CC0-1.0', 'Unlicense', 'MPL-2.0', '0BSD'}
 NAME = re.compile(r'(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$))[a-z0-9][a-z0-9._-]{0,59}[a-z0-9_-]')
 REPO = re.compile(r'[A-Za-z0-9-]+/(?!\.{1,2}$)[A-Za-z0-9._-]+')

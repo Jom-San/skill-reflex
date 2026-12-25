@@ -83,11 +83,13 @@ They also work together: skills you installed yourself are searched first.
 
 ## How well it works
 
-Another AI wrote 90 messages the tool had never seen, half in English and half in Thai, 60 jobs and 30 bits of small talk. A few small fixes came after this count. We judged each suggestion by its description.
+Another AI wrote 180 messages the tool had never seen, half in English and half in Thai: 144 everyday jobs, from shop signs to school quizzes, and 36 bits of small talk. A model from another company judged each suggestion by its description.
 
-- 48 of the 60 jobs got at least one guide that fits. Most of the others got silence.
-- 21 of 79 suggestions did not fit.
-- 26 of the 30 small talk messages got silence.
+- 36 of the 144 jobs got at least one guide that fits. Before the library grew on 25 December 2026 it was 17. Most of the others got no guide, and the brief instead.
+- 29 of 67 suggestions did not fit.
+- All 36 small talk messages got silence.
+
+The public guides are strong on code, design, documents and business, and thin on everyday life. An earlier, easier exam gave 48 of 60; this one is closer to what people really type.
 
 The skills alone save you the choosing; they do not promise better answers. We gave 16 ordinary jobs to a large and a small model, 24 pairs in all, and let another model compare the results without knowing which had a guide. It preferred the one with a guide 15 times, the one without 8 times, and saw no difference once. That is a small sample, not proof. The guided runs took about a quarter longer. In earlier rounds guides did not help with short social posts and small games, so the tool stays silent there.
 
@@ -168,7 +170,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 | `block` | `[]` | repositories (`owner/repo`) to leave out |
 | `pin` | `[]` | repositories always taken in; stars and age do not matter, an open licence does |
 | `local_roots` | `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` | your own skills, searched first |
-| `max_skills`, `per_repo`, `min_stars`, `max_age_days` | 1200, 45, 300, 400 | size and quality of the library |
+| `max_skills`, `per_repo`, `min_stars`, `max_age_days` | 1800, 45, 300, 400 | size and quality of the library |
 | `refresh_minutes` | 60 | 0 turns the refresh off |
 
 **Another language.** English and Thai are built in. In any other language the agent gets one line telling it to search with English words. To add a language, put a file in `lang/`, for example `lang/es.json`, and send a pull request:

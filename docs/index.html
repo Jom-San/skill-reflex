@@ -245,7 +245,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <section class="wrap">
  <h2 data-t="why">Three things you never have to do again.</h2>
  <div class="points">
-  <div><h3 data-t="w1">Find skills</h3><p class="soft" data-t="w1t">Install it once. It picks from about 1,150 public guides for you, and looks at your own skills first.</p></div>
+  <div><h3 data-t="w1">Find skills</h3><p class="soft" data-t="w1t">Install it once. It picks from about 1,700 public guides for you, and looks at your own skills first.</p></div>
   <div><h3 data-t="w2">Write good prompts</h3><p class="soft" data-t="w2t">Your agent is told to work out the right terms, picture the finished result, check facts when they matter, and finish.</p></div>
   <div><h3 data-t="w3">Know the tools</h3><p class="soft" data-t="w3t">A 3D world, a video, a shop: it names the free tools people combine. For any other job your agent finds one on GitHub. Nothing is installed without your yes.</p></div>
  </div>
@@ -254,11 +254,11 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 
 <section class="numbers wrap" style="padding-top:0">
  <h2 data-t="num">It misses sometimes. Here is how often.</h2>
- <p class="intro soft" data-t="numt">Another AI wrote 90 messages the tool had never seen, half in English and half in Thai. We judged each suggestion by its description. A few small fixes came after this count.</p>
+ <p class="intro soft" data-t="numt">Another AI wrote 180 messages the tool had never seen, half in English and half in Thai. A model from another company judged each suggestion. Public guides are still thin on everyday life; the other jobs get the brief instead.</p>
  <div class="rows">
-  <div class="row"><h3 data-t="n1">48 of 60 jobs got at least one guide that fits.</h3><div class="dots" data-on="48" data-all="60" aria-hidden="true"></div></div>
-  <div class="row"><h3 data-t="n2">21 of 79 suggestions did not fit.</h3><div class="dots" data-on="58" data-all="79" aria-hidden="true"></div></div>
-  <div class="row"><h3 data-t="n3">26 of 30 small talk messages got silence.</h3><div class="dots silent" data-on="26" data-all="30" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n1">36 of 144 everyday jobs got a guide that fits.</h3><div class="dots" data-on="36" data-all="144" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n2">29 of 67 suggestions did not fit.</h3><div class="dots" data-on="38" data-all="67" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n3">36 of 36 small talk messages got silence.</h3><div class="dots silent" data-on="36" data-all="36" aria-hidden="true"></div></div>
  </div>
  <p class="key soft" data-t="key">Filled dot: it did what you would want. Empty dot: a miss.</p>
 </section>
@@ -314,12 +314,12 @@ const th = {
  note: 'ผลจริงจากเครื่องมือ บันทึกเมื่อ 25 ธันวาคม 2026 จากรายการที่แถมมาให้ ตัวอย่างนี้แสดงว่ามันเลือกอะไร ไม่ได้แปลว่าคำตอบจะดีขึ้น',
  sees: 'สิ่งที่ AI เห็นเพิ่ม โดยที่คุณไม่เห็น', none: 'แค่คุยเล่น ไม่มีอะไรเพิ่มเข้าไป',
  why: '<span class="k">สามเรื่อง</span><span class="k">ที่ไม่ต้องทำเองอีก</span>',
- w1: 'หาสกิล', w1t: 'ติดตั้งครั้งเดียว มันเลือกจากคู่มือสาธารณะราว 1,150 เล่มให้เอง และดูสกิลที่คุณมีอยู่แล้วก่อน',
+ w1: 'หาสกิล', w1t: 'ติดตั้งครั้งเดียว มันเลือกจากคู่มือสาธารณะราว 1,700 เล่มให้เอง และดูสกิลที่คุณมีอยู่แล้วก่อน',
  w2: 'เขียนคำสั่งให้เก่ง', w2t: 'มันบอก AI ให้หาศัพท์ที่ถูกเอง นึกภาพงานตอนเสร็จ เช็กข้อเท็จจริงเมื่อจำเป็น แล้วทำจนจบ',
  w3: 'รู้จักเครื่องมือ', w3t: 'งาน 3 มิติ ตัดคลิป เปิดร้าน มันบอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุด งานอื่น AI ไปหาบน GitHub ให้เอง และไม่ติดตั้งอะไรถ้าคุณไม่ตกลง',
  else: 'บางงานใช้เครื่องมืออื่นดีกว่า ถ้าทีมต้องการสกิลชุดตายตัวที่ตรวจแล้ว ให้ใช้ <a href="https://github.com/midudev/autoskills">autoskills</a> ถ้ารู้อยู่แล้วว่าอยากได้สกิลไหน ให้ใช้ <a href="https://github.com/vercel-labs/skills">skills</a>',
- num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'เราให้ AI อีกตัวเขียนข้อความ 90 ข้อที่เครื่องมือไม่เคยเห็น ครึ่งหนึ่งอังกฤษ ครึ่งหนึ่งไทย แล้วตัดสินแต่ละคำแนะนำจากคำอธิบายของคู่มือ หลังนับแล้วมีการแก้เล็กน้อยเพิ่ม',
- n1: '<span class="k">งาน 60 ข้อ ได้คู่มือที่ตรง</span><span class="k">อย่างน้อยหนึ่งเล่ม 48 ข้อ</span>', n2: 'เสนอคู่มือ 79 ครั้ง ไม่ตรงงาน 21 ครั้ง', n3: '<span class="k">คุยเล่น 30 ข้อความ</span> <span class="k">เงียบถูกต้อง 26 ข้อความ</span>',
+ num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'เราให้ AI อีกตัวเขียนข้อความ 180 ข้อที่เครื่องมือไม่เคยเห็น ครึ่งหนึ่งอังกฤษ ครึ่งหนึ่งไทย แล้วให้โมเดลของอีกค่ายตัดสิน คู่มือสาธารณะยังมีเรื่องชีวิตประจำวันน้อย งานที่เหลือจะได้ตัวช่วยเติมคำสั่งแทน',
+ n1: '<span class="k">งานทั่วไป 144 ข้อ</span> <span class="k">ได้คู่มือที่ตรง 36 ข้อ</span>', n2: 'เสนอคู่มือ 67 ครั้ง ไม่ตรงงาน 29 ครั้ง', n3: '<span class="k">คุยเล่น 36 ข้อความ</span> <span class="k">เงียบถูกทั้ง 36</span>',
  key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<b>23<i>–8</i></b><span class="k">สั่งแบบขี้เกียจ</span> <span class="k">คำตอบดีกว่าเดิม</span>',
  pairs: 'เราให้ Claude Sonnet 5.6 ทำคำสั่งสั้น ๆ 32 ข้อที่ไม่เคยเห็นมาก่อน แบบมีและไม่มีตัวช่วยเติมคำสั่ง แล้วให้โมเดลของอีกค่ายเทียบโดยไม่บอกว่าอันไหนเป็นอันไหน มันชอบแบบมีตัวช่วย 23 ครั้ง ไม่มี 8 ครั้ง ไม่ต่างกัน 1 ครั้ง แต่ใช้เวลา 20 วินาทีจากเดิม 14 เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์ ส่วนสกิลอย่างเดียว ทดสอบก่อนหน้านี้ 24 คู่ ได้ 15 ต่อ 8',
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
@@ -335,13 +335,8 @@ const th = {
  end: 'ฟรี และเปิดโค้ดทั้งหมด', endt: 'อ่านโค้ด บอกเราเมื่อมันเลือกพลาด หรือเพิ่มภาษาของคุณได้ ถ้ามันช่วยให้ไม่ต้องเลือกสกิลเอง กดดาวให้สักดวง คนอื่นจะหาเจอง่ายขึ้น', gh: 'ดูบน GitHub',
  foot: 'ทำโดย Jom-San สัญญาอนุญาต MIT หน้านี้ไม่มีตัวติดตาม'
 }
-// Recorded from `skill_reflex.py hook` at commit d5def47, bundled list only. Do not edit by hand: run the message again.
-const slides = [['summarize-meeting', 'meeting transcript minutes summarize'], ['baoyu-slide-deck', 'slides presentation deck pptx'], ['frontend-slides', 'slides presentation deck pptx']]
-const law = [['general-counsel-advisor', 'legal contract review counsel']], tests = [['tdd', 'tdd test testing'], ['security-review', 'security review auth']], page = [['taste-skill', 'frontend design website taste']]
-const runs = {
- en: [['Read this rental contract and tell me what I should worry about.', law], ['Turn these meeting notes into a 6 slide deck for the quarterly review.', slides], ['Make a landing page for my bakery.', page], ['Write unit tests for the login function in auth.py.', tests]],
- th: [['ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง', law], ['ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้', slides], ['ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย', [...page, ['frontend-ui-engineering', 'frontend ui interface responsive']]], ['ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py', tests]]
-}
+// Recorded from the hint of skill_reflex.py on 25 December 2026, bundled list of 1,709 guides only. Do not edit by hand: run the message again.
+const runs = {"en": [["Read this rental contract and tell me what I should worry about.", [["general-counsel-advisor", "legal contract review counsel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"], ["baoyu-slide-deck", ""]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"], ["landing-page-design", ""]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง", [["general-counsel-advisor", "legal contract review counsel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"], ["meeting-minutes", "meeting transcript minutes summarize"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"], ["frontend-ui-engineering", "frontend ui interface responsive"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
 const bye = { en: 'thanks, keep going', th: 'ขอบคุณ ทำต่อเลย' }
 const still = matchMedia('(prefers-reduced-motion: reduce)'), sleep = ms => new Promise(r => setTimeout(r, ms))
 let lang = 'en', now = 0, turn = 0, seen = false
@@ -357,7 +352,7 @@ async function type(el, text, id) {
 function fill(blank) {
  const [text, got] = runs[lang][now]
  shown($('job'), letters(text), blank ? 0 : Infinity); shown($('thanks'), letters(bye[lang]), blank ? 0 : Infinity)
- $('cards').innerHTML = got.map(([name, topic], i) => `<li style="--n:${i}"><b>${name}</b><span lang="en">for ${topic}</span></li>`).join('')
+ $('cards').innerHTML = got.map(([name, topic], i) => `<li style="--n:${i}"><b>${name}</b>${topic && `<span lang="en">for ${topic}</span>`}</li>`).join('')
  for (const e of [document.querySelector('.sees'), $('cards'), $('none'), $('job'), $('thanks')]) e.classList.toggle('wait', blank)
 }
 // Scene must end within five seconds: past that, WCAG 2.2.2 asks for a pause button.
