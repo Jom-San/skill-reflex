@@ -87,7 +87,7 @@ With a prompt hook, every message is looked at. With a skill folder, the agent d
 - In Claude Code, `install` also allows two commands without asking: this tool's `show` and `find`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
 - Only text files are downloaded. Nothing from those repositories is installed or run by this tool.
 - Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads, plus the words you give to `live`. A GitHub token, if you have one, goes only to `api.github.com`.
-- No model is called to make the suggestion. It takes about a tenth of a second.
+- No model is called to make the suggestion. It takes one to two tenths of a second.
 
 ## Undo
 

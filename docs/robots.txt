@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jom-san.github.io/skill-reflex/sitemap.xml
