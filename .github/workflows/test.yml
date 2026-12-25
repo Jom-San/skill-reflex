@@ -32,7 +32,9 @@ jobs:
           New-Item -ItemType Directory "$env:USERPROFILE\.claude", "$env:USERPROFILE\.codex" | Out-Null
           python skill_reflex.py install; if ($LASTEXITCODE) { exit 1 }
           Get-Content "$env:USERPROFILE\.claude\settings.json", "$env:USERPROFILE\.codex\config.toml"
-          python skill_reflex.py show pptx | Select-Object -First 3
+          python skill_reflex.py show frontend-design | Select-Object -First 3
           python skill_reflex.py tools receipt printer
           python skill_reflex.py uninstall; if ($LASTEXITCODE) { exit 1 }
-          Get-ChildItem -Recurse -File -Name "$env:USERPROFILE"
+          foreach ($i in 1..60) { if (-not (Test-Path "$env:USERPROFILE\.skill-reflex")) { break }; Start-Sleep 1 }  # the refresh in the background stops by itself
+          $left = @(Get-ChildItem -Recurse -File -Name "$env:USERPROFILE"); "after $i s: $left"
+          if ($left.Count -ne 2) { exit 1 }

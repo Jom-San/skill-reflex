@@ -722,6 +722,7 @@ def setup(apps, on):
     if not on:
         if not apps and not failed: clear(); print('Removed the library in %s as well.' % HOME)
     elif len(failed) < len(found):
+        (HOME / 'stop').unlink(missing_ok=True)  # left when the computer went off during an undo
         index()
         if 'changed' not in load('last.json', {}):
             print('Fetching guides from GitHub, at most a minute ...', flush=True)
