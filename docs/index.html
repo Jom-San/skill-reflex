@@ -10,14 +10,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="skill-reflex">
 <meta property="og:url" content="https://jom-san.github.io/skill-reflex/">
-<meta property="og:title" content="skill-reflex: your AI picks its own skills">
+<meta property="og:title" content="skill-reflex: say a little, get it done">
 <meta property="og:description" content="Type a few words. Your AI agent gets the right skills (SKILL.md), a proper brief and the free tools for the job. Free, no API key.">
 <meta property="og:image" content="https://jom-san.github.io/skill-reflex/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Your AI picks its own skills. A message about a rental contract gets the guide general-counsel-advisor.">
+<meta property="og:image:alt" content="Say a little. Get it done. A phone shows the coffee shop website made from one lazy order.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="skill-reflex: your AI picks its own skills">
+<meta name="twitter:title" content="skill-reflex: say a little, get it done">
 <meta name="twitter:description" content="Type a few words. Your AI agent gets the right skills (SKILL.md), a proper brief and the free tools for the job. Free, no API key.">
 <meta name="twitter:image" content="https://jom-san.github.io/skill-reflex/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 13v16' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M5 4h22L16 18z' fill='%23ffe14d' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -39,23 +39,26 @@
  "author": { "@type": "Person", "name": "Jom-San", "url": "https://github.com/Jom-San" }
 }
 </script>
+<link rel="preload" href="fonts/Kanit-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-/* One rule for colour: yellow appears only where a guide does. */
-:root { color-scheme: light; --ink: #000; --soft: #595959; --mist: #f5f5f5; --line: #d4d4d4; --guide: #ffe14d; --lead: 1.55; --head: 1.06; --tight: -.03em }
-:lang(th) { --lead: 1.7; --head: 1.42; --tight: 0em }
+@font-face { font-family: Kanit; src: url(fonts/Kanit-ExtraBold.ttf); font-weight: 800; font-display: swap }
+@font-face { font-family: Anuphan; src: url(fonts/Anuphan.ttf); font-weight: 100 700; font-display: swap }
+:root { color-scheme: light; --ink: #000; --soft: #595959; --mist: #f5f5f5; --line: #d4d4d4; --guide: #ffe14d; --lead: 1.55; --head: 1; --tight: -.03em; --shout: Kanit, "Arial Black", Thonburi, sans-serif }
+:lang(th) { --lead: 1.7; --head: 1.22; --tight: -.012em }
 * { box-sizing: border-box; margin: 0 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth }
-body { font: 400 1.125rem/var(--lead) -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Thonburi, "Noto Sans Thai Looped", "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; touch-action: manipulation }
+body { font: 400 1.125rem/var(--lead) Anuphan, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Thonburi, "Noto Sans Thai Looped", "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; touch-action: manipulation }
 a { color: inherit; text-underline-offset: .2em }
 a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px }
-h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-weight: 700; word-spacing: .06em; text-wrap: balance }
-h1 { font-size: clamp(3.1rem, 9.2vw, 8rem); max-width: 9.5em }
+h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 800; text-wrap: balance }
+h1 { font-size: clamp(4rem, 12.5vw, 11rem); max-width: 8em; line-height: .96 }
+.also { font: 800 clamp(1.7rem, 4.4vw, 3.9rem)/1.2 var(--shout); letter-spacing: -.012em }
 h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); max-width: 15em }
-:lang(th) h1, h1:lang(th) { font-size: clamp(2.6rem, 7.4vw, 6.4rem) }
-:lang(th) h2 { font-size: clamp(1.85rem, 4vw, 3.4rem) }
+:lang(th) h1 { font-size: clamp(3.5rem, 11vw, 9.4rem); line-height: 1.16 }
+:lang(th) h2 { font-size: clamp(2.1rem, 4.8vw, 4.1rem) }
 p { text-wrap: pretty }
-h3 { font-size: 1.375rem; line-height: 1.5; letter-spacing: 0 }
+h3 { font: 800 1.6rem/1.35 var(--shout); letter-spacing: -.01em }
 code { font: .9em/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere }
 .k { display: inline-block }
 .one { white-space: nowrap }
@@ -65,6 +68,7 @@ code { font: .9em/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
 .skip { position: absolute; left: 1rem; top: -5rem; background: var(--ink); color: #fff; padding: .7rem 1rem; z-index: 2 }
 .skip:focus { top: 1rem }
 
+header, .hero { background: var(--guide); box-shadow: 0 0 0 100vmax var(--guide); clip-path: inset(0 -100vmax) }
 header { display: flex; align-items: center; gap: .5rem; padding-block: .75rem }
 .name { display: inline-flex; align-items: center; gap: .55rem; font-weight: 650; margin-right: auto }
 .name svg { width: 1.5rem; height: 1.5rem }
@@ -73,20 +77,22 @@ header a:hover, header button:hover { text-decoration: underline }
 header button { border: 1px solid #767676; border-radius: 99px; padding: 0 1.1rem }
 
 .hero { padding-block: clamp(2.5rem, 8vh, 6rem) clamp(4rem, 10vh, 7rem) }
-.hero > p { font-size: clamp(1.2rem, 1.9vw, 1.6rem); max-width: 35em; margin-top: 1.5rem }
+.hero > .also { margin-top: .9rem }
+.hero > p:not(.also) { font-size: clamp(1.25rem, 1.9vw, 1.6rem); font-weight: 500; max-width: 33em; margin-top: 1.75rem }
+.hero .soft { color: #333 }
 .install { margin-top: clamp(2rem, 5vh, 3.25rem); max-width: 60rem }
 .install label { display: block; font-weight: 650; margin-bottom: .6rem }
-.paste { display: flex; align-items: center; gap: 1rem; border: 2px solid var(--ink); border-radius: 1.25rem; padding: .6rem .6rem .6rem 1.4rem }
+.paste { background: #fff; display: flex; align-items: center; gap: 1rem; border: 2px solid var(--ink); border-radius: 1.25rem; padding: .6rem .6rem .6rem 1.4rem }
 .paste output { flex: 1; min-width: 0; font-size: 1.125rem; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
-.go { flex: none; min-height: 60px; min-width: 11.5rem; padding: .5rem 1.6rem; font: inherit; font-size: 1.25rem; line-height: 1.4; font-weight: 650; color: #fff; background: var(--ink); border: 0; border-radius: .8rem; cursor: pointer }
+.go { flex: none; min-height: 64px; min-width: 11.5rem; padding: .5rem 1.6rem; font: 800 1.45rem/1.4 var(--shout); color: #fff; background: var(--ink); border: 0; border-radius: .8rem; cursor: pointer }
 .go:hover { background: #333 } .go:active { transform: scale(.98) }
 .install p { margin-top: .5rem; font-size: 1rem }
 .install p a { display: inline-block; padding-block: .65rem }
 
-.film { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: center; padding-bottom: clamp(5rem, 14vh, 9rem) }
+.film { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: center; padding-block: clamp(4rem, 12vh, 8rem) }
 .film p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 30em; margin-top: 1.5rem }
 .film a { display: inline-block; padding-block: .6rem; font-weight: 600 }
-.film video { width: min(100%, 23rem); height: auto; aspect-ratio: 9/16; justify-self: center; border-radius: 2rem; border: 1px solid var(--line); background: #fff }
+.film video { width: min(100%, 23rem); height: auto; aspect-ratio: 9/16; justify-self: center; border-radius: 2rem; background: var(--guide) }
 .demo { background: var(--mist); padding-block: clamp(4rem, 11vh, 7.5rem) }
 .demo .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: start; grid-template-rows: auto 1fr }
 .demo h2 { font-size: clamp(2.1rem, 4vw, 3.5rem) }
@@ -122,6 +128,9 @@ section { padding-block: clamp(5rem, 15vh, 10rem) }
 .dots .on { background: var(--guide); border-color: var(--ink) }
 .silent .on { background: var(--ink) }
 .key { font-size: 1rem; margin-top: 1.25rem }
+.score { background: #000; color: #fff }
+.score p { max-width: 38em; margin-top: 1.5rem; color: #d6d6d6; font-size: 1.2rem }
+.score h2 b { display: block; font-size: clamp(8rem, 30vw, 25rem); line-height: .9; letter-spacing: -.045em; color: var(--guide); white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
 .plain { margin-top: clamp(3rem, 8vh, 5rem); max-width: 42em }
 .plain p + p { margin-top: 1rem }
 .plain .big { font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: max(1.3, calc(var(--head) + .1)); font-weight: 650; letter-spacing: calc(var(--tight) / 2); word-spacing: .04em }
@@ -184,6 +193,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <main id="main">
 <div class="hero wrap">
  <h1 data-t="h1">Say a little. Get it done.</h1>
+ <p class="also" id="also" lang="th">สั่งนิดเดียว จบงาน</p>
  <p data-t="what">A free helper for lazy people, for Claude Code, Codex, Antigravity, Hermes and other AI agents. Type a few words, as badly as you like. It hands your agent the right skills, a proper brief and the free tools for the job.</p>
  <div class="install">
   <label for="line" data-t="paste">Paste this into your agent</label>
@@ -202,8 +212,13 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <p data-t="filmt">“make a website for my coffee shop, make it pretty.” That was the whole order. Claude Opus 5.6, with skill-reflex, made this site on the first try in under two minutes.</p>
   <p data-t="filma"><a href="example/en.html">Open the real site</a></p>
  </div>
- <video id="film" muted playsinline controls preload="metadata" width="540" height="960" aria-label="19 second film without sound"></video>
+ <video id="film" src="film.mp4" poster="film.jpg" muted playsinline controls preload="metadata" width="540" height="960" aria-label="20 second film without sound"></video>
 </div>
+
+<section class="score"><div class="wrap">
+ <h2 data-t="big"><b>14<i>–1</i></b>Better answers to lazy orders.</h2>
+  <p data-t="pairs">We gave 16 short orders to Claude Sonnet 5.6 with and without the brief. A model from another company, not told which was which, preferred the brief 14 times, the other once, and saw no difference once. The answers took 21 seconds instead of 12. One small test, not proof. For skills alone, an earlier test of 24 pairs gave 15 to 8.</p>
+</div></section>
 
 <div class="demo">
  <div class="wrap">
@@ -246,10 +261,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <div class="row"><h3 data-t="n3">26 of 30 small talk messages got silence.</h3><div class="dots silent" data-on="26" data-all="30" aria-hidden="true"></div></div>
  </div>
  <p class="key soft" data-t="key">Filled dot: it did what you would want. Empty dot: a miss.</p>
- <div class="plain">
-  <p class="big" data-t="big">Lazy orders got better answers: 14 to 1.</p>
-  <p class="soft" data-t="pairs">We gave 16 short orders to Claude Sonnet 5.6 with and without the brief. A model from another company, not told which was which, preferred the brief 14 times, the other once, and saw no difference once. The answers took 21 seconds instead of 12. One small test, not proof. For skills alone, an earlier test of 24 pairs gave 15 to 8.</p>
- </div>
 </section>
 
 <section class="agents">
@@ -293,7 +304,7 @@ const en = Object.fromEntries(slots.map(e => [e.dataset.t, e.innerHTML]))
 Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Copied. Now paste it.', failed: 'Selected. Now copy it.' })
 const th = {
  title: 'skill-reflex: เลือกสกิล เติมคำสั่ง บอกเครื่องมือให้ AI เอง ใช้กับ Claude Code, Codex และตัวอื่น', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว เอาไปวางได้เลย', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย',
- skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งนิดเดียว<br>มันคิดต่อให้จนจบ',
+ skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งนิดเดียว<br>จบงาน',
  what: 'ตัวช่วยฟรีของคนขี้เกียจ ใช้กับ Claude Code, Codex, Antigravity, Hermes และ AI ตัวอื่น พิมพ์สั้น ๆ คำบ้าน ๆ ก็พอ มันเลือกสกิล เติมคำสั่งให้ครบ และบอกเครื่องมือฟรีที่ใช้กับงานนั้นให้ AI เอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
  needs: 'ไม่ต้องมี API key ใช้ได้บน macOS และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น',
@@ -308,7 +319,7 @@ const th = {
  else: 'บางงานใช้เครื่องมืออื่นดีกว่า ถ้าทีมต้องการสกิลชุดตายตัวที่ตรวจแล้ว ให้ใช้ <a href="https://github.com/midudev/autoskills">autoskills</a> ถ้ารู้อยู่แล้วว่าอยากได้สกิลไหน ให้ใช้ <a href="https://github.com/vercel-labs/skills">skills</a>',
  num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'เราให้ AI อีกตัวเขียนข้อความ 90 ข้อที่เครื่องมือไม่เคยเห็น ครึ่งหนึ่งอังกฤษ ครึ่งหนึ่งไทย แล้วตัดสินแต่ละคำแนะนำจากคำอธิบายของคู่มือ หลังนับแล้วมีการแก้เล็กน้อยเพิ่ม',
  n1: '<span class="k">งาน 60 ข้อ ได้คู่มือที่ตรง</span><span class="k">อย่างน้อยหนึ่งเล่ม 48 ข้อ</span>', n2: 'เสนอคู่มือ 79 ครั้ง ไม่ตรงงาน 21 ครั้ง', n3: '<span class="k">คุยเล่น 30 ข้อความ</span> <span class="k">เงียบถูกต้อง 26 ข้อความ</span>',
- key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<span class="k">สั่งแบบขี้เกียจ</span> <span class="k">คำตอบดีขึ้น 14 ต่อ 1</span>',
+ key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<b>14<i>–1</i></b><span class="k">สั่งแบบขี้เกียจ</span> <span class="k">คำตอบดีกว่าเดิม</span>',
  pairs: 'เราให้ Claude Sonnet 5.6 ทำคำสั่งสั้น ๆ 16 ข้อ แบบมีและไม่มีตัวช่วยเติมคำสั่ง แล้วให้โมเดลของอีกค่ายเทียบโดยไม่บอกว่าอันไหนเป็นอันไหน มันชอบแบบมีตัวช่วย 14 ครั้ง ไม่มี 1 ครั้ง ไม่ต่างกัน 1 ครั้ง แต่ใช้เวลา 21 วินาทีจากเดิม 12 เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์ ส่วนสกิลอย่างเดียว ทดสอบก่อนหน้านี้ 24 คู่ ได้ 15 ต่อ 8',
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
  a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'ยังใช้บน Windows ไม่ได้',
@@ -368,7 +379,7 @@ function speak(to) {
  document.documentElement.lang = to; document.title = words.title; $('pick').setAttribute('aria-label', words.pick)
  for (const e of slots) e.innerHTML = words[e.dataset.t]
  $('lang').textContent = to === 'th' ? 'English' : 'ภาษาไทย'; $('lang').lang = to === 'th' ? 'en' : 'th'
- $('film').poster = `film-${to}.jpg`; $('film').src = `film-${to}.mp4`
+ $('also').textContent = to === 'th' ? 'Say a little. Get it done.' : 'สั่งนิดเดียว จบงาน'; $('also').lang = to === 'th' ? 'en' : 'th'
  turn++; fill(!seen && !still.matches && 'IntersectionObserver' in window)
 }
 $('lang').onclick = () => { speak(lang === 'th' ? 'en' : 'th'); history.replaceState(null, '', (lang === 'th' ? '?lang=th' : location.pathname) + location.hash) }
