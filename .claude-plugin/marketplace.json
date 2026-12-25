@@ -6,7 +6,7 @@
     {
       "name": "skill-reflex",
       "source": "./",
-      "description": "Suggests the guides that fit each message, so you never pick skills by hand."
+      "description": "Automatic skill picker: suggests the Agent Skills that fit each message, so you never pick skills by hand."
     }
   ]
 }

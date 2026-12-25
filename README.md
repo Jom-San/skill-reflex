@@ -1,6 +1,10 @@
-# skill-reflex
+# skill-reflex: automatic skill picker for Claude Code, Codex, Gemini CLI and other AI agents
 
-For people who do not want to choose skills, ever. You type as usual; your AI gets the right guide for that message, or silence.
+skill-reflex is a free, open-source tool that picks Agent Skills (`SKILL.md` guides) for you. You type as usual; it looks at each message and points your AI agent to the guides that fit, or stays silent. It is for people who do not want to choose skills, ever.
+
+[Install](#install) · [Why this](#why-this-and-not-something-else) · [Questions](#questions) · [ภาษาไทย](#ภาษาไทย)
+
+## Install
 
 **Any AI agent.** Paste this into the one you use:
 
@@ -23,8 +27,6 @@ For people who do not want to choose skills, ever. You type as usual; your AI ge
 1. Copy: `Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:`
 2. Add your task after it.
 3. Send. The app must be able to open links.
-
-[ภาษาไทย](#ภาษาไทย)
 
 ## What you will notice
 
@@ -91,6 +93,28 @@ With a prompt hook, every message is looked at. With a skill folder, the agent d
 
 `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` disconnects every agent and removes the library. Then delete `~/.skill-reflex`. For the plugin: `/plugin uninstall skill-reflex`, then delete `~/.skill-reflex`. Files it edited keep a copy of the version before the last change, ending in `.before-skill-reflex`.
 
+## Questions
+
+### Can Claude Code pick skills automatically?
+
+Yes, from the skills you have already installed. skill-reflex adds the step before that: it searches a library of public skills for each message, so you do not have to find and install them first.
+
+### Do I have to install each skill?
+
+No. You install skill-reflex once. The agent opens a guide only when it fits the message.
+
+### Does it work with Codex, Gemini CLI and Cursor?
+
+It connects to them, and to Copilot CLI, OpenCode, Antigravity and Hermes. Only Claude Code has been run for real so far; see [Which agents](#which-agents).
+
+### Does it cost anything or use an API key?
+
+No. It is free and needs no API key. The suggestion is made on your computer without calling a model. A guide your agent opens does use some of its context, like any other text it reads.
+
+### Does it send my prompts anywhere?
+
+No. Matching happens on your computer; see [Safety and privacy](#safety-and-privacy).
+
 ## Details
 
 A list of public guides comes with the tool, so it works from the first message. In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it reads 45 repositories; with `gh auth login` or `GITHUB_TOKEN` it reads all it finds.
@@ -136,7 +160,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 ## ภาษาไทย
 
-สำหรับคนที่ขี้เกียจเลือก skill เอง พิมพ์งานตามปกติ แล้ว AI จะได้คู่มือที่ตรงกับงานนั้นเอง ถ้าไม่มีอันไหนตรงก็เงียบ
+**skill-reflex คือเครื่องมือฟรีที่เลือกสกิลให้ AI อัตโนมัติ** ใช้กับ Claude Code, Codex, Gemini CLI และ AI ตัวอื่น สำหรับคนที่ขี้เกียจเลือก skill เอง พิมพ์งานตามปกติ แล้ว AI จะได้คู่มือที่ตรงกับงานนั้นเอง ถ้าไม่มีอันไหนตรงก็เงียบ
 
 **AI ตัวไหนก็ได้** วางประโยคนี้ลงไป:
 
