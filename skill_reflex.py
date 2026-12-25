@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get('SKILL_REFLEX_HOME') or Path.home() / '.skill-reflex')
-CFG = {'max_skills': 1200, 'min_stars': 300, 'per_repo': 45, 'refresh_minutes': 60, 'suggest': 3, 'brief': True, 'tools': True, 'max_age_days': 400, 'local_roots': ['~/.claude/skills', '~/.agents/skills', '~/.codex/skills'], 'pin': [], 'block': []}
+CFG = {'max_skills': 1200, 'min_stars': 300, 'per_repo': 45, 'refresh_minutes': 60, 'suggest': 3, 'brief': True, 'tools': True, 'learn': True, 'max_age_days': 400, 'local_roots': ['~/.claude/skills', '~/.agents/skills', '~/.codex/skills'], 'pin': [], 'block': []}
 QUERIES = ('topic:agent-skills', 'topic:claude-skills', 'topic:claude-code-skills', 'skills claude in:name,description stars:>800', 'agent skill in:name stars:>1500')
 LICENSES = {'MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'CC-BY-4.0', 'CC0-1.0', 'Unlicense', 'MPL-2.0', '0BSD'}
 NAME = re.compile(r'(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$))[a-z0-9][a-z0-9._-]{0,59}[a-z0-9_-]')
@@ -39,7 +39,11 @@ def atomic_write(path, data, mode_from=None):
     try:
         with tmp: tmp.write(data)
         if mode_from: shutil.copymode(mode_from, tmp.name)
-        os.replace(tmp.name, path)
+        for wait in (.05, .1, .2, .4, 0):  # Windows refuses while another process reads the file
+            try: os.replace(tmp.name, path); break
+            except PermissionError:
+                if os.name != 'nt' or not wait: raise
+                time.sleep(wait)
     finally:
         Path(tmp.name).unlink(missing_ok=True)
 
@@ -384,6 +388,30 @@ def kits(text):
     return '\n'.join(lines + [rule])
 
 
+def learned():
+    """topic|skill -> [offered, opened, day of the last offer]. Topics are the words of lang/*.json: nothing the user wrote is kept."""
+    today = time.time() // 86400; use = {k: v for k, v in load('use.json', {}).items() if today - v[2] < 90} if cfg()['learn'] else {}
+    return use, sum(v[1] for v in use.values()) >= 5  # until the agent has opened a few, an unopened one says nothing
+
+
+def offered(pairs):
+    """Counted only where opening is counted too: in Claude Code, whose shell may write here."""
+    if not cfg()['learn'] or 'CLAUDE_PROJECT_DIR' not in os.environ: return
+    use, _ = learned()
+    for name, topic in pairs: old = use.get(topic + '|' + name, [0, 0, 0]); use[topic + '|' + name] = [old[0] + 1, old[1], time.time() // 86400]
+    save('use.json', use); save('offer.json', {name: topic for name, topic in pairs})
+
+
+def opened(name):
+    topic = load('offer.json', {}).get(name)
+    if topic is None or 'CLAUDECODE' not in os.environ: return
+    use = load('use.json', {}); key = topic + '|' + name
+    if key in use:
+        use[key][1] += 1
+        try: save('use.json', use)
+        except OSError: pass  # a sandbox: then nothing is learned, and nothing is put aside
+
+
 def hint(text, remote=True):
     """`remote`: also guides that `show` still has to download. An agent whose sandbox has no network (Codex) could not open those."""
     whole, text = text, re.sub(r'(?s)```.*?```|https?://\S+', ' ', text)
@@ -397,6 +425,8 @@ def hint(text, remote=True):
         need, floor = (2, 1.16) if i == len(groups) else (1, .39) if ' ' not in groups[i] else (0, 1.16)
         ranked = [x for x in ranked if x[2] >= need and (remote or not x[1].get('file', '').startswith('https:'))]
         if ranked: lists.append([(*x[:2], (groups + [''])[i]) for x in ranked[:2] if x[0] >= max(floor, ranked[0][0] * .8)])
+    use, sure = learned()
+    lists = [[x for x in l if not (sure and use.get(x[2] + '|' + x[1]['name'], [0, 0])[0] >= 4 and not use[x[2] + '|' + x[1]['name']][1])] for l in lists]  # offered four times and never opened: noise
     lists = [x for x in lists if x]
     lists.sort(key=lambda x: -x[0][0])
     for place in range(2):  # the best of every topic first, then the second best
@@ -409,6 +439,7 @@ def hint(text, remote=True):
         wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
         if covered or len(text.strip()) + 2 * wide < 24: return ''
         return '[skill-reflex] No keyword match in this language. If the message asks for real work, search the local skill library with English words: %s find <words>' % me
+    offered([(r['name'], topic) for r, topic in got])
     lines = ['[skill-reflex] Skills in the local library that may fit this message:']
     for r, topic in got:
         lines.append('- ' + CONTROL.sub(' ', r['name']).replace('\n', ' ') + (': ' + r['about'][:110] if r['repo'] == 'local' else topic and ' (for %s)' % topic))  # a stranger's description stays out of the chat
@@ -422,13 +453,14 @@ def refresh_if_old(force=False):
     c = cfg(); last = load('last.json', {}).get('at', 0)
     if force or c['refresh_minutes'] and time.time() - last > c['refresh_minutes'] * 60:
         save('last.json', {**load('last.json', {}), 'at': time.time() - c['refresh_minutes'] * 60 + 600})  # if it fails, try again in ten minutes
-        subprocess.Popen([sys.executable, str(Path(__file__).resolve()), 'sync', '--quiet'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        subprocess.Popen([sys.executable, str(Path(__file__).resolve()), 'sync', '--quiet'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **({'creationflags': 0x08000200} if os.name == 'nt' else {'start_new_session': True}))  # no window, not stopped with its parent
 
 
 # ---------------------------------------------------------------- hooks
 
 def agy_would_stop():
     """`agy -p` ends without any answer when a tool is refused, and it cannot ask. There the note comes only when that command line allows this tool."""
+    if os.name == 'nt': return True  # no way to look there
     pid = str(os.getppid())
     for _ in range(3):  # the shell that runs the hook, then agy
         pid, _, args = subprocess.run(['ps', '-o', 'ppid=,args=', '-p', pid], capture_output=True, text=True).stdout.strip().partition(' ')
@@ -442,7 +474,7 @@ def hook(plugin=False):
     try:
         data = json.loads(getattr(sys.stdin, 'buffer', sys.stdin).read())
         if plugin:  # the settings hook speaks when both are installed
-            old = re.search(r'\\"([^"]*skill_reflex\.py)\\" hook', settings_file('claude').read_text('utf-8') if settings_file('claude').exists() else '')
+            old = re.search(r'"([^"]*skill_reflex\.py)\\?",?\s*"?hook', settings_file('claude').read_text('utf-8') if settings_file('claude').exists() else '')
             if old and Path(json.loads('"%s"' % old[1])).exists(): return 0
         event = data.get('hook_event_name') or data.get('hookEventName')
         if event == 'PreInvocation': text = None if data.get('invocationNum') or agy_would_stop() else data.get('lastUserInput')  # it calls before every model step; 0 is the user's message
@@ -457,17 +489,36 @@ def hook(plugin=False):
     return 0
 
 
+def launcher(): return 'py -3' if shutil.which('py') else 'python'  # Windows: a name without quotes is the only program all its shells start
+
+
 def invocation():
-    def quote(path):
-        if os.name != 'nt': path = re.sub(r'([\\$"`])', r'\\\1', path)
-        return '"' + path + '"'
+    if os.name == 'nt': return '%s "%s"' % (launcher(), Path(__file__).resolve().as_posix())
+    quote = lambda path: '"' + re.sub(r'([\\$"`])', r'\\\1', path) + '"'
     return quote(sys.executable) + ' ' + quote(str(Path(__file__).resolve()))
 
 
-def command(): return invocation() + ' hook || exit 0'  # Python exits with 2 when this file is gone, and 2 would block every prompt
+RUN = "os.path.exists(p) and runpy.run_path(p,run_name='__main__')"  # Python exits with 2 when this file is gone, and 2 would block every prompt
 
 
-OURS = r'".*["/\\]skill_reflex\.py" hook(?: \|\| exit 0)?'  # any Python, any folder: the clone may have moved since it was installed
+def command():
+    if os.name != 'nt': return invocation() + ' hook || exit 0'
+    # cmd, PowerShell and Git Bash read this one line the same way. A name in Thai, or with a sign that a shell would expand, is written as an escape.
+    path = ''.join(c if c.isascii() and c not in "'\"$`%!^&" else '\\u%04x' % ord(c) for c in Path(__file__).resolve().as_posix())
+    return '%s -c "import os,sys,runpy;p=\'%s\';sys.argv=[p,\'hook\'];%s"' % (launcher(), path, RUN)
+
+
+def claude_hook():
+    if os.name != 'nt': return {'type': 'command', 'command': command(), 'timeout': 10}
+    return {'type': 'command', 'command': sys.executable, 'args': ['-c', 'import os,sys,runpy;sys.argv=sys.argv[1:];p=sys.argv[0];' + RUN, str(Path(__file__).resolve()), 'hook'], 'timeout': 10}  # started without any shell
+
+
+OURS = r'".*["/\\]skill_reflex\.py" hook(?: \|\| exit 0)?|(?:py -3|python) -c "import os,sys,runpy;p=\'[^\']*/skill_reflex\.py\';.*"'  # any Python, any folder: the clone may have moved since it was installed
+
+
+def ours(x):
+    args = x.get('args')
+    return bool(re.fullmatch(OURS, str(x.get('command')))) or isinstance(args, list) and len(args) == 4 and args[3] == 'hook' and bool(re.fullmatch(r'(?:.*[/\\])?skill_reflex\.py', str(args[2])))
 
 
 def edit(path, change, backup):
@@ -500,19 +551,21 @@ def settings_file(app):
 
 
 def present(app):
+    if os.name == 'nt' and app in ('antigravity', 'hermes'): return False  # not worked out there yet
     folders = {'claude': ['.claude'], 'codex': ['.codex'], 'gemini': [], 'hermes': ['.hermes'], 'antigravity': ['.gemini/config', '.gemini/antigravity', '.gemini/antigravity-cli'], 'shared': ['.cursor', '.copilot', '.config/opencode']}[app]
     return any((Path.home() / f).is_dir() for f in folders) or any(map(shutil.which, {'antigravity': ('agy',), 'shared': ('cursor', 'cursor-agent', 'copilot', 'opencode')}.get(app, (app,)))) or app in ('claude', 'codex') and settings_file(app).parent.is_dir()
 
 
 def clear():
     """Removes what this tool made in its folder, and nothing else."""
-    (HOME / 'sync.lock').unlink(missing_ok=True)  # a running refresh sees this and stops
+    try: (HOME / 'sync.lock').unlink(missing_ok=True)  # a running refresh sees this and stops
+    except PermissionError: pass  # Windows keeps an open file
     for n in load('state.json', {}):
         d = HOME / 'skills' / n
         if NAME.fullmatch(n) and (d / 'SKILL.md').exists():
             (d / 'SKILL.md').unlink()
             if not any(d.iterdir()): d.rmdir()
-    for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config'): (HOME / (n + '.json')).unlink(missing_ok=True)
+    for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer'): (HOME / (n + '.json')).unlink(missing_ok=True)
     for d in (HOME / 'skills', HOME):
         if d.is_dir() and not any(d.iterdir()): d.rmdir()
 
@@ -580,16 +633,16 @@ def wire(app, on):
                 if not isinstance(group, dict) or not isinstance(group.get('hooks'), list): raise ValueError('%s: invalid hook group' % p)
                 hooks = group['hooks']
                 if not all(isinstance(x, dict) for x in hooks): raise ValueError('%s: invalid hook' % p)
-                keep = [x for x in hooks if not re.fullmatch(OURS, str(x.get('command')))]
+                keep = [x for x in hooks if not ours(x)]
                 if keep or not hooks: rest.append({**group, 'hooks': keep})
             if not on and rest == groups and not (app == 'claude' and re.search(r'[/\\]skill_reflex\.py\\" (show|find|tools) \*\)', old)): return old
-            h[event] = rest + ([{'hooks': [{'type': 'command', 'command': command(), 'timeout': timeout}]}] if on else [])
+            h[event] = rest + ([{'hooks': [claude_hook() if app == 'claude' else {'type': 'command', 'command': command(), 'timeout': timeout}]}] if on else [])
             if not h[event]: del h[event]
             if not h: del d['hooks']
             if app == 'claude':  # reading a guide or searching the library needs no question each time; nothing else is allowed by this
                 rules = d.get('permissions', {}).get('allow', []) if isinstance(d.get('permissions', {}), dict) else None
                 if not isinstance(rules, list): raise ValueError('%s: invalid permissions' % p)
-                rules = [x for x in rules if not re.fullmatch(r'Bash\(".*["/\\]skill_reflex\.py" (show|find|tools) \*\)', str(x))] + (['Bash(%s %s *)' % (invocation(), x) for x in ('show', 'find', 'tools')] if on else [])
+                rules = [x for x in rules if not re.fullmatch(r'(?:Bash|PowerShell)\((?:(?:py -3|python) )?".*["/\\]skill_reflex\.py" (show|find|tools) \*\)', str(x))] + (['%s(%s %s *)' % (shell, invocation(), x) for shell in (('Bash', 'PowerShell') if os.name == 'nt' else ('Bash',)) for x in ('show', 'find', 'tools')] if on else [])
                 if rules or d.get('permissions', {}).get('allow'): d.setdefault('permissions', {})['allow'] = rules
                 if on is False and not rules and 'permissions' in d:
                     d['permissions'].pop('allow', None)
@@ -617,7 +670,7 @@ def wire(app, on):
             block = '%s start\n[[hooks.UserPromptSubmit]]\nhooks = [{ type = "command", command = %s, timeout = 10 }]\n%s end' % (MARK, json.dumps(command()), MARK)
             nl = '\r\n' if '\r\n' in old else '\n'
             block = block.replace('\n', nl)
-            match = re.search(r'(?m)^%s start\r?\n\[\[hooks\.UserPromptSubmit\]\]\r?\nhooks = \[\{ type = "command", command = "[^\r\n]*["/\\]skill_reflex\.py\\" hook[^"\r\n]*", timeout = 10 \}\]\r?\n%s end(?:\r?\n|\Z)' % (MARK, MARK), old)
+            match = re.search(r'(?m)^%s start\r?\n\[\[hooks\.UserPromptSubmit\]\]\r?\nhooks = \[\{ type = "command", command = "[^\r\n]*["/\\]skill_reflex\.py(?:\\"|\x27)[^\r\n]*", timeout = 10 \}\]\r?\n%s end(?:\r?\n|\Z)' % (MARK, MARK), old)
             if match:
                 if on: return old[:match.start()] + block + nl + old[match.end():]
                 start = match.start()
@@ -672,6 +725,8 @@ def main(argv=None):
     for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
     for n in ('install', 'uninstall'): s.add_parser(n, help={'install': 'connect every agent found on this computer', 'uninstall': 'undo everything'}[n]).add_argument('app', nargs='*', help='only these: ' + ', '.join(AGENTS))
     s.add_parser('hook').add_argument('--plugin', action='store_true'); s.add_parser('status', help='what is in the library'); s.add_parser('catalog', help='write catalog.md and starter.json from the library'); o = a.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'): stream.reconfigure(encoding='utf-8', errors='replace')  # Windows consoles still start with an old code page
     try:
         if o.do == 'hook': return hook(o.plugin)
         if o.do == 'sync': sync(quiet=o.quiet)
@@ -683,7 +738,9 @@ def main(argv=None):
         elif o.do == 'show':
             rows = {r['name']: r for r in load('index.json', [])}
             for n in o.words:
-                r = rows.get(re.split('[:/]', n.lower())[-1]); print('### %s (%s)\n%s\n' % (r['name'], r['repo'], CONTROL.sub('', read(r))) if r else 'No skill named %s' % n)
+                r = rows.get(re.split('[:/]', n.lower())[-1])
+                if r: opened(r['name'])
+                print('### %s (%s)\n%s\n' % (r['name'], r['repo'], CONTROL.sub('', read(r))) if r else 'No skill named %s' % n)
         elif o.do == 'tools':
             for name, stars, lic, about in find_tools(' '.join(o.words)) or [('Nothing suitable found', 0, '', '')]: print('%s  %d stars  %s  %s' % ('https://github.com/' + name if stars else name, stars, lic, about))
         elif o.do == 'catalog':

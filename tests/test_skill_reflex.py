@@ -2,6 +2,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -258,6 +259,26 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('\x1b', out)
         self.assertNotIn('evil.example', out)
         self.assertEqual(len(asked), 2)
+
+    def test_learns_what_the_agent_opens(self):
+        self.library(pptx='Create slides and presentation decks')
+        ask, topic = 'make a slide deck about tea', next(iter(sr.topics('make a slide deck about tea')[0]))
+        names = lambda: self.names(ask)
+        self.assertIn('pptx', names())
+        self.assertFalse((self.lib / 'use.json').exists())  # another agent: nothing is counted
+        with patch.dict(os.environ, CLAUDE_PROJECT_DIR='/x', CLAUDECODE='1'):
+            for _ in range(5): names()
+            self.assertIn('pptx', names())  # nothing was ever opened, so counting may simply not work here
+            sr.save('use.json', {**sr.load('use.json', {}), 'other|thing': [9, 5, time.time() // 86400]})
+            self.assertNotIn('pptx', names())  # the agent opens guides, only never this one
+            sr.save('use.json', {**sr.load('use.json', {}), topic + '|pptx': [4, 0, time.time() // 86400 - 91]})
+            self.assertIn('pptx', names())  # another chance after ninety days
+            with patch.object(sr, 'read', return_value='text'): self.assertEqual(sr.main(['show', 'pptx']), 0)
+            self.assertEqual(sr.load('use.json', {})[topic + '|pptx'][:2], [1, 1])
+            for _ in range(8): self.assertIn('pptx', names())  # opened once: it stays
+        self.assertNotIn('tea', (self.lib / 'use.json').read_text('utf-8') + (self.lib / 'offer.json').read_text('utf-8'))
+        sr.save('config.json', {'learn': False})
+        self.assertEqual(sr.learned(), ({}, False))
 
     def test_tools_file_is_valid(self):
         for kit in json.loads((Path(sr.__file__).parent / 'tools.json').read_text('utf-8')):
@@ -687,6 +708,37 @@ class Reflex(unittest.TestCase):
         self.assertEqual(sr.main(['uninstall', 'claude', 'codex']), 0)
         self.assertFalse((self.home / '.claude/settings.json').exists())
         self.assertFalse((self.home / '.codex/config.toml').exists())
+
+
+class Shells(unittest.TestCase):
+    """The very line an agent runs, started for real in every shell of this computer, from a folder with a space and Thai letters."""
+    def test_hook_line(self):
+        with tempfile.TemporaryDirectory() as home:
+            app, here = Path(home) / 'my files' / 'ครัว' / 'app', Path(sr.__file__).parent
+            app.mkdir(parents=True)
+            for name in ('skill_reflex.py', 'tools.json', 'starter.json'): shutil.copy(here / name, app)
+            shutil.copytree(here / 'lang', app / 'lang')
+            env = dict(os.environ, HOME=home, USERPROFILE=home, SKILL_REFLEX_HOME=str(Path(home) / 'lib'), PYTHONIOENCODING='')
+            (Path(home) / 'lib').mkdir()
+            (Path(home) / 'lib/config.json').write_text('{"refresh_minutes": 0}')
+            ask = lambda what: json.loads(subprocess.run([sys.executable, '-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import skill_reflex as s; print(json.dumps(%s))' % what, str(app)], capture_output=True, env=env, check=True).stdout)
+            line, hook = ask('s.command()'), ask('s.claude_hook()')
+            git = Path(os.environ.get('ProgramFiles', '')) / 'Git/bin/bash.exe'
+            runs = {'cmd': 'cmd /d /s /c "%s"' % line, 'powershell': ['powershell', '-NoProfile', '-Command', line], 'pwsh': ['pwsh', '-NoProfile', '-Command', line], 'git bash': [str(git), '-c', line]} if os.name == 'nt' else {x: [x, '-c', line] for x in ('sh', 'bash', 'zsh')}
+            if 'args' in hook: runs['no shell'] = [hook['command'], *hook['args']]
+            runs = {k: v for k, v in runs.items() if isinstance(v, str) or shutil.which(v[0])}
+            self.assertGreater(len(runs), 1)
+            sent = json.dumps({'hook_event_name': 'UserPromptSubmit', 'prompt': 'ทำโปสเตอร์ลดราคาให้หน่อย'}, ensure_ascii=False).encode()
+            for name, run in runs.items():
+                with self.subTest(shell=name):
+                    done = subprocess.run(run, input=sent, capture_output=True, env=env, timeout=90)
+                    self.assertEqual(done.returncode, 0, done.stderr)
+                    self.assertIn(sr.BRIEF, json.loads(done.stdout)['hookSpecificOutput']['additionalContext'])
+            (app / 'skill_reflex.py').unlink()
+            for name, run in runs.items():
+                with self.subTest(shell=name, file='gone'):
+                    done = subprocess.run(run, input=sent, capture_output=True, env=env, timeout=90)
+                    self.assertEqual((done.returncode, done.stdout.strip()), (0, b''), done.stderr)  # 2 would block every prompt
 
 
 class Transport(unittest.TestCase):

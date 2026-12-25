@@ -18,3 +18,21 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m unittest discover -s tests -v
+  windows:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: ''
+    steps:
+      - uses: actions/checkout@v5
+      - run: python -m unittest discover -s tests -v
+      - name: Install, ask and undo for real
+        shell: pwsh
+        run: |
+          $env:USERPROFILE = "$env:RUNNER_TEMP\a home"; $env:HOME = $env:USERPROFILE
+          New-Item -ItemType Directory "$env:USERPROFILE\.claude", "$env:USERPROFILE\.codex" | Out-Null
+          python skill_reflex.py install; if ($LASTEXITCODE) { exit 1 }
+          Get-Content "$env:USERPROFILE\.claude\settings.json", "$env:USERPROFILE\.codex\config.toml"
+          python skill_reflex.py show pptx | Select-Object -First 3
+          python skill_reflex.py tools receipt printer
+          python skill_reflex.py uninstall; if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem -Recurse -File -Name "$env:USERPROFILE"
