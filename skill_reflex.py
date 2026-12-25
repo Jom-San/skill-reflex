@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get('SKILL_REFLEX_HOME') or Path.home() / '.skill-reflex')
-CFG = {'max_skills': 1800, 'min_stars': 300, 'per_repo': 45, 'refresh_minutes': 60, 'suggest': 3, 'brief': True, 'tools': True, 'learn': True, 'max_age_days': 400, 'local_roots': ['~/.claude/skills', '~/.agents/skills', '~/.codex/skills'], 'pin': [], 'block': []}
+CFG = {'max_skills': 1800, 'min_stars': 300, 'per_repo': 45, 'refresh_minutes': 60, 'suggest': 3, 'brief': True, 'tools': True, 'learn': True, 'words': True, 'max_age_days': 400, 'local_roots': ['~/.claude/skills', '~/.agents/skills', '~/.codex/skills'], 'pin': [], 'block': []}
 QUERIES = ('topic:agent-skills', 'topic:claude-skills', 'topic:claude-code-skills', 'skills claude in:name,description stars:>800', 'agent skill in:name stars:>1500', 'skills in:name stars:>1500', 'topic:skills stars:>700')
 LICENSES = {'MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'CC-BY-4.0', 'CC0-1.0', 'Unlicense', 'MPL-2.0', '0BSD'}
 NAME = re.compile(r'(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$))[a-z0-9][a-z0-9._-]{0,59}[a-z0-9_-]')
@@ -229,6 +229,7 @@ def _sync(only, quiet, seconds):
                 state[n] = {'repo': r, 'branch': branch, 'path': p, 'sha': sha or hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest(), 'stars': stars, 'updated': time.strftime('%Y-%m-%d')}; new += 1
         for w in want:
             if w[0] in state and state[w[0]]['repo'] == w[1]: state[w[0]]['stars'] = w[2]
+        if not only and not seconds: own_words()
         save('state.json', state); save('repos.json', seen); save('quarantine.json', bad); save('last.json', {'at': time.time(), 'changed': new} if not only and not seconds else load('last.json', {})); total, dup = index()
         if only:
             settings = load('config.json', {}); settings['pin'] = sorted(set(settings.get('pin', [])) | set(only))
@@ -322,7 +323,7 @@ def topics(text):
     letters = lambda x: {c for c in x if '\u0250' <= c <= '\uffff' and c.isalpha()}
     script, latin, out, files, covered = letters(text), foreign(text), [], [], False
     for f in sorted((HERE / 'lang').glob('*.json')):
-        plain = f.read_text('utf-8'); own = letters(plain)
+        plain = data('lang/' + f.name); own = letters(plain)
         if latin if f.name == 'en.json' else own and not own & script: continue  # the same word can mean something else there
         files.append(json.loads(plain)); covered |= bool(own) or f.name == 'en.json' and not script
     # "_ask" is what a request looks like in that language. "The slides went well" names a topic but asks for nothing.
@@ -363,16 +364,37 @@ def find(text, n=8):
     return [x[:2] for x in next(rank([' '.join([text, *topics(text)[0]])]))[:n]]
 
 
-BRIEF = """How to take this order. The person may write in everyday words, misspell, or not know the technical terms. Read it with the last messages and their standing wishes. Without telling them, find the right terms, picture the finished result they would be delighted with, and write yourself the full brief for it.
-Something simple: just make it. If it rests on facts, prices or rules you are not sure of, check one to three good sources first, with whatever tool you have that fits (search, browser, files, connectors), and link them. Never invent a fact: leave a blank.
-Then finish it, to the level a top professional would sign. "A, then B" means A is finished first. Do what it takes to make it usable, and nothing they would not expect. Decide yourself; ask one short question only before something that cannot be undone or goes out in their name.
-Answer with the result first, no longer than it needs. If you guessed something that matters, say it in one last line."""
+def words_ok(name, raw):
+    """What `sync` fetched for this tool itself: plain text of the expected shape, or it is not used."""
+    try:
+        text = raw.decode('utf-8')
+        if len(text) > 400_000 or SUSPECT.search(text) or CONTROL.search(text): return False
+        if name == 'brief.txt': return 200 < len(text) < 3000
+        d = json.loads(text); [re.compile(x) for x in ([v if k.startswith('_') else k for k, v in d.items()] if name.startswith('lang/') else [k['words'] for k in d])]
+        return all(isinstance(v, str) for v in d.values()) and '_ask' in d if name.startswith('lang/') else all(isinstance(k['job'], str) and all((t.get('repo') or t['link']) and t['does'] for t in k['tools']) for k in d)
+    except (ValueError, KeyError, TypeError, AttributeError, re.error): return False
+
+
+def own_words():
+    """The word lists, tool sets and brief of this tool, from its own repository, so an installed copy keeps getting better. Text only: its code changes only with `update`."""
+    if not cfg()['words']: return
+    for name in ['brief.txt', 'tools.json'] + ['lang/' + f.name for f in (HERE / 'lang').glob('*.json')]:
+        try: raw = get(raw_url('Jom-San/skill-reflex', 'main', name))
+        except RuntimeError: continue
+        if raw and words_ok(name, raw): atomic_write(HOME / 'words' / name, raw)
+
+
+def data(name):
+    """The fetched copy, unless the one that came with the tool is newer."""
+    a, b = HOME / 'words' / name, HERE / name
+    try: return (a if cfg()['words'] and a.stat().st_mtime > b.stat().st_mtime else b).read_text('utf-8')
+    except OSError: return b.read_text('utf-8')
 
 
 def question(text):
     """A plain question or "keep going": it needs an answer, not a brief or tools."""
     for f in (HERE / 'lang').glob('*.json'):
-        d = json.loads(f.read_text('utf-8'))
+        d = json.loads(data('lang/' + f.name))
         if '_go_on' in d and re.search(d['_go_on'], text.strip(), re.I): return True
         if '_question' in d and re.search(d['_question'], text.strip(), re.I) and not re.search(d.get('_do', '(?!)'), text, re.I): return True
     return False
@@ -394,7 +416,7 @@ def find_tools(query, n=6):
 def kits(text):
     """Known free tools for this kind of job, from tools.json: named, never installed."""
     if not cfg()['tools']: return ''
-    all_ = json.loads((HERE / 'tools.json').read_text('utf-8'))
+    all_ = json.loads(data('tools.json'))
     found = sorted((m.start(), i) for i, k in enumerate(all_) for m in [re.search(k['words'], text, re.I)] if m)[:2]
     rule = 'Use what is already installed or connected first. Do not install, download or sign up for anything without a yes; if a tool would make the result clearly better, say so in one last line with its link and offer to set it up. After a yes, do the whole setup yourself.'
     if not found: return 'If this job needs a tool you do not have, find a free one yourself with two to four English words: %s tools <words>. ' % invocation() + rule
@@ -448,7 +470,7 @@ def hint(text, remote=True):
         for x in lists:
             if len(x) > place and len(got) < limit and x[place][1] not in [r for r, _ in got]: got.append(x[place][1:])
     order = asks and covered and not question(whole)
-    how = '\n'.join(x for x in (BRIEF if order and len(whole) <= 500 and cfg()['brief'] else '', kits(text) if order else '') if x)  # a long message is its own brief
+    how = '\n'.join(x for x in (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else '', kits(text) if order else '') if x)  # a long message is its own brief
     if not got:
         if how: return '[skill-reflex] ' + how
         wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
@@ -581,7 +603,9 @@ def clear():
             (d / 'SKILL.md').unlink()
             if not any(d.iterdir()): d.rmdir()
     for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer'): (HOME / (n + '.json')).unlink(missing_ok=True)
-    for d in (HOME / 'skills', HOME):
+    for f in (HOME / 'words').rglob('*'):
+        if f.is_file(): f.unlink()
+    for d in (HOME / 'words/lang', HOME / 'words', HOME / 'skills', HOME):
         if d.is_dir() and not any(d.iterdir()): d.rmdir()
 
 
@@ -740,7 +764,7 @@ def main(argv=None):
     x = s.add_parser('sync', help='refresh the library from GitHub now'); x.add_argument('--quiet', action='store_true')
     for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
     for n in ('install', 'uninstall'): s.add_parser(n, help={'install': 'connect every agent found on this computer', 'uninstall': 'undo everything'}[n]).add_argument('app', nargs='*', help='only these: ' + ', '.join(AGENTS))
-    s.add_parser('hook').add_argument('--plugin', action='store_true'); s.add_parser('status', help='what is in the library'); s.add_parser('catalog', help='write catalog.md and starter.json from the library'); o = a.parse_args(argv)
+    s.add_parser('hook').add_argument('--plugin', action='store_true'); s.add_parser('status', help='what is in the library'); s.add_parser('update', help='get the newest version of this tool'); s.add_parser('catalog', help='write catalog.md and starter.json from the library'); o = a.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'): stream.reconfigure(encoding='utf-8', errors='replace')  # Windows consoles still start with an old code page
     try:
@@ -762,6 +786,9 @@ def main(argv=None):
         elif o.do == 'catalog':
             catalog()
             if token(): fresh_tools(token())
+        elif o.do == 'update':
+            if not (HERE / '.git').exists(): raise RuntimeError('not a git copy. For the plugin run: claude plugin update skill-reflex@skill-reflex')
+            print(subprocess.run(['git', '-C', str(HERE), 'pull', '--ff-only'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120).stdout.decode('utf-8', 'replace').strip())
         elif o.do == 'add':
             sync(o.words)
         elif o.do == 'status':

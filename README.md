@@ -113,7 +113,7 @@ With a prompt hook, every message is looked at. With a skill folder, the agent d
 - A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading or sending keys, switching checks off, hiding things from you, hidden characters). Several of these checks follow ideas from [AgentShield](https://github.com/affaan-m/agentshield) (MIT). It is a filter, not proof. Read a guide before you trust it with something important.
 - In Claude Code, `install` also allows three commands without asking: this tool's `show`, `find` and `tools`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
 - Only text files are downloaded. Nothing from those repositories is installed or run by this tool.
-- Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads, plus the words given to `live` and `tools`. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
+- Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads (this tool's own word lists among them), plus the words given to `live` and `tools`. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
 - No model is called to make the suggestion. It takes one to two tenths of a second.
 
 ## Undo
@@ -148,6 +148,8 @@ A list of public guides comes with the tool. `install` spends up to a minute fet
 
 Python 3.9 or newer, no packages. macOS, Linux and Windows.
 
+**It keeps itself current.** Installed once, it refreshes in the background, at most once an hour while you work: the guides, and this tool's own word lists, tool sets and brief. Those are text, checked before use. Its program code never changes by itself; run `update` for that (plugin: `claude plugin update skill-reflex@skill-reflex`, or turn on auto-update for the marketplace in `/plugin`). In a browser chat, the link always opens the newest list; a skill file you uploaded there stays as it was.
+
 **It learns.** In Claude Code it counts, on your computer, which of its suggestions your agent really opened. One that was offered four times and never opened is put aside for ninety days. It keeps topics and names of guides, never your words. `"learn": false` turns it off.
 
 | Command | |
@@ -157,6 +159,7 @@ Python 3.9 or newer, no packages. macOS, Linux and Windows.
 | `live <words>` | search GitHub for skills now |
 | `add owner/repo` | take this repository in and keep it updated |
 | `status` / `sync` | what is in the library / refresh now |
+| `update` | get the newest version of this tool |
 | `install [agent]` / `uninstall [agent]` | all agents, or only `claude`, `codex`, `gemini`, `antigravity`, `hermes`, `shared` |
 
 Settings are optional, in `~/.skill-reflex/config.json`:
@@ -172,6 +175,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 | `local_roots` | `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` | your own skills, searched first |
 | `max_skills`, `per_repo`, `min_stars`, `max_age_days` | 1800, 45, 300, 400 | size and quality of the library |
 | `refresh_minutes` | 60 | 0 turns the refresh off |
+| `words` | `true` | fetch newer word lists, tool sets and brief from this repository |
 
 **Another language.** English and Thai are built in. In any other language the agent gets one line telling it to search with English words. To add a language, put a file in `lang/`, for example `lang/es.json`, and send a pull request:
 
