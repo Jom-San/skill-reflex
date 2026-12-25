@@ -89,7 +89,7 @@ Guides are a smaller help, and we measured that too:
 
 - We wrote 56 short guides of our own for everyday jobs and put each one on trial: same orders, same brief, with and without the guide, judged blind by a model from another company. On 168 orders the guide won 86 times and lost 73, with 9 ties. That is too close to a coin toss, so none of them is in the tool.
 - Your agent now decides whether a guide fits; the word match only proposes. In the version before this one the word match decided, and 29 of its 67 suggestions did not fit. We have not counted the new way on this version yet.
-- On 48 bits of small talk written by two other AI companies, it stayed silent 48 times.
+- Two other AI companies wrote 192 everyday jobs and 48 bits of small talk. All 192 jobs got the brief. 40 of the 48 small talk messages got silence; the other 8 got the brief by mistake.
 
 Public guides are strong on code, design, documents and business. For everyday writing, such as cards, flyers and short messages, a good model with the brief did as well without a guide. All of these are small tests, not proof.
 
