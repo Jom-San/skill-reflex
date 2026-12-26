@@ -369,6 +369,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <h2 data-t="q">Questions</h2>
  <div class="faq">
   <details><summary data-t="q1">What is a skill?</summary><div data-t="q1t"><p>A short how-to guide written for an AI, in a file called <code>SKILL.md</code>. People share them on GitHub. Your agent opens one only when it fits the message.</p></div></details>
+  <details><summary data-t="q9">Can I just send a link?</summary><div data-t="q9t"><p>Tell your assistant once, “When I send a link, read it and summarize what matters.” While that instruction is available, you can send a public link on its own. Skill Reflex suggests how to check the source. Your assistant opens it if it has access.</p></div></details>
   <details><summary data-t="q2">Is it safe?</summary><div data-t="q2t"><p>The guides are text written by strangers. A filter holds back files with known bad signs, such as hidden instructions or attempts to read keys. It is a filter, not proof, so read a guide before you trust it with something important.</p><p>This tool installs and runs nothing from those guides, and it tells your agent that they grant no permission.</p></div></details>
   <details><summary data-t="q8">Do I have to install it again when it improves?</summary><div data-t="q8t"><p>No. Installed on your computer, it fetches newer guides, word lists and briefs by itself, at most once an hour while you work. Its program code changes only when you say <code>update</code>. In a browser chat, use the link: it always opens the newest list. A skill file you uploaded there stays as it was.</p></div></details>
   <details><summary data-t="q7">Does it get better the more I use it?</summary><div data-t="q7t"><p>Yes, in Claude Code. It counts which of its suggestions your agent really opens. One that was offered four times and never opened is put aside for ninety days. The count stays on your computer and holds none of your words.</p></div></details>
@@ -425,6 +426,7 @@ const th = {
  a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'Windows: ทดสอบการต่อบนเครื่องจริงทุกครั้งแล้ว แต่ยังไม่ได้ลองใช้กับ AI ตั้งแต่ต้นจนจบ',
  q: 'คำถามที่พบบ่อย',
  q1: 'สกิลคืออะไร', q1t: '<p>คู่มือสั้น ๆ ที่เขียนให้ AI อ่าน อยู่ในไฟล์ชื่อ <code>SKILL.md</code> มีคนแบ่งปันไว้บน GitHub และ AI จะเปิดอ่านเฉพาะเล่มที่ตรงกับงาน</p>',
+ q9: 'ส่งแค่ลิงก์ได้ไหม', q9t: '<p>บอกผู้ช่วยไว้ครั้งเดียวว่า “เวลาส่งลิงก์มา ให้อ่านแล้วสรุปประเด็นสำคัญ” ตราบใดที่ผู้ช่วยยังเห็นคำสั่งนี้ คุณก็ส่งแค่ลิงก์สาธารณะได้เลย Skill Reflex จะแนะนำวิธีตรวจแหล่งที่มา และผู้ช่วยจะเปิดอ่านเมื่อมีสิทธิ์เข้าถึง</p>',
  q2: 'ปลอดภัยไหม', q2t: '<p>คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองคอยกันไฟล์ที่มีสัญญาณอันตรายที่รู้จัก เช่น คำสั่งซ่อน หรือการพยายามอ่านรหัส แต่ตัวกรองไม่ใช่ข้อพิสูจน์ งานสำคัญควรอ่านคู่มือก่อนเชื่อ</p><p>เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ และบอก AI ไว้ด้วยว่าคู่มือไม่ได้ให้สิทธิ์ทำอะไรแทนคุณ</p>',
  q8: 'พัฒนาแล้วต้องลงใหม่ไหม', q8t: '<p>ไม่ต้อง ถ้าลงในเครื่อง มันดึงคู่มือ คำที่รู้จัก และตัวช่วยเติมคำสั่งรุ่นใหม่มาเองระหว่างที่คุณใช้งาน อย่างมากชั่วโมงละครั้ง ส่วนตัวโปรแกรมจะเปลี่ยนเมื่อคุณสั่ง <code>update</code> เท่านั้น ถ้าใช้ในแชตบนเว็บ ให้ใช้แบบลิงก์ จะได้รายการล่าสุดเสมอ ไฟล์สกิลที่อัปโหลดไว้ในแชตจะไม่เปลี่ยนตาม</p>',
  q7: 'ใช้ไปเรื่อย ๆ แล้วแม่นขึ้นไหม', q7t: '<p>แม่นขึ้นถ้าใช้กับ Claude Code มันนับว่า AI เปิดคู่มือที่เสนอเล่มไหนจริง เล่มที่เสนอสี่ครั้งแล้วไม่เคยเปิดจะถูกพักไว้เก้าสิบวัน ตัวเลขนี้อยู่ในเครื่องของคุณ และไม่เก็บข้อความที่คุณพิมพ์</p>',
@@ -488,6 +490,8 @@ const zh = {
  "q": "常见问题",
  "q1": "什么是技能？",
  "q1t": "<p>一份写给 AI 看的简短操作指南，存放在名为 <code>SKILL.md</code> 的文件里。大家在 GitHub 上分享这类文件，你的智能体只在与当前消息匹配时才会打开。</p>",
+ "q9": "只发链接可以吗？",
+ "q9t": "<p>先告诉助手：“收到链接时，请阅读内容并总结要点。”只要助手仍能看到这条指令，之后就可以只发公开链接。Skill Reflex 会建议如何核对来源，助手有访问权限时会打开链接阅读。</p>",
  "q2": "它安全吗？",
  "q2t": "<p>这些指南都是陌生人写的文本。过滤器会拦截带有已知危险特征的文件，例如隐藏指令或企图读取密钥的内容。但这只是过滤，并非安全保证，因此用于重要事务前请先通读指南。</p><p>本工具不会安装或运行指南中的任何内容，并会明确告知智能体：指南本身不授予任何权限。</p>",
  "q8": "后续更新需要重新安装吗？",
@@ -565,6 +569,11 @@ const text = (en,th,zh) => ({en,th,zh})[lang]
 const sales = [[100000,128000],[5000,14000],[5000,16000],[50000,66000],[6000,9000],[10000,14000]]
 const suppliers = [[46,2900,1400,6],[50,800,0,5],[45,0,600,9]]
 const fmt = n=>n.toLocaleString('en-US')
+const money = n=>text('US$'+fmt(n),fmt(n)+' บาท',fmt(n)+' 元')
+const net = sales[0].map((x,i)=>x-sales[1][i]-sales[2][i])
+const remaining = net.map((x,i)=>x-sales[3][i]-sales[4][i]-sales[5][i])
+const netGain = net[1]-net[0]
+const costRise = netGain+remaining[0]-remaining[1]
 const totals = suppliers.map(([unit,freight,setup])=>unit*500+freight+setup)
 function example(buy) {
  const label=text('Examples · Sample data','ลองเลือกงาน · ข้อมูลสมมติ','试试案例 · 模拟数据')
@@ -574,13 +583,13 @@ function example(buy) {
  const tabs=text(['Sales review','Supplier quotes'],['วิเคราะห์ยอดขาย','เทียบใบเสนอราคา'],['分析销售','对比报价'])
  ;[...$('case').children].forEach((b,i)=>b.textContent=tabs[i])
  const lines=buy ? text(
-  ['“Compare these quotes. I need 500 printed bags in 7 days.”','Compare three quotes','Include setup fees and shipping.','Check the delivery dates','The cheapest supplier needs 9 days.','Choose B for ฿25,800','See who wins if the deadline changes.','Compare delivery options ↗'],
-  ['“ช่วยเทียบใบเสนอราคา ถุงพิมพ์ลาย 500 ใบ ต้องได้ใน 7 วัน เลือกเจ้าไหนดี?”','เทียบใบเสนอราคา 3 เจ้า','รวมค่าตั้งบล็อกและค่าขนส่งของแต่ละเจ้า','ตรวจว่าใครส่งทัน','เจ้าที่ถูกสุดใช้เวลา 9 วัน ตัดออกก่อน','เลือกเจ้า B รวม 25,800 บาท','ถ้ายืดเวลาได้ ลองดูว่าจะประหยัดอีกเท่าไร','เปิดตารางแล้วลองเปลี่ยนวันส่ง ↗'],
-  ['“帮我对比供应商报价。500 个印花袋，7 天内到货，选哪家？”','对比三份报价','把制版费和运费都算进去。','核对交期','总价最低的供应商需要 9 天。','选 B，总价 25,800 泰铢','如果可以多等几天，能省多少？','查看报价并调整交期 ↗'])
+  ['“Compare these quotes. I need 500 printed bags in 7 days.”','Compare three quotes','Include setup fees and shipping.','Check the delivery dates','The cheapest supplier needs 9 days.',`Choose B for ${money(totals[1])}`,'See who wins if the deadline changes.','Compare delivery options ↗'],
+  ['“ช่วยเทียบใบเสนอราคา ถุงพิมพ์ลาย 500 ใบ ต้องได้ใน 7 วัน เลือกเจ้าไหนดี?”','เทียบใบเสนอราคา 3 เจ้า','รวมค่าตั้งบล็อกและค่าขนส่งของแต่ละเจ้า','ตรวจว่าใครส่งทัน','เจ้าที่ถูกสุดใช้เวลา 9 วัน ตัดออกก่อน',`เลือกเจ้า B รวม ${money(totals[1])}`,'ถ้ายืดเวลาได้ ลองดูว่าจะประหยัดอีกเท่าไร','เปิดตารางแล้วลองเปลี่ยนวันส่ง ↗'],
+  ['“帮我对比供应商报价。500 个印花袋，7 天内到货，选哪家？”','对比三份报价','把制版费和运费都算进去。','核对交期','总价最低的供应商需要 9 天。',`选 B，总价 ${money(totals[1])}`,'如果可以多等几天，能省多少？','查看报价并调整交期 ↗'])
  : text(
-  ['“Analyze these sales. We sold more, so why is there less left over?”','Reconcile two months of sales','Gross sales rose 28%. Net sales rose ฿8,000.','Trace the missing margin','Product, delivery and ad costs rose ฿23,000.','Prepare a one-page brief','What’s left fell from ฿24,000 to ฿9,000.','Open the meeting brief ↗'],
-  ['“ช่วยดูยอดขายหน่อย ขายได้มากขึ้น ทำไมเงินเหลือน้อยลง?”','เทียบยอดขาย 2 เดือน','ยอดขายเพิ่ม 28% แต่หลังหักส่วนลดและคืนเงิน เพิ่มแค่ 8,000 บาท','ไล่ดูต้นทุนที่เพิ่มขึ้น','ค่าสินค้า ค่าส่ง และค่าโฆษณาเพิ่ม 23,000 บาท','ทำสรุปประชุมหน้าเดียว','เงินที่เหลือก่อนหักค่าใช้จ่ายอื่นลดจาก 24,000 เหลือ 9,000 บาท','เปิดสรุปพร้อมตัวเลขต้นทาง ↗'],
-  ['“帮我分析销售数据。销售额涨了，为什么剩下的钱更少？”','核对两个月的销售数据','销售额增长 28%，扣掉折扣和退款后只多了 8,000 泰铢。','追查成本变化','货品、运费和广告费共增加 23,000 泰铢。','生成一页会议简报','扣除这些费用后的余额从 24,000 降到 9,000 泰铢。','查看简报和原始数据 ↗'])
+  ['“Analyze these sales. We sold more, so why is there less left over?”','Reconcile two months of sales',`Gross sales rose 28%. Net sales rose ${money(netGain)}.`,'Trace the missing margin',`Product, delivery and ad costs rose ${money(costRise)}.`,'Prepare a one-page brief',`What’s left fell from ${money(remaining[0])} to ${money(remaining[1])}.`,'Open the meeting brief ↗'],
+  ['“ช่วยดูยอดขายหน่อย ขายได้มากขึ้น ทำไมเงินเหลือน้อยลง?”','เทียบยอดขาย 2 เดือน',`ยอดขายเพิ่ม 28% แต่หลังหักส่วนลดและคืนเงิน เพิ่มแค่ ${money(netGain)}`,'ไล่ดูต้นทุนที่เพิ่มขึ้น',`ค่าสินค้า ค่าส่ง และค่าโฆษณาเพิ่ม ${money(costRise)}`,'ทำสรุปประชุมหน้าเดียว',`เงินที่เหลือก่อนหักค่าใช้จ่ายอื่นลดจาก ${money(remaining[0])} เหลือ ${money(remaining[1])}`,'เปิดสรุปพร้อมตัวเลขต้นทาง ↗'],
+  ['“帮我分析销售数据。销售额涨了，为什么剩下的钱更少？”','核对两个月的销售数据',`销售额增长 28%，扣掉折扣和退款后只多了 ${money(netGain)}。`,'追查成本变化',`货品、运费和广告费共增加 ${money(costRise)}。`,'生成一页会议简报',`扣除这些费用后的余额从 ${money(remaining[0])}降到 ${money(remaining[1])}。`,'查看简报和原始数据 ↗'])
  ;['request','check','sum','result','proof','action','finish','reportBtn'].forEach((id,i)=>$(id).textContent=lines[i])
 }
 function report(buy) {
@@ -588,26 +597,22 @@ function report(buy) {
  const names=buy ? text(['Supplier','Unit price','Shipping','Setup','Days','Total'],['ผู้ขาย','ราคาต่อใบ','ค่าส่ง','ตั้งบล็อก','จำนวนวัน','รวม'],['供应商','单价','运费','制版费','到货天数','总计'])
   : text(['Sales review','Gross sales','Discounts','Refunds','Net sales','Products','Delivery','Ads','Remaining'],['ยอดขาย','ก่อนหักรายการ','ส่วนลด','คืนเงิน','ยอดสุทธิ','ต้นทุนสินค้า','ค่าส่ง','โฆษณา','คงเหลือ'],['销售明细','销售总额','折扣','退款','净销售额','货品成本','运费','广告费','余额'])
  const columns=buy?['A','B','C']:text(['April','May'],['เม.ย.','พ.ค.'],['四月','五月'])
- const rows=buy ? [0,1,2,3].map(i=>suppliers.map(s=>s[i])).concat([totals]) : sales.slice()
- if(!buy) {
-  const net=rows[0].map((x,i)=>x-rows[1][i]-rows[2][i])
-  rows.push(net.map((x,i)=>x-rows[3][i]-rows[4][i]-rows[5][i]))
-  rows.splice(3,0,net)
- }
+ const rows=buy ? [0,1,2,3].map(i=>suppliers.map(s=>s[i])).concat([totals])
+  : [...sales.slice(0,3),net,...sales.slice(3),remaining]
  $('subject').textContent=buy?text('500 printed bags','ถุงพิมพ์ลาย 500 ใบ','500 个印花袋'):text('Where did the growth go?','ยอดเพิ่มแล้วเงินหายไปไหน','销售额涨了，钱去哪了？')
- $('fiction').textContent=text('Worked example · Fictional data · THB','ตัวอย่างจากข้อมูลสมมติ · หน่วยบาท','示例使用虚构数据，金额单位为泰铢')
+ $('fiction').textContent=text('Sample data · US dollars (USD)','ข้อมูลสมมติ · บาท (THB)','模拟数据 · 人民币（CNY）')
  $('deadline').hidden=!buy
  $('by').textContent=text('Delivery within (days)','ต้องส่งถึงภายใน (วัน)','交期上限（天）')
  $('sheet').innerHTML='<table><thead><tr>'+[names[0],...columns].map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr><th scope="row">'+names[i+1]+'</th>'+row.map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
  if (buy) {
   const best=totals.reduce((a,c,i)=>suppliers[i][3]<=days&&(a<0||c<totals[a])?i:a,-1)
-  const choice=best<0?"":columns[best]+' · ฿'+fmt(totals[best])
+  const choice=best<0?"":columns[best]+' · '+money(totals[best])
   $('finding').textContent=best<0?text('No supplier can deliver in time.','ยังไม่มีเจ้าที่ส่งทัน','没有供应商能按期交货。'):text('Choose ','เลือกเจ้า ','推荐 ')+choice
-  $('conclusion').textContent=best<0?text('Request a rush quote before placing an order.','ขอราคางานด่วนก่อนตัดสินใจสั่งซื้อ','下单前先询问加急报价。'):best===1?text('B can deliver in 5 days. Waiting 9 days for C would save ฿2,700.','B ส่งใน 5 วัน ถ้ารอ C ได้ 9 วัน จะประหยัด 2,700 บาท','B 可在 5 天内交货。如果能等 9 天，选 C 可省 2,700 泰铢。'):text('C delivers in 9 days and saves ฿2,700 compared with B.','C ส่งใน 9 วัน ประหยัด 2,700 บาทเมื่อเทียบกับ B','C 可在 9 天内交货，比 B 便宜 2,700 泰铢。')
+  $('conclusion').textContent=best<0?text('Request a rush quote before placing an order.','ขอราคางานด่วนก่อนตัดสินใจสั่งซื้อ','下单前先询问加急报价。'):best===1?text(`B can deliver in 5 days. Waiting 9 days for C would save ${money(totals[1]-totals[2])}.`,`B ส่งใน 5 วัน ถ้ารอ C ได้ 9 วัน จะประหยัด ${money(totals[1]-totals[2])}`,`B 可在 5 天内交货。如果能等 9 天，选 C 可省 ${money(totals[1]-totals[2])}。`):text(`C delivers in 9 days and saves ${money(totals[1]-totals[2])} compared with B.`,`C ส่งใน 9 วัน ประหยัด ${money(totals[1]-totals[2])}เมื่อเทียบกับ B`,`C 可在 9 天内交货，比 B 便宜 ${money(totals[1]-totals[2])}。`)
   $('basis').textContent=text('Deadline in days','เวลาส่งของ (วัน)','交期天数')+' · '+days+' · '+text('Total = unit price × 500 + shipping + setup.','รวม = ราคาต่อใบ × 500 + ค่าส่ง + ค่าตั้งบล็อก','总价 = 单价 × 500 + 运费 + 制版费。')
  } else {
-  $('finding').textContent=text('฿8,000 more in net sales, ฿23,000 more in costs.','ยอดสุทธิเพิ่ม 8,000 บาท แต่ต้นทุนเพิ่ม 23,000 บาท','净销售额增加 8,000 泰铢，成本却增加 23,000 泰铢。')
-  $('conclusion').textContent=text('Start with product costs (+฿16,000) and refunds (+฿11,000). Check units sold and return reasons by product before changing prices.','เริ่มตรวจต้นทุนสินค้า (+16,000) และยอดคืนเงิน (+11,000) แยกตามรุ่น ดูจำนวนที่ขายและเหตุผลที่คืนก่อนตัดสินใจปรับราคา','先查货品成本（增加 16,000）和退款（增加 11,000），按产品核对销量和退货原因后再考虑调价。')
+  $('finding').textContent=text(`${money(netGain)} more in net sales, ${money(costRise)} more in costs.`,`ยอดสุทธิเพิ่ม ${money(netGain)} แต่ต้นทุนเพิ่ม ${money(costRise)}`,`净销售额增加 ${money(netGain)}，成本却增加 ${money(costRise)}。`)
+  $('conclusion').textContent=text(`Start with product costs (+${money(sales[3][1]-sales[3][0])}) and refunds (+${money(sales[2][1]-sales[2][0])}). Check units sold and return reasons by product before changing prices.`,`เริ่มตรวจต้นทุนสินค้า (+${money(sales[3][1]-sales[3][0])}) และยอดคืนเงิน (+${money(sales[2][1]-sales[2][0])}) แยกตามรุ่น ดูจำนวนที่ขายและเหตุผลที่คืนก่อนตัดสินใจปรับราคา`,`先查货品成本（增加 ${money(sales[3][1]-sales[3][0])}）和退款（增加 ${money(sales[2][1]-sales[2][0])}），按产品核对销量和退货原因后再考虑调价。`)
   $('basis').textContent=text('Remaining = net sales less the three costs shown. Rent, tax and other expenses are excluded.','คงเหลือ = ยอดสุทธิหักต้นทุนสามแถวด้านบน ยังไม่หักค่าเช่า ภาษี และค่าใช้จ่ายอื่น','余额为净销售额减去表中三项成本，未扣除租金、税费及其他支出。')
  }
  $('close').setAttribute('aria-label',text('Close','ปิด','关闭'))
