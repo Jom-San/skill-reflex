@@ -350,7 +350,7 @@ def languages(text):
     return [(f.name, data('lang/' + f.name)) for f in sorted((HERE / 'lang').glob('*.json')) if f.name != 'zh.json' or not re.search('[\u3041-\u30fa這個們為說請幫寫]', text)]
 
 
-def topics(text, stages=None):
+def topics(text, stages=None, infer=False):
     """The English search words for every line of lang/*.json that the text matches; whether a language file covers the text; whether it asks for anything."""
     text = re.sub(r'\s{2,}', lambda m: '\n' if '\n' in m[0] else ' ', text)  # a thousand blank lines would keep the patterns busy for seconds
     text = re.sub('(?<=[!-~])(?=[\u0250-\uffff])|(?<=[\u0250-\uffff])(?=[!-~])', ' ', text)  # "PDFを" holds the word PDF
@@ -364,7 +364,7 @@ def topics(text, stages=None):
     asks = not covered or any('_ask' in d and re.search(d['_ask'], text, re.I) for d in files)
     if stages is not None and asks:
         # Explicit handoffs separate tasks. In "slides from a sheet" the input comes first.
-        cuts = [m.end() for m in re.finditer(r'\b(?:then|next|finally|after that|and (?:export|save|convert)|into)\b|แล้ว(?:ค่อย)?|จากนั้น|ต่อด้วย|ตามด้วย|สุดท้าย|然后|接着|再|最后', text, re.I)]
+        cuts = [m.end() for m in re.finditer(r'\b(?:then|next|finally|after that|and (?:export|save|convert)|into)\b|แล้ว(?:ค่อย)?|จากนั้น|ต่อด้วย|ตามด้วย|สุดท้าย|ไป(?:ทำ|สร้าง|จัด)|然后|接着|再|最后|做成|转成', text, re.I)]
         if re.search(r'\b(?:convert|turn|transform)\b', text, re.I):
             cuts += [m.end() for m in re.finditer(r'\bto\b', text, re.I)]
             cuts.sort()
@@ -383,6 +383,14 @@ def topics(text, stages=None):
     if 'e2e browser testing' in out and any('website' in x or 'frontend' in x for x in out):
         out = [x for x in out if x != 'mobile native phone']
         if stages is not None: stages.pop('mobile native phone', None)
+    # A goal can imply a check without naming the technique. Never add a deliverable.
+    if infer and stages and len(set(stages.values())) == 1:
+        for key, job, check in (('_inclusive', 'frontend ', 'accessibility wcag'),
+                                ('_recurrence', 'systematic debugging ', 'tdd test testing')):
+            if check in out or not any(name.startswith(job) for name in out): continue
+            if any(key in d and re.search(d[key], text, re.I) for d in files):
+                out.append(check)
+                stages[check] = max(stages.values()) + 1
     return out, covered, asks
 
 
@@ -393,17 +401,19 @@ def read(r):
     return text
 
 
+def named_collection(repo, raw):
+    if not repo or '/' not in repo: return False
+    slug = repo.rsplit('/', 1)[-1].lower()
+    if slug in ('skills', 'tools', 'guides', 'examples', 'agent-skills'): return False
+    terms = set(words(slug))
+    return bool(terms and terms <= raw)
+
+
 def rank(groups, raw=()):
     """BM25 for every group of search words. `raw` words only adjust the order; a name full of words nobody asked for counts less."""
     rows = library()
     # A named collection can supply many guides. Only favor a member whose name also fits the job.
-    requested = set()
-    if raw:
-        for repo in {r['repo'] for r in rows if r.get('repo')}:
-            slug = repo.rsplit('/', 1)[-1].lower()
-            if '/' not in repo or slug in ('skills', 'tools', 'guides', 'examples', 'agent-skills'): continue
-            terms = set(words(slug.replace('-', ' ')))
-            if terms and terms <= raw: requested.add(repo)
+    requested = {repo for repo in {r.get('repo') for r in rows} if raw and named_collection(repo, raw)}
     names = [set(words(r['name'].replace('-', ' '))) for r in rows]
     docs = [collections.Counter(words(r['name'].replace('-', ' ')) * 3 + words(r['about'])) for r in rows]; df = collections.Counter(w for d in docs for w in d)
     avg = sum(map(lambda d: sum(d.values()), docs)) / max(len(docs), 1) or 1; idf = lambda w: math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) / math.log(2 + 2 * len(docs))  # 1 for the rarest word, whatever the size of the library
@@ -534,7 +544,7 @@ def opened(name):
         except OSError: pass  # a sandbox: then nothing is learned, and nothing is put aside
 
 
-ORDER_STEPS = 'Follow the user’s order and the inputs each step needs. Verify a result before relying on it. If a check fails, pause dependent steps, explain the gap and continue independent work.'
+ORDER_STEPS = 'Follow the user’s order and the inputs each step needs. Set an observable acceptance check for each step. Check a guide against the actual input, tools and desired output, then skip or replace a poor fit. Verify a result before relying on it. If it falls short, distinguish a bad match from a bad implementation, correct the cause within scope and rerun the check. If a check fails, pause dependent steps, explain the gap and continue independent work.'
 CONNECTED = ('Check the tools, plugins and chat commands available in this session first. Choose by capability, '
              'use only authorized actions and verify the result. Never invent a command or send private material to a new service.')
 CLARIFY = ('Check prior messages and completed work. If the goal is still unclear, ask one short question with concrete options. '
@@ -684,7 +694,8 @@ def hint(text, remote=True, learn=True, companion=False):
     kept = _kept(text)
     if topics(_unquoted(kept))[2]: text = kept  # what is left must still ask for something
     stages = {}
-    groups, covered, asks = topics(_unquoted(text), stages)
+    infer = whole == kept and not re.search(r"\b(?:no|not|never|without|skip|avoid|don[’']t)\b|ไม่ต้อง|ห้าม|อย่า(?!ให้)|不用|不要|别(?!让)|无需", whole, re.I)
+    groups, covered, asks = topics(_unquoted(text), stages, infer)
     stage_count = len(set(stages.values()))
     if companion and (not groups or not asks or not covered or question(whole) or
                       re.search(r'ส่วนตัว|ความลับ|ออฟไลน์|ไม่ใช้เน็ต|private|offline|confidential|local only|no network|离线|保密', whole, re.I)): return ''
@@ -712,10 +723,14 @@ def hint(text, remote=True, learn=True, companion=False):
             # When space is tight, treat the input guide as part of the first task.
             step = max(stages[topic], 0) if stage_count > limit else stages[topic]
             first.setdefault(step, matches)
-        lists = [first[i] for i in sorted(first)] + [x for x in lists if x[0][2]]
+        selected = [first[i] for i in sorted(first)]
+        # A single web design step can match both the UI and the design vocabulary.
+        web = any(x[0][2].startswith('frontend ') for x in selected)
+        lists = selected + [x for x in lists if x[0][2] and not (web and x[0][2].startswith('frontend '))]
     for place in range(1 if sequence else 2):
         for x in lists:
             if len(x) > place and len(got) < limit and x[place][1] not in [r for r, _ in got]: got.append(x[place][1:])
+    sequence = sequence and len(got) > 1
     if sequence: got.sort(key=lambda pair: stages.get(pair[1], len(text)))
     order = asks and covered and not question(whole)
     how = '\n'.join(x for x in (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else '', kits(_unquoted(text)) if order else '') if x)  # a long message is its own brief
@@ -725,7 +740,7 @@ def hint(text, remote=True, learn=True, companion=False):
     if companion:
         # Companion integrations already handle simple tasks and their own library.
         if not got or not cfg()['brief']: return ''
-        named = any('/' in (r['repo'] or '') and r['repo'].split('/')[-1].lower() in text.lower() for r, _ in got)
+        named = any(named_collection(r['repo'], raw) for r, _ in got)
         if not (sequence or named): return ''
     if learn: offered([(r['name'], topic) for r, topic in got])
     lines = ([how] if how else []) if companion else ['[skill-reflex] ' + (how or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]

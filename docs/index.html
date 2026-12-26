@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>skill-reflex: skills, prompts and tools picked for you, in Claude Code, Codex and more</title>
-<meta name="description" content="Type a few words. Your AI agent gets the right skills (SKILL.md), a proper brief and the free tools for the job. Free, no API key.">
+<title>Skill Reflex · One request, the right skills in order</title>
+<meta name="description" content="Describe the result once. Skill Reflex helps your AI select guides, plan steps and check the finished work. Free and open source.">
 <link rel="canonical" href="https://jom-san.github.io/skill-reflex/">
-<meta name="theme-color" content="#ffe14d">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="skill-reflex">
 <meta property="og:url" content="https://jom-san.github.io/skill-reflex/">
-<meta property="og:title" content="skill-reflex: say a little, get it done">
-<meta property="og:description" content="Type a few words. Your AI agent gets the right skills (SKILL.md), a proper brief and the free tools for the job. Free, no API key.">
+<meta property="og:title" content="Skill Reflex · One request, the right skills in order">
+<meta property="og:description" content="Describe the result once. Skill Reflex helps your AI select guides, plan steps and check the finished work. Free and open source.">
 <meta property="og:image" content="https://jom-san.github.io/skill-reflex/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Say a little. Get it done. A phone shows the coffee shop website made from one lazy order.">
+<meta property="og:image:alt" content="Skill Reflex shows how one website request connects design, accessibility and browser tests.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="skill-reflex: say a little, get it done">
-<meta name="twitter:description" content="Type a few words. Your AI agent gets the right skills (SKILL.md), a proper brief and the free tools for the job. Free, no API key.">
+<meta name="twitter:title" content="Skill Reflex · One request, the right skills in order">
+<meta name="twitter:description" content="Describe the result once. Skill Reflex helps your AI select guides, plan steps and check the finished work. Free and open source.">
 <meta name="twitter:image" content="https://jom-san.github.io/skill-reflex/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 13v16' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M5 4h22L16 18z' fill='%23ffe14d' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23275eee%22%20d%3D%22m18%201%2017%209-17%209L1%2010z%22/%3E%3Cpath%20fill%3D%22%237546d9%22%20d%3D%22m1%2015%2017%209%2017-9v6l-17%209-17-9z%22/%3E%3Cpath%20fill%3D%22%23117979%22%20d%3D%22m1%2024%2017%209%2017-9v3L18%2036%201%2027z%22/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -39,22 +39,20 @@
  "author": { "@type": "Person", "name": "Jom-San", "url": "https://github.com/Jom-San" }
 }
 </script>
-<link rel="preload" href="fonts/Kanit-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-@font-face { font-family: Kanit; src: url(fonts/Kanit-ExtraBold.ttf); font-weight: 800; font-display: swap }
 @font-face { font-family: Anuphan; src: url(fonts/Anuphan.ttf); font-weight: 100 700; font-display: swap }
-:root { color-scheme: light; --ink: #000; --soft: #595959; --mist: #f5f5f5; --line: #d4d4d4; --guide: #ffe14d; --lead: 1.55; --head: 1; --tight: -.03em; --shout: Kanit, "Arial Black", Thonburi, sans-serif }
-:lang(th) { --lead: 1.7; --head: 1.22; --tight: -.012em }
+:root { color-scheme:light; --ink:#151920; --soft:#51596a; --mist:#f5f6f9; --line:#d9dde6; --guide:#e6efff; --lead:1.55; --head:1.08; --tight:-.035em; --shout:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,Anuphan,sans-serif }
+:lang(th) { --lead: 1.7; --head: 1.22; --tight: -.012em; --shout: Anuphan, Thonburi, sans-serif }
 * { box-sizing: border-box; margin: 0 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth }
-body { font: 400 1.125rem/var(--lead) Anuphan, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Thonburi, "Noto Sans Thai Looped", "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; touch-action: manipulation }
+body { font: 400 1.125rem/var(--lead) -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Anuphan, Thonburi, "Noto Sans Thai Looped", "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; touch-action: manipulation }
 a { color: inherit; text-underline-offset: .2em }
 a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px }
-h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 800; text-wrap: balance }
-h1 { font-size: clamp(3.5rem,6.2vw,5.85rem); line-height: .98; letter-spacing: -.035em }
+h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 700; text-wrap: balance }
+h1 { font-size: clamp(3.15rem,5.85vw,5.4rem); line-height: 1.06; letter-spacing: -.041em }
 h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); max-width: 15em }
-:lang(th) h1 { font-size: clamp(3.1rem,5.9vw,5.6rem); line-height: 1.16; letter-spacing: -.015em }
+:lang(th) h1 { font-size: clamp(3rem,5.55vw,5.1rem); line-height: 1.23; letter-spacing: -.02em }
 :lang(th) h2 { font-size: clamp(2.1rem, 4.8vw, 4.1rem) }
 p { text-wrap: pretty }
 h3 { font: 800 1.6rem/1.35 var(--shout); letter-spacing: -.01em }
@@ -67,34 +65,53 @@ code { font: .9em/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
 .skip { position: absolute; left: 1rem; top: -5rem; background: var(--ink); color: #fff; padding: .7rem 1rem; z-index: 2 }
 .skip:focus { top: 1rem }
 
-header, .hero { background: var(--guide); box-shadow: 0 0 0 100vmax var(--guide); clip-path: inset(0 -100vmax) }
-header { display: flex; align-items: center; gap: .5rem; padding-block: .75rem }
-.name { display: inline-flex; align-items: center; gap: .55rem; font-weight: 650; margin-right: auto }
-.name svg { width: 1.5rem; height: 1.5rem }
-header a, header select { min-height: 44px; min-width: 44px; padding: 0 .75rem; display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 1rem; background: none; border: 0; color: inherit; text-decoration: none; cursor: pointer }
-header a:hover, header select:hover { text-decoration: underline }
-header select { max-width:8rem; border: 1px solid #767676; border-radius: 99px; padding: 0 1.1rem }
-
-.hero { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: center; gap: 2rem 6%; padding-block: clamp(2.4rem,5vw,5.5rem) clamp(3rem,6vw,6rem) }
-.intro p { max-width: 29em; margin-top: 1.3rem; font-size: clamp(1.14rem,1.5vw,1.34rem); font-weight: 500 }
-.intro .go { display: inline-flex; min-width: 0; align-items:center; gap: 1.6rem; text-decoration: none; margin-top: 1.75rem; font-size: 1.2rem; min-height: 58px }
-.intro small { display:block; margin-top:.8rem; font-weight: 550 }
-.try { position:relative; color:#161816; border:2px solid; box-shadow: 7px 8px 0; background: #fff; border-radius:1.4rem; padding:clamp(1rem,2.1vw,1.9rem) }
-.try .caption { display:flex; align-items:center; justify-content:space-between; gap:.5rem; font-size:.95rem; font-weight:650 }
-.try svg { width:4rem; height:3.3rem; margin-top:-.6rem }
+header { display:flex; align-items:center; gap:.5rem; padding-block:.5rem; border-bottom:1px solid #e8eaf0 }
+.name { display:inline-flex; align-items:center; gap:.55rem; font-weight:650; margin-right:auto; letter-spacing:-.03em }
+.name svg { width:1.7rem; height:1.7rem }
+header a, header select { min-height:44px; padding:0 .85rem; display:inline-flex; align-items:center; font:inherit; font-size:.95rem; background:none; border:0; color:inherit; text-decoration:none; cursor:pointer }
+header a:hover { text-decoration:underline }
+header select { border-radius:99px; background:var(--mist); max-width:8rem }
+.hero { text-align:center; padding-top:clamp(2.4rem,4.7vw,4rem) }
+h1 span { color:#3751cf; background:linear-gradient(115deg,#0067cd 5%,#5344d7 56%,#932bb5); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent }
+.hero .intro p { max-width:37em; margin:1.2rem auto 0; font-size:clamp(1.06rem,1.6vw,1.33rem); color:#454955; font-weight:450; line-height:1.5; text-wrap:balance }
+.intro .go { display:inline-flex; min-width:0; align-items:center; gap:1rem; text-decoration:none; margin-top:1.35rem; font-size:1.1rem; min-height:52px }
+.intro small, .flow small { display:block; margin-top:.8rem; font-size:.93rem; color:var(--soft) }
+.flow { max-width:65rem; margin:clamp(2rem,4vw,3.6rem) auto 0; padding:clamp(1.4rem,3vw,2.25rem) 1.5rem; border-radius:2.2rem; background:radial-gradient(ellipse at 24% 5%,#dceaff 0,transparent 60%),radial-gradient(ellipse at 90% 0%,#efdeff 0,transparent 62%),linear-gradient(#ebf0ff,#f6f8fc) }
+#jobs { width:fit-content; margin:0 auto; gap:0; padding:4px; background:#e0e5f4; border-radius:2rem; justify-content:center }
+#jobs button { border:0; background:transparent; font-size:1rem; min-height:44px; color:#343a50; font-weight:550 }
+#jobs [aria-pressed=true] { background:#fff; color:#153c9b; box-shadow:0 2px 8px #233a6920 }
+#ask { margin:1.5rem auto 0; font-weight:600; font-size:clamp(1.18rem,2vw,1.6rem); line-height:1.36; max-width:30em; text-wrap:balance; letter-spacing:var(--tight) }
+.paths { display:block; width:100%; height:clamp(2.5rem,5vw,4rem); margin-top:.85rem }
+#stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; gap:0 }
+#stages li { display:flex; flex-direction:column; align-items:center; --tone:#145bed; --light:#62beff }
+#stages li:nth-child(2) { --tone:#7236d7; --light:#cb9dff }
+#stages li:nth-child(3) { --tone:#007377; --light:#48dad1 }
+#stages svg { flex:none; width:4rem; height:4rem; padding:.87rem; border-radius:27%; background:linear-gradient(155deg,var(--light),var(--tone) 83%); box-shadow:inset 0 1px 2px #ffffffb0,inset 0 -1px 2px #16192526,0 8px 16px -8px var(--tone); stroke:#fff; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round }
+#stages strong { margin-top:.85rem; line-height:1.3; font-size:1.18rem; letter-spacing:var(--tight); font-weight:650 }
+#stages code { font-size:.86rem; color:#4e5669; margin-top:.35rem }
+#accept { margin:1.6rem auto 0; padding:1.15rem 0 0; border-top:1px solid #cdd5e3; max-width:42em; font-weight:550; text-wrap:balance }
+.worked { display:grid; grid-template-columns: minmax(0,4fr) minmax(0,6fr); align-items:center; gap:2rem 6%; padding-block:clamp(4rem,8vw,8rem); max-width:65rem; border-bottom:1px solid var(--line) }
+.worked h2 { font-size:clamp(2rem,4.4vw,3.65rem) }
+.worked h2+p { margin-top:1.2rem; color:var(--soft) }
+.try { border:1px solid #e1e4ee; box-shadow:0 1.2rem 3.6rem #21366310,0 .2rem .75rem #21366308; background:#fff; border-radius:1.7rem; padding:clamp(1rem,2.2vw,2rem) }
+.try .caption { font-size:.95rem; font-weight:600; color:var(--soft); margin-bottom:1rem }
+.flow .source { margin:.6rem auto 0; border:0; max-width:40rem; font-size:1rem }
+.flow .source summary { font-size:.97rem; font-weight:550; min-height:44px; padding:.7rem; text-decoration:underline; text-underline-offset:.22em; color:#144ea5; cursor:pointer }
+.flow .source summary:after { content:none }
+.flow .source p { margin:.45rem 0 0; font-size:1rem }
 .try blockquote { font-weight:650; line-height:1.35; font-size:clamp(1.25rem,1.8vw,1.55rem); padding-block:.75rem 1.1rem }
 .try .pick, .install .pick, .cmds .pick { margin-top:0; gap:.4rem }
 .try .pick button, .install .pick button, .cmds .pick button { font-size:1rem; min-height:44px; padding:.38rem .95rem; font-weight:600 }
 .try ol { margin-top:1.45rem; padding:0; list-style:none; font-size:1.06rem }
 .try li { display:flex; gap:.9rem; position:relative; padding-bottom:1rem }
 .try li:last-child { padding-bottom:0 }
-.try li:not(:last-child)::before { content:""; position:absolute; top:2rem; bottom:0; left:calc(1rem - 1px); border-left:2px solid }
-.try li span { flex:none; display:grid; place-content:center; width:2rem; height:2rem; border-radius:50%; border:2px solid; background:var(--guide); font-weight:700; font-size:.9rem }
-.try li:last-child span { background:#b9f0cc }
+.try li:not(:last-child)::before { content:""; position:absolute; top:2rem; bottom:0; left:calc(1rem - 1px); border-left:2px solid #c6d7f3 }
+.try li span { flex:none; display:grid; place-content:center; width:2rem; height:2rem; border-radius:50%; color:#154baf; background:var(--guide); font-weight:700; font-size:.9rem }
+.try li:last-child span { background:#d3f4e8; color:#08654f }
 #reportBtn, dialog button { font:inherit; font-weight:650; color:var(--ink); background:transparent; border:0; min-height:44px; cursor:pointer; text-decoration:underline; text-underline-offset:4px }
 .match { font-size:.9rem; color:var(--soft); margin-top:1rem; overflow-wrap:anywhere }
 #reportBtn { display:block; margin-top:.1rem; padding:0 }
-dialog { width:min(94vw,43rem); max-width:94vw; margin:auto; padding:clamp(1rem,3vw,2.1rem); color:var(--ink); border:2px solid; border-radius:1.3rem; max-height:92dvh; overscroll-behavior:contain }
+dialog { width:min(94vw,43rem); max-width:94vw; margin:auto; padding:clamp(1rem,3vw,2.1rem); color:var(--ink); border:1px solid var(--line); border-radius:1.3rem; max-height:92dvh; overscroll-behavior:contain }
 dialog::backdrop { background:#1e1c14aa }
 dialog .top h2 { font-size:clamp(1.6rem,4vw,2.1rem); line-height:1.3 }
 dialog .top { display:flex; align-items:center; justify-content:space-between; gap:1rem }
@@ -109,7 +126,7 @@ dialog tr { display:table-row; border:0 }
 dialog table :is(th,td) { display:table-cell; padding:.43rem .25rem; border:0; border-bottom:1px solid var(--line); text-align:end; font:inherit; color:var(--ink); vertical-align:middle; width:auto }
 dialog table th:first-child { text-align:start; overflow-wrap:anywhere }
 dialog table thead th,dialog tr:last-child { font-weight:700; background:var(--mist) }
-dialog .summary { padding:.9rem 1rem; background:#fff4b7; border-radius:.75rem }
+dialog .summary { padding:.9rem 1rem; background:var(--guide); border-radius:.75rem }
 dialog .summary strong { font-weight:700 }
 dialog .summary p { margin-bottom:0 }
 dialog .soft { font-size:.9rem }
@@ -129,10 +146,10 @@ dialog .soft { font-size:.9rem }
 .install label.opt[hidden] { display: none }
 .install label.opt input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--ink); cursor: pointer }
 .install a { font-weight:600 }
-.paste { background: #fff; display: flex; align-items: center; gap: 1rem; border: 2px solid var(--ink); border-radius: 1.25rem; padding: .6rem .6rem .6rem 1.4rem }
+.paste { background: #fff; display: flex; align-items: center; gap: 1rem; border: 1px solid #767e90; border-radius: 1.6rem; padding: .6rem .6rem .6rem 1.4rem }
 .paste output { flex: 1; min-width: 0; font-size: 1.125rem; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
-.go { flex: none; min-height: 64px; min-width: 11.5rem; padding: .5rem 1.6rem; font: 800 1.45rem/1.4 var(--shout); color: #fff; background: var(--ink); border: 0; border-radius: .8rem; cursor: pointer }
-.go:hover { background: #333 } .go:active { transform: scale(.98) }
+.go { flex: none; min-height: 64px; min-width: 11.5rem; padding: .5rem 1.6rem; font: 600 1.2rem/1.4 var(--shout); color: #fff; background: #075fd0; border: 0; border-radius: 99px; cursor: pointer }
+.go:hover { background: #044eab } .go:active { transform: scale(.98) }
 .install p { margin-top: .5rem; font-size: 1rem }
 .install p a:not([hidden]) { display: inline-block; padding-block: .65rem }
 .install p a + a { margin-left: 1rem }
@@ -173,12 +190,12 @@ section { padding-block: clamp(5rem, 15vh, 10rem) }
 .rows { margin-top: clamp(2rem, 6vh, 4rem) }
 .dots { display: flex; flex-wrap: wrap; gap: 7px; max-width: 34rem }
 .dots i { width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid #767676 }
-.dots .on { background: var(--guide); border-color: var(--ink) }
+.dots .on { background: #2468ce; border-color:#2468ce }
 .silent .on { background: var(--ink) }
 .key { font-size: 1rem; margin-top: 1.25rem }
-.score { background: #000; color: #fff }
+.score { background: #131620; color: #fff }
 .score p { max-width: 38em; margin-top: 1.5rem; color: #d6d6d6; font-size: 1.2rem }
-.score h2 b { display: block; font-size: clamp(8rem, 30vw, 25rem); line-height: .9; letter-spacing: -.045em; color: var(--guide); white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
+.score h2 b { display: block; font-size: clamp(8rem, 30vw, 25rem); line-height: .9; letter-spacing: -.045em; color: #91beff; white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
 .plain { margin-top: clamp(3rem, 8vh, 5rem); max-width: 42em }
 .plain p + p { margin-top: 1rem }
 .plain .big { font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: max(1.3, calc(var(--head) + .1)); font-weight: 650; letter-spacing: calc(var(--tight) / 2); word-spacing: .04em }
@@ -218,12 +235,10 @@ details li { padding-block: .2rem }
 footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem + env(safe-area-inset-bottom)); font-size: 1rem }
 
 @media (max-width: 860px) {
- .hero { grid-template-columns:minmax(0,1fr); justify-items:center; gap:2.2rem }
- .hero > * { width:min(100%,35rem) }
- .intro p { margin-top:1rem }
- .try { width:min(calc(100% - 6px),35rem); margin-right:6px; box-shadow:5px 6px 0 }
- .try blockquote { padding-top:.35rem }
- .intro .go { margin-top:1.2rem; min-height:52px }
+ .worked { grid-template-columns:minmax(0,1fr); max-width:36rem }
+ #stages code { font-size:.8rem }
+ .flow { padding-inline:1rem }
+ .intro .go { margin-top:1.2rem }
  .intro small { font-size:.9rem }
  .install p a:not([hidden]) { display: block; width: fit-content }
  .install p a + a { margin-left: 0 }
@@ -237,8 +252,22 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 }
 @media (max-width: 560px) {
  .hero { padding-top:1.6rem }
- h1 { font-size:clamp(2.8rem,12vw,4rem) }
- :lang(th) h1 { font-size:clamp(2.7rem,11.8vw,4rem) }
+ h1 { font-size:clamp(2rem,8.4vw,3.4rem) }
+ :lang(th) h1 { font-size:clamp(2rem,8.8vw,3.6rem) }
+ :lang(zh) h1 { font-size:clamp(1.8rem,8.3vw,3.6rem) }
+ .wrap { width:calc(100% - 2rem) }
+ .flow { border-radius:1.5rem; margin-inline:-.35rem; padding:1rem .7rem 1.35rem }
+ .paths { display:none }
+ #jobs { border-radius:1.25rem }
+ #jobs button { font-size:.9rem; padding:.3rem .62rem }
+ #stages { display:flex; flex-direction:column; gap:1.25rem; margin:1.65rem auto 0; width:fit-content; max-width:100%; text-align:left }
+ #stages li { display:grid; grid-template-columns:3rem minmax(0,1fr); column-gap:.95rem; position:relative; align-items:center }
+ #stages li+li:before { content:""; position:absolute; left:1.45rem; height:1.25rem; width:2px; background:#acbad9; bottom:100% }
+ #stages svg { width:3rem; height:3rem; padding:.6rem; grid-row:span 2 }
+ #stages strong { font-size:1.06rem; margin-top:0 }
+ #stages code { margin:0; font-size:.8rem }
+ #ask { margin-top:1.15rem; font-size:1.1rem }
+ #accept { font-size:1rem; margin-top:1.2rem }
  .name { font-size:1rem; gap:.3rem }
  .name svg { width:1.2rem }
  header a, header select { padding-inline:.45rem; font-size:.92rem }
@@ -253,13 +282,14 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  .dots { gap: 6px } .dots i { width: 14px; height: 14px }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } .go:active, .cmdlist button:active { transform: none } }
-@media (forced-colors: active) { .dots .on { background: CanvasText } .pick [aria-pressed=true] { outline: 3px solid Highlight } }
+@media (forced-colors: active) { h1 span { -webkit-text-fill-color:currentColor } #stages svg { stroke:CanvasText } .dots .on { background: CanvasText } .pick [aria-pressed=true] { outline: 3px solid Highlight } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
+<noscript><style>#lang,#jobs,.worked,.install button,.install .opt,.demo,.cmds{display:none}</style></noscript>
 <header class="wrap">
- <span class="name"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 13v16" stroke="#000" stroke-width="4" stroke-linecap="round"/><path d="M5 4h22L16 18z" fill="#ffe14d" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg>skill-reflex</span>
+ <span class="name"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="#275eee" d="m18 1 17 9-17 9L1 10z"/><path fill="#7546d9" d="m1 15 17 9 17-9v6l-17 9-17-9z"/><path fill="#117979" d="m1 24 17 9 17-9v3L18 36 1 27z"/></svg>Skill Reflex</span>
  <a href="https://github.com/Jom-San/skill-reflex">GitHub</a>
  <select id="lang" aria-label="Language"><option lang="en" value="en">English</option><option lang="th" value="th">ภาษาไทย</option><option lang="zh-Hans" value="zh">简体中文</option></select>
 </header>
@@ -267,16 +297,45 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <main id="main">
 <div class="hero wrap">
  <div class="intro">
-  <h1 data-t="h1">Say a little.<br>Get it done.</h1>
-  <p data-t="what">Tell your AI what you want in everyday words. Skill Reflex suggests guides and helps your assistant check each step before moving on.</p>
+  <h1 data-t="h1">One request.<br><span>Skills in the right order.</span></h1>
+  <p data-t="what">Describe the result you want. Skill Reflex helps your AI pick the right guides and tools, plan the work and check the result.</p>
   <a href="#start" class="go"><span data-t="start">Get started free</span><span aria-hidden="true">↓</span></a>
   <small data-t="agents">Claude Code · Codex · Gemini CLI · Hermes &amp; more</small>
  </div>
+ <div class="flow">
+  <div class="pick" id="jobs" role="group" aria-label="Example workflows">
+   <button type="button" aria-pressed="true" data-t="web">Website</button>
+   <button type="button" aria-pressed="false" data-t="salesJob">Sales report</button>
+   <button type="button" aria-pressed="false" data-t="fix">Bug fix</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+   <p id="ask">“Make a landing page everyone can use.”</p>
+   <svg class="paths" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="1.7">
+    <path d="M300 0 C300 43 100 6 100 60" stroke="#5488f3"/>
+    <path d="M300 0 V60" stroke="#9161e7"/>
+    <path d="M300 0 C300 43 500 6 500 60" stroke="#158f91"/>
+   </svg>
+   <ol id="stages">
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M3 12h26M12 12v15M8 8.5h.1m4 0h.1"/></svg><strong>Design the page</strong><code>taste-skill</code></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20M6 16h20M6 24h20"/><g stroke-width="4.7"><path d="M11 7v2m10 6v2m-8 6v2"/></g></svg><strong>Check accessibility</strong><code>accessibility-engineering</code></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m10 16 4 4 8-9"/></svg><strong>Test in a browser</strong><code>e2e-testing</code></li>
+   </ol>
+   <p id="accept">Can someone use the main button by keyboard and on a small screen?</p>
+  </div>
+  <details class="source">
+   <summary data-t="detail">See the task used to match these guides</summary>
+   <p id="tested">Design a landing page then check accessibility then run browser tests with Playwright</p>
+   <small data-t="recorded">Each example starts with a goal. We tested the expanded task above against the bundled catalog. Your assistant and library may produce different steps.</small>
+  </details>
+ </div>
+</div>
+<div class="worked wrap">
+ <div>
+  <h2 data-t="worked">Can you trace the answer?</h2>
+  <p data-t="workedText">Open either report and check the math. Try changing the delivery deadline to see which quote still qualifies.</p>
+ </div>
  <div class="try">
   <div class="caption"><span id="sample">Examples · Sample data</span>
-   <svg viewBox="0 0 82 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="rotate(8 41 34)"><path d="M38 15V9"/><circle cx="38" cy="6" r="4" fill="#ffe14d"/><path d="M12 39H6v-9h6m52 0h6v9h-6" fill="white"/><rect x="12" y="15" rx="13" width="52" height="39" fill="#ffe14d"/><path d="M26 29v4m23-4v4m-19 7q7 8 15 0"/><circle cx="62" cy="50" r="12" fill="#b9f0cc"/><path d="m57 50 4 4 7-8"/></g>
-   </svg>
   </div>
   <div id="case" class="pick" role="group" aria-label="Worked examples">
    <button type="button" aria-pressed="true">Sales review</button>
@@ -418,9 +477,11 @@ const $ = id => document.getElementById(id), slots = [...document.querySelectorA
 const en = Object.fromEntries(slots.map(e => [e.dataset.t, e.innerHTML]))
 Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Copied', failed: 'Selected. Now copy it.', lineAuto: ' Also turn on automatic program updates.' })
 const th = {
- title: 'skill-reflex: เลือกสกิล เติมคำสั่ง บอกเครื่องมือให้ AI เอง ใช้กับ Claude Code, Codex และตัวอื่น', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย', lineAuto: ' และเปิดอัปเดตโปรแกรมอัตโนมัติด้วย',
- skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งนิดเดียว<br>จบงาน',
- what: 'บอก AI ว่าอยากได้อะไรด้วยคำพูดของคุณ Skill Reflex ช่วยเลือกคู่มือให้ตรงงาน แล้วช่วยให้ AI รู้ว่าต้องตรวจอะไรก่อนลงมือ',
+ web:'ทำเว็บ', salesJob:'รายงานยอดขาย', fix:'แก้บั๊ก', detail:'ดูคำสั่งเต็มที่ใช้ทดสอบ', recorded:'เราเริ่มจากเป้าหมายสั้น ๆ แล้วขยายเป็นคำสั่งด้านบนเพื่อทดสอบกับคลังเริ่มต้น ขั้นตอนที่ได้อาจต่างกันตาม AI และคลังที่คุณใช้',
+ worked:'คำตอบนี้มาจากไหน', workedText:'เปิดรายงานเพื่อตรวจตัวเลขทีละรายการ หรือเลือกเทียบใบเสนอราคาแล้วลองเปลี่ยนวันรับของ ดูว่าเจ้าไหนยังส่งทัน',
+ title: 'Skill Reflex · สั่งครั้งเดียว ให้ AI เลือกวิธีทำ', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย', lineAuto: ' และเปิดอัปเดตโปรแกรมอัตโนมัติด้วย',
+ skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งครั้งเดียว<br><span>ให้ AI เลือกวิธีทำ</span>',
+ what: 'บอกแค่ว่าอยากได้อะไร Skill Reflex ช่วย AI เลือกสกิลและเครื่องมือ เรียงลำดับงาน แล้วตรวจผลก่อนส่งให้คุณ',
  start:'เริ่มใช้ฟรี', agents:'Claude Code · Codex · Gemini CLI · Hermes',
  setup:'คุณใช้ AI ที่ไหน',agent:'AI เขียนโค้ด',browser:'แชตบนเว็บ',own:'ผู้ช่วยที่สร้างเอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
@@ -456,9 +517,11 @@ const th = {
  foot: 'สร้างโดย Jom-San ร่วมกับ Codex และทีม AI · สัญญาอนุญาต MIT · ไม่มีตัวติดตาม'
 }
 const zh = {
+ "web":"设计网页", "salesJob":"销售报告", "fix":"修复错误", "detail":"查看实际测试指令", "recorded":"我们把简短的目标展开成以上指令，用内置技能库测试匹配结果。你的 AI 和技能库可能给出不同的步骤。",
+ "worked":"答案从哪里来？", "workedText":"打开报告，逐项核对数字。也可以切换到报价对比，修改交货期限，看看哪些供应商还能按时交货。",
  "skip": "跳至正文",
- "h1": "简单说，<br>用心做。",
- "what": "用大白话告诉 AI 你想做什么。Skill Reflex 会推荐合适的指南，并帮它理清该先核对什么。",
+ "h1": "说出目标，<br><span>让 AI 选好每一步。</span>",
+ "what": "只需说明你想要的结果。Skill Reflex 帮 AI 选择技能和工具、安排先后顺序，并在交付前核对结果。",
  "start": "免费开始",
  "agents": "Claude Code · Codex · Gemini CLI · Hermes",
  "setup": "你在哪里使用 AI？",
@@ -539,8 +602,8 @@ const zh = {
 }
 const locales = {en,th,zh}
 // Recorded from the hint of skill_reflex.py on 25 December 2026 (Chinese on 26 December), bundled list of 1,709 guides only. Do not edit by hand: run the message again.
-const runs = {"en": [["Read this rental contract and tell me what I should worry about.", [["general-counsel-advisor", "legal contract review counsel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"], ["baoyu-slide-deck", ""]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"], ["landing-page-design", ""]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง", [["general-counsel-advisor", "legal contract review counsel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"], ["meeting-minutes", "meeting transcript minutes summarize"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"], ["frontend-ui-engineering", "frontend ui interface responsive"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
-runs.zh = [["帮我看看这份租房合同，哪些条款需要留意？", [["general-counsel-advisor", "legal contract review counsel"]]], ["把这份会议记录做成六页幻灯片", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"], ["meeting-minutes", "meeting transcript minutes summarize"]]], ["帮面包店做一个网站", [["taste-skill", "frontend design website taste"]]], ["帮我写登录功能的测试", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]
+const runs = {"en": [["Read this rental contract and tell me what I should worry about.", [["general-counsel-advisor", "legal contract review counsel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"], ["landing-page-design", ""]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง", [["general-counsel-advisor", "legal contract review counsel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"], ["frontend-ui-engineering", "frontend ui interface responsive"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
+runs.zh = [["帮我看看这份租房合同，哪些条款需要留意？", [["general-counsel-advisor", "legal contract review counsel"]]], ["把这份会议记录做成六页幻灯片", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["帮面包店做一个网站", [["taste-skill", "frontend design website taste"]]], ["帮我写登录功能的测试", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]
 const bye = { zh: '谢谢你', en: 'thanks, keep going', th: 'ขอบคุณ ทำต่อเลย' }
 const still = matchMedia('(prefers-reduced-motion: reduce)'), sleep = ms => new Promise(r => setTimeout(r, ms))
 let lang = 'en', now = 0, turn = 0, seen = false
@@ -588,6 +651,37 @@ function select(group, i) {
  for (const [j,b] of [...$(group).children].entries()) b.setAttribute('aria-pressed',i===j)
 }
 const text = (en,th,zh) => ({en,th,zh})[lang]
+// Snapshots from the bundled catalog. Switching examples does not run an agent.
+const examples = {
+ en: [
+  ['Make a landing page everyone can use.','Design a landing page then check accessibility then run browser tests with Playwright', ['Design the page','Check accessibility','Test in a browser'], 'Can someone use the main button by keyboard and on a small screen?'],
+  ['Turn my sales spreadsheet into a presentation I can share.','Analyze sales in Excel then create a PowerPoint then export to PDF', ['Check the totals','Build the slides','Export the PDF'], 'Do the totals match the spreadsheet, and can you read every chart in the PDF?'],
+  ['Fix this crash and make sure it stays fixed.','Reproduce and debug a crash then write unit tests then review the code', ['Find the cause','Write a test','Review the fix'], 'Does the same test fail before the fix and pass afterward?']
+ ],
+ th: [
+  ['ทำหน้าเว็บที่ทุกคนใช้ได้ให้หน่อย','ออกแบบหน้าเว็บ แล้วตรวจการเข้าถึง แล้วทดสอบในเบราว์เซอร์ด้วย Playwright', ['ออกแบบหน้าเว็บ','ตรวจการเข้าถึง','ทดสอบในเบราว์เซอร์'], 'ใช้คีย์บอร์ดกดปุ่มหลักได้ไหม แล้วบนจอเล็กยังแตะปุ่มได้สะดวกหรือเปล่า'],
+  ['เอายอดขายใน Excel ไปทำสไลด์พร้อมส่งให้ทีม','ช่วยวิเคราะห์ยอดขายจาก Excel แล้วทำ PowerPoint ต่อด้วย PDF', ['ตรวจยอดขาย','ทำสไลด์','ส่งออก PDF'], 'ยอดตรงกับตารางต้นฉบับไหม และกราฟใน PDF อ่านได้ครบทุกตัวหรือเปล่า'],
+  ['แก้บั๊กนี้ให้หน่อย อย่าให้กลับมาเป็นอีก','หาสาเหตุบั๊ก แล้วเขียน unit tests แล้วตรวจโค้ด', ['หาสาเหตุ','เขียนชุดทดสอบ','ตรวจโค้ดที่แก้'], 'ลองรันข้อทดสอบเดียวกัน ก่อนแก้เจอบั๊กจริง และหลังแก้ผ่านแล้วหรือยัง']
+ ],
+ zh: [
+  ['帮我做个人人都能用的网页。','设计网页，然后检查无障碍访问，最后用 Playwright 测试网页', ['设计网页','检查无障碍访问','在浏览器中测试'], '只用键盘能操作主按钮吗？在小屏幕上也能点到吗？'],
+  ['把销售表格做成能直接分享的演示文稿。','先分析销售表格，再做成演示文稿，最后导出 PDF', ['核对销售额','制作幻灯片','导出 PDF'], '合计金额与原表一致吗？PDF 中的图表是否完整清晰？'],
+  ['修好这个闪退问题，别让它再出现。','先调试错误，再写单元测试，最后审查代码', ['定位原因','编写测试','审查修复'], '用同一个测试，能在修复前重现问题并在修复后通过吗？']
+ ]
+}
+function workflow(i) {
+ const [goal,prompt,steps,check]=examples[lang][i]
+ const guides=[lang==='en' ? ['taste-skill','accessibility-engineering','e2e-testing'] : ['frontend-ui-engineering','better-accessibility','e2e-testing'],
+               ['minimax-xlsx','pptx-generator','make-pdf'],['debugging-and-error-recovery','tdd','code-review-and-quality']][i]
+ $('jobs').setAttribute('aria-label',text('Example workflows','ตัวอย่างงาน','示例流程'))
+ $('ask').textContent="“"+goal+"”"
+ $('tested').textContent=prompt
+ for (const [n,li] of [...$('stages').children].entries()) {
+  li.querySelector('strong').textContent=steps[n]
+  li.querySelector('code').textContent=guides[n]
+ }
+ $('accept').textContent=check
+}
 const sales = [[100000,128000],[5000,14000],[5000,16000],[50000,66000],[6000,9000],[10000,14000]]
 const suppliers = [[46,2900,1400,6],[50,800,0,5],[45,0,600,9]]
 const fmt = n=>n.toLocaleString('en-US')
@@ -677,12 +771,13 @@ function updates(win) {
  $('cmdlist').innerHTML = updCmds.map((_, i) => `<li><b>${labels[i]}</b><code></code><button type="button" aria-label="${words.copy}: ${labels[i]}">${words.copy}</button></li>`).join('')
  $('cmdlist').querySelectorAll('code').forEach((el, i) => el.textContent = prefix + updCmds[i])
 }
-for (const id of ['case','mode','os']) $(id).onclick=e=>{
+for (const id of ['jobs','case','mode','os']) $(id).onclick=e=>{
  const b = e.target.closest('button')
  const i=[...$(id).children].indexOf(b)
  if (i<0) return
  select(id,i)
- if(id==='case') example(i===1)
+ if(id==='jobs') workflow(i)
+ else if(id==='case') example(i===1)
  else if(id==='mode') setup(i)
  else updates(i===1)
 }
@@ -692,6 +787,7 @@ function speak(to) {
  for (const e of slots) e.innerHTML = words[e.dataset.t]
  $('lang').value=to
  $('lang').setAttribute('aria-label',text('Language','ภาษา','语言'))
+ workflow([...$('jobs').children].findIndex(b=>b.getAttribute('aria-pressed')==='true'))
  example($('case').lastElementChild.getAttribute('aria-pressed')==='true')
  setup([...$('mode').children].findIndex(b=>b.getAttribute('aria-pressed')==='true'))
  updates($('os').lastElementChild.getAttribute('aria-pressed')==='true')

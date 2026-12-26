@@ -663,6 +663,68 @@ class Reflex(unittest.TestCase):
         sr.save('config.json', {'brief': False})
         self.assertFalse(sr.route(q))
 
+    def test_short_goals_respect_inputs_and_implicit_checks(self):
+        sr.save('index.json', STARTER())
+        for text in ('Turn my sales spreadsheet into a presentation I can share.',
+                     'เอายอดขายใน Excel ไปทำสไลด์พร้อมส่งให้ทีม', '把销售表格做成能直接分享的演示文稿。'):
+            names = self.names(text)
+            self.assertIn('xlsx', names[0])
+            self.assertIn('ppt', names[1])
+            self.assertFalse(any('pdf' in n for n in names))
+        for text in ('Make a landing page everyone can use.', 'ทำหน้าเว็บที่ทุกคนใช้ได้ให้หน่อย',
+                     '帮我做个人人都能用的网页。'):
+            self.assertIn('accessibility', self.names(text)[1])
+        for text in ('Fix this crash and make sure it stays fixed.',
+                     'แก้บั๊กนี้ให้หน่อย อย่าให้กลับมาเป็นอีก', '修好这个闪退问题，别让它再出现。'):
+            names = self.names(text)
+            self.assertIn('debug', names[0])
+            self.assertTrue(any(x in names[1] for x in ('test', 'tdd')))
+        for text in ('Fix this crash so it stays fixed but do not run tests',
+                     'Fix the crash so it stays fixed, skip the tests',
+                     'แก้บั๊ก อย่าให้เกิดอีก ไม่ต้องทดสอบ', '修好这个闪退问题，别让它再出现，不要测试'):
+            self.assertNotIn('tdd', self.names(text))
+        self.assertNotIn('accessibility wcag', sr.topics('Write a recipe everyone can use')[0])
+        self.assertNotIn('tdd test testing', sr.topics('Make sure the price stays fixed')[0])
+
+    def test_match_collection_by_words_and_skip_generic_names(self):
+        self.library(pptx='Create slides and presentation decks')
+        self.assertFalse(sr.route('Make slides about tools'))
+        rows = sr.library()
+        rows[0]['repo'] = 'org/art'
+        sr.save('index.json', rows)
+        self.assertFalse(sr.route('Make slides about charts'))
+        self.assertIn('- pptx', sr.route('Make slides with Art'))
+
+    def test_check_the_result_even_with_a_single_recommendation(self):
+        sr.save('index.json', STARTER())
+        sr.save('config.json', {'suggest': 1})
+        note = sr.hint('Analyze sales in Excel then create a PowerPoint then export to PDF')
+        self.assertEqual(len(re.findall(r'^- ', note, re.M)), 1)
+        self.assertNotIn('suggested sequence', note)
+        self.assertIn('acceptance check', note)
+        self.assertIn('skip or replace', note)
+
+    def test_site_examples_match_the_bundled_catalog(self):
+        sr.save('index.json', STARTER())
+        page = (Path(__file__).resolve().parents[1] / 'docs/index.html').read_text('utf-8')
+        runs = json.loads(page.split('const runs = ')[1].splitlines()[0])
+        runs['zh'] = json.loads(page.split('runs.zh = ')[1].splitlines()[0])
+        for lang in ('en', 'th', 'zh'):
+            for request, guides in runs[lang]:
+                self.assertEqual(self.names(request), [name for name, _ in guides], request)
+
+    def test_site_workflow_with_real_catalog(self):
+        sr.save('index.json', STARTER())
+        q = 'Design a landing page then check accessibility then run browser tests with Playwright'
+        for text in (q, 'ออกแบบหน้าเว็บ แล้วตรวจการเข้าถึง แล้วทดสอบในเบราว์เซอร์ด้วย Playwright',
+                     '设计网页，然后检查无障碍访问，最后用 Playwright 测试网页'):
+            names = self.names(text)
+            self.assertTrue(any(x in names[0] for x in ('frontend', 'taste', 'design')), names)
+            self.assertIn('accessibility', names[1])
+            self.assertTrue(any(x in names[2] for x in ('e2e', 'browser', 'playwright')), names)
+        self.assertNotIn('accessibility wcag', sr.topics('ตรวจการเข้าถึงบัญชีของฉัน')[0])
+        self.assertIn('debug', self.names('先调试错误，再写单元测试，最后审查代码')[0])
+
     def test_guide_order_is_advisory_and_checks_travel_across_entry_points(self):
         self.library(pptx='Create slides and presentation decks', xlsx='Excel spreadsheets and formulas')
         q = 'Make slides from Excel after checking the totals'
