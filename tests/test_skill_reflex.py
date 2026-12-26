@@ -704,6 +704,22 @@ class Reflex(unittest.TestCase):
         self.assertIn('acceptance check', note)
         self.assertIn('skip or replace', note)
 
+    def test_converting_an_existing_file_is_not_planning_its_subject(self):
+        sr.save('index.json', STARTER())
+        for text in ('Turn this budget spreadsheet into slides for the team',
+                     'เอาข้อมูลใน Excel ไปสร้างสไลด์ประชุมวันจันทร์',
+                     '把预算表格做成简报幻灯片'):
+            with self.subTest(task=text):
+                names = self.names(text)
+                self.assertEqual(len(names), 2, names)
+                self.assertIn('xlsx', names[0])
+                self.assertIn('ppt', names[1])
+        self.assertTrue(any('budget' in n for n in self.names('Make a budget in Excel then create slides')))
+        self.assertIn('summarize-meeting', self.names('ช่วยสรุปการประชุมแล้วทำสไลด์'))
+        self.assertTrue(any('budget' in n for n in self.names('Turn this budget spreadsheet into slides then plan a budget')))
+        self.assertIn('summarize-meeting', self.names('ช่วยทำสไลด์ประชุม แล้วสรุปการประชุม'))
+        self.assertIn('data-analyst', self.names('先分析销售表格，最后导出 PDF'))
+
     def test_site_examples_match_the_bundled_catalog(self):
         sr.save('index.json', STARTER())
         page = (Path(__file__).resolve().parents[1] / 'docs/index.html').read_text('utf-8')

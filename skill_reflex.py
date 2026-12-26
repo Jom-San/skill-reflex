@@ -372,7 +372,15 @@ def topics(text, stages=None, infer=False):
     for d in files:
         for pat, en in d.items():
             if pat.startswith('_') or not asks and '_ask' in d: continue
-            m = re.search('(?:%s)(?![\u0e31\u0e34-\u0e3a\u0e47-\u0e4e])' % pat, text, re.I)  # a Thai vowel or tone mark next means the match stopped inside a longer word
+            # Mask context only for its own topic. Keep offsets and any separate requests.
+            candidate = text
+            if en == 'meeting transcript minutes summarize' and 'สไลด์' in text:
+                candidate = re.sub(r'สไลด์\s*(?:สำหรับ|ไว้ใช้ใน|เพื่อ)?(?:การ)?ประชุม', lambda x: ' ' * len(x[0]), text)
+            if en == 'budget planner finance':
+                existing = (r'\b(?:turn|convert|transform)\b.{0,40}?\bbudget (?:spreadsheet|sheet|workbook)\b.{0,15}?\b(?:to|into)\b'
+                            r'|把.{0,18}?预算表格.{0,12}?(?:做成|转成)|เอา.{0,18}?งบประมาณ.{0,20}?ไป(?:ทำ|สร้าง)')
+                candidate = re.sub(existing, lambda x: ' ' * len(x[0]), text, flags=re.I)
+            m = re.search('(?:%s)(?![\u0e31\u0e34-\u0e3a\u0e47-\u0e4e])' % pat, candidate, re.I)  # a Thai vowel or tone mark next means the match stopped inside a longer word
             if not m or not words(en or m[0]): continue
             name = en or m[0]
             if name not in out: out.append(name)

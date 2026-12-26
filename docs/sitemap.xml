@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jom-san.github.io/skill-reflex/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
+  <url><loc>https://jom-san.github.io/skill-reflex/example/en.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://jom-san.github.io/skill-reflex/example/th.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://jom-san.github.io/skill-reflex/example/zh.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

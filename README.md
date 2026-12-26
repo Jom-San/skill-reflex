@@ -10,9 +10,9 @@ You can also describe a problem in Thai or English, like “The export button do
 
 The public package contains the same core used by the project team. Local guide libraries, settings, connected apps and their permissions can change the suggestions you see.
 
-<p align="center"><a href="https://jom-san.github.io/skill-reflex/"><img src="docs/demo.gif" width="300" alt="The order 'make a website for my coffee shop, make it pretty' gets a skill, a brief and tools, then the finished website"></a></p>
+<p align="center"><a href="https://jom-san.github.io/skill-reflex/"><img src="docs/demo.gif" width="300" alt="Skill Reflex café demo showing layered drinks and a custom order summary"></a></p>
 
-The website in this film is the real result of that one order, made by Claude Opus 5.6 on the first try: [English](https://jom-san.github.io/skill-reflex/example/en.html), [ไทย](https://jom-san.github.io/skill-reflex/example/th.html). Opus alone also made a good site from the same order, so the film shows it working; the comparison is [below](#a-lazy-order-with-and-without-it).
+Try the updated café demo in [English](https://jom-san.github.io/skill-reflex/example/en.html), [ไทย](https://jom-san.github.io/skill-reflex/example/th.html) or [简体中文](https://jom-san.github.io/skill-reflex/example/zh.html). The original Claude Opus 5.6 example has since been redesigned and tested. Select a drink, change the options and copy a sample order. No order is placed.
 
 [Install](#install) · [Why this](#why-this-and-not-something-else) · [Questions](#questions) · [ภาษาไทย](#ภาษาไทย)
 

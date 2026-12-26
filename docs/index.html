@@ -368,13 +368,13 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  </div>
  <p class="sr" role="status" id="said"></p>
 
-<div class="film wrap">
+<div class="film wrap" id="coffee">
  <div>
-  <h2 data-t="film">A coffee shop in one sentence.</h2>
-  <p data-t="filmt">“make a website for my coffee shop, make it pretty.” That was the whole order. Claude Opus 5.6, with skill-reflex, made this site on the first try in under two minutes. Opus alone also made a good one, so this shows it working, not that it wins. The test below does that.</p>
-  <p data-t="filma"><a href="example/en.html">Open the real site</a></p>
+  <h2 data-t="film">One request. A café you can try.</h2>
+  <p data-t="filmt">“Build a website for my coffee shop.” Explore this updated example. Pick a drink, see its layers and add an espresso shot. The price changes before you copy the order. The café and prices are illustrative.</p>
+  <p data-t="filma"><a href="example/en.html">Explore the café ↗</a></p>
  </div>
- <video id="film" src="film.mp4" poster="film.jpg" muted playsinline controls preload="metadata" width="540" height="960" aria-label="20 second film without sound"></video>
+ <video id="film" muted playsinline controls preload="none" width="720" height="1280" aria-label="Silent café walkthrough"></video>
 </div>
 
 <section class="score"><div class="wrap">
@@ -443,7 +443,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <section class="wrap">
  <h2 data-t="q">Questions</h2>
  <div class="faq">
-  <details><summary data-t="q1">What is a skill?</summary><div data-t="q1t"><p>A short how-to guide written for an AI, in a file called <code>SKILL.md</code>. People share them on GitHub. Your agent opens one only when it fits the message.</p><p>Try “Check the totals in Excel, then make slides and export a PDF.” Skill Reflex looks for a guide for each step before suggesting alternatives. Your AI still checks its tools and verifies the totals. For software work, a request to brainstorm with Superpowers can select <code>brainstorming</code>, then <code>writing-plans</code> when you ask for an implementation plan.</p></div></details>
+  <details><summary data-t="q1">What is a skill?</summary><div data-t="q1t"><p>A short how-to guide written for an AI, in a file called <code>SKILL.md</code>. People share them on GitHub. Your agent opens one only when it fits the message. For example, turning an existing budget spreadsheet into slides calls for spreadsheet and presentation guides. Budget planning is a separate task.</p><p>Try “Check the totals in Excel, then make slides and export a PDF.” Skill Reflex looks for a guide for each step before suggesting alternatives. Your AI still checks its tools and verifies the totals. For software work, a request to brainstorm with Superpowers can select <code>brainstorming</code>, then <code>writing-plans</code> when you ask for an implementation plan.</p></div></details>
   <details><summary data-t="q9">Can I just send a link?</summary><div data-t="q9t"><p>Tell your assistant once, “When I send a link, read it and summarize what matters.” While that instruction is available, you can send a public link on its own. Skill Reflex suggests how to check the source. Your assistant opens it if it has access.</p></div></details>
   <details><summary data-t="q2">Is it safe?</summary><div data-t="q2t"><p>The guides are text written by strangers. A filter holds back files with known bad signs, such as hidden instructions or attempts to read keys. It is a filter, not proof, so read a guide before you trust it with something important.</p><p>This tool installs and runs nothing from those guides, and it tells your agent that they grant no permission.</p></div></details>
   <details id="updates"><summary data-t="q8">How do updates and rollback work?</summary><div><div data-t="q8t"><p>Install once. To turn on automatic program updates, tick the box before copying the install message or ask your local agent to turn them on later. They are <b>off by default</b> and require the official Git install.</p><p>Already using an older version? Run the first command once, then choose what you want to do.</p></div><div class="cmds" id="updcmds"><div id="os" class="pick" role="group" aria-label="Choose platform"><button type="button" aria-pressed="true">macOS / Linux</button><button type="button" aria-pressed="false">Windows PowerShell</button></div><ul class="cmdlist" id="cmdlist"><li><b>Upgrade an older install or update now</b><code>python3 ~/.skill-reflex/app/skill_reflex.py update</code><button type="button">Copy</button></li><li><b>Opt in to automatic program updates</b><code>python3 ~/.skill-reflex/app/skill_reflex.py auto-update on</code><button type="button">Copy</button></li><li><b>Turn automatic program updates off</b><code>python3 ~/.skill-reflex/app/skill_reflex.py auto-update off</code><button type="button">Copy</button></li><li><b>Check current status</b><code>python3 ~/.skill-reflex/app/skill_reflex.py status</code><button type="button">Copy</button></li><li><b>Roll back to previous version and turn auto-update off</b><code>python3 ~/.skill-reflex/app/skill_reflex.py rollback</code><button type="button">Copy</button></li></ul></div><div data-t="q8b"><p>After this updater installs a newer version, <code>status</code> shows the saved revision. <code>rollback</code> restores it offline and turns automatic updates off. Your library and preferences stay in place.</p><p>Checks run at the next full library refresh, normally once an hour while you use a prompt hook. With no hook or <code>refresh_minutes</code> set to 0, run <code>sync</code>. Only a clean official <code>main</code> with passing tests and a successful startup check can update automatically. Offline or editing files? Your version stays put.</p><p>The Claude Code plugin uses <code>/plugin</code>. A browser link opens the latest list. Uploaded files stay unchanged.</p></div></div></details>
@@ -487,7 +487,7 @@ const th = {
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
  optin: 'ให้โปรแกรมอัปเดตเองเมื่อติดตั้งผ่าน Git',
  needs: 'ไม่ต้องมี API key ใช้ได้บน macOS, Windows และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น', updlink: 'การอัปเดตและย้อนกลับ',
- film: '<span class="k">สั่งประโยคเดียว</span> <span class="k">ได้เว็บจริง</span>', filmt: '“ทำเว็บร้านกาแฟให้หน่อย เอาสวยๆ” สั่งแค่นี้จริง ๆ Claude Opus 5.6 ที่ใช้ skill-reflex ทำเว็บนี้ให้ในรอบแรก ใช้เวลาไม่ถึงสองนาทีครึ่ง Opus ตัวเดียวก็ทำออกมาสวยเหมือนกัน คลิปนี้จึงแค่ให้เห็นว่าใช้จริงเป็นยังไง ส่วนผลเทียบอยู่ด้านล่าง', filma: '<a href="example/th.html">เปิดเว็บจริงดู</a>',
+ film: 'จากคำสั่งสั้น ๆ สู่เว็บที่ลองเล่นได้', filmt: '“ทำเว็บร้านกาแฟให้หน่อย” ลองดูตัวอย่างที่เราพัฒนาต่อ เลือกเครื่องดื่ม ดูส่วนผสมแต่ละชั้น แล้วเพิ่มช็อตเพื่อดูราคาก่อนคัดลอกคำสั่ง ร้านและราคาเป็นข้อมูลสมมติ', filma: '<a href="example/th.html">ลองจัดแก้วของคุณ ↗</a>',
  demo: '<span class="k">คุณพิมพ์</span> <span class="k">มันหาคู่มือให้</span>', p0: 'สัญญาเช่า', p1: 'สไลด์ประชุม', p2: 'เว็บร้านเบเกอรี่', p3: 'เทสต์ล็อกอิน',
  note: 'ผลจริงจากเครื่องมือ บันทึกเมื่อ 25 ธันวาคม 2026 จากรายการที่แถมมาให้ ตัวอย่างนี้แสดงว่ามันเลือกอะไร ไม่ได้แปลว่าคำตอบจะดีขึ้น',
  sees: 'สิ่งที่ AI เห็นเพิ่ม โดยที่คุณไม่เห็น', none: 'แค่คุยเล่น ไม่มีอะไรเพิ่มเข้าไป',
@@ -503,7 +503,7 @@ const th = {
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
  a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'Windows: ทดสอบการต่อบนเครื่องจริงทุกครั้งแล้ว แต่ยังไม่ได้ลองใช้กับ AI ตั้งแต่ต้นจนจบ',
  q: 'คำถามที่พบบ่อย',
- q1: 'สกิลคืออะไร', q1t: '<p>คู่มือสั้น ๆ ที่เขียนให้ AI อ่าน อยู่ในไฟล์ชื่อ <code>SKILL.md</code> มีคนแบ่งปันไว้บน GitHub และ AI จะเปิดอ่านเฉพาะเล่มที่ตรงกับงาน</p><p>ลองสั่งว่า “ตรวจยอดใน Excel แล้วทำสไลด์ ต่อด้วย PDF” ระบบจะหาคู่มือให้แต่ละขั้นก่อนแนะนำตัวเลือกเสริม AI จะได้รู้ว่าควรใช้เครื่องมือไหน และตรวจยอดก่อนนำไปทำสไลด์</p><p>ลองงานเขียนโปรแกรมด้วยคำว่า “ใช้ Superpowers ช่วยระดมความคิดแล้วเขียนแผน” ระบบจะช่วยเลือก <code>brainstorming</code> แล้วต่อด้วย <code>writing-plans</code> เมื่อมีคู่มือเหล่านี้ในคลัง</p>',
+ q1: 'สกิลคืออะไร', q1t: '<p>คู่มือสั้น ๆ ที่เขียนให้ AI อ่าน อยู่ในไฟล์ชื่อ <code>SKILL.md</code> มีคนแบ่งปันไว้บน GitHub และ AI จะเปิดอ่านเฉพาะเล่มที่ตรงกับงาน เช่น ถ้าจะเอา Excel ไปทำสไลด์ประชุม สกิลจะช่วยหาวิธีอ่านตารางและทำสไลด์ ส่วนการสรุปบันทึกประชุมเป็นอีกงานหนึ่ง</p><p>ลองสั่งว่า “ตรวจยอดใน Excel แล้วทำสไลด์ ต่อด้วย PDF” ระบบจะหาคู่มือให้แต่ละขั้นก่อนแนะนำตัวเลือกเสริม AI จะได้รู้ว่าควรใช้เครื่องมือไหน และตรวจยอดก่อนนำไปทำสไลด์</p><p>ลองงานเขียนโปรแกรมด้วยคำว่า “ใช้ Superpowers ช่วยระดมความคิดแล้วเขียนแผน” ระบบจะช่วยเลือก <code>brainstorming</code> แล้วต่อด้วย <code>writing-plans</code> เมื่อมีคู่มือเหล่านี้ในคลัง</p>',
  q9: 'ส่งแค่ลิงก์ได้ไหม', q9t: '<p>บอกผู้ช่วยไว้ครั้งเดียวว่า “เวลาส่งลิงก์มา ให้อ่านแล้วสรุปประเด็นสำคัญ” ตราบใดที่ผู้ช่วยยังเห็นคำสั่งนี้ คุณก็ส่งแค่ลิงก์สาธารณะได้เลย Skill Reflex จะแนะนำวิธีตรวจแหล่งที่มา และผู้ช่วยจะเปิดอ่านเมื่อมีสิทธิ์เข้าถึง</p>',
  q2: 'ปลอดภัยไหม', q2t: '<p>คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองคอยกันไฟล์ที่มีสัญญาณอันตรายที่รู้จัก เช่น คำสั่งซ่อน หรือการพยายามอ่านรหัส แต่ตัวกรองไม่ใช่ข้อพิสูจน์ งานสำคัญควรอ่านคู่มือก่อนเชื่อ</p><p>เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ และบอก AI ไว้ด้วยว่าคู่มือไม่ได้ให้สิทธิ์ทำอะไรแทนคุณ</p>',
  q8: 'อัปเดตและย้อนกลับยังไง', q8t: '<p>ติดตั้งครั้งเดียวก็พอ ถ้าอยากให้อัปเดตโปรแกรมเอง ให้ติ๊กก่อนคัดลอกข้อความติดตั้ง หรือบอก AI ในเครื่องภายหลังว่า “เปิดอัปเดตอัตโนมัติให้ Skill Reflex หน่อย” ตัวเลือกนี้<b>ปิดไว้ตั้งแต่แรก</b> และใช้ได้เมื่อติดตั้งผ่าน Git จากโครงการนี้</p><p>ถ้าใช้รุ่นเก่าอยู่ ให้ใช้คำสั่งแรกครั้งเดียว แล้วเลือกสิ่งที่ต้องการทำได้เลย</p>',
@@ -536,9 +536,9 @@ const zh = {
  "needs": "无需 API Key。支持 macOS、Windows 和 Linux，需 Python 3.9 或更高版本。",
  "other": "其他安装方式",
  "updlink": "更新与回滚",
- "film": "一句话搞定咖啡馆网站。",
- "filmt": "“帮我的咖啡馆做个网站，弄漂亮点。”这就是全部要求。搭配 skill-reflex，Claude Opus 5.6 不到两分钟就一次做出了这个网站。单用 Opus 也能做得不错，所以这里只展示它能正常工作，不代表胜出；胜负看下面的测试。",
- "filma": "<a href=\"example/en.html\">查看实际网站（英文）</a>",
+ "film": "一句话，走进一家咖啡馆。",
+ "filmt": "“帮我做个咖啡馆网站。” 这是我们继续改进后的示例。选一杯饮品，查看分层，加一份浓缩，再核对总价并复制点单内容。店铺与价格均为示例。",
+ "filma": "<a href=\"example/zh.html\">试试定制一杯 ↗</a>",
  "big": "<b>27<i>–4</i></b>细看 32 条简短请求。",
  "pairs": "我们把 32 条它从未见过的简短指令交给 Claude Opus 5.6，分别对比带与不带要点提示的效果。由另一家公司的模型盲评：27 次偏好带要点提示的版本，4 次偏好不带的版本，1 次无差别。较小的 Claude Sonnet 5.6 结果为 23 比 8。回答耗时约增加一半。只是小规模测试，不算定论。",
  "demo": "你来输入，它找指南。",
@@ -573,7 +573,7 @@ const zh = {
  "win": "Windows：每次都会在真机上测试接入，但尚未完整跑完任一智能体的全流程。",
  "q": "常见问题",
  "q1": "什么是技能？",
- "q1t": "<p>一份写给 AI 看的简短操作指南，存放在名为 <code>SKILL.md</code> 的文件里。大家在 GitHub 上分享这类文件，你的智能体只在与当前消息匹配时才会打开。</p><p>试试“先核对 Excel 里的总数，再制作幻灯片，最后导出 PDF”。Skill Reflex 优先为各步骤匹配指南，再推荐备选。助手可以据此选择可用工具，先核对数字，再做幻灯片。</p><p>例如“请用 Superpowers 先头脑风暴，再编写计划”。如果库中已有相应指南，系统会优先推荐 <code>brainstorming</code> 和 <code>writing-plans</code>。</p>",
+ "q1t": "<p>一份写给 AI 看的简短操作指南，存放在名为 <code>SKILL.md</code> 的文件里。大家在 GitHub 上分享这类文件，你的智能体只在与当前消息匹配时才会打开。 例如，把现有的预算表格做成幻灯片时，助手会优先找处理表格和演示文稿的指南。制定预算是另一项任务。</p><p>试试“先核对 Excel 里的总数，再制作幻灯片，最后导出 PDF”。Skill Reflex 优先为各步骤匹配指南，再推荐备选。助手可以据此选择可用工具，先核对数字，再做幻灯片。</p><p>例如“请用 Superpowers 先头脑风暴，再编写计划”。如果库中已有相应指南，系统会优先推荐 <code>brainstorming</code> 和 <code>writing-plans</code>。</p>",
  "q9": "只发链接可以吗？",
  "q9t": "<p>先告诉助手：“收到链接时，请阅读内容并总结要点。”只要助手仍能看到这条指令，之后就可以只发公开链接。Skill Reflex 会建议如何核对来源，助手有访问权限时会打开链接阅读。</p>",
  "q2": "它安全吗？",
@@ -786,6 +786,11 @@ function speak(to) {
  document.documentElement.lang = to==='zh' ? 'zh-Hans' : to; document.title = words.title; $('pick').setAttribute('aria-label', words.pick)
  for (const e of slots) e.innerHTML = words[e.dataset.t]
  $('lang').value=to
+ const film=$('film'), name=to==='en'?'film':'film-'+to
+ film.poster=name+'.jpg'
+ film.setAttribute('aria-label',text('Silent demo of drink selection, customization and order preview','คลิปไม่มีเสียง แสดงการเลือกเครื่องดื่ม ปรับความหวาน เพิ่มช็อต และดูยอดรวม','无声演示：选饮品、调甜度、加浓缩、查看总价'))
+ if (film.getAttribute('src')!==name+'.mp4') film.src=name+'.mp4'
+
  $('lang').setAttribute('aria-label',text('Language','ภาษา','语言'))
  workflow([...$('jobs').children].findIndex(b=>b.getAttribute('aria-pressed')==='true'))
  example($('case').lastElementChild.getAttribute('aria-pressed')==='true')
