@@ -103,7 +103,7 @@ Turn these meeting notes into a 6 slide deck for the quarterly review.
 Your agent also sees a short note (you do not). It holds the brief, which tells it to find the right terms, picture the finished result, check facts and finish the job, and the names of a few guides:
 
 ```text
-[skill-reflex] How to take this order. The person may write in everyday words ...
+[skill-reflex] How to take this order. Infer the intended result and terminology ...
 Guide matches, ranked by relevance. Choose only what the current step needs ...
 - summarize-meeting (for meeting transcript minutes summarize)
 - pptx (for slides presentation deck pptx)
@@ -111,7 +111,9 @@ Guide matches, ranked by relevance. Choose only what the current step needs ...
 
 It opens what fits, uses it to catch what it would have missed, and ends with one line naming the guides it used. Write "thanks" or "keep going" and nothing is added at all.
 
-For multi-step requests such as “Check the totals in Excel, then make slides and finally export a PDF”, Skill Reflex prioritizes a guide for each recognized step before filling spare slots with alternatives. Clues such as *then*, *แล้ว* and *最后* help it suggest a sequence. The assistant still checks the actual inputs, available tools and permissions. A guide cannot grant access or run a tool. You can ask for an outcome without naming a skill. If you name a collection, the tool favors relevant members of that collection. For example, “Use Superpowers to brainstorm a feature then write a plan” can select `brainstorming` followed by `writing-plans` when both are indexed.
+For a single task, Skill Reflex favors one guide per need. Ask for two specific guides if you want to compare them, or use `find` to see alternatives. Simple tasks can go straight to the tool. When you authorize delegation, the brief asks one lead to split independent work, reuse verified results and check quality on the same task.
+
+For multi-step requests such as “Check the totals in Excel, then make slides and finally export a PDF”, Skill Reflex prioritizes a guide for each recognized step before using spare slots for distinct needs. Clues such as *then*, *แล้ว* and *最后* help it suggest a sequence. The assistant still checks the actual inputs, available tools and permissions. A guide cannot grant access or run a tool. You can ask for an outcome without naming a skill. If you name a collection, the tool favors relevant members of that collection. For example, “Use Superpowers to brainstorm a feature then write a plan” can select `brainstorming` followed by `writing-plans` when both are indexed.
 
 A short goal can suggest a check. For example, asking for a page everyone can use can bring up accessibility, and asking to prevent a crash from returning can bring up regression testing. These are suggestions for the assistant to evaluate.
 

@@ -350,8 +350,15 @@ def languages(text):
     return [(f.name, data('lang/' + f.name)) for f in sorted((HERE / 'lang').glob('*.json')) if f.name != 'zh.json' or not re.search('[\u3041-\u30fa這個們為說請幫寫]', text)]
 
 
-def topics(text, stages=None, infer=False):
-    """The English search words for every line of lang/*.json that the text matches; whether a language file covers the text; whether it asks for anything."""
+def cuts(text):
+    """Where the next task begins. Explicit handoffs separate tasks."""
+    out = [m.end() for m in re.finditer(r'\b(?:then|next|finally|after that|and (?:export|save|convert)|into)\b|แล้ว(?:ค่อย)?|จากนั้น|ต่อด้วย|ตามด้วย|สุดท้าย|ไป(?:ทำ|สร้าง|จัด)|然后|接着|再|最后|做成|转成', text, re.I)]
+    if re.search(r'\b(?:convert|turn|transform)\b', text, re.I): out += [m.end() for m in re.finditer(r'\bto\b', text, re.I)]
+    return sorted(out)
+
+
+def topics(text, stages=None, infer=False, said=None):
+    """The English search words for every line of lang/*.json that the text matches; whether a language file covers the text; whether it asks for anything. `said`: the words of the message behind each topic."""
     text = re.sub(r'\s{2,}', lambda m: '\n' if '\n' in m[0] else ' ', text)  # a thousand blank lines would keep the patterns busy for seconds
     text = re.sub('(?<=[!-~])(?=[\u0250-\uffff])|(?<=[\u0250-\uffff])(?=[!-~])', ' ', text)  # "PDFを" holds the word PDF
     letters = lambda x: {c for c in x if '\u0250' <= c <= '\uffff' and c.isalpha()}
@@ -363,12 +370,9 @@ def topics(text, stages=None, infer=False):
     # "_ask" is what a request looks like in that language. "The slides went well" names a topic but asks for nothing.
     asks = not covered or any('_ask' in d and re.search(d['_ask'], text, re.I) for d in files)
     if stages is not None and asks:
-        # Explicit handoffs separate tasks. In "slides from a sheet" the input comes first.
-        cuts = [m.end() for m in re.finditer(r'\b(?:then|next|finally|after that|and (?:export|save|convert)|into)\b|แล้ว(?:ค่อย)?|จากนั้น|ต่อด้วย|ตามด้วย|สุดท้าย|ไป(?:ทำ|สร้าง|จัด)|然后|接着|再|最后|做成|转成', text, re.I)]
-        if re.search(r'\b(?:convert|turn|transform)\b', text, re.I):
-            cuts += [m.end() for m in re.finditer(r'\bto\b', text, re.I)]
-            cuts.sort()
-        source = re.search(r'\bfrom\b|จาก(?!นั้น)', text[:cuts[0] if cuts else len(text)], re.I)
+        # In "slides from a sheet" the input comes first.
+        ends = cuts(text)
+        source = re.search(r'\bfrom\b|จาก(?!นั้น)', text[:ends[0] if ends else len(text)], re.I)
     for d in files:
         for pat, en in d.items():
             if pat.startswith('_') or not asks and '_ask' in d: continue
@@ -384,8 +388,9 @@ def topics(text, stages=None, infer=False):
             if not m or not words(en or m[0]): continue
             name = en or m[0]
             if name not in out: out.append(name)
+            if said is not None: said.setdefault(name, set()).update(w for x in re.finditer(pat, candidate, re.I) for w in words(x[0])[:1] + words(x[0])[-1:])  # the ends only: "draft a press release and a blog" spans another job
             if stages is not None and asks:
-                step = sum(pos <= m.start() for pos in cuts)
+                step = sum(pos <= m.start() for pos in ends)
                 if not step and source and m.start() >= source.end(): step = -1
                 stages[name] = min(stages.get(name, step), step)
     if 'e2e browser testing' in out and any('website' in x or 'frontend' in x for x in out):
@@ -691,6 +696,11 @@ def _intent(t):
             + (LINK_CONSENT if link or page else '') + (READ_PAGES if page else ''))
 
 
+# A guide the user names: "pptx-en", "/tdd", "$tdd", "`tdd`", "the tdd skill". REFUSED is what stands before one they do not want.
+NAMED = r'(?<![\w./-])(?:[$/]([a-z0-9][\w-]*)|([a-z0-9]+(?:[-_][a-z0-9]+)+)|([a-z0-9][\w-]*) (?:skill|guide)\b)(?![\w/-]|\.\w)|`([a-z0-9][\w.-]*)`|(?:สกิล|技能)\s*([a-z0-9][\w-]*)'
+REFUSED = r"(?:\b(?:no|not|never|without|skip|avoid|don[’']?t|instead of|rather than)|ไม่ต้อง|ไม่เอา|ห้าม|อย่า|ไม่ใช้|不用|不要|别用?)(?: ?(?:use|using|open|with|the|or|ใช้|เปิด|หรือ|使用|或)| [a-z0-9]+(?:[-_][a-z0-9]+)+)*[ `$/]*$"
+
+
 def hint(text, remote=True, learn=True, companion=False):
     """`remote`: also guides that `show` still has to download. An agent whose sandbox has no network (Codex) could not open those. `learn`: count what was offered."""
     step = '' if companion else _advice(text, remote)
@@ -701,45 +711,74 @@ def hint(text, remote=True, learn=True, companion=False):
     if not text.strip() or text.lstrip().startswith('/') or quiet(text): return ''
     kept = _kept(text)
     if topics(_unquoted(kept))[2]: text = kept  # what is left must still ask for something
-    stages = {}
+    stages, said = {}, {}
     infer = whole == kept and not re.search(r"\b(?:no|not|never|without|skip|avoid|don[’']t)\b|ไม่ต้อง|ห้าม|อย่า(?!ให้)|不用|不要|别(?!让)|无需", whole, re.I)
-    groups, covered, asks = topics(_unquoted(text), stages, infer)
+    groups, covered, asks = topics(_unquoted(text), stages, infer, said)
     stage_count = len(set(stages.values()))
     if companion and (not groups or not asks or not covered or question(whole) or
                       re.search(r'ส่วนตัว|ความลับ|ออฟไลน์|ไม่ใช้เน็ต|private|offline|confidential|local only|no network|离线|保密', whole, re.I)): return ''
     if len(text.strip()) < 8 and not (covered and asks and (groups or re.search(r'我想要|帮我做|帮我找', text))): return ''
-    me, limit, got, lists = invocation(), cfg()['suggest'], [], []
+    me, limit, got = invocation(), cfg()['suggest'], []
     raw = set(words(text)) if asks and not foreign(text) else set()
-    for i, ranked in enumerate(rank(groups + [' '.join(raw)], raw)):
-        # A lone product name must be in the skill's own name; the message's other words count only when two of them are.
-        need, floor = (2, 1.16) if i == len(groups) else (1, .39) if ' ' not in groups[i] else (0, 1.16)
-        if i < len(groups) and stage_count > 1 and ranked and ranked[0][2] and not need:
-            floor = .9  # a named format in a multi-step request can be a short word like PDF
-        ranked = [x for x in ranked if x[2] >= need and (remote or not x[1].get('file', '').startswith('https:'))]
-        if ranked: lists.append([(*x[:2], (groups + [''])[i]) for x in ranked[:2] if x[0] >= max(floor, ranked[0][0] * .8)])
+    low = text.lower(); named, refused = set(), set()
+    last, negative = 0, False
+    for m in re.finditer(NAMED, low):
+        gap = low[last:m.start()]
+        negative = bool(re.search(REFUSED, gap[-80:]) or negative and re.fullmatch(r'\s*(?:,|、|，)?\s*(?:and|or|และ|หรือ|或|和)?\s*(?:the\s+)?', gap))
+        (refused if negative else named).add(next(filter(None, m.groups())))
+        last = m.end()
+    if asks and named: raw.update(words(' '.join(sorted(named))))
     use, sure = learned()
-    lists = [[x for x in l if not (sure and use.get(x[2] + '|' + x[1]['name'], [0, 0])[0] >= 4 and not use[x[2] + '|' + x[1]['name']][1])] for l in lists]  # offered four times and never opened: noise
-    lists = [x for x in lists if x]
-    lists.sort(key=lambda x: -x[0][0])
-    # Reserve one match per step before filling spare slots with alternatives.
-    sequence = len({stages[x[0][2]] for x in lists if x[0][2] in stages}) > 1
+    several = re.search(r',|;|\n|&|\+|\b(?:and|plus|also)\b|และ|กับ|พร้อม|[、，；和]|以及', low) or stage_count > 1
+    picks, used = [], set()  # (score, guide, topic, step)
+    for i, ranked in enumerate(rank(groups + [' '.join(raw)], raw)):
+        topic = (groups + [''])[i]
+        # A lone product name must be in the skill's own name; the message's other words count only when two of them are.
+        need, floor = (2, 1.16) if not topic else (1, .39) if ' ' not in topic else (0, 1.16)
+        if topic and stage_count > 1 and ranked and ranked[0][2] and not need:
+            floor = .9  # a named format in a multi-step request can be a short word like PDF
+        ranked = [x for x in ranked if (remote or not x[1].get('file', '').startswith('https:')) and x[1]['name'] not in refused]
+        wanted = [x for x in ranked if x[1]['name'] in named and (not topic or x[0] >= floor)]
+        ranked = [x for x in ranked if x[2] >= need]
+        near = [x for x in ranked if x[0] >= max(floor, ranked[0][0] * .8)][:2 if topic else None]
+        if topic:  # one member of every collection the user named
+            sets = {x[1]['repo']: x for x in reversed(ranked) if x[0] >= floor and x[2] and named_collection(x[1]['repo'], raw)}
+            near += [x for x in sets.values() if x not in near]
+        near = wanted + [x for x in near if x not in wanted]
+        near = [x for x in near if not (sure and use.get(topic + '|' + x[1]['name'], [0, 0])[0] >= 4 and not use[topic + '|' + x[1]['name']][1])]  # offered four times and never opened: noise
+        if topic:
+            # The runner-up does the same job as the best match, so it is left out unless the user asked for it.
+            homes = [x[1]['repo'] for x in near]
+            picks += [(*x[:2], topic, stages.get(topic, len(text))) for n, x in enumerate(near) if not n or x in wanted or named_collection(homes[n], raw) and homes[n] not in homes[:n]]
+            if near: used |= said.get(topic, set())
+            continue
+        for x in near:  # a job the word lists do not know: only when words are left that no other guide covers
+            fresh = raw & set(words(x[1]['name'].replace('-', ' '))) - used
+            if x[1] in [p[1] for p in picks] or x not in wanted and len(fresh) < (1 if several else 2): continue
+            at = re.search(r'\b(?:%s)' % '|'.join(map(re.escape, [x[1]['name']] if x in wanted else fresh)), low)
+            picks.append((*x[:2], topic, len(cuts(low[:at.start()])) if at else 0)); used |= fresh
+    # For one deliverable, prefer its explicit file format over incidental subject matches.
+    formats = set(re.findall(r'(?<![a-z0-9])(?:excel|xlsx|powerpoint|pptx|word|docx|pdf)(?![a-z0-9])', low)) if not several else set()
+    formats.update(ext for app, ext in [('excel', 'xlsx'), ('word', 'docx'), ('powerpoint', 'pptx')] if app in formats)
+    picks.sort(key=lambda x: (x[1]['name'] not in named, formats.isdisjoint(x[2].split()), -x[0]))
+    # Reserve one match per step before filling spare slots with other jobs.
+    steps = {x[3] for x in picks}
+    sequence, selected = len(steps) > 1, []
     if sequence:
         first = {}
-        for matches in sorted(lists, key=lambda x: stages.get(x[0][2]) != -1):
-            topic = matches[0][2]
-            if topic not in stages: continue
+        for x in sorted(picks, key=lambda x: x[3] != -1):
             # When space is tight, treat the input guide as part of the first task.
-            step = max(stages[topic], 0) if stage_count > limit else stages[topic]
-            first.setdefault(step, matches)
-        selected = [first[i] for i in sorted(first)]
-        # A single web design step can match both the UI and the design vocabulary.
-        web = any(x[0][2].startswith('frontend ') for x in selected)
-        lists = selected + [x for x in lists if x[0][2] and not (web and x[0][2].startswith('frontend '))]
-    for place in range(1 if sequence else 2):
-        for x in lists:
-            if len(x) > place and len(got) < limit and x[place][1] not in [r for r, _ in got]: got.append(x[place][1:])
+            first.setdefault(max(x[3], 0) if len(steps | set(stages.values())) > limit else x[3], x)
+        selected = sorted((first[i] for i in sorted(first)), key=lambda x: x[1]['name'] not in named)
+        picks = selected + [x for x in picks if x not in selected]
+    if sequence or not several:  # a single web design step can match both the UI and the design vocabulary
+        web = [x for x in picks if re.search('^frontend |website', x[2])]
+        picks = [x for x in picks if x in selected or x not in web[1:] or x[1]['name'] in named or named_collection(x[1]['repo'], raw)]
+    for x in picks:
+        if len(got) < limit and x[1] not in [r for r, *_ in got]: got.append(x[1:])
+    if sequence: got.sort(key=lambda x: x[2])
+    got = [x[:2] for x in got]
     sequence = sequence and len(got) > 1
-    if sequence: got.sort(key=lambda pair: stages.get(pair[1], len(text)))
     order = asks and covered and not question(whole)
     how = '\n'.join(x for x in (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else '', kits(_unquoted(text)) if order else '') if x)  # a long message is its own brief
     wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
@@ -754,8 +793,8 @@ def hint(text, remote=True, learn=True, companion=False):
     lines = ([how] if how else []) if companion else ['[skill-reflex] ' + (how or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]
     if (got or order) and cfg()['brief'] and ORDER_STEPS not in how: lines.append(ORDER_STEPS)
     if got:
-        order_hint = 'in suggested sequence' if sequence else 'ranked by relevance'
-        lines.append('Guide matches, %s. Choose only what the current step needs, skip duplicates and open each guide when needed with %s show <name>. If none fits, skip them all.' % (order_hint, me))
+        label = 'Guide match' if len(got) == 1 else 'Guide matches, ' + ('in suggested sequence' if sequence else 'ranked by relevance')
+        lines.append('%s. Open only what the current step needs with %s show <name>. If none fits or a direct tool is enough, use the simplest tool and check the result.' % (label, me))
     for r, topic in got:
         lines.append('- ' + CONTROL.sub(' ', r['name']).replace('\n', ' ') + (': ' + r['about'][:110] if r['repo'] == 'local' else topic and ' (for %s)' % topic))  # a stranger's description stays out of the chat
     return '\n'.join(lines + ['Missing guidance for a specialist step? Search once: %s find "<craft and result, 2 to 4 English words>" "<other words for it>". Everything else: just do the work. Choose the guide yourself and do not mention these steps.' % me,

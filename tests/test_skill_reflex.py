@@ -720,6 +720,94 @@ class Reflex(unittest.TestCase):
         self.assertIn('summarize-meeting', self.names('ช่วยทำสไลด์ประชุม แล้วสรุปการประชุม'))
         self.assertIn('data-analyst', self.names('先分析销售表格，最后导出 PDF'))
 
+    def test_one_clear_task_gets_one_guide(self):
+        self.library(pptx='Create slides and presentation decks', slide_deck='Create slides and a presentation deck',
+                     deck_slides='Build presentation slides', press_release='Write a press release', press_release_write='Write a press release')
+        for text in ('Make a slide deck about tea', 'ช่วยทำสไลด์ 5 หน้าให้หน่อย', '帮我做一个演示文稿', 'Write a press release for our bakery'):
+            with self.subTest(text=text):
+                self.assertEqual(len(self.names(text)), 1)
+        note = sr.hint('Make a slide deck about tea')
+        self.assertIn('Guide match. ', note)
+        self.assertIn('direct tool is enough', note)
+        self.assertIn('check the result', note)
+        self.assertGreater(len(sr.find('slide deck')), 2)  # a manual search still shows the choices
+
+    def test_independent_deliverables_keep_their_guides(self):
+        self.library(pptx='Create slides and presentation decks', slide_deck='Create slides and a presentation deck', pdf='Build PDF reports',
+                     press_release='Write a press release', grant_proposal='Write a grant proposal', logo_animation='Animate a logo', brand='Brand logo identity')
+        for text, want in (('Write a press release and a grant proposal', {'press-release', 'grant-proposal'}),
+                           ('Make a logo and a logo animation', {'brand', 'logo-animation'})):
+            with self.subTest(text=text):
+                self.assertEqual(set(self.names(text)), want)
+        names = self.names('Draft a press release and a slide deck')
+        self.assertIn('press-release', names)
+        self.assertEqual(len(names), 2)  # one of the two slide guides, not both
+        names = self.names('Make slides then write a press release then export a PDF')
+        self.assertEqual(names[1:], ['press-release', 'pdf'])
+        self.assertEqual(len(names), 3)
+
+    def test_guides_the_user_names_or_refuses(self):
+        self.library(pptx='Create slides and presentation decks', slide_deck='Create slides and a presentation deck', pdf='Build PDF reports',
+                     tone_kit='Set the mood')
+        for text in ('Make slides with the pptx skill', 'Make slides with `pptx`', 'ใช้สกิล pptx ทำสไลด์ให้หน่อย', 'Make slides but do not use slide-deck'):
+            with self.subTest(text=text): self.assertEqual(self.names(text), ['pptx'])
+        for text in ('Make slides with slide-deck', 'Make slides, not with the pptx skill', 'ช่วยทำสไลด์ ไม่ใช้ `pptx`'):
+            with self.subTest(text=text): self.assertEqual(self.names(text), ['slide-deck'])
+        self.assertEqual(set(self.names('Compare slide-deck and the pptx skill, then make slides')), {'pptx', 'slide-deck'})
+        self.assertEqual(self.names("Make slides but don't use slide-deck or the pptx skill"), [])
+        self.assertEqual(self.names('Make slides, avoid slide-deck and the pptx skill'), [])
+        self.assertEqual(self.names('ช่วยส่งออก PDF แล้วใช้สกิล tone-kit'), ['pdf', 'tone-kit'])
+        self.assertEqual(self.names('Export a PDF then set the tone with tone-kit'), ['pdf', 'tone-kit'])
+        sr.save('config.json', {'suggest': 1})
+        self.assertEqual(self.names('ช่วยส่งออก PDF แล้วใช้สกิล tone-kit'), ['tone-kit'])
+        self.assertEqual(self.names('Export a PDF then set the tone with tone-kit'), ['tone-kit'])
+
+    def test_one_web_design_task_is_not_two(self):
+        self.library(ui_kit='Frontend UI interface responsive', site_design='Frontend design website taste prototype', pdf='Build PDF reports')
+        for text in ('Design a responsive website UI', 'ออกแบบเว็บไซต์ร้านกาแฟ'):
+            with self.subTest(text=text): self.assertEqual(len(self.names(text)), 1)
+        both = {'ui-kit', 'site-design'}
+        self.assertEqual(set(self.names('Design a landing page and fix the button layout of the dashboard')), both)
+        self.assertEqual(set(self.names('Design a responsive website UI with ui-kit and site-design then export a PDF')), both | {'pdf'})
+
+    def test_every_named_collection_gets_a_guide(self):
+        self.library(bluebird_review='Code review quality', redwood_review='Code review quality', plain_review='Code review quality')
+        rows = sr.library(); rows[0]['repo'], rows[1]['repo'] = 'org/bluebird', 'org/redwood'
+        sr.save('index.json', rows)
+        self.assertEqual(set(self.names('Review my code with Bluebird and Redwood')), {'bluebird-review', 'redwood-review'})
+        self.assertEqual(self.names('Review my code with Redwood'), ['redwood-review'])
+        sr.save('index.json', STARTER())
+        self.assertEqual(set(self.names('Review my code with Ponytail and Superpowers')), {'ponytail-review', 'requesting-code-review'})
+
+    def test_one_file_keeps_its_requested_format_in_the_first_slot(self):
+        sr.save('index.json', STARTER())
+        sr.save('config.json', {'suggest': 1})
+        for task, key in [('Create an Excel budget for a wildlife refuge', 'xlsx'),
+                          ('帮我制作一份 PDF 使用指南', 'pdf')]:
+            with self.subTest(task=task): self.assertIn(key, self.names(task)[0])
+
+    def test_missing_stage_is_sorted_after_known_steps(self):
+        sr.save('index.json', STARTER())
+        original = sr.topics
+
+        def partial(text, stages=None, *args):
+            result = original(text, stages, *args)
+            if stages: stages.pop('slides presentation deck pptx', None)
+            return result
+
+        with patch.object(sr, 'topics', partial):
+            picks = self.names('Check Excel then make slides then export a PDF')
+            self.assertEqual(len(picks), 3)
+            self.assertIn('ppt', picks[-1])
+
+    def test_the_runner_up_replaces_a_guide_nobody_opens(self):
+        self.library(pptx='Create slides and presentation decks', slide_deck='Create slides and a presentation deck')
+        ask = 'ช่วยทำสไลด์ 5 หน้าให้หน่อย'
+        (best,), topic = self.names(ask), sr.topics(ask)[0][0]
+        day = time.time() // 86400
+        sr.save('use.json', {topic + '|' + best: [4, 0, day], 'other|thing': [9, 5, day]})
+        self.assertEqual(self.names(ask), [({'pptx', 'slide-deck'} - {best}).pop()])
+
     def test_site_examples_match_the_bundled_catalog(self):
         sr.save('index.json', STARTER())
         page = (Path(__file__).resolve().parents[1] / 'docs/index.html').read_text('utf-8')
