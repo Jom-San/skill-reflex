@@ -74,6 +74,9 @@ def token():
     return t or ''
 
 
+LEADERBOARD = 'https://www.skills.sh/'
+
+
 def get(url, tok=''):
     """Public HTTPS only. Falls back to curl when this Python has no certificate store. The token goes to api.github.com and nowhere else."""
     import urllib.request
@@ -82,6 +85,11 @@ def get(url, tok=''):
     if auth: req.add_unredirected_header('Authorization', 'Bearer ' + tok)
     limit = 80_000 if url.startswith('https://raw.githubusercontent.com/') else 60_000_000 if '/git/trees/' in url else 4_000_000
     try:
+        if url == LEADERBOARD:
+            # This lookup has one fixed destination. curl below also refuses redirects.
+            class Fixed(urllib.request.HTTPRedirectHandler):
+                def redirect_request(self, *args): return None
+            with urllib.request.build_opener(Fixed).open(req, timeout=15) as r: return r.read(limit)
         with urllib.request.urlopen(req, timeout=25) as r: return r.read(limit)
     except urllib.error.HTTPError as e:
         status = e.code
@@ -418,6 +426,27 @@ def find_tools(query, n=6):
     return [(k, *v) for k, v in got.items()][:n]
 
 
+def discover(text, n=5):
+    """Links to guides outside the library, from the public skills.sh leaderboard. Always the same page: the words are compared here and never sent."""
+    want = set(words(text))
+    if not want: raise RuntimeError('give generic English keywords such as podcast editing')
+    try: page = get(LEADERBOARD).decode('utf-8', 'replace')
+    except RuntimeError: raise RuntimeError('skills.sh refused the request (rate limit or access block); try again later') from None  # what get() says is about GitHub
+    if not page: raise RuntimeError('skills.sh could not be read: no connection, or the site has a problem')
+    links = [x for x in re.findall(r'href="/([^"/]{1,39}/[^"/]{1,100})/([^"/]+)"', page) if REPO.fullmatch(x[0]) and NAME.fullmatch(x[1])]
+    if not links: raise RuntimeError('skills.sh answered without any skill links; the page may have changed')
+    known = {r['name'] for r in load('index.json', None) or starter()} | set(load('quarantine.json', {}))
+    block = {r.lower() for r in cfg()['block']}
+    found = []
+    for repo, name in links:
+        hit = len(set(words(name)) & want); size = len(re.split('[._-]+', name))
+        if not hit or hit < min(2, size, len(want)): continue  # one shared word of several is mostly chance
+        if name in known or name in block or repo.lower() in block or suspect(repo + '/' + name, ''): continue
+        known.add(name); found.append((-hit, size, 'https://skills.sh/%s/%s' % (repo, name)))
+    found.sort(key=lambda x: x[:2])  # equal ones stay in the order of the leaderboard
+    return [x[2] for x in found if x[0] == found[0][0]][:n]
+
+
 def kits(text):
     """Known free tools for this kind of job, from tools.json: named, never installed."""
     if not cfg()['tools']: return ''
@@ -470,7 +499,7 @@ def route(text):
     return _advice(text) or ''
 
 
-def _advice(text):
+def _advice(text, remote=True):
     # None suppresses guide matching too. An empty string leaves normal matching available.
     if len(text) > 1200: return ''
     t = _unquoted(text).strip().lower()
@@ -482,7 +511,19 @@ def _advice(text):
         if '_dismiss' in d and re.search(d['_dismiss'], plain): return None
         if len(t) <= 320 and '_problem' in d and re.search(d['_problem'], plain) and not re.search(d.get('_do', '(?!)'), plain):
             problem = True
-    step = _intent(t) or (PROBLEM if problem else '')
+    # Asking for a skill is distinct from asking how to do the task.
+    seek = re.search(r'\b(?:find|discover|search for|look for|recommend|is there|are there) (?:an? |any |some )?(?:[\w-]+ ){0,3}skills?\b'
+                     r'|(?:(?<!ปัญ)หา|ค้น|แนะนำ|อยากได้|^(?:พอจะ)?มี(?=.*(?:ไหม|มั้ย|หรือเปล่า|\?)))\s*(?:สกิล|skills?\b)', plain)
+    intent = _intent(t)
+    if seek and not intent and not re.search(r"ไม่ต้อง|อย่า(?!ง)|ยกเลิก|หาเจอแล้ว|มีสกิล.*แล้ว|วิธีหา|หาสกิล.*ยังไง|\bhow (?:do|can) (?:i|we)\b|\b(?:no|not|never|don['’]t|stop|cancel|already|soft skills?|job skills?)\b", plain):
+        if not cfg()['tools']: return ''
+        me = invocation()
+        tip = 'For an agent skill, check installed tools and run %s find <generic English keywords> first. Use a good local match.' % me
+        if remote and not re.search(r'ในเครื่อง|เฉพาะ|ห้าม|ไม่ส่ง|ออฟไลน์|(?:ไม่|งด|ปิด).*(?:เน็ต|ออนไลน์)|เครื่องนี้|\b(?:offline|local\w*|private|internal|without|this (?:computer|machine|device|mac)|on-device|air-?gapped)\b', plain):
+            tip += (' Only if missing and online lookup is allowed, run %s discover <generic English keywords> once. '
+                    'The skills.sh links are unverified. Check the source, license and audit before suggesting one. Never install without approval.' % me)
+        return tip
+    step = intent or (PROBLEM if problem else '')
     return step if step and cfg()['brief' if step in (CLARIFY, PROBLEM) else 'tools'] else ''
 
 
@@ -531,7 +572,7 @@ def _intent(t):
 
 def hint(text, remote=True):
     """`remote`: also guides that `show` still has to download. An agent whose sandbox has no network (Codex) could not open those."""
-    step = _advice(text)
+    step = _advice(text, remote)
     if step is None: return ''
     if step: return '[skill-reflex] ' + step
     whole, text = text, re.sub(r'(?s)```.*?```|https?://\S+', ' ', text)
@@ -843,7 +884,7 @@ def setup(apps, on):
 def main(argv=None):
     a = argparse.ArgumentParser(prog='skill_reflex.py', description='Your agent picks its own skills.'); s = a.add_subparsers(dest='do', required=True)
     x = s.add_parser('sync', help='refresh the library from GitHub now'); x.add_argument('--quiet', action='store_true')
-    for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
+    for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('discover', 'look for more guides on the public skills.sh leaderboard; the words are not sent'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
     for n in ('install', 'uninstall'): s.add_parser(n, help={'install': 'connect every agent found on this computer', 'uninstall': 'undo everything'}[n]).add_argument('app', nargs='*', help='only these: ' + ', '.join(AGENTS))
     s.add_parser('hook').add_argument('--plugin', action='store_true'); s.add_parser('status', help='what is in the library'); s.add_parser('update', help='get the newest version of this tool'); s.add_parser('catalog', help='write catalog.md and starter.json from the library'); o = a.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
@@ -867,6 +908,9 @@ def main(argv=None):
                 print('### %s (%s)\n%s\n' % (r['name'], r['repo'], CONTROL.sub('', read(r))) if r else 'No skill named %s' % n)
         elif o.do == 'tools':
             for name, stars, lic, about in find_tools(' '.join(o.words)) or [('Nothing suitable found', 0, '', '')]: print('%s  %d stars  %s  %s' % ('https://github.com/' + name if stars else name, stars, lic, about))
+        elif o.do == 'discover':
+            links = discover(' '.join(o.words))
+            print('\n'.join(links + ['Public links, not checked or installed. Verify the source, license and audit before suggesting a guide. Ask before installing.']) if links else 'No new match on the skills.sh leaderboard, which lists popular guides only.')
         elif o.do == 'catalog':
             catalog()
             if token(): fresh_tools(token())

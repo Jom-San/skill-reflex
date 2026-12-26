@@ -118,6 +118,14 @@ With a prompt hook, every message is looked at. With a skill folder, the agent d
 - Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads (this tool's own word lists among them), plus the words given to `live` and `tools`. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
 - No model is called to make the suggestion. It takes one to two tenths of a second.
 
+## Finding a missing skill
+
+Ask “Find a skill for video editing” or “ช่วยหาสกิลตัดวิดีโอ”. The agent should check available tools and local guides first. If those fall short and the task permits web access, it can run `python3 skill_reflex.py discover video`. This follows the leaderboard step of [Vercel Find Skills](https://skills.sh/vercel-labs/skills/find-skills). It searches the popular entries visible on that page. It can miss less common guides.
+
+The Claude Code plugin can suggest this lookup. Standard prompt hooks installed via `install` suggest local search only. The command remains available for an authorized manual lookup.
+
+The command fetches the same public page for every search and matches English keywords on your computer. The site sees a page request, including your IP address. It receives no keywords, chat, files or GitHub credentials from Skill Reflex. Suggestions are unverified links. Check the source, license and audit before deciding. Discovery never installs anything.
+
 ## Undo
 
 `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` disconnects every agent and removes the library. Then delete `~/.skill-reflex`. For the plugin: `/plugin uninstall skill-reflex`, then delete `~/.skill-reflex`. Files it edited keep a copy of the version before the last change, ending in `.before-skill-reflex`.
@@ -158,6 +166,7 @@ Python 3.9 or newer, no packages. macOS, Linux and Windows.
 |---|---|
 | `find <words>` / `show <name>` | search the library / print a guide |
 | `tools <words>` | free tools for a job, from GitHub now |
+| `discover <words>` | match names on the public [skills.sh leaderboard](https://skills.sh/) when a local search falls short |
 | `live <words>` | search GitHub for skills now |
 | `add owner/repo` | take this repository in and keep it updated |
 | `status` / `sync` | what is in the library / refresh now |
