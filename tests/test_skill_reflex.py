@@ -361,6 +361,54 @@ class Reflex(unittest.TestCase):
         for q in ('ยังไม่ต้องส่ง ช่วยเขียนคำตอบให้หน่อย', 'Do not email anyone, draft a reply instead', 'เครื่องหายแล้ว ช่วยทำตารางหน่อย', 'shorten this abstract to 150 words, dont lose the results'):
             self.assertIn('How to take', sr.hint(q), q)
 
+    def test_long_message_that_ends_by_calling_it_off(self):
+        self.library(pptx='Presentation slides')
+        en, th, zh = 'The hall was swept and the doors were locked. ' * 30, 'กวาดห้องแล้ว ล็อกประตูแล้ว ' * 50, '大厅已经打扫，门已经锁好。' * 100
+        for q in (en + 'Please make slides. Actually, never mind, we have some.', en + '\n\nMake slides.\n\nWait, scrap that.', 'What I need in the slides: ' + en + '\n\nNever mind, don’t do this.',
+                  th + 'ช่วยทำสไลด์ให้หน่อย ไม่ต้องทำแล้วครับ', th + '\nทำสไลด์ให้หน่อย\nยกเลิกงานนี้', zh + '帮我做幻灯片，算了，不用做了'):
+            with self.subTest(q=q[-60:]): self.assertEqual(sr.hint(q), '')
+        # Pasted or quoted words call nothing off, and neither does a rule for the work or a cancel followed by a new task.
+        for q in ('Turn this chat into slides: ' + en + 'Never mind, we have some.', 'Make slides from this:\n' + en + '\nAnn: never mind, cancel it\n', en + 'Make slides. The client wrote "never mind, cancel this".',
+                  en + 'Make slides.\nDo not use red.', en + 'Make a logo. Never mind, make slides.', th + 'ทำโลโก้ ไม่ต้องทำแล้ว ช่วยทำสไลด์แทน', th + 'ทำสไลด์ให้หน่อย ลูกค้าเขียนว่า "ไม่ต้องทำแล้ว"', zh + '不用做海报了，改成做幻灯片'):
+            with self.subTest(q=q[-60:]): self.assertIn('pptx', self.names(q))
+
+    def test_called_off_or_reported_against_a_new_task(self):
+        self.library(pptx='Presentation slides')
+        for q in ('Stop working on the slides, they were cancelled.', 'Make slides. Actually scrap that.', 'Make slides please. Never mind, don’t do it.', 'My boss said, please make slides', 'The client wrote: please make slides. What does he want?', 'ไม่ต้องทำสไลด์แล้ว ทำเองได้'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '')
+        for q in ('Cancel the logo. Make slides about bees.', 'Never mind the logo.\nPlease make slides.', 'Skip the logo and make slides', 'The client wrote: "Stop working on it." Please make slides about that.', 'The client called and said hello. Make slides about the visit.',
+                  'My app will stop working on Android 15, please make slides about it', 'ช่วยทำสไลด์บอกทีมว่าไม่ต้องทำแล้ว'):
+            with self.subTest(q=q): self.assertIn('pptx', self.names(q))
+
+    def test_the_dropped_part_brings_no_guide(self):
+        self.library(pptx='Presentation slides', poster='Design a poster or infographic for print')
+        for q in ('Drop the poster, please make slides', 'We no longer need the poster, please make slides', 'โปสเตอร์ไม่เอาแล้ว ช่วยทำสไลด์ให้หน่อย', 'ไม่ต้องทำโปสเตอร์ ช่วยทำสไลด์แทน', '取消海报，帮我做幻灯片'):
+            with self.subTest(q=q): self.assertEqual(self.names(q), ['pptx'])
+        # A part, a taste or a question is not a cancelled job, and the new task is never lost.
+        for q, name in (('I don’t need a poster, I need slides', 'pptx'), ('Skip the intro slide, make the rest', 'pptx'), ('I don’t want a boring poster, make it fun', 'poster'), ('取消海报需要什么步骤？帮我写一下', 'poster')):
+            with self.subTest(q=q): self.assertIn(name, self.names(q))
+        for q in ('Make a poster. Do not make the slides too long, please.', 'Please make a poster and do not make new slides, edit the old ones', 'Make a poster, don’t make the slides yet', 'ทำโปสเตอร์ให้หน่อย ไม่ต้องทำสไลด์ใหม่ แก้อันเดิม', '帮我做海报，不要做太长的幻灯片', 'Make a poster that says "skip the slides"; make slides too'):
+            with self.subTest(q=q): self.assertEqual(sorted(self.names(q)), ['poster', 'pptx'])
+
+    def test_look_alike_words_and_a_polite_edit(self):
+        self.library(pptx='Presentation slides', poster='Design a poster or infographic for print', email_drafter='Draft an email reply')
+        for q in ('Please help me stain the garden deck', 'Fix the slide in the playground', 'ช่วยทาสีสไลด์ที่สนามเด็กเล่นให้หน่อย', '帮我把海报从墙上揭下来'):
+            with self.subTest(q=q): self.assertEqual(self.names(q), [])
+        for q, name in (('Make a slide deck about gardens', 'pptx'), ('Make slides about the playground', 'pptx'), ('帮我做一张贴在墙上的海报', 'poster'), ('把邮件改得正式一点', 'email-drafter'), ('帮我润色这封邮件', 'email-drafter')):
+            with self.subTest(q=q): self.assertEqual(self.names(q), [name])
+
+    def test_first_use_where_nothing_can_be_saved(self):
+        for name, about in [('pptx', 'Presentation slides')] + [('other%d' % i, 'Unrelated topic number%d' % i) for i in range(30)]:
+            file = self.home / 'own' / name / 'SKILL.md'; file.parent.mkdir(parents=True); file.write_text(guide(about), 'utf-8')
+        with patch.object(sr, 'cfg', return_value={**sr.CFG, 'local_roots': [str(self.home / 'own')], 'brief': False}), patch.object(sr, 'atomic_write', side_effect=PermissionError('read-only')):
+            note = sr.hint('make slides', remote=False, learn=False)
+            self.assertIn('- pptx', note)
+            self.assertNotIn(sr.data('brief.txt').strip(), note)  # what the user switched off stays off
+            self.assertEqual(sr.main(['show', 'pptx']), 0)
+            self.assertIn('Example text.', self.stdout.getvalue())
+            with self.assertRaises(PermissionError): sr.index()  # a refresh still reports it
+        self.assertFalse((self.lib / 'index.json').exists())
+
     def test_no_work_from_quotes_or_finished_tasks(self):
         self.library(pptx='Presentation slides')
         for q in ('“ช่วยทำสไลด์ให้หน่อย”', 'เขาบอกว่า "ช่วยดูคลิปนี้"', 'ไม่ต้องทำสไลด์แล้ว', 'เครื่องเต็มแต่แก้ได้แล้ว',

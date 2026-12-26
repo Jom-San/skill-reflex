@@ -251,6 +251,20 @@ def words(s): return [w[:-1] if len(w) > 4 and w.endswith('s') and not w.endswit
 
 
 def index():
+    keep, dup = _index(); save('index.json', keep); return len(keep), dup
+
+
+def library():
+    """The index, built when there is none yet."""
+    rows = load('index.json', None)
+    if rows is None:
+        rows = _index()[0]
+        try: save('index.json', rows)
+        except OSError: pass  # a sandbox: the rows serve this one call
+    return rows
+
+
+def _index():
     """Local skills first, then GitHub by stars. A skill whose name and description say the same thing as one already kept is left out."""
     c, state, rows = cfg(), load('state.json', {}), []
     for root in c['local_roots']:
@@ -278,7 +292,7 @@ def index():
         if items[i]['name'] in names or near and near.most_common(1)[0][1] >= .72: dup += 1; continue
         keep.append(items[i]); names.add(items[i]['name'])
         for w, y in x.items(): post[w].append((i, y))
-    save('index.json', keep); return len(keep), dup
+    return keep, dup
 
 
 def starter():
@@ -358,8 +372,7 @@ def read(r):
 
 def rank(groups, raw=()):
     """BM25 for every group of search words. `raw` words only adjust the order; a name full of words nobody asked for counts less."""
-    rows = load('index.json', None)
-    if rows is None: index(); rows = load('index.json', [])
+    rows = library()
     names = [set(words(r['name'].replace('-', ' '))) for r in rows]
     docs = [collections.Counter(words(r['name'].replace('-', ' ')) * 3 + words(r['about'])) for r in rows]; df = collections.Counter(w for d in docs for w in d)
     avg = sum(map(lambda d: sum(d.values()), docs)) / max(len(docs), 1) or 1; idf = lambda w: math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) / math.log(2 + 2 * len(docs))  # 1 for the rarest word, whatever the size of the library
@@ -507,7 +520,7 @@ def route(text):
 
 def _advice(text, remote=True):
     # None suppresses guide matching too. An empty string leaves normal matching available.
-    if len(text) > 1200: return ''
+    if len(text) > 1200: return None if _called_off(text) else ''
     t = _unquoted(text).strip().lower()
     if not t or t.startswith('/'): return None
     plain = re.sub(r'https?://\S+', ' ', t).strip()
@@ -534,8 +547,28 @@ def _advice(text, remote=True):
     return step if step and cfg()['brief' if step in (CLARIFY, PROBLEM) else 'tools'] else ''
 
 
-def _unquoted(text):
-    return re.sub(r"""(?ms)```.*?```|^ *>[^\n]*|`[^`\n]+`|“[^”\n]*”|‘[^’\n]*’|"[^"\n]*"|(?<!\w)'[^'\n]*'(?!\w)""", ' ', text)
+def _called_off(text):
+    """A long message whose last line takes the request back. Lines above it may be pasted, and so may all that follows "Translate this: "."""
+    last = _unquoted(text[-3000:]).strip().lower().rpartition('\n')[2].strip()[-300:]
+    head = re.match(r'[^:：]{1,200}(?::\s|：)', text.strip())
+    packs = [json.loads(raw) for _, raw in languages(last)]
+    pasted = head and any(re.search(d['_ask'], head[0], re.I) for d in packs if '_ask' in d)
+    return any(re.match(d['_cancel'], last) or not pasted and re.search(d['_cancel'], last) for d in packs if '_cancel' in d)
+
+
+def _kept(text):
+    """Without the parts the user dropped: "skip the slides, check the totals" is about the totals. Quoted words drop nothing."""
+    for _, raw in languages(text):
+        skip = json.loads(raw).get('_skip')
+        if skip:
+            for m in reversed(list(re.finditer(skip, re.sub(QUOTED, lambda q: '"' * len(q[0]), text), re.I))): text = text[:m.start()] + ' ' + text[m.end():]
+    return text
+
+
+QUOTED = r"""(?ms)```.*?```|^ *>[^\n]*|`[^`\n]+`|“[^”\n]*”|‘[^’\n]*’|"[^"\n]*"|(?<!\w)'[^'\n]*'(?!\w)"""
+
+
+def _unquoted(text): return re.sub(QUOTED, ' ', text)
 
 
 def _intent(t):
@@ -585,6 +618,8 @@ def hint(text, remote=True, learn=True):
     whole, text = text, re.sub(r'(?s)```.*?```|https?://\S+', ' ', text)
     if len(text) > 1200: text = text[:700] + ' ' + text[-500:]  # pasted material: the request is at either end
     if not text.strip() or text.lstrip().startswith('/') or quiet(text): return ''
+    kept = _kept(text)
+    if topics(_unquoted(kept))[2]: text = kept  # what is left must still ask for something
     groups, covered, asks = topics(_unquoted(text))
     if len(text.strip()) < 8 and not (covered and asks and groups): return ''
     me, limit, got, lists = invocation(), cfg()['suggest'], [], []
@@ -915,7 +950,7 @@ def main(argv=None):
             for r in api('search/repositories?per_page=10&sort=stars&q=' + urllib.parse.quote(' '.join(o.words) + ' skill in:name,description,topics'), token()).get('items', []): print('%7d stars  %s  %s' % (r['stargazers_count'], r['full_name'], published(r.get('description') or '')[:100]))
             print('Add one: %s add owner/repo' % invocation())
         elif o.do == 'show':
-            rows = {r['name']: r for r in load('index.json', [])}
+            rows = {r['name']: r for r in library()}
             for n in o.words:
                 r = rows.get(re.split('[:/]', n.lower())[-1])
                 if r: opened(r['name'])
