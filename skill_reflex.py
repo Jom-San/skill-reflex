@@ -357,6 +357,9 @@ def cuts(text):
     return sorted(out)
 
 
+DISK = 'safe move clean free disk space delete backup'  # the topic of an order to move a cache or clear a disk, in lang/*.json
+
+
 def topics(text, stages=None, infer=False, said=None):
     """The English search words for every line of lang/*.json that the text matches; whether a language file covers the text; whether it asks for anything. `said`: the words of the message behind each topic."""
     text = re.sub(r'\s{2,}', lambda m: '\n' if '\n' in m[0] else ' ', text)  # a thousand blank lines would keep the patterns busy for seconds
@@ -368,14 +371,16 @@ def topics(text, stages=None, infer=False, said=None):
         if latin if name == 'en.json' else own and not own & script: continue  # the same word can mean something else there
         files.append(json.loads(plain)); covered |= bool(own) or name == 'en.json' and not script
     # "_ask" is what a request looks like in that language. "The slides went well" names a topic but asks for nothing.
-    asks = not covered or any('_ask' in d and re.search(d['_ask'], text, re.I) for d in files)
+    order = _unquoted(_kept(text))
+    disk = not question(text) and not _called_off(text) and any(en == DISK and re.search(pat, order, re.I) for d in files for pat, en in d.items())
+    asks = disk or not covered or any('_ask' in d and re.search(d['_ask'], text, re.I) for d in files)
     if stages is not None and asks:
         # In "slides from a sheet" the input comes first.
         ends = cuts(text)
         source = re.search(r'\bfrom\b|จาก(?!นั้น)', text[:ends[0] if ends else len(text)], re.I)
     for d in files:
         for pat, en in d.items():
-            if pat.startswith('_') or not asks and '_ask' in d: continue
+            if pat.startswith('_') or not asks and '_ask' in d or en == DISK and not disk: continue
             # Mask context only for its own topic. Keep offsets and any separate requests.
             candidate = text
             if en == 'meeting transcript minutes summarize' and 'สไลด์' in text:
@@ -607,7 +612,7 @@ def _advice(text, remote=True):
         d = json.loads(raw)
         if '_dismiss' in d and re.search(d['_dismiss'], plain): return None
         if len(t) <= 320 and '_problem' in d and re.search(d['_problem'], plain) and not re.search(d.get('_do', '(?!)'), plain):
-            problem = True
+            problem = DISK not in topics(plain)[0]  # a full disk with an order to clear it is work, not a report
     # Asking for a skill is distinct from asking how to do the task.
     seek = re.search(r'\b(?:find|discover|search for|look for|recommend|is there|are there) (?:an? |any |some )?(?:[\w-]+ ){0,3}skills?\b'
                      r'|(?:(?<!ปัญ)หา|ค้น|แนะนำ|อยากได้|^(?:พอจะ)?มี(?=.*(?:ไหม|มั้ย|หรือเปล่า|\?)))\s*(?:สกิล|skills?\b)', plain)
@@ -643,7 +648,7 @@ def _kept(text):
     return text
 
 
-QUOTED = r"""(?ms)```.*?```|^ *>[^\n]*|`[^`\n]+`|“[^”\n]*”|‘[^’\n]*’|"[^"\n]*"|(?<!\w)'[^'\n]*'(?!\w)"""
+QUOTED = r"""(?ms)```.*?```|^ *>[^\n]*|`[^`\n]+`|“(?:[^“”\n]|“[^“”\n]*”)*”|‘(?:[^‘’\n]|‘[^‘’\n]*’)*’|"[^"\n]*"|(?<!\w)'[^'\n]*'(?!\w)"""
 
 
 def _unquoted(text): return re.sub(QUOTED, ' ', text)

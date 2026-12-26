@@ -341,6 +341,54 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('FFmpeg', sr.hint('ลูกค้าบอกว่า "ช่วยตัดต่อคลิปให้หน่อย"'))
         self.assertFalse(sr.hint('อัปเดตสถานะงานคลิป ยังไม่ต้องทำอะไรเพิ่มครับ'))
 
+    def test_disk_order_finds_the_safe_move_guide(self):
+        folder = self.home / '.claude/skills/shared-safe-move'
+        folder.mkdir(parents=True)
+        (folder / 'SKILL.md').write_text(guide('ใช้เมื่อสั่งลบ ล้างไดรฟ์ ดิสก์เต็ม (delete, clean up, free disk space, backup, restore)'), 'utf-8')
+        with patch.object(sr, 'starter', STARTER):
+            for q in ('ย้ายแคชที่ไม่ได้ใช้ไปไดรฟ์ภายนอก เอาไฟล์ที่ซ้ำออก',
+                      'ล้างดิสก์ที่เต็มและกันพื้นที่ว่าง 30 GB',
+                      'แก้บั๊กงานหนักหยุดเพราะดิสก์เต็ม ให้ย้ายงานทดสอบไปไดรฟ์ภายนอก ตรวจคิวซ้ำ ตรวจสาเหตุและทดสอบจริงให้ครบก่อนส่งมอบ',
+                      'ช่วยเคลียร์พื้นที่ดิสก์ให้หน่อยได้ไหม', 'เคลียร์พื้นที่ดิสก์ แต่ห้ามลบงานลูกค้า'):
+                with self.subTest(q=q):
+                    self.assertIn('- shared-safe-move', sr.hint(q))
+                    self.assertNotIn(sr.PROBLEM, sr.hint(q))
+            for q in ('ช่วยย้ายบ้านเดือนหน้า วางแผนให้หน่อย', 'ช่วยเปรียบเทียบราคาไดรฟ์ภายนอก 3 รุ่น', 'ล้างดิสก์เบรกรถให้หน่อย',
+                      'ช่วยย้ายสไลด์ไปกูเกิลไดรฟ์', 'ไม่ต้องย้ายแคช สรุปรายงานให้หน่อย', 'อย่าล้างดิสก์ แก้บั๊กหน้าเว็บให้หน่อย',
+                      'ห้ามย้ายไฟล์ไปไดรฟ์ภายนอก', 'ย้ายแคชไปไดรฟ์ภายนอก ไม่ต้องทำแล้ว', 'ย้ายแคชไปไดรฟ์ภายนอก ไม่ต้องแล้ว',
+                      'ย้ายแคชไปไดรฟ์ภายนอกได้ไหม', 'ล้างดิสก์คืออะไร', 'ล้างดิสก์แล้ว', 'เขาบอกว่า "ย้ายแคชไปไดรฟ์ภายนอก"'):
+                with self.subTest(q=q): self.assertNotIn('shared-safe-move', sr.hint(q))
+            for q in ('ดิสก์เต็ม', 'ดิสก์เต็มอีกแล้ว งานหยุดหมดเลย', 'ดิสก์เต็ม ไม่ต้องลบอะไร แค่บอกสาเหตุ', 'ดิสก์เต็ม อย่าเพิ่งย้ายแคชไปไดรฟ์ภายนอก',
+                      'ดิสก์เต็ม ย้ายแคชไปไดรฟ์ภายนอกแล้วก็ยังเต็ม', 'ดิสก์เต็ม ย้ายแคชไปไดรฟ์ภายนอกไม่ได้', 'ดิสก์เต็ม ล้างดิสก์ยังไงดี'):
+                with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.PROBLEM)
+            for q in ('ดิสก์เต็ม อย่าเพิ่งช่วยล้างดิสก์', 'อย่าเพิ่ง ล้างดิสก์', 'ล้างดิสก์เรียบร้อย', 'ล้างดิสก์ เสร็จแล้ว', 'ล้างดิสก์ ยังไงดี', 'ดิสก์เต็ม ล้างดิสก์ ไม่ได้', 'ย้ายแคชไปไดรฟ์ภายนอกเมื่อวาน',
+                      'เขาบอกว่า "ช่วยย้ายแคชไปไดรฟ์ภายนอก"', 'เขาบอกว่า “งาน “ด่วน” ช่วยล้างดิสก์”', 'ยังไม่ต้องล้างดิสก์', 'ไม่ควรช่วยย้ายแคช', 'ล้างดิสก์เมื่อกี้', 'ห้าม ล้างดิสก์',
+                      'ดิสก์เต็มอย่าเพิ่งช่วยล้างดิสก์', 'ไม่จำเป็นต้องช่วยล้างดิสก์', 'ล้างดิสก์ เรียบร้อยแล้ว', 'ล้างดิสก์เสร็จแล้วครับ'):
+                with self.subTest(q=q):
+                    self.assertNotIn(sr.DISK, sr.topics(q)[0])
+                    self.assertNotIn('shared-safe-move', sr.hint(q))
+            for q in ('ช่วยล้างดิสก์ให้เรียบร้อย', 'บันทึกไฟล์ไม่ได้ ช่วยล้างดิสก์ให้หน่อย', 'ไม่ต้องย้ายแคช ล้างดิสก์แทน', 'ล้างดิสก์เสร็จแล้วทำสไลด์',
+                      'ช่วยย้ายไฟล์เมื่อวานไปไดรฟ์ภายนอก', 'ช่วยล้างดิสก์ที่เต็มเมื่อวาน'):
+                with self.subTest(q=q):
+                    self.assertIn(sr.DISK, sr.topics(q)[0])
+                    self.assertIn('- shared-safe-move', sr.hint(q))
+            slides = sr.topics('ช่วยทำสไลด์')[0]
+            for q in ('ไม่ต้องล้างดิสก์ ช่วยทำสไลด์', 'อย่าเพิ่งช่วยล้างดิสก์แต่ช่วยทำสไลด์', 'ล้างดิสก์เรียบร้อย ช่วยทำสไลด์'):
+                with self.subTest(q=q):
+                    self.assertEqual(sr.topics(q)[0], slides)  # only the disk step is dropped
+                    self.assertIn('[skill-reflex]', sr.hint(q))
+                    self.assertNotIn('shared-safe-move', sr.hint(q))
+            for part in ('อย่าเพิ่ง ', 'ช่วยย้ายแคช', 'ช่วยล้างดิสก์แล้ว', 'ย้ายไป ', 'ไม่ต้องช่วยให้', '“' * 20, '‘' * 20):
+                start = time.perf_counter()
+                sr.topics(part * 2000)
+                with self.subTest(part=part): self.assertLess(time.perf_counter() - start, 2)
+            order = 'ย้ายแคชไปไดรฟ์ภายนอก'
+            self.assertNotIn('- shared-safe-move', sr.hint(order + ' ไม่ต้องใช้ shared-safe-move'))
+            with patch.dict(sr.CFG, brief=False):
+                self.assertEqual(sr.hint('ดิสก์เต็ม'), '')
+                self.assertNotIn(sr.ORDER_STEPS, sr.hint(order))
+            with patch.dict(sr.CFG, suggest=0): self.assertNotIn('- shared-safe-move', sr.hint(order))
+
     def test_unfinished_problem_is_not_permission(self):
         self.library()
         for q in ('กดปุ่มแล้วเงียบ', 'เครื่องเต็มอีกแล้ว', 'ไฟล์เปิดไม่ได้', 'ไอเดียตันแล้ว', 'ทำไงดี คิดอะไรไม่ออกเลย',
