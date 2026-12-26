@@ -158,3 +158,11 @@ class Updates(unittest.TestCase):
         self.assertEqual(sr.main(['update']), 1)
         self.assertEqual(self.head(), self.old)
         self.assertNotIn('Updated', self.out.getvalue())
+
+    def test_status_requires_exact_rollback_and_clears_old_error(self):
+        sr.program('update')
+        sr.save('updates.json', dict(sr.updates(), installed=self.new[:12], error='last failure'))
+        self.assertEqual(sr.main(['update']), 0)
+        self.assertEqual(sr.main(['status']), 0)
+        self.assertNotIn('Rollback available', self.out.getvalue())
+        self.assertNotIn('last failure', self.out.getvalue())

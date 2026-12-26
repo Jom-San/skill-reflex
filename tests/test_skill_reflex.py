@@ -590,6 +590,79 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('evil.example', out)
         self.assertEqual(len(asked), 2)
 
+    def test_guides_cover_steps_in_request_order_before_extra_matches(self):
+        self.library(pptx='Create slides and presentation decks', xlsx='Excel spreadsheets and formulas',
+                     pdf='Build PDF reports', analyst='Analyze spreadsheet data and sales trends')
+        for request in ('Check Excel then make slides and finally export PDF',
+                        'ตรวจ Excel แล้วทำสไลด์ ต่อด้วย PDF',
+                        '请先检查 Excel，再制作幻灯片，最后导出 PDF',
+                        'Make slides from Excel then export PDF'):
+            with self.subTest(request=request):
+                names = self.names(request)
+                self.assertIn(names[0], ('xlsx', 'analyst'))
+                self.assertEqual(names[1:], ['pptx', 'pdf'])
+        self.assertEqual(self.names('Read the PDF then make slides then check Excel'), ['pdf', 'pptx', 'xlsx'])
+        sr.save('config.json', {'suggest': 2})
+        self.assertEqual(self.names('Read the PDF then make slides then check Excel'), ['pdf', 'pptx'])
+        self.assertNotIn('sequence', sr.hint('Create slides about the word "then"'))
+        self.assertEqual(self.names('Make slides then make slides'), ['pptx'])
+
+    def test_real_catalog_sequence_in_three_languages(self):
+        sr.save('index.json', STARTER())
+        for request in ('Analyze the sales spreadsheet then make a PowerPoint and export a PDF',
+                        'ช่วยวิเคราะห์ยอดขายจาก Excel แล้วทำ PowerPoint ต่อด้วย PDF',
+                        '先分析销售表格，再做成演示文稿，最后导出 PDF'):
+            with self.subTest(request=request):
+                names = self.names(request)
+                self.assertIn('xlsx', names[0])
+                self.assertIn('ppt', names[1])
+                self.assertIn('pdf', names[2])
+        names = self.names('Convert the PDF to a spreadsheet, then make a presentation')
+        self.assertIn('pdf', names[0])
+        self.assertIn('xlsx', names[1])
+        self.assertIn('ppt', names[2])
+
+    def test_choose_a_specific_guide_not_a_pack_menu(self):
+        sr.save('index.json', STARTER())
+        for text in ('Use Superpowers to brainstorm a feature then write a plan',
+                     'ใช้ Superpowers ช่วยระดมความคิดแล้วเขียนแผน',
+                     '请用 Superpowers 先头脑风暴，再编写计划'):
+            with self.subTest(text=text):
+                self.assertEqual(self.names(text)[:2], ['brainstorming', 'writing-plans'])
+        self.assertEqual(self.names('ใช้ Superpowers หาสาเหตุบั๊กแล้ววางแผนแก้ไข')[0], 'systematic-debugging')
+        self.assertEqual(self.names('Review my code with Ponytail')[0], 'ponytail-review')
+        self.assertEqual(sr.hint('Cancel the Superpowers plan'), '')
+        self.assertEqual(sr.hint('Superpowers'), '')
+
+    def test_pick_a_named_collection_even_if_it_is_new(self):
+        self.library(diagram='Create a technical drawing', sketches='Create a diagram')
+        rows = sr.library()
+        rows[1]['repo'] = 'example/bluebird'
+        rows[1]['name'] = 'bluebird-diagram'
+        sr.save('index.json', rows)
+        self.assertEqual(self.names('Draw a diagram with Bluebird')[0], 'bluebird-diagram')
+
+    def test_real_web_job_does_not_suggest_an_unrelated_app(self):
+        sr.save('index.json', STARTER())
+        for request in ('ออกแบบหน้าเว็บแล้วทดสอบบนมือถือ', '请设计网页，然后测试手机显示'):
+            names = self.names(request)
+            self.assertNotIn('mobile-native', names)
+            self.assertTrue(any('test' in n or 'browser' in n for n in names), names)
+        self.assertNotIn('brand-name-brainstorm', self.names('ช่วยคิดไอเดียแอปแล้วเขียนแผน'))
+
+    def test_companion_returns_one_workflow_or_defers(self):
+        sr.save('index.json', STARTER())
+        q = 'Use Superpowers to brainstorm a feature then write a plan'
+        note = sr.route(q)
+        self.assertLess(note.index('- brainstorming'), note.index('- writing-plans'))
+        self.assertIn('specific guide or subcommand', note)
+        self.assertFalse((sr.HOME / 'offer.json').exists())
+        self.assertFalse(sr.route('Make a slide deck'))
+        self.assertFalse(sr.route('private ' + q))
+        self.assertFalse(sr.route('Cancel this request'))
+        sr.save('config.json', {'brief': False})
+        self.assertFalse(sr.route(q))
+
     def test_guide_order_is_advisory_and_checks_travel_across_entry_points(self):
         self.library(pptx='Create slides and presentation decks', xlsx='Excel spreadsheets and formulas')
         q = 'Make slides from Excel after checking the totals'
