@@ -367,6 +367,21 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('video understanding', sr.hint(url))
         self.assertEqual('', sr.hint('ต่อเลย'))
 
+    def test_thai_content_requests(self):
+        self.library(content_strategy='Plan content strategy', social_media='Write social media content')
+        self.assertIn('content-strategy', self.names('ทำคอนเทนต์'))
+        self.assertIn('social-media', self.names('เขียนโพสต์โปรโมตร้านกาแฟในไอจีให้หน่อย'))
+        self.assertIn('social-media', self.names('เขียนโพสต์ขอบคุณลูกค้าให้หน่อย'))
+        for q in ('ทำโปสเตอร์ให้ร้านอาหาร', 'ทำโพสเตอร์ให้ร้านอาหารหน่อย',
+                  'ช่วยโพสต์อิทโน้ตไว้หน่อย', 'ทำโพสต์โปรดักชันวิดีโอให้หน่อย'):
+            with self.subTest(q=q):
+                self.assertNotIn('social-media', self.names(q))
+        self.assertNotIn('content-strategy', self.names('สร้างคอนเทนเนอร์ให้แอป'))
+        for q in ('ช่วยโพสท่าถ่ายรูปหน่อย', 'ช่วยโพสท์ท่าถ่ายรูปหน่อย', 'ช่วยโพสต์ท่าถ่ายรูป'):
+            self.assertNotIn('social-media', self.names(q))
+        self.assertFalse(sr.hint('ไม่ต้องทำคอนเทนต์แล้ว'))
+        self.assertFalse(sr.hint('“เขียนโพสต์ขายขนมลงไอจี”'))
+
     def test_conversational_requests(self):
         for text in ('ช่วยดูคลิปนี้ว่าเขาตัดต่อฉากยังไง', 'Watch this clip and tell me when the logo gets cut off'):
             self.assertIn('video understanding', sr.route(text))
