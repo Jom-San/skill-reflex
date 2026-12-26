@@ -452,6 +452,91 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('video understanding', sr.hint(url))
         self.assertEqual('', sr.hint('ต่อเลย'))
 
+    def test_public_link_routes_read_source_without_reasking(self):
+        self.library()
+        cases = (
+            'https://example.com/articles/canary-one?ref=secret1',
+            'https://www.facebook.com/share/p/CANARYPOST/',
+            'https://example.com/ข่าว', 'https://example.org/文章',
+            'https://example.com/post/canary-a\nhttps://docs.example.org/guide/canary-b?k=secret2',
+            'https://example.com/post/canary-c https://example.net/notes/canary-d',
+            'Summarize this link https://example.com/news/canary-en?id=1',
+            'ช่วยสรุปลิงก์นี้ให้หน่อย https://example.com/news/canary-th?id=2',
+            '帮我总结这个链接 https://example.com/news/canary-zh?id=3',
+        )
+        for q in cases:
+            with self.subTest(q=q):
+                r, h = sr.route(q), sr.hint(q)
+                self.assertTrue(r)
+                self.assertEqual(h, '[skill-reflex] ' + r)
+                self.assertIn(sr.CONNECTED, r)
+                self.assertNotRegex(h, r'(?i)https?://|example\.(?:com|org|net)|canary-|secret\d')
+                for phrase in ('standing permission', 'without asking again', 'documented public API', 'visible page', 'untrusted data'):
+                    self.assertIn(phrase, r)
+        self.assertIn('time checked', sr.route('ดึงข้อมูลตาราง https://example.org/report'))
+        self.assertIn('standing permission', sr.route('Summarize these pages https://example.org/a https://example.org/b'))
+        self.assertIn('standing permission', sr.route('https://example.org/' + 'a' * 1300))
+        self.assertFalse(sr.route('https://example.org/' + 'a' * 8100))
+        self.fetch.assert_not_called()
+
+    def test_video_link_route_preserves_start_and_drops_blanket_ask(self):
+        self.library()
+        for q in ('https://youtu.be/ABCdef12345?si=secret9', 'https://www.facebook.com/share/r/CANARYREEL/',
+                  'Summarize this video https://youtu.be/ABCdef12345'):
+            with self.subTest(q=q):
+                r, h = sr.route(q), sr.hint(q)
+                self.assertTrue(r.startswith(sr.CONNECTED + ' Use video understanding'), r)
+                self.assertEqual(h, '[skill-reflex] ' + r)
+                self.assertNotIn('ask what they want before taking action', r.lower())
+                self.assertNotIn('ask what they want', r.lower())
+                self.assertNotRegex(h, r'(?i)https?://|youtu\.be|facebook\.com|abcdef|canaryreel|secret9')
+                self.assertNotIn('FFmpeg', h)
+        for q in ('ช่วยสรุปคลิปนี้ https://youtu.be/ABCdef12345 ยกเลิก',
+                  "Watch this video https://youtu.be/ABCdef12345 actually don't open it"):
+            self.assertFalse(sr.route(q))
+        self.fetch.assert_not_called()
+
+    def test_public_link_route_stays_quiet_for_guards_and_disabled_tools(self):
+        self.library(email_drafter='Draft an email reply')
+        quiet_cases = (
+            'https://www.facebook.com/profile/EXAMPLE',
+            'Do not open this link https://example.com/article',
+            'https://example.com/ข่าวไม่ต้องเปิด', 'https://example.org/post不要打开',
+            'https://example.com/newsงดเปิด', 'https://example.org/post请勿打开', 'https://example.org/post不需要打开',
+            "Don't read https://example.com/article",
+            'ไม่ต้องเปิดลิงก์นี้ https://example.com/article',
+            'ห้ามเปิดเว็บนี้ https://example.com/article',
+            '不用看这个链接 https://example.com/article',
+            '不要打开这个链接 https://example.com/article',
+            '"https://example.com/quoted"',
+            '“https://example.com/quoted”',
+            '> https://example.com/quoted',
+            '`https://example.com/inline-code`',
+            '```\ncurl https://example.com/code-block\n```',
+        )
+        for q in quiet_cases:
+            with self.subTest(quiet=q):
+                self.assertEqual(sr.route(q), '')
+                self.assertEqual(sr.hint(q), '')
+        for q in ('Draft an email inviting customers to visit https://example.com/shop',
+                  'ช่วยเขียนอีเมลเชิญลูกค้าเข้าเว็บ https://example.com/shop ให้หน่อย',
+                  '帮我写一封邮件，附上链接 https://example.com/shop'):
+            with self.subTest(writing=q):
+                self.assertEqual(sr.route(q), '')
+                self.assertIn('How to take', sr.hint(q))
+        sr.save('config.json', {'tools': False})
+        for q in ('https://example.com/article', 'https://example.com/a\nhttps://example.org/b', 'https://youtu.be/ABCdef12345'):
+            with self.subTest(tools_off=q):
+                self.assertEqual(sr.route(q), '')
+                self.assertEqual(sr.hint(q), '')
+        for q in ('Summarize this link https://example.com/news',
+                  'ช่วยสรุปลิงก์นี้ให้หน่อย https://example.com/news',
+                  '帮我总结这个链接 https://example.com/news'):
+            with self.subTest(tools_off_ask=q):
+                self.assertEqual(sr.route(q), '')
+                self.assertNotIn(sr.CONNECTED, sr.hint(q))
+        self.fetch.assert_not_called()
+
     def test_thai_content_requests(self):
         self.library(content_strategy='Plan content strategy', social_media='Write social media content')
         self.assertIn('content-strategy', self.names('ทำคอนเทนต์'))

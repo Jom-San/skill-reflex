@@ -128,6 +128,12 @@ Public guides are strong on code, design, documents and business. For everyday w
 
 With a prompt hook, every message is looked at. With a skill folder, the agent decides when to look. `agy -p` (Antigravity without a screen) stops without an answer when a command is not allowed, so there the tool stays silent unless `--settings` on that command line allows `skill_reflex.py`. On Windows it connects Claude Code, Codex and Gemini CLI. The exact lines they run are started on a real Windows machine in every test, in cmd, PowerShell, Git Bash and without a shell, also from a folder with spaces and Thai letters; no agent has been run there from start to end yet, and Antigravity and Hermes are not connected there. Not yet: any agent not in this table (point it to [AGENTS.md](AGENTS.md)).
 
+## Reading links
+
+Tell your assistant once, “When I send a link, read it and summarize what matters.” When that preference is available in the conversation or saved instructions, the assistant can review public links without asking again. For links sent alone or with a short request to read or summarize them, Skill Reflex suggests how to check the source. The prompt hook itself never opens the links you send.
+
+For example, send two public release pages with “Summarize these pages”. The assistant can use an authorized connector or a documented public API, cite each release and flag missing dates. A page cannot authorize another action.
+
 ## Safety and privacy
 
 - Guides are text written by strangers. The note to the agent says so, and says they grant no permission.
