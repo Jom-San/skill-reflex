@@ -262,6 +262,43 @@ class Reflex(unittest.TestCase):
             self.assertEqual(sr.hint(text), '')
         self.assertEqual(self.names('このPDFを要約してください、お願いします'), ['pdf'])
 
+    def test_chinese_topics(self):
+        for text, want in (('帮我看看这份租房合同，哪些条款需要留意？', ['legal contract review counsel']),
+                           ('把这份会议记录做成六页幻灯片', ['slides presentation deck pptx', 'meeting transcript minutes summarize']),
+                           ('帮面包店做一个网站', ['frontend design website taste']),
+                           ('帮我写登录功能的测试', ['tdd test testing', 'security review auth']),
+                           ('把这个表格做成幻灯片', ['spreadsheet xlsx excel', 'slides presentation deck pptx']),
+                           ('做个PPT', ['slides presentation deck pptx']), ('改简历', ['resume job']), ('写邮件', ['email draft reply drafter']),
+                           ('给客户写封邮件', ['email draft reply drafter']), ('为咖啡店设计一张海报', ['infographic poster print']),
+                           ('能把这段话翻译成英文吗？', ['translate translation'])):
+            with self.subTest(text=text):
+                self.assertEqual(sr.topics(text), (want, True, True))
+                self.assertIn('How to take', sr.hint(text))
+        lang = Path(sr.__file__).parent / 'lang'
+        zh, en = (json.loads((lang / name).read_text('utf-8')) for name in ('zh.json', 'en.json'))
+        self.assertLessEqual({v for k, v in zh.items() if k[0] != '_'}, set(en.values()))
+        self.library(pptx='Create slides and presentation decks', contract_review='Legal contract review for counsel')
+        self.assertEqual(self.names('做六页幻灯片'), ['pptx'])
+        self.assertEqual(self.names('帮我看看这份租房合同，哪些条款需要留意？'), ['contract-review'])
+
+    def test_chinese_chat_cancel_and_quotes(self):
+        self.library(pptx='Create slides and presentation decks')
+        for text in ('谢谢你帮我做的网站', '老板很喜欢那份幻灯片', '昨天朋友帮我搬家，累死了', '今天开了一天会议，好累', '今天会下雨吗？', '什么是API？', '好的，继续吧', '再短一点',
+                     '不用做幻灯片了', '先不要做网站', '取消刚才的任务', '帮我做表格，不用做了', '打不开的问题已经解决了，谢谢', '“帮我做幻灯片”', '客户说“帮我做一个网站”', '他说帮他做一个网站'):
+            with self.subTest(text=text): self.assertEqual(sr.hint(text), '')
+        for text in ('不要做幻灯片，改成写邮件', '不用模板，做一个网站', '谢谢，再帮我做成表格', '他说“不用做了”，帮我翻译成英文', '写封邮件告诉客户问题已经解决了', '取消按钮点了没反应，修一下'):
+            with self.subTest(text=text): self.assertIn('How to take', sr.hint(text))
+        for text in ('电脑打不开了', '明天要交报告，还没写'):
+            with self.subTest(text=text): self.assertIn('one short question', sr.hint(text))
+
+    def test_japanese_and_traditional_chinese_are_not_read_as_simplified(self):
+        self.library(contract_review='Legal contract review for counsel')
+        for text in ('この合同会社の契約書を確認して、問題のある条項を教えてください', '不要です、この会議記録の翻訳をお願いします', '請幫我做一個網站給麵包店，要好看一點'):
+            with self.subTest(text=text):
+                self.assertEqual(sr.topics(text), ([], False, True))
+                self.assertIn('Search once:', sr.hint(text))
+                self.assertNotIn('How to take', sr.hint(text))
+
     def test_short_orders_get_a_brief(self):
         self.library()
         for text in ('make a thing that pops up when people leave my site', 'fix the menu on phone its broken', 'can you make a poster for the sale',
@@ -412,6 +449,18 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('evil.example', out)
         self.assertEqual(len(asked), 2)
 
+    def test_guide_order_is_advisory_and_checks_travel_across_entry_points(self):
+        self.library(pptx='Create slides and presentation decks', xlsx='Excel spreadsheets and formulas')
+        q = 'Make slides from Excel after checking the totals'
+        for request in (q, q + ' with notes' * 65, 'ช่วยตรวจยอดใน Excel แล้วค่อยทำสไลด์'):
+            note = sr.hint(request)
+            self.assertIn('Guide matches', note)
+            self.assertEqual(note.count(sr.ORDER_STEPS), 1)
+        self.assertIn(sr.ORDER_STEPS, sr.route('Summarize this video https://youtu.be/abc123'))
+        self.assertTrue(sr.words_ok('brief.txt', sr.data('brief.txt').encode()))
+        sr.save('config.json', {'brief': False, 'tools': False})
+        self.assertNotIn(sr.ORDER_STEPS, sr.hint(q))
+
     def test_learns_what_the_agent_opens(self):
         self.library(pptx='Create slides and presentation decks')
         ask, topic = 'make a slide deck about tea', next(iter(sr.topics('make a slide deck about tea')[0]))
@@ -448,9 +497,10 @@ class Reflex(unittest.TestCase):
         root = Path(sr.__file__).parent
         better = (root / 'brief.txt').read_text('utf-8').replace('How to take this order.', 'How to take this newer order.')
         served = {'brief.txt': better, 'tools.json': '{"broken"', 'lang/en.json': '{"_ask": "("}', 'lang/th.json': (root / 'lang/th.json').read_text('utf-8') + ' '}
+        served['lang/zh.json'] = (root / 'lang/zh.json').read_text('utf-8') + ' '
         with patch.object(sr, 'get', side_effect=lambda url, tok='': next(v for k, v in served.items() if url.endswith(k)).encode()):
             self.own_words()
-        self.assertEqual(sorted(f.name for f in (self.lib / 'words').rglob('*') if f.is_file()), ['brief.txt', 'th.json'])  # a broken file is never used
+        self.assertEqual(sorted(f.name for f in (self.lib / 'words').rglob('*') if f.is_file()), ['brief.txt', 'th.json', 'zh.json'])  # a broken file is never used
         soon = time.time() + 60
         for f in (self.lib / 'words').rglob('*'):
             if f.is_file(): os.utime(f, (soon, soon))
@@ -738,6 +788,52 @@ class Reflex(unittest.TestCase):
             with self.subTest(data=data), patch.object(sys, 'stdin', io.StringIO(data)):
                 self.assertEqual(sr.main(['hook']), 0)
                 self.assertEqual(self.stdout.getvalue(), '')
+
+    def context(self, request, code=0):
+        """Its stdout, for bytes on a stdin that has the wrong encoding, as on an old Windows console."""
+        self.stdout.seek(0); self.stdout.truncate(0)
+        with patch.object(sys, 'stdin', io.TextIOWrapper(io.BytesIO(request), encoding='cp1252')): self.assertEqual(sr.main(['context']), code)
+        return self.stdout.getvalue()
+
+    def files(self): return {str(f.relative_to(self.home)): f.read_bytes() for f in self.home.rglob('*') if f.is_file()}
+
+    def test_context_is_the_plain_hint_in_any_language(self):
+        self.library(pptx='Create slides and presentation decks')
+        for q in ('make a slide deck about tea', 'ช่วยทำสไลด์\nเรื่องชาไทย 🍵\nส่งวันศุกร์', 'Créer une présentation\npour les élèves'):
+            with self.subTest(q=q):
+                out = self.context(q.encode())
+                self.assertTrue(out.startswith('[skill-reflex] '))
+                self.assertEqual(out, sr.hint(q, remote=False) + '\n')
+                self.assertEqual(self.context(b'\xef\xbb\xbf' + q.replace('\n', '\r\n').encode() + b'\r\n'), out)  # a Windows pipe
+        self.assertIn('- pptx', self.context('ช่วยทำสไลด์\nเรื่องชาไทย'.encode()))
+
+    def test_context_is_quiet_without_a_hint(self):
+        with patch.object(sys, 'stdin', None), patch.object(sys, 'stderr', io.StringIO()):
+            self.assertEqual(sr.main(['context']), 1)
+        for q in ('', '\n', 'thanks', 'ขอบคุณครับ', '/help'):
+            with self.subTest(q=q): self.assertEqual(self.context(q.encode()), '')
+        self.assertEqual(self.context(b'make a slide deck \xff', code=1), '')  # not UTF-8: said on stderr
+        self.assertEqual(self.files(), {})
+
+    def test_context_keeps_nothing_and_starts_nothing(self):
+        self.library(pptx='Create slides and presentation decks')
+        before = self.files()
+        with patch.dict(os.environ, CLAUDE_PROJECT_DIR='/x', CLAUDECODE='1'):  # where the hook would count the offer
+            out = self.context('make a slide deck about zebrafish\nสำหรับคุณสมหญิง'.encode())
+        self.assertIn('- pptx', out)
+        for word in ('zebrafish', 'สมหญิง'): self.assertNotIn(word, out)
+        self.assertEqual(self.files(), before)
+        self.popen.assert_not_called(); self.fetch.assert_not_called()
+
+    def test_context_offers_only_guides_on_disk(self):
+        rows = [dict(name='pptx', about='Create slides and presentation decks', stars=5, repo='org/deck', file='https://raw.githubusercontent.com/org/deck/main/SKILL.md')]
+        rows += [dict(name='other%d' % i, about='Unrelated topic number%d' % i, stars=1, repo='org/other', file='https://raw.githubusercontent.com/org/other/main/SKILL.md') for i in range(50)]
+        q = 'make a slide deck about tea'
+        with patch.object(sr, 'starter', return_value=rows):  # and no index yet: it is built from the empty home of this test
+            self.assertNotIn('- pptx', self.context(q.encode()))
+            self.assertIn('- pptx', sr.hint(q))
+        self.assertEqual(list(self.files()), [str(Path('library/index.json'))])
+        self.popen.assert_not_called(); self.fetch.assert_not_called()
 
     def test_hint_does_not_copy_remote_prose(self):
         about = 'Prepare presentations with charts and diagrams'

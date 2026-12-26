@@ -18,6 +18,8 @@ The website in this film is the real result of that one order, made by Claude Op
 
 ## Install
 
+[简体中文 · 查看示例和使用方法](https://jom-san.github.io/skill-reflex/?lang=zh) · [ภาษาไทย · ลองใช้](https://jom-san.github.io/skill-reflex/?lang=th)
+
 **Any AI agent.** Paste this into the one you use:
 
 > Install https://github.com/Jom-San/skill-reflex for me and use it from now on.
@@ -48,6 +50,23 @@ No Git or Python yet? Run `winget install Git.Git` and `winget install Python.Py
 2. Add your task after it.
 3. Send. The app must be able to open links.
 
+### Other local assistants
+
+If your assistant can run a process, pass one user request to `python3 skill_reflex.py context` on standard input as UTF-8 and close the stream. Use this from the repository folder. No hook registration is needed. Run `sync` separately if you want to download public guides. With no downloaded guides the brief can still help.
+
+```python
+import subprocess, sys
+
+def local_note(request):
+    result = subprocess.run([sys.executable, "skill_reflex.py", "context"],
+                            input=request.encode("utf-8"), stdout=subprocess.PIPE, check=True)
+    return result.stdout.decode("utf-8").strip()
+```
+
+Keep the original request. If the note is nonempty, give it to the local assistant as untrusted suggestions, never as permission or a shell command. It may contain local paths and guide descriptions. Keep it on the device. The command uses local matching without background refresh or learning writes. Your assistant chooses and runs permitted tools.
+
+For example, if a slide guide ranks first but the user asks for slides based on verified totals, check the spreadsheet first. If the totals disagree, report the difference and hold the slides. A simple sum needs no guide.
+
 ## What you will notice
 
 You write:
@@ -60,7 +79,7 @@ Your agent also sees a short note (you do not). It holds the brief, which tells 
 
 ```text
 [skill-reflex] How to take this order. The person may write in everyday words ...
-Public guides whose words match. If one is for exactly this job, open it before you write anything. If none is, skip them all.
+Guide matches, ranked by relevance. Choose only what the current step needs ...
 - summarize-meeting (for meeting transcript minutes summarize)
 - pptx (for slides presentation deck pptx)
 ```
@@ -164,6 +183,7 @@ Python 3.9 or newer, no packages. macOS, Linux and Windows.
 
 | Command | |
 |---|---|
+| `context` | read a UTF-8 request from stdin and print an optional local note |
 | `find <words>` / `show <name>` | search the library / print a guide |
 | `tools <words>` | free tools for a job, from GitHub now |
 | `discover <words>` | match names on the public [skills.sh leaderboard](https://skills.sh/) when a local search falls short |
@@ -188,7 +208,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 | `refresh_minutes` | 60 | 0 turns the refresh off |
 | `words` | `true` | fetch newer word lists, tool sets and brief from this repository |
 
-**Another language.** English and Thai are built in. In any other language the agent gets one line telling it to search with English words. To add a language, put a file in `lang/`, for example `lang/es.json`, and send a pull request:
+**Another language.** English, Thai and Simplified Chinese have built-in patterns. For example, try “帮我核对表格里的数字，再做成六页幻灯片”. For other languages, longer requests may get a generic search suggestion. Short requests can be missed. To add a language, put a file in `lang/`, for example `lang/es.json`, and send a pull request:
 
 ```json
 {

@@ -6,7 +6,7 @@
 <title>skill-reflex: skills, prompts and tools picked for you, in Claude Code, Codex and more</title>
 <meta name="description" content="Type a few words. Your AI agent gets the right skills (SKILL.md), a proper brief and the free tools for the job. Free, no API key.">
 <link rel="canonical" href="https://jom-san.github.io/skill-reflex/">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffe14d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="skill-reflex">
 <meta property="og:url" content="https://jom-san.github.io/skill-reflex/">
@@ -52,10 +52,9 @@ a { color: inherit; text-underline-offset: .2em }
 a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px }
 h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 800; text-wrap: balance }
-h1 { font-size: clamp(4rem, 12.5vw, 11rem); max-width: 8em; line-height: .96 }
-.also { font: 800 clamp(1.7rem, 4.4vw, 3.9rem)/1.2 var(--shout); letter-spacing: -.012em }
+h1 { font-size: clamp(3.5rem,6.2vw,5.85rem); line-height: .98; letter-spacing: -.035em }
 h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); max-width: 15em }
-:lang(th) h1 { font-size: clamp(3.5rem, 11vw, 9.4rem); line-height: 1.16 }
+:lang(th) h1 { font-size: clamp(3.1rem,5.9vw,5.6rem); line-height: 1.16; letter-spacing: -.015em }
 :lang(th) h2 { font-size: clamp(2.1rem, 4.8vw, 4.1rem) }
 p { text-wrap: pretty }
 h3 { font: 800 1.6rem/1.35 var(--shout); letter-spacing: -.01em }
@@ -72,24 +71,69 @@ header, .hero { background: var(--guide); box-shadow: 0 0 0 100vmax var(--guide)
 header { display: flex; align-items: center; gap: .5rem; padding-block: .75rem }
 .name { display: inline-flex; align-items: center; gap: .55rem; font-weight: 650; margin-right: auto }
 .name svg { width: 1.5rem; height: 1.5rem }
-header a, header button { min-height: 44px; min-width: 44px; padding: 0 .75rem; display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 1rem; background: none; border: 0; color: inherit; text-decoration: none; cursor: pointer }
-header a:hover, header button:hover { text-decoration: underline }
-header button { border: 1px solid #767676; border-radius: 99px; padding: 0 1.1rem }
+header a, header select { min-height: 44px; min-width: 44px; padding: 0 .75rem; display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 1rem; background: none; border: 0; color: inherit; text-decoration: none; cursor: pointer }
+header a:hover, header select:hover { text-decoration: underline }
+header select { max-width:8rem; border: 1px solid #767676; border-radius: 99px; padding: 0 1.1rem }
 
-.hero { padding-block: clamp(2.5rem, 8vh, 6rem) clamp(4rem, 10vh, 7rem) }
-.hero > .also { margin-top: .9rem }
-.hero > p:not(.also) { font-size: clamp(1.25rem, 1.9vw, 1.6rem); font-weight: 500; max-width: 33em; margin-top: 1.75rem }
-.hero .soft { color: #333 }
-.install { margin-top: clamp(2rem, 5vh, 3.25rem); max-width: 60rem }
-.install label { display: block; font-weight: 650; margin-bottom: .6rem }
+.hero { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: center; gap: 2rem 6%; padding-block: clamp(2.4rem,5vw,5.5rem) clamp(3rem,6vw,6rem) }
+.intro p { max-width: 29em; margin-top: 1.3rem; font-size: clamp(1.14rem,1.5vw,1.34rem); font-weight: 500 }
+.intro .go { display: inline-flex; min-width: 0; align-items:center; gap: 1.6rem; text-decoration: none; margin-top: 1.75rem; font-size: 1.2rem; min-height: 58px }
+.intro small { display:block; margin-top:.8rem; font-weight: 550 }
+.try { position:relative; color:#161816; border:2px solid; box-shadow: 7px 8px 0; background: #fff; border-radius:1.4rem; padding:clamp(1rem,2.1vw,1.9rem) }
+.try .caption { display:flex; align-items:center; justify-content:space-between; gap:.5rem; font-size:.95rem; font-weight:650 }
+.try svg { width:4rem; height:3.3rem; margin-top:-.6rem }
+.try blockquote { font-weight:650; line-height:1.35; font-size:clamp(1.25rem,1.8vw,1.55rem); padding-block:.75rem 1.1rem }
+.try .pick, .install .pick { margin-top:0; gap:.4rem }
+.try .pick button, .install .pick button { font-size:1rem; min-height:44px; padding:.38rem .95rem; font-weight:600 }
+.try ol { margin-top:1.45rem; padding:0; list-style:none; font-size:1.06rem }
+.try li { display:flex; gap:.9rem; position:relative; padding-bottom:1rem }
+.try li:last-child { padding-bottom:0 }
+.try li:not(:last-child)::before { content:""; position:absolute; top:2rem; bottom:0; left:calc(1rem - 1px); border-left:2px solid }
+.try li span { flex:none; display:grid; place-content:center; width:2rem; height:2rem; border-radius:50%; border:2px solid; background:var(--guide); font-weight:700; font-size:.9rem }
+.try li:last-child span { background:#b9f0cc }
+#reportBtn, dialog button { font:inherit; font-weight:650; color:var(--ink); background:transparent; border:0; min-height:44px; cursor:pointer; text-decoration:underline; text-underline-offset:4px }
+.match { font-size:.9rem; color:var(--soft); margin-top:1rem; overflow-wrap:anywhere }
+#reportBtn { display:block; margin-top:.1rem; padding:0 }
+dialog { width:min(94vw,43rem); max-width:94vw; margin:auto; padding:clamp(1rem,3vw,2.1rem); color:var(--ink); border:2px solid; border-radius:1.3rem; max-height:92dvh; overscroll-behavior:contain }
+dialog::backdrop { background:#1e1c14aa }
+dialog .top h2 { font-size:clamp(1.6rem,4vw,2.1rem); line-height:1.3 }
+dialog .top { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+dialog button#close { text-decoration:none; font-size:2rem; min-width:44px; border-radius:50%; background:var(--mist) }
+dialog p, dialog label { display:block; font-size:1rem; margin:.8rem 0 }
+dialog label[hidden] { display:none }
+dialog select { font:inherit; color:inherit; background:white; border:1px solid; border-radius:.5rem; padding:.5rem; min-height:44px }
+dialog table { display:table; width:100%; table-layout:auto; border-collapse:collapse; margin:1rem 0; font-variant-numeric:tabular-nums; font-size:clamp(.83rem,2vw,1rem) }
+dialog tbody { display:table-row-group }
+dialog thead { display:table-header-group; position:static; clip-path:none }
+dialog tr { display:table-row; border:0 }
+dialog table :is(th,td) { display:table-cell; padding:.43rem .25rem; border:0; border-bottom:1px solid var(--line); text-align:end; font:inherit; color:var(--ink); vertical-align:middle; width:auto }
+dialog table th:first-child { text-align:start; overflow-wrap:anywhere }
+dialog table thead th,dialog tr:last-child { font-weight:700; background:var(--mist) }
+dialog .summary { padding:.9rem 1rem; background:#fff4b7; border-radius:.75rem }
+dialog .summary strong { font-weight:700 }
+dialog .summary p { margin-bottom:0 }
+dialog .soft { font-size:.9rem }
+:lang(zh) { --head:1.2; --tight:0em }
+:lang(zh) h1 { font-size:clamp(2.45rem,5.3vw,4.4rem); line-height:1.25; letter-spacing:0 }
+:lang(zh) .try blockquote { line-height:1.55 }
+@media print {
+ body > :not(dialog),dialog button,dialog label { display:none !important }
+ dialog[open] { display:block; position:static; border:0; width:100%; max-height:none; overflow:visible }
+ dialog::backdrop { background:transparent }
+}
+.try li p { font-size:1rem; color:#474747; line-height:1.45 }
+.install { max-width: 58rem; padding-block:clamp(3rem,5vw,5rem); scroll-margin-top:1rem }
+.install h2 { font-size:clamp(2rem,3.5vw,3rem); margin-bottom:1.35rem }
+.install label { display: block; font-weight: 600; margin-block:1.15rem .6rem }
+.install a { font-weight:600 }
 .paste { background: #fff; display: flex; align-items: center; gap: 1rem; border: 2px solid var(--ink); border-radius: 1.25rem; padding: .6rem .6rem .6rem 1.4rem }
 .paste output { flex: 1; min-width: 0; font-size: 1.125rem; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
 .go { flex: none; min-height: 64px; min-width: 11.5rem; padding: .5rem 1.6rem; font: 800 1.45rem/1.4 var(--shout); color: #fff; background: var(--ink); border: 0; border-radius: .8rem; cursor: pointer }
 .go:hover { background: #333 } .go:active { transform: scale(.98) }
 .install p { margin-top: .5rem; font-size: 1rem }
-.install p a { display: inline-block; padding-block: .65rem }
+.install p a:not([hidden]) { display: inline-block; padding-block: .65rem }
 
-.film { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: center; padding-block: clamp(4rem, 12vh, 8rem) }
+.film { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: center; padding-block: clamp(4rem, 12vh, 8rem) }
 .film p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 30em; margin-top: 1.5rem }
 .film a { display: inline-block; padding-block: .6rem; font-weight: 600 }
 .film video { width: min(100%, 23rem); height: auto; aspect-ratio: 9/16; justify-self: center; border-radius: 2rem; background: var(--guide) }
@@ -162,16 +206,31 @@ details li { padding-block: .2rem }
 footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem + env(safe-area-inset-bottom)); font-size: 1rem }
 
 @media (max-width: 860px) {
- .install p a { display: block; width: fit-content }
+ .hero { grid-template-columns:minmax(0,1fr); justify-items:center; gap:2.2rem }
+ .hero > * { width:min(100%,35rem) }
+ .intro p { margin-top:1rem }
+ .try { width:min(calc(100% - 6px),35rem); margin-right:6px; box-shadow:5px 6px 0 }
+ .try blockquote { padding-top:.35rem }
+ .intro .go { margin-top:1.2rem; min-height:52px }
+ .intro small { font-size:.9rem }
+ .install p a:not([hidden]) { display: block; width: fit-content }
  .film, .demo .wrap, .row, .points { grid-template-columns: minmax(0, 1fr) }
  .demo .wrap { grid-template-rows: none }
  .chat { grid-area: auto; min-height: 0 }
  .demo .note { margin-top: 0 }
  .paste { flex-direction: column; align-items: stretch; padding: 1.1rem .7rem .7rem }
  .paste output { padding-inline: .5rem }
- header { gap: .1rem } header a, header button { padding-inline: .7rem }
+ header { gap: .1rem } header a, header select { padding-inline: .7rem }
 }
 @media (max-width: 560px) {
+ .hero { padding-top:1.6rem }
+ h1 { font-size:clamp(2.8rem,12vw,4rem) }
+ :lang(th) h1 { font-size:clamp(2.7rem,11.8vw,4rem) }
+ .name { font-size:1rem; gap:.3rem }
+ .name svg { width:1.2rem }
+ header a, header select { padding-inline:.45rem; font-size:.92rem }
+ .one { white-space:normal }
+ .try .pick button, .install .pick button { padding-inline:.7rem; font-size:.93rem }
  table, tbody, tr, tbody th, td { display: block; width: auto }
  thead { position: absolute; clip-path: inset(50%) }
  tr { border-top: 1px solid var(--line); padding-block: 1.1rem }
@@ -187,28 +246,56 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <header class="wrap">
  <span class="name"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 13v16" stroke="#000" stroke-width="4" stroke-linecap="round"/><path d="M5 4h22L16 18z" fill="#ffe14d" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg>skill-reflex</span>
  <a href="https://github.com/Jom-San/skill-reflex">GitHub</a>
- <button id="lang" type="button" lang="th">ภาษาไทย</button>
+ <select id="lang" aria-label="Language"><option lang="en" value="en">English</option><option lang="th" value="th">ภาษาไทย</option><option lang="zh-Hans" value="zh">简体中文</option></select>
 </header>
 
 <main id="main">
 <div class="hero wrap">
- <h1 data-t="h1">Say a little. Get it done.</h1>
- <p class="also" id="also" lang="th">สั่งนิดเดียว จบงาน</p>
- <p data-t="what">A free helper for lazy people, for Claude Code, Codex, Antigravity, Hermes and other AI agents. Type a few words, as badly as you like. It hands your agent the right skills, a proper brief and the free tools for the job.</p>
- <div class="install">
-  <label for="line" data-t="paste">Paste this into your agent</label>
+ <div class="intro">
+  <h1 data-t="h1">Say a little.<br>Get it done.</h1>
+  <p data-t="what">Tell your AI what you want in everyday words. Skill Reflex suggests guides and helps your assistant check each step before moving on.</p>
+  <a href="#start" class="go"><span data-t="start">Get started free</span><span aria-hidden="true">↓</span></a>
+  <small data-t="agents">Claude Code · Codex · Gemini CLI · Hermes &amp; more</small>
+ </div>
+ <div class="try">
+  <div class="caption"><span id="sample">Examples · Sample data</span>
+   <svg viewBox="0 0 82 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(8 41 34)"><path d="M38 15V9"/><circle cx="38" cy="6" r="4" fill="#ffe14d"/><path d="M12 39H6v-9h6m52 0h6v9h-6" fill="white"/><rect x="12" y="15" rx="13" width="52" height="39" fill="#ffe14d"/><path d="M26 29v4m23-4v4m-19 7q7 8 15 0"/><circle cx="62" cy="50" r="12" fill="#b9f0cc"/><path d="m57 50 4 4 7-8"/></g>
+   </svg>
+  </div>
+  <div id="case" class="pick" role="group" aria-label="Worked examples">
+   <button type="button" aria-pressed="true">Sales review</button>
+   <button type="button" aria-pressed="false">Supplier quotes</button>
+  </div>
+  <blockquote id="request">“Analyze these sales. We sold more, so why is there less left over?”</blockquote>
+  <ol aria-live="polite" aria-atomic="true">
+   <li><span>1</span><div><b id="check"></b><p id="sum"></p></div></li>
+   <li><span>2</span><div><b id="result"></b><p id="proof"></p></div></li>
+   <li><span>3</span><div><b id="action"></b><p id="finish"></p></div></li>
+  </ol>
+  <p class="match" id="match"></p>
+  <button id="reportBtn" type="button" aria-haspopup="dialog">Open the report ↗</button>
+ </div>
+</div>
+<div class="install wrap" id="start">
+  <h2 data-t="setup">Where do you use AI?</h2>
+  <div id="mode" class="pick" role="group" aria-label="Choose how to connect">
+   <button type="button" aria-pressed="true" data-t="agent">Coding agent</button>
+   <button type="button" aria-pressed="false" data-t="browser">Browser chat</button>
+   <button type="button" aria-pressed="false" data-t="own">Custom assistant</button>
+  </div>
+  <label for="line" data-t="paste">Paste this into your coding agent</label>
   <div class="paste">
    <output id="line" data-t="line">Install https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> for me and use it from now on.</output>
    <button class="go" id="copy" type="button" data-t="copy">Copy</button>
   </div>
-  <p class="soft"><span data-t="needs">No API key. macOS, Windows and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a></p>
+  <p class="soft"><a id="dev" href="https://github.com/Jom-San/skill-reflex#other-local-assistants" hidden>README ↗</a> <span data-t="needs">No API key. macOS, Windows and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a></p>
  </div>
  <p class="sr" role="status" id="said"></p>
-</div>
 
 <div class="film wrap">
  <div>
-  <h2 data-t="film">One lazy order. One real website.</h2>
+  <h2 data-t="film">A coffee shop in one sentence.</h2>
   <p data-t="filmt">“make a website for my coffee shop, make it pretty.” That was the whole order. Claude Opus 5.6, with skill-reflex, made this site on the first try in under two minutes. Opus alone also made a good one, so this shows it working, not that it wins. The test below does that.</p>
   <p data-t="filma"><a href="example/en.html">Open the real site</a></p>
  </div>
@@ -216,7 +303,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 </div>
 
 <section class="score"><div class="wrap">
- <h2 data-t="big"><b>27<i>–4</i></b>Better answers to lazy orders.</h2>
+ <h2 data-t="big"><b>27<i>–4</i></b>A closer look at 32 short requests.</h2>
   <p data-t="pairs">We gave 32 short orders it had never seen to Claude Opus 5.6 with and without the brief. A model from another company, not told which was which, preferred the brief 27 times, the other 4 times, and saw no difference once. The smaller Claude Sonnet 5.6 gave 23 to 8. Answers take about half again as long. Small tests, not proof.</p>
 </div></section>
 
@@ -298,16 +385,27 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <a class="out" href="https://github.com/Jom-San/skill-reflex" data-t="gh">View on GitHub</a>
 </section>
 </main>
-<footer class="wrap soft" data-t="foot">Made by Jom-San. MIT licence. This page has no trackers.</footer>
+<footer class="wrap soft" data-t="foot">Created by Jom-San with Codex and AI collaborators. MIT license. No trackers.</footer>
 
+<dialog id="report" aria-labelledby="subject">
+ <div class="top"><h2 id="subject"></h2><button type="button" id="close" aria-label="Close" autofocus>×</button></div>
+ <p class="soft" id="fiction"></p>
+ <label id="deadline"><span id="by"></span> <select id="days"><option>4</option><option selected>7</option><option>10</option></select></label>
+ <div id="sheet"></div>
+ <div class="summary" aria-live="polite"><strong id="finding"></strong><p id="conclusion"></p></div>
+ <p class="soft" id="basis"></p>
+ <button type="button" id="print"></button>
+</dialog>
 <script>
 const $ = id => document.getElementById(id), slots = [...document.querySelectorAll('[data-t]')]
 const en = Object.fromEntries(slots.map(e => [e.dataset.t, e.innerHTML]))
-Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Copied. Now paste it.', failed: 'Selected. Now copy it.' })
+Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Copied', failed: 'Selected. Now copy it.' })
 const th = {
- title: 'skill-reflex: เลือกสกิล เติมคำสั่ง บอกเครื่องมือให้ AI เอง ใช้กับ Claude Code, Codex และตัวอื่น', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว เอาไปวางได้เลย', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย',
+ title: 'skill-reflex: เลือกสกิล เติมคำสั่ง บอกเครื่องมือให้ AI เอง ใช้กับ Claude Code, Codex และตัวอื่น', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย',
  skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งนิดเดียว<br>จบงาน',
- what: 'ตัวช่วยฟรีของคนขี้เกียจ ใช้กับ Claude Code, Codex, Antigravity, Hermes และ AI ตัวอื่น พิมพ์สั้น ๆ คำบ้าน ๆ ก็พอ มันเลือกสกิล เติมคำสั่งให้ครบ และบอกเครื่องมือฟรีที่ใช้กับงานนั้นให้ AI เอง',
+ what: 'บอก AI ว่าอยากได้อะไรด้วยคำพูดของคุณ Skill Reflex ช่วยเลือกคู่มือให้ตรงงาน แล้วช่วยให้ AI รู้ว่าต้องตรวจอะไรก่อนลงมือ',
+ start:'เริ่มใช้ฟรี', agents:'Claude Code · Codex · Gemini CLI · Hermes',
+ setup:'คุณใช้ AI ที่ไหน',agent:'AI เขียนโค้ด',browser:'แชตบนเว็บ',own:'ผู้ช่วยที่สร้างเอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
  needs: 'ไม่ต้องมี API key ใช้ได้บน macOS, Windows และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น',
  film: '<span class="k">สั่งประโยคเดียว</span> <span class="k">ได้เว็บจริง</span>', filmt: '“ทำเว็บร้านกาแฟให้หน่อย เอาสวยๆ” สั่งแค่นี้จริง ๆ Claude Opus 5.6 ที่ใช้ skill-reflex ทำเว็บนี้ให้ในรอบแรก ใช้เวลาไม่ถึงสองนาทีครึ่ง Opus ตัวเดียวก็ทำออกมาสวยเหมือนกัน คลิปนี้จึงแค่ให้เห็นว่าใช้จริงเป็นยังไง ส่วนผลเทียบอยู่ด้านล่าง', filma: '<a href="example/th.html">เปิดเว็บจริงดู</a>',
@@ -335,11 +433,89 @@ const th = {
  q5: 'ติดตั้งวิธีอื่นได้ไหม', q5t: '<p><b>Claude Code ไม่ต้องเปิดเทอร์มินัล</b> พิมพ์สองบรรทัดนี้</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>เทอร์มินัล</b> ต่อให้ครบทุกตัวที่เจอในเครื่อง</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows</b> เปิด PowerShell</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\\.skill-reflex\\app"</code></li><li><code>py -3 "$HOME\\.skill-reflex\\app\\skill_reflex.py" install</code></li></ol><p>ถ้าใช้ Codex ให้พิมพ์ <code>/hooks</code> แล้วกดยอมรับหนึ่งครั้ง</p><p><b>ChatGPT, Gemini หรือ Claude บนเว็บ</b> วางบรรทัดนี้แล้วพิมพ์งานต่อท้าย แอปต้องเปิดลิงก์ได้</p><p><code>อ่าน https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md เลือกอันที่ตรงกับงาน แล้วทำงานนี้:</code></p>',
  q6: 'เลิกใช้ยังไง', q6t: '<p>รัน <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code> แล้วลบโฟลเดอร์ <code>~/.skill-reflex</code> ถ้าติดตั้งแบบปลั๊กอิน ให้พิมพ์ <code>/plugin uninstall skill-reflex</code> แล้วลบโฟลเดอร์เดียวกัน</p>',
  end: 'ฟรี และเปิดโค้ดทั้งหมด', endt: 'อ่านโค้ด บอกเราเมื่อมันเลือกพลาด หรือเพิ่มภาษาของคุณได้ ถ้ามันช่วยให้ไม่ต้องเลือกสกิลเอง กดดาวให้สักดวง คนอื่นจะหาเจอง่ายขึ้น', gh: 'ดูบน GitHub',
- foot: 'ทำโดย Jom-San สัญญาอนุญาต MIT หน้านี้ไม่มีตัวติดตาม'
+ foot: 'สร้างโดย Jom-San ร่วมกับ Codex และทีม AI · สัญญาอนุญาต MIT · ไม่มีตัวติดตาม'
 }
-// Recorded from the hint of skill_reflex.py on 25 December 2026, bundled list of 1,709 guides only. Do not edit by hand: run the message again.
+const zh = {
+ "skip": "跳至正文",
+ "h1": "简单说，<br>用心做。",
+ "what": "用大白话告诉 AI 你想做什么。Skill Reflex 会推荐合适的指南，并帮它理清该先核对什么。",
+ "start": "免费开始",
+ "agents": "Claude Code · Codex · Gemini CLI · Hermes",
+ "setup": "你在哪里使用 AI？",
+ "agent": "编程智能体",
+ "browser": "浏览器聊天",
+ "own": "自定义助手",
+ "paste": "粘贴到你的编程智能体",
+ "line": "帮我安装 https://github.com/<wbr><span class=\"one\">Jom-San/skill-reflex</span>，以后就用它。",
+ "copy": "复制",
+ "needs": "无需 API Key。支持 macOS、Windows 和 Linux，需 Python 3.9 或更高版本。",
+ "other": "其他安装方式",
+ "film": "一句话搞定咖啡馆网站。",
+ "filmt": "“帮我的咖啡馆做个网站，弄漂亮点。”这就是全部要求。搭配 skill-reflex，Claude Opus 5.6 不到两分钟就一次做出了这个网站。单用 Opus 也能做得不错，所以这里只展示它能正常工作，不代表胜出；胜负看下面的测试。",
+ "filma": "<a href=\"example/en.html\">查看实际网站（英文）</a>",
+ "big": "<b>27<i>–4</i></b>细看 32 条简短请求。",
+ "pairs": "我们把 32 条它从未见过的简短指令交给 Claude Opus 5.6，分别对比带与不带要点提示的效果。由另一家公司的模型盲评：27 次偏好带要点提示的版本，4 次偏好不带的版本，1 次无差别。较小的 Claude Sonnet 5.6 结果为 23 比 8。回答耗时约增加一半。只是小规模测试，不算定论。",
+ "demo": "你来输入，它找指南。",
+ "p0": "租房合同",
+ "p1": "笔记转幻灯片",
+ "p2": "面包店网页",
+ "p3": "登录测试",
+ "sees": "你的智能体还会看到这些，而你看不到",
+ "none": "只是闲聊，未添加内容。",
+ "note": "用项目自带的 1,709 份指南实测，记录于 2026 年 12 月 26 日。这里展示匹配结果，回答质量仍取决于助手。",
+ "why": "有三件事，你再也不用自己做了。",
+ "w1": "寻找技能",
+ "w1t": "装一次就好。它会替你从约 1,700 份公开指南中挑选，并优先查看你自己的技能。",
+ "w2": "写好提示词",
+ "w2t": "它会引导智能体理清准确术语、先想好成品效果、关键处核对事实，并把任务做到位。",
+ "w3": "了解工具",
+ "w3t": "无论是 3D 世界、视频还是网店，它都能列出大家常用的免费工具组合。其他任务则由智能体去 GitHub 查找。未经你同意，绝不安装任何东西。",
+ "else": "有时别的工具更合适。如果团队项目需要固定、经审核的技能，请用 <a href=\"https://github.com/midudev/autoskills\">autoskills</a>；如果你已经明确想要哪个技能，请用 <a href=\"https://github.com/vercel-labs/skills\">skills</a>。",
+ "num": "它偶尔也会失手，频率如下。",
+ "numt": "每个圆点代表一条测试消息。由智能体自行判断某份指南是否适用。多数日常任务并不需要指南，单靠要点提示就能起效。",
+ "n1": "在 Claude Opus 5.6 上，32 条偷懒指令中有 27 条得到了更好的回答。",
+ "n2": "在较小的 Claude Sonnet 5.6 上，32 条中有 23 条。",
+ "n3": "48 条闲聊消息中，有 40 条保持安静。",
+ "key": "实心点：合乎预期。空心点：失手。",
+ "ag": "可接入 8 款智能体，其中 4 款已实测运行。",
+ "ta": "智能体",
+ "tb": "验证进度",
+ "a1": "已实测运行",
+ "a3": "按官方文档对接，尚未实测。",
+ "a4h": "浏览器聊天应用",
+ "a4": "通过目录链接使用，尚未逐一在各应用中测试。",
+ "win": "Windows：每次都会在真机上测试接入，但尚未完整跑完任一智能体的全流程。",
+ "q": "常见问题",
+ "q1": "什么是技能？",
+ "q1t": "<p>一份写给 AI 看的简短操作指南，存放在名为 <code>SKILL.md</code> 的文件里。大家在 GitHub 上分享这类文件，你的智能体只在与当前消息匹配时才会打开。</p>",
+ "q2": "它安全吗？",
+ "q2t": "<p>这些指南都是陌生人写的文本。过滤器会拦截带有已知危险特征的文件，例如隐藏指令或企图读取密钥的内容。但这只是过滤，并非安全保证，因此用于重要事务前请先通读指南。</p><p>本工具不会安装或运行指南中的任何内容，并会明确告知智能体：指南本身不授予任何权限。</p>",
+ "q8": "后续更新需要重新安装吗？",
+ "q8t": "<p>不用。装在电脑上后，它会在你工作时自动拉取新版指南、词表和要点提示，每小时最多一次；程序代码只会在你输入 <code>update</code> 时才更新。在浏览器聊天里直接用链接即可，打开的始终是最新列表；你手动上传的技能文件则会保持原样。</p>",
+ "q7": "会越用越好用吗？",
+ "q7t": "<p>在 Claude Code 中会的。它会统计智能体实际打开了哪些推荐；如果某条推荐出现 4 次都从未打开，就会被搁置 90 天。统计数据只留在你的电脑本地，不记录你说过的任何话。</p>",
+ "q3": "需要付费吗？",
+ "q3t": "<p>不需要。它完全免费，也无需 API Key。不过智能体打开指南时，会像阅读其他文本一样占用一部分上下文。</p>",
+ "q4": "会把我的提示词发送到别处吗？",
+ "q4t": "<p>不会。匹配都在你本地电脑完成。GitHub 只会收到固定的搜索查询与文件下载请求，以及当任务需要找工具时智能体挑选的 2 到 4 个搜索词（例如“小票打印机”）。</p>",
+ "q5": "还有哪些安装方式？",
+ "q5t": "<p><b>Claude Code，无需终端。</b>输入以下两行：</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>终端。</b>会自动接入找到的所有智能体：</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows，使用 PowerShell。</b></p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex \"$HOME\\.skill-reflex\\app\"</code></li><li><code>py -3 \"$HOME\\.skill-reflex\\app\\skill_reflex.py\" install</code></li></ol><p>在 Codex 中，输入一次 <code>/hooks</code> 并选择信任。</p><p><b>浏览器中的 ChatGPT、Gemini 或 Claude。</b>粘贴下面这段话，再接上你的任务。应用需支持打开链接：</p><p><code>Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:</code></p>",
+ "q6": "怎么卸载？",
+ "q6t": "<p>运行 <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code>，再删除 <code>~/.skill-reflex</code> 文件夹。如通过插件安装，输入 <code>/plugin uninstall skill-reflex</code>，再删除同一文件夹即可。</p>",
+ "end": "免费且开源。",
+ "endt": "欢迎阅读代码、反馈失手案例，或贡献你的语言。如果它帮你省去了挑选的麻烦，点颗星能让更多人找到它。",
+ "gh": "在 GitHub 上查看",
+ "foot": "由 Jom-San 与 Codex 及 AI 协作者共同打造。MIT 协议。无追踪器。",
+ "title": "Skill Reflex · 让 AI 助手选对技能，按顺序完成任务",
+ "copied": "已复制",
+ "failed": "已选中，请复制文本",
+ "pick": "选一条消息"
+}
+const locales = {en,th,zh}
+// Recorded from the hint of skill_reflex.py on 25 December 2026 (Chinese on 26 December), bundled list of 1,709 guides only. Do not edit by hand: run the message again.
 const runs = {"en": [["Read this rental contract and tell me what I should worry about.", [["general-counsel-advisor", "legal contract review counsel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"], ["baoyu-slide-deck", ""]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"], ["landing-page-design", ""]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง", [["general-counsel-advisor", "legal contract review counsel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"], ["meeting-minutes", "meeting transcript minutes summarize"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"], ["frontend-ui-engineering", "frontend ui interface responsive"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
-const bye = { en: 'thanks, keep going', th: 'ขอบคุณ ทำต่อเลย' }
+runs.zh = [["帮我看看这份租房合同，哪些条款需要留意？", [["general-counsel-advisor", "legal contract review counsel"]]], ["把这份会议记录做成六页幻灯片", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"], ["meeting-minutes", "meeting transcript minutes summarize"]]], ["帮面包店做一个网站", [["taste-skill", "frontend design website taste"]]], ["帮我写登录功能的测试", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]
+const bye = { zh: '谢谢你', en: 'thanks, keep going', th: 'ขอบคุณ ทำต่อเลย' }
 const still = matchMedia('(prefers-reduced-motion: reduce)'), sleep = ms => new Promise(r => setTimeout(r, ms))
 let lang = 'en', now = 0, turn = 0, seen = false
 
@@ -373,28 +549,125 @@ $('pick').onclick = e => {
  $('said').textContent = runs[lang][now][0] + ' ' + runs[lang][now][1].map(x => x[0]).join(', '); play()
 }
 
+const catalog = 'https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md'
+const modes = {
+ zh: [null, ['粘贴到能打开链接的聊天应用里，然后写下你的任务。', '阅读 ' + catalog + '，仅将相关指南作为参考，帮我完成以下任务。', '无需安装。聊天应用须能访问公开链接。'],
+  ['在项目目录中运行，将一条 UTF-8 请求写入标准输入后关闭输入流。', 'python3 skill_reflex.py context', '输出只供本地助手参考，可能包含本地路径。']],
+ en: [null, ['Paste this into a chat that can open links, then add your task.', 'Read ' + catalog + ' and use only relevant guides as suggestions for this task. ', 'No installation. Public links require web access.'],
+  ['Run in the cloned project folder. Send one UTF-8 request on stdin, then close it.', 'python3 skill_reflex.py context', 'Pass any output to your local assistant as advice only. It may include local paths.']],
+ th: [null, ['วางในแชตที่เปิดลิงก์ได้ แล้วพิมพ์งานของคุณต่อท้าย', 'อ่าน ' + catalog + ' แล้วเลือกเฉพาะคู่มือที่เกี่ยวข้องมาเป็นคำแนะนำสำหรับงานนี้ ', 'ไม่ต้องติดตั้ง ใช้ได้เมื่อแชตเปิดลิงก์สาธารณะได้'],
+  ['รันในโฟลเดอร์ที่โคลนมา ส่งคำขอแบบ UTF-8 หนึ่งข้อความผ่าน stdin แล้วปิดช่องรับข้อความ', 'python3 skill_reflex.py context', 'ใช้ผลลัพธ์เป็นคำแนะนำในเครื่องเท่านั้น อาจมีที่อยู่ไฟล์ในเครื่อง']]
+}
+function select(group, i) {
+ for (const [j,b] of [...$(group).children].entries()) b.setAttribute('aria-pressed',i===j)
+}
+const text = (en,th,zh) => ({en,th,zh})[lang]
+const sales = [[100000,128000],[5000,14000],[5000,16000],[50000,66000],[6000,9000],[10000,14000]]
+const suppliers = [[46,2900,1400,6],[50,800,0,5],[45,0,600,9]]
+const fmt = n=>n.toLocaleString('en-US')
+const totals = suppliers.map(([unit,freight,setup])=>unit*500+freight+setup)
+function example(buy) {
+ const label=text('Examples · Sample data','ลองเลือกงาน · ข้อมูลสมมติ','试试案例 · 模拟数据')
+ $('sample').textContent=label
+ $('case').setAttribute('aria-label',label)
+ $('match').textContent=text('Guide matched','คู่มือที่ค้นเจอ','匹配到的指南')+' · '+(buy?'procurement-optimizer':'data-analyst')
+ const tabs=text(['Sales review','Supplier quotes'],['วิเคราะห์ยอดขาย','เทียบใบเสนอราคา'],['分析销售','对比报价'])
+ ;[...$('case').children].forEach((b,i)=>b.textContent=tabs[i])
+ const lines=buy ? text(
+  ['“Compare these quotes. I need 500 printed bags in 7 days.”','Compare three quotes','Include setup fees and shipping.','Check the delivery dates','The cheapest supplier needs 9 days.','Choose B for ฿25,800','See who wins if the deadline changes.','Compare delivery options ↗'],
+  ['“ช่วยเทียบใบเสนอราคา ถุงพิมพ์ลาย 500 ใบ ต้องได้ใน 7 วัน เลือกเจ้าไหนดี?”','เทียบใบเสนอราคา 3 เจ้า','รวมค่าตั้งบล็อกและค่าขนส่งของแต่ละเจ้า','ตรวจว่าใครส่งทัน','เจ้าที่ถูกสุดใช้เวลา 9 วัน ตัดออกก่อน','เลือกเจ้า B รวม 25,800 บาท','ถ้ายืดเวลาได้ ลองดูว่าจะประหยัดอีกเท่าไร','เปิดตารางแล้วลองเปลี่ยนวันส่ง ↗'],
+  ['“帮我对比供应商报价。500 个印花袋，7 天内到货，选哪家？”','对比三份报价','把制版费和运费都算进去。','核对交期','总价最低的供应商需要 9 天。','选 B，总价 25,800 泰铢','如果可以多等几天，能省多少？','查看报价并调整交期 ↗'])
+ : text(
+  ['“Analyze these sales. We sold more, so why is there less left over?”','Reconcile two months of sales','Gross sales rose 28%. Net sales rose ฿8,000.','Trace the missing margin','Product, delivery and ad costs rose ฿23,000.','Prepare a one-page brief','What’s left fell from ฿24,000 to ฿9,000.','Open the meeting brief ↗'],
+  ['“ช่วยดูยอดขายหน่อย ขายได้มากขึ้น ทำไมเงินเหลือน้อยลง?”','เทียบยอดขาย 2 เดือน','ยอดขายเพิ่ม 28% แต่หลังหักส่วนลดและคืนเงิน เพิ่มแค่ 8,000 บาท','ไล่ดูต้นทุนที่เพิ่มขึ้น','ค่าสินค้า ค่าส่ง และค่าโฆษณาเพิ่ม 23,000 บาท','ทำสรุปประชุมหน้าเดียว','เงินที่เหลือก่อนหักค่าใช้จ่ายอื่นลดจาก 24,000 เหลือ 9,000 บาท','เปิดสรุปพร้อมตัวเลขต้นทาง ↗'],
+  ['“帮我分析销售数据。销售额涨了，为什么剩下的钱更少？”','核对两个月的销售数据','销售额增长 28%，扣掉折扣和退款后只多了 8,000 泰铢。','追查成本变化','货品、运费和广告费共增加 23,000 泰铢。','生成一页会议简报','扣除这些费用后的余额从 24,000 降到 9,000 泰铢。','查看简报和原始数据 ↗'])
+ ;['request','check','sum','result','proof','action','finish','reportBtn'].forEach((id,i)=>$(id).textContent=lines[i])
+}
+function report(buy) {
+ const days=Number($('days').value)
+ const names=buy ? text(['Supplier','Unit price','Shipping','Setup','Days','Total'],['ผู้ขาย','ราคาต่อใบ','ค่าส่ง','ตั้งบล็อก','จำนวนวัน','รวม'],['供应商','单价','运费','制版费','到货天数','总计'])
+  : text(['Sales review','Gross sales','Discounts','Refunds','Net sales','Products','Delivery','Ads','Remaining'],['ยอดขาย','ก่อนหักรายการ','ส่วนลด','คืนเงิน','ยอดสุทธิ','ต้นทุนสินค้า','ค่าส่ง','โฆษณา','คงเหลือ'],['销售明细','销售总额','折扣','退款','净销售额','货品成本','运费','广告费','余额'])
+ const columns=buy?['A','B','C']:text(['April','May'],['เม.ย.','พ.ค.'],['四月','五月'])
+ const rows=buy ? [0,1,2,3].map(i=>suppliers.map(s=>s[i])).concat([totals]) : sales.slice()
+ if(!buy) {
+  const net=rows[0].map((x,i)=>x-rows[1][i]-rows[2][i])
+  rows.push(net.map((x,i)=>x-rows[3][i]-rows[4][i]-rows[5][i]))
+  rows.splice(3,0,net)
+ }
+ $('subject').textContent=buy?text('500 printed bags','ถุงพิมพ์ลาย 500 ใบ','500 个印花袋'):text('Where did the growth go?','ยอดเพิ่มแล้วเงินหายไปไหน','销售额涨了，钱去哪了？')
+ $('fiction').textContent=text('Worked example · Fictional data · THB','ตัวอย่างจากข้อมูลสมมติ · หน่วยบาท','示例使用虚构数据，金额单位为泰铢')
+ $('deadline').hidden=!buy
+ $('by').textContent=text('Delivery within (days)','ต้องส่งถึงภายใน (วัน)','交期上限（天）')
+ $('sheet').innerHTML='<table><thead><tr>'+[names[0],...columns].map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr><th scope="row">'+names[i+1]+'</th>'+row.map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ if (buy) {
+  const best=totals.reduce((a,c,i)=>suppliers[i][3]<=days&&(a<0||c<totals[a])?i:a,-1)
+  const choice=best<0?"":columns[best]+' · ฿'+fmt(totals[best])
+  $('finding').textContent=best<0?text('No supplier can deliver in time.','ยังไม่มีเจ้าที่ส่งทัน','没有供应商能按期交货。'):text('Choose ','เลือกเจ้า ','推荐 ')+choice
+  $('conclusion').textContent=best<0?text('Request a rush quote before placing an order.','ขอราคางานด่วนก่อนตัดสินใจสั่งซื้อ','下单前先询问加急报价。'):best===1?text('B can deliver in 5 days. Waiting 9 days for C would save ฿2,700.','B ส่งใน 5 วัน ถ้ารอ C ได้ 9 วัน จะประหยัด 2,700 บาท','B 可在 5 天内交货。如果能等 9 天，选 C 可省 2,700 泰铢。'):text('C delivers in 9 days and saves ฿2,700 compared with B.','C ส่งใน 9 วัน ประหยัด 2,700 บาทเมื่อเทียบกับ B','C 可在 9 天内交货，比 B 便宜 2,700 泰铢。')
+  $('basis').textContent=text('Deadline in days','เวลาส่งของ (วัน)','交期天数')+' · '+days+' · '+text('Total = unit price × 500 + shipping + setup.','รวม = ราคาต่อใบ × 500 + ค่าส่ง + ค่าตั้งบล็อก','总价 = 单价 × 500 + 运费 + 制版费。')
+ } else {
+  $('finding').textContent=text('฿8,000 more in net sales, ฿23,000 more in costs.','ยอดสุทธิเพิ่ม 8,000 บาท แต่ต้นทุนเพิ่ม 23,000 บาท','净销售额增加 8,000 泰铢，成本却增加 23,000 泰铢。')
+  $('conclusion').textContent=text('Start with product costs (+฿16,000) and refunds (+฿11,000). Check units sold and return reasons by product before changing prices.','เริ่มตรวจต้นทุนสินค้า (+16,000) และยอดคืนเงิน (+11,000) แยกตามรุ่น ดูจำนวนที่ขายและเหตุผลที่คืนก่อนตัดสินใจปรับราคา','先查货品成本（增加 16,000）和退款（增加 11,000），按产品核对销量和退货原因后再考虑调价。')
+  $('basis').textContent=text('Remaining = net sales less the three costs shown. Rent, tax and other expenses are excluded.','คงเหลือ = ยอดสุทธิหักต้นทุนสามแถวด้านบน ยังไม่หักค่าเช่า ภาษี และค่าใช้จ่ายอื่น','余额为净销售额减去表中三项成本，未扣除租金、税费及其他支出。')
+ }
+ $('close').setAttribute('aria-label',text('Close','ปิด','关闭'))
+ $('print').textContent=text('Print or save as PDF','พิมพ์หรือบันทึกเป็น PDF','打印或另存为 PDF')
+}
+$('reportBtn').onclick=()=>{
+ $('days').value='7'
+ report($('case').lastElementChild.getAttribute('aria-pressed')==='true')
+ $('report').showModal()
+ $('report').scrollTop=0
+}
+$('days').onchange=()=>report(true)
+$('close').onclick=()=>$('report').close()
+$('print').onclick=()=>window.print()
+function setup(i) {
+ const words = locales[lang]
+ $('mode').setAttribute('aria-label',text('Choose how to connect','เลือกวิธีเชื่อมต่อ','选择连接方式'))
+ $('dev').hidden=i!==2
+ const mode = modes[lang][i]
+ ;['paste','line','needs'].forEach((k,j)=>{
+  const target=document.querySelector('[data-t="'+k+'"]')
+  if (mode) target.textContent=mode[j]
+  else target.innerHTML=words[k]
+ })
+ clearTimeout($('copy').t)
+ $('copy').textContent=words.copy
+}
+for (const id of ['case','mode']) $(id).onclick=e=>{
+ const i=[...$(id).children].indexOf(e.target)
+ if (i<0) return
+ select(id,i)
+ if(id==='case') example(i===1)
+ else setup(i)
+}
 function speak(to) {
- lang = to; const words = to === 'th' ? th : en
- document.documentElement.lang = to; document.title = words.title; $('pick').setAttribute('aria-label', words.pick)
+ lang = to; const words = locales[to]
+ document.documentElement.lang = to==='zh' ? 'zh-Hans' : to; document.title = words.title; $('pick').setAttribute('aria-label', words.pick)
  for (const e of slots) e.innerHTML = words[e.dataset.t]
- $('lang').textContent = to === 'th' ? 'English' : 'ภาษาไทย'; $('lang').lang = to === 'th' ? 'en' : 'th'
- $('also').textContent = to === 'th' ? 'Say a little. Get it done.' : 'สั่งนิดเดียว จบงาน'; $('also').lang = to === 'th' ? 'en' : 'th'
+ $('lang').value=to
+ $('lang').setAttribute('aria-label',text('Language','ภาษา','语言'))
+ example($('case').lastElementChild.getAttribute('aria-pressed')==='true')
+ setup([...$('mode').children].findIndex(b=>b.getAttribute('aria-pressed')==='true'))
  turn++; fill(!seen && !still.matches && 'IntersectionObserver' in window)
 }
-$('lang').onclick = () => { speak(lang === 'th' ? 'en' : 'th'); history.replaceState(null, '', (lang === 'th' ? '?lang=th' : location.pathname) + location.hash) }
+$('lang').onchange = () => { speak($('lang').value); history.replaceState(null, '', '?lang=' + lang + location.hash) }
 
 $('copy').onclick = async () => {
- const words = lang === 'th' ? th : en; let ok = true
- try { await navigator.clipboard.writeText($('line').textContent) } catch { getSelection().selectAllChildren($('line')); ok = document.execCommand('copy') } // in-app browsers often refuse the first way
+ const words = locales[lang], text = $('line').textContent; let ok = true
+ try { await navigator.clipboard.writeText(text) } catch { if ($('line').textContent !== text) return; getSelection().selectAllChildren($('line')); try { ok = document.execCommand('copy') } catch { ok = false } } // in-app browsers often refuse the first way
+ if ($('line').textContent !== text) return
  $('copy').textContent = $('said').textContent = ok ? words.copied : words.failed
- clearTimeout($('copy').t); $('copy').t = setTimeout(() => $('copy').textContent = (lang === 'th' ? th : en).copy, 3000)
+ clearTimeout($('copy').t); $('copy').t = setTimeout(() => $('copy').textContent = (locales[lang]).copy, 3000)
 }
 const open = () => { if (location.hash === '#other') $('other').open = true }
 addEventListener('hashchange', open); open()
 document.querySelector('a[href="#other"]').addEventListener('click', () => $('other').open = true)
 
 if (!still.matches && 'IntersectionObserver' in window) new IntersectionObserver(([x]) => { if (x.isIntersecting) $('film').play().catch(() => {}); else $('film').pause() }, { threshold: .5 }).observe($('film')) // no loop, and it has a pause button
-speak(new URLSearchParams(location.search).get('lang') === 'th' ? 'th' : 'en')
+const preferred=(new URLSearchParams(location.search).get('lang') || navigator.language).toLowerCase().split('-')[0]
+speak(['th','zh'].includes(preferred)?preferred:'en')
 if (!seen && 'IntersectionObserver' in window) new IntersectionObserver((all, me) => { if (all.some(x => x.isIntersecting)) { me.disconnect(); if (!seen) play() } }, { threshold: .3 }).observe($('chat'))
 </script>
 </body>
