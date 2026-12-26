@@ -203,6 +203,47 @@ class Reflex(unittest.TestCase):
         self.assertEqual(self.names('ช่วยทำสไลด์ 5 หน้าให้หน่อย'), ['pptx'])
         self.assertEqual(self.names('The button gets cut off, please fix the plan'), [])
 
+    def test_an_order_is_not_a_story(self):
+        self.library()
+        for q in (
+                  "i took 200 photos at the party sort them by person",
+                  "i recorded a voice memo, clean the noise",
+                  "my site stopped loading after i moved hosts",
+                  "the login page went blank after the update fix it",
+                  "we shot a wedding video cut it down to 2 minutes",
+                  "my landlord raised the rent, write a reply",
+                  "i finished my essay please check the grammar",
+                  "yesterday i made a logo can you make it bigger",
+                  "my cat was sick last week what should i tell the vet",
+                  "thanks, now make it shorter",
+                  "เมื่อวานอัดเสียงประชุมไว้ ถอดเป็นข้อความ",
+                  "เมื่อวานทำเว็บไว้แล้ววันนี้มันพัง",
+                  "เมื่อเช้าถ่ายรูปสินค้ามา 20 รูป จัดเป็นแคตตาล็อก",
+                  "ขอบคุณครับ ทีนี้ช่วยทำเป็น pdf ด้วย",
+                  "ขอบคุณนะ แก้หัวข้อให้ใหญ่ขึ้น",
+                  "รูปนี้เขียนว่าอะไร ช่วยแปลเป็นอังกฤษให้หน่อย",
+                  "วันนี้เหนื่อยมาก ช่วยเขียนเมลลางานให้หน่อย",
+                  "ทำโปสเตอร์ให้หน่อย เขียนว่าลดราคา",
+                  "เปลี่ยนสีพื้นหลังเป็นฟ้า",
+                  "เอาต่อจากเมื่อกี้ แล้วเพิ่มหน้าราคาให้หน่อย",
+        ): self.assertIn('How to take', sr.hint(q), q)
+        for q in (
+                  "my brother built a treehouse for his kids last summer",
+                  "i sold my old bike today and got a good price for it",
+                  "we had the best dinner at that new place",
+                  "ugh i spent the whole day cleaning the garage",
+                  "omg my boss loved the slides",
+                  "keep going with the next part",
+                  "yeah carry on with the rest",
+                  "ขอบคุณมากค่ะ ช่วยได้เยอะเลย",
+                  "เมื่อวานไปถ่ายรูปรับปริญญามา สนุกมาก",
+                  "เมื่อคืนดูคลิปทำอาหารจนดึก",
+                  "ป้ายนี้เขียนว่าอะไร",
+                  "ในรูปอ่านว่าอะไรอะ",
+                  "โอเค เล่าต่อจากเมื่อกี้เลย",
+                  "วันนี้ประชุมทั้งวัน เหนื่อยมาก",
+        ): self.assertFalse(sr.hint(q), q)
+
     def test_hint_silent_when_nothing_is_asked(self):
         self.library(pptx='Create slides and presentation decks', summarize_meeting='Turn a meeting transcript into minutes', slide_deck='Slide deck images')
         for text in ('the slides were the best deck so far', 'my boss loved the slides yesterday', 'keep going', 'yes, the second one', 'ประชุมวันนี้ยาวมาก เหนื่อยเลย', 'วันนี้เป็นไงบ้าง'):
@@ -242,6 +283,100 @@ class Reflex(unittest.TestCase):
             with self.subTest(text=text): self.assertNotIn('Free tools', sr.hint(text))
         sr.save('config.json', {'tools': False})
         self.assertNotIn('Free tools', sr.hint('make a small game with a cat'))
+
+    def test_reel_reference(self):
+        self.library()
+        url = 'https://www.facebook.com/share/r/EXAMPLE/'
+        for q in (url, url + ' เอาไปเป็นตัวอย่างในการออกแบบ เก็บไว้เป็นความจำ',
+                  'ช่วยเปิดดูคลิป ' + url + ' แต่ยังไม่ต้องตัดต่อคลิปจริงนะ'):
+            self.assertIn('video understanding', sr.hint(q))
+        self.assertIn('Do not save', sr.route('ดูคลิปนี้ ห้ามบันทึก ' + url))
+        for q in ('ห้ามเปิดดูคลิป ' + url, 'อย่าบันทึกคลิปนี้ ' + url, 'ไม่ต้องเปิดดู ' + url, 'ช่วยตัดคลิปให้หน่อย ' + url, 'https://www.facebook.com/profile/EXAMPLE'):
+            self.assertFalse(sr.route(q))
+        self.assertNotIn('FFmpeg', sr.hint('ลูกค้าบอกว่า "ช่วยตัดต่อคลิปให้หน่อย"'))
+        self.assertFalse(sr.hint('อัปเดตสถานะงานคลิป ยังไม่ต้องทำอะไรเพิ่มครับ'))
+
+    def test_unfinished_problem_is_not_permission(self):
+        self.library()
+        for q in ('กดปุ่มแล้วเงียบ', 'เครื่องเต็มอีกแล้ว', 'ไฟล์เปิดไม่ได้', 'ไอเดียตันแล้ว', 'ทำไงดี คิดอะไรไม่ออกเลย',
+                  "My report is due tomorrow and I have nothing yet", "My printer won't print", 'The export button does nothing',
+                  'i built a small shop page but the button does nothing'):
+            with self.subTest(q=q):
+                self.assertIn('one short question', sr.hint(q))
+                self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.route(q))
+        sr.save('config.json', {'brief': False})
+        self.assertFalse(sr.route('เครื่องเต็มอีกแล้ว'))
+        self.assertFalse(sr.hint('เครื่องเต็มอีกแล้ว'))
+
+    def test_document_requests_still_reach_guides(self):
+        self.library(docx='Create a Word document or edit a DOCX file')
+        for q in ('ทำไฟล์เวิร์ดให้หน่อย', 'ใช้สกิล docx ทำไฟล์เวิร์ดสรุปประชุมให้หน่อย'):
+            self.assertIn('docx', self.names(q), q)
+        self.assertFalse(sr.route('ใช้สกิล docx เปิด Google Docs ให้หน่อย'))
+
+    def test_withdrawn_and_replaced_requests(self):
+        self.library()
+        for q in ('ช่วยทำบัญชีให้ที ไม่ต้องทำแล้วนะ', 'ไม่ต้องเปิดคลิปแล้วครับ', 'กดแล้วเงียบ ตอนนี้ปกติแล้ว',
+                  'cancel the send, continue later', 'แก้ได้แล้ว ขอบคุณ', 'He asked me to write a presentation', 'Just venting, my printer cannot print', 'Never mind, the upload works'):
+            with self.subTest(q=q):
+                self.assertFalse(sr.hint(q))
+                self.assertFalse(sr.route(q))
+        for q in ('ยังไม่ต้องส่ง ช่วยเขียนคำตอบให้หน่อย', 'Do not email anyone, draft a reply instead', 'เครื่องหายแล้ว ช่วยทำตารางหน่อย', 'shorten this abstract to 150 words, dont lose the results'):
+            self.assertIn('How to take', sr.hint(q), q)
+
+    def test_no_work_from_quotes_or_finished_tasks(self):
+        self.library(pptx='Presentation slides')
+        for q in ('“ช่วยทำสไลด์ให้หน่อย”', 'เขาบอกว่า "ช่วยดูคลิปนี้"', 'ไม่ต้องทำสไลด์แล้ว', 'เครื่องเต็มแต่แก้ได้แล้ว',
+                  'ขอบ่นหน่อย', 'กดปุ่มแล้วเงียบ แค่เล่าให้ฟัง', 'ยังไม่ต้องใช้ปลั๊กอินทำอะไร', 'Don’t make the slides',
+                  'Someone said “check my quota”', 'The printer stopped working but I fixed it', '/fix เครื่องเต็ม'):
+            with self.subTest(q=q):
+                self.assertFalse(sr.hint(q))
+                self.assertFalse(sr.route(q))
+        for q in ('เขาบอกว่า "ยังไม่ต้องทำ" ช่วยแปลให้หน่อย', 'ไม่ต้องทำสไลด์ ช่วยเขียนเมลแทน', 'The printer is broken, please make a poster'):
+            self.assertIn('How to take', sr.hint(q), q)
+        self.assertIn('pptx', self.names('ทำสไลด์'))
+
+
+
+    def test_chat_routes(self):
+        self.library()
+        url = 'https://youtu.be/ABCdef12345?private=yes'
+        for q in (url, 'สรุปให้ที ' + url, 'ดูคลิปนี้ให้หน่อย', 'watch this video', 'describe my clip.mp4'):
+            with self.subTest(q=q):
+                h = sr.hint(q)
+                self.assertIn('video understanding', h)
+                self.assertNotIn('FFmpeg', h)
+                self.assertNotIn('ABCdef', h)
+        for q in ('ตัดคลิปให้หน่อย', 'edit this video', 'Trim the first 10 seconds of intro.mov'):
+            self.assertIn('FFmpeg/FFmpeg', sr.hint(q))
+        for q in ('I liked the video', 'โควตาคืออะไร', 'Canva คืออะไร', 'ทำไม Canva ช้า', 'create a Vite plugin',
+                  'write an economic outlook report', 'check usage of foo()', 'เมื่อคืนดูคลิปจนดึก', 'ทำคลิปสรุปข่าว', 'ช่วยสรุปแผนงานวิดีโอ', '/usage', '> watch this video', '“ดูคลิปนี้”', 'https://youtu.be.example.com/a'):
+            self.assertFalse(sr.route(q), q)
+        h = sr.hint('ช่วยใช้ปลั๊กอิน Google Docs สรุปแผนงานวิดีโอคอร์สให้หน่อย')
+        self.assertIn('requested app', h)
+        self.assertNotIn('FFmpeg', h)
+        for q in ('ต่อเลย', 'นึกไม่ออกเลย', 'help me decide'):
+            self.assertIn('first unfinished step', sr.hint(q))
+        for q in ('เหลือคุยได้อีกเท่าไหร่', 'check my usage'):
+            self.assertIn('Never guess', sr.hint(q))
+        for q in ('ทำโปสเตอร์ขายข้าวมันไก่ให้หน่อย', 'แก้คำผิดในไฟล์เวิร์ดเมื่อวานให้ที'):
+            self.assertIn('plugins and chat commands', sr.hint(q))
+        sr.save('config.json', {'tools': False, 'brief': False})
+        self.assertFalse(sr.route(url))
+        self.assertFalse(sr.route('ต่อเลย'))
+        self.assertNotIn('video understanding', sr.hint(url))
+        self.assertEqual('', sr.hint('ต่อเลย'))
+
+    def test_conversational_requests(self):
+        for text in ('ช่วยดูคลิปนี้ว่าเขาตัดต่อฉากยังไง', 'Watch this clip and tell me when the logo gets cut off'):
+            self.assertIn('video understanding', sr.route(text))
+        self.assertIn('requested app', sr.route('ออกแบบโปสเตอร์ใน Canva ขนาด A4'))
+        self.assertIn('Never guess', sr.route('เดือนนี้ใช้โควตาไปกี่เปอร์เซ็นต์แล้ว'))
+        self.assertEqual(sr.route('เอาต่อจากที่ค้างไว้เมื่อกี้ได้เลยครับ'), sr.CLARIFY)
+        for text in ('โควตาวันลาเหลือเท่าไหร่', 'โควต้าที่เหลือทบไปเดือนหน้าได้ไหม', 'How much quota is left for our sales team?',
+                     'Compare how to create a poster in Canva versus Figma', 'ช่วยดูคลิปแล้วเบลอหน้าลูกค้ากับเร่งสปีดเป็น 1.5 เท่าให้หน่อย',
+                     'ช่วยดูคำสั่ง ffmpeg สำหรับหมุนคลิป', "Don't watch the video, please summarize the HTML rules"):
+            self.assertFalse(sr.route(text), text)
 
     def test_tools_for_any_other_job(self):
         self.library()

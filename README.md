@@ -3,10 +3,12 @@
 skill-reflex is a free, open-source helper for lazy people. You type a few words, as badly as you like. It looks at each message and quietly hands your AI agent three things:
 
 - **The skills that fit.** Agent Skills (`SKILL.md` guides), picked for you from a large public library.
-- **A proper brief.** The agent is told to work out the right terms, picture the finished result, look things up when facts matter, and finish the job without asking you to explain.
-- **The free tools people combine for that kind of job.** A 3D world, a video, a shop, a game: which open-source tools go together, and the small print. For any other job your agent looks for one on GitHub right then: free, still maintained, used by many. Nothing is installed without your yes; after it, the agent does the setup.
+- **A brief based on the conversation.** The agent checks earlier work, resumes at the next step and asks one short question with options if the goal is still unclear.
+- **Tools for the job.** The agent checks available plugins, tools and chat commands first. Try “Summarize this clip” or “How much quota do I have left?” Video inspection and live usage depend on what the host can access. Skill Reflex supplies guidance and leaves permissions unchanged. If a tool is missing, the agent can look for a free option and ask before installation.
 
-For small talk and plain questions it mostly stays silent.
+You can also describe a problem in Thai or English, like “The export button does nothing” or “เครื่องเต็มอีกแล้ว”. The helper nudges your agent to use the context, suggest a first step and ask one short question if needed. Reporting a problem alone gives no permission to change files or send anything. For small talk and plain questions it mostly stays silent.
+
+The public package contains the same core used by the project team. Local guide libraries, settings, connected apps and their permissions can change the suggestions you see.
 
 <p align="center"><a href="https://jom-san.github.io/skill-reflex/"><img src="docs/demo.gif" width="300" alt="The order 'make a website for my coffee shop, make it pretty' gets a skill, a brief and tools, then the finished website"></a></p>
 
@@ -167,7 +169,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 | Key | Default | |
 |---|---|---|
 | `suggest` | 3 | most suggestions for one message |
-| `brief` | `true` | the brief for short orders |
+| `brief` | `true` | briefs for short orders, follow-ups and problem reports |
 | `tools` | `true` | the free tools for the job |
 | `learn` | `true` | put aside what your agent never opens |
 | `block` | `[]` | repositories (`owner/repo`) to leave out |
@@ -187,7 +189,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 }
 ```
 
-Each line is a pattern and the English words it stands for. `_ask` is what a request looks like; without a match the tool stays silent. `_question`, `_do` and `_go_on` are optional: a plain question, words that make it an order after all, and follow-ups such as "make it shorter". They keep the brief away. Tools for a kind of job are in `tools.json`; every day abandoned ones are dropped.
+Each line is a pattern and the English words it stands for. `_ask` recognizes requests. `_problem` catches implied requests for help, `_dismiss` filters cancellations and reported speech, and `_quiet` filters conversational messages before guide matching. `_question`, `_do` and `_go_on` are optional: a plain question, words that make it an order after all, and follow-ups such as "make it shorter". They keep the brief away. Tools for a kind of job are in `tools.json`; every day abandoned ones are dropped.
 
 **Limits.** It matches words, it does not understand the message. A guide that is not in the library yet is fetched from GitHub when it is opened, so that needs a connection. Unusual wording gets no suggestion, and some suggestions will not fit; the agent is told to skip those.
 
