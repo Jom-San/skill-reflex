@@ -50,6 +50,31 @@ No Git or Python yet? Run `winget install Git.Git` and `winget install Python.Py
 2. Add your task after it.
 3. Send. The app must be able to open links.
 
+### Updates and rollback
+
+Install once. The prompt hook refreshes guides and other library data as you work, hourly by default. Automatic program updates are **off by default**.
+
+Use the **official Git install** for automatic program updates and rollback (`~/.skill-reflex/app` on `main`). Existing users run `update` once to get this feature:
+
+```bash
+python3 ~/.skill-reflex/app/skill_reflex.py update
+```
+
+Windows PowerShell:
+
+```powershell
+py -3 "$HOME/.skill-reflex/app/skill_reflex.py" update
+```
+
+Once `--help` lists `auto-update`, use the same command, replacing `update` with `auto-update on` (opt in), `auto-update off`, `status`, or `rollback`. You can also ask your local agent to run them for you — for example:
+
+> Turn on automatic program updates for skill-reflex.
+
+- **Independent of data refresh.** Turning `auto-update on` does not install immediately. Checks happen during a normal full library refresh (including `sync`), e.g. via prompt hooks generally at most once an hour while active — not a background daemon. With `refresh_minutes` set to `0` or in apps without hooks, run `sync` yourself. Manual `update` is still supported.
+- **Checks before updating.** Automatic updates apply only to a clean checkout of official `main` with passing upstream tests, keep the previous version, and skip if offline or if there are local edits. Passing tests are not a safety guarantee.
+- **Rollback.** After this updater installs a newer revision, `status` shows the saved revision. Run `rollback` offline to restore it. It turns automatic updates off and keeps your library and preferences.
+- **Other installs.** The Claude Code marketplace plugin updates via its own `/plugin` manager (`claude plugin update skill-reflex@skill-reflex`, or marketplace auto-update in `/plugin`). In browser chat, links always open the newest list and uploaded files stay as they were — neither auto-updates program code.
+
 ### Other local assistants
 
 If your assistant can run a process, pass one user request to `python3 skill_reflex.py context` on standard input as UTF-8 and close the stream. Use this from the repository folder. No hook registration is needed. Run `sync` separately if you want to download public guides. With no downloaded guides the brief can still help.
@@ -183,7 +208,7 @@ A list of public guides comes with the tool. `install` spends up to a minute fet
 
 Python 3.9 or newer, no packages. macOS, Linux and Windows.
 
-**It keeps itself current.** Installed once, it refreshes in the background, at most once an hour while you work: the guides, and this tool's own word lists, tool sets and brief. Those are text, checked before use. Its program code never changes by itself; run `update` for that (plugin: `claude plugin update skill-reflex@skill-reflex`, or turn on auto-update for the marketplace in `/plugin`). In a browser chat, the link always opens the newest list; a skill file you uploaded there stays as it was.
+**Updates.** The hook refreshes library data as you work. [Program updates and rollback](#updates-and-rollback) are separate and automatic program updates are off by default.
 
 **It learns.** In Claude Code it counts, on your computer, which of its suggestions your agent really opened. One that was offered four times and never opened is put aside for ninety days. It keeps topics and names of guides, never your words. `"learn": false` turns it off.
 
@@ -195,8 +220,10 @@ Python 3.9 or newer, no packages. macOS, Linux and Windows.
 | `discover <words>` | match names on the public [skills.sh leaderboard](https://skills.sh/) when a local search falls short |
 | `live <words>` | search GitHub for skills now |
 | `add owner/repo` | take this repository in and keep it updated |
-| `status` / `sync` | what is in the library / refresh now |
-| `update` | get the newest version of this tool |
+| `status` / `sync` | library and update status / refresh now |
+| `update` | update this tool manually (run once on an existing Git install to get `auto-update`) |
+| `auto-update on` / `auto-update off` | opt in to or turn off automatic program updates (Git install only; off by default) |
+| `rollback` | restore the previous installed program revision locally and turn off automatic updates |
 | `install [agent]` / `uninstall [agent]` | all agents, or only `claude`, `codex`, `gemini`, `antigravity`, `hermes`, `shared` |
 
 Settings are optional, in `~/.skill-reflex/config.json`:
@@ -271,4 +298,5 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 - เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำสั่งสั้น ๆ อย่าง "ทำต่อเลย" จะไม่มีอะไรเพิ่มเข้าไป
 - ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด
 - คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองช่วยคัด แต่ไม่ได้รับประกันว่าปลอดภัยทุกอัน เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ
+- ติดตั้งครั้งเดียวไม่ต้องลงใหม่ ข้อมูลคลังรีเฟรชเองระหว่างใช้งาน ส่วนการอัปเดตตัวโปรแกรมปิดไว้เป็นค่าเริ่มต้น (เฉพาะการติดตั้งผ่าน Git ใน `~/.skill-reflex/app` บน `main`) ผู้ใช้เดิมรัน `python3 ~/.skill-reflex/app/skill_reflex.py update` ครั้งเดียว แล้วใช้ `auto-update on` / `auto-update off` / `status` / `rollback` (Windows PowerShell ใช้ `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ...`) หรือบอก AI ในเครื่องให้รันแทนได้ เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว `status` จะแสดงรุ่นที่เก็บไว้ คำสั่ง `rollback` จะย้อนกลับไปรุ่นนั้น ปิดอัปเดตอัตโนมัติ และคงคลังกับการตั้งค่าไว้เหมือนเดิม
 - เลิกใช้: `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วลบโฟลเดอร์ `~/.skill-reflex`

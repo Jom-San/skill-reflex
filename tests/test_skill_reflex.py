@@ -69,6 +69,14 @@ class Reflex(unittest.TestCase):
         self.body += extra
         sr.sync()
 
+    def test_program_check_only_on_full_refresh(self):
+        with patch.object(sr, 'auto_update') as check:
+            sr.sync(seconds=1)
+            sr.sync(['org/tools'])
+            check.assert_not_called()
+            sr.sync(quiet=True)
+            check.assert_called_once_with(True)
+
     def test_sync_lifecycle(self):
         file = self.lib / 'skills/slides/SKILL.md'
         sr.sync()

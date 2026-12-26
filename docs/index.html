@@ -83,8 +83,8 @@ header select { max-width:8rem; border: 1px solid #767676; border-radius: 99px; 
 .try .caption { display:flex; align-items:center; justify-content:space-between; gap:.5rem; font-size:.95rem; font-weight:650 }
 .try svg { width:4rem; height:3.3rem; margin-top:-.6rem }
 .try blockquote { font-weight:650; line-height:1.35; font-size:clamp(1.25rem,1.8vw,1.55rem); padding-block:.75rem 1.1rem }
-.try .pick, .install .pick { margin-top:0; gap:.4rem }
-.try .pick button, .install .pick button { font-size:1rem; min-height:44px; padding:.38rem .95rem; font-weight:600 }
+.try .pick, .install .pick, .cmds .pick { margin-top:0; gap:.4rem }
+.try .pick button, .install .pick button, .cmds .pick button { font-size:1rem; min-height:44px; padding:.38rem .95rem; font-weight:600 }
 .try ol { margin-top:1.45rem; padding:0; list-style:none; font-size:1.06rem }
 .try li { display:flex; gap:.9rem; position:relative; padding-bottom:1rem }
 .try li:last-child { padding-bottom:0 }
@@ -125,6 +125,9 @@ dialog .soft { font-size:.9rem }
 .install { max-width: 58rem; padding-block:clamp(3rem,5vw,5rem); scroll-margin-top:1rem }
 .install h2 { font-size:clamp(2rem,3.5vw,3rem); margin-bottom:1.35rem }
 .install label { display: block; font-weight: 600; margin-block:1.15rem .6rem }
+.install label.opt { display: flex; align-items: flex-start; gap: .65rem; min-height: 44px; margin: .85rem 0 0; padding: .35rem 0; font-size: 1rem; font-weight: 500; cursor: pointer }
+.install label.opt[hidden] { display: none }
+.install label.opt input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--ink); cursor: pointer }
 .install a { font-weight:600 }
 .paste { background: #fff; display: flex; align-items: center; gap: 1rem; border: 2px solid var(--ink); border-radius: 1.25rem; padding: .6rem .6rem .6rem 1.4rem }
 .paste output { flex: 1; min-width: 0; font-size: 1.125rem; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
@@ -132,6 +135,7 @@ dialog .soft { font-size:.9rem }
 .go:hover { background: #333 } .go:active { transform: scale(.98) }
 .install p { margin-top: .5rem; font-size: 1rem }
 .install p a:not([hidden]) { display: inline-block; padding-block: .65rem }
+.install p a + a { margin-left: 1rem }
 
 .film { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: center; padding-block: clamp(4rem, 12vh, 8rem) }
 .film p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 30em; margin-top: 1.5rem }
@@ -198,6 +202,14 @@ details > div { padding-bottom: 1.75rem; max-width: 42em }
 details p + p, details p + ol, details ol + p { margin-top: .9rem }
 details ol { padding-left: 1.4rem }
 details li { padding-block: .2rem }
+.cmds { margin-block: 1.1rem }
+.cmdlist { list-style: none; padding: 0; margin-top: .85rem; display: grid; gap: .65rem }
+.cmdlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .35rem .75rem; padding: .7rem .8rem; background: var(--mist); border: 1px solid var(--line); border-radius: .8rem }
+.cmdlist b { grid-column: 1 / -1; font-size: .95rem; font-weight: 650 }
+.cmdlist code { display: block; font-size: .88rem; line-height: 1.45; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere }
+.cmdlist button { min-height: 44px; min-width: 4.75rem; padding: .35rem .85rem; font: inherit; font-size: .95rem; font-weight: 650; color: #fff; background: var(--ink); border: 0; border-radius: .6rem; cursor: pointer }
+.cmdlist button:hover { background: #333 }
+.cmdlist button:active { transform: scale(.98) }
 
 .end { padding-top: 0 }
 .end p { margin-top: 1.25rem; max-width: 34em }
@@ -214,6 +226,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  .intro .go { margin-top:1.2rem; min-height:52px }
  .intro small { font-size:.9rem }
  .install p a:not([hidden]) { display: block; width: fit-content }
+ .install p a + a { margin-left: 0 }
  .film, .demo .wrap, .row, .points { grid-template-columns: minmax(0, 1fr) }
  .demo .wrap { grid-template-rows: none }
  .chat { grid-area: auto; min-height: 0 }
@@ -230,14 +243,16 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  .name svg { width:1.2rem }
  header a, header select { padding-inline:.45rem; font-size:.92rem }
  .one { white-space:normal }
- .try .pick button, .install .pick button { padding-inline:.7rem; font-size:.93rem }
+ .try .pick button, .install .pick button, .cmds .pick button { padding-inline:.7rem; font-size:.93rem }
+ .cmdlist li { grid-template-columns: minmax(0, 1fr) }
+ .cmdlist button { justify-self: start }
  table, tbody, tr, tbody th, td { display: block; width: auto }
  thead { position: absolute; clip-path: inset(50%) }
  tr { border-top: 1px solid var(--line); padding-block: 1.1rem }
  tbody th, td { border: 0; padding: 0 } td { margin-top: .3rem }
  .dots { gap: 6px } .dots i { width: 14px; height: 14px }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } .go:active { transform: none } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } .go:active, .cmdlist button:active { transform: none } }
 @media (forced-colors: active) { .dots .on { background: CanvasText } .pick [aria-pressed=true] { outline: 3px solid Highlight } }
 </style>
 </head>
@@ -289,7 +304,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
    <output id="line" data-t="line">Install https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> for me and use it from now on.</output>
    <button class="go" id="copy" type="button" data-t="copy">Copy</button>
   </div>
-  <p class="soft"><a id="dev" href="https://github.com/Jom-San/skill-reflex#other-local-assistants" hidden>README ↗</a> <span data-t="needs">No API key. macOS, Windows and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a></p>
+  <label class="opt" id="optin"><input type="checkbox" id="autoup" autocomplete="off"><span data-t="optin">Automatically update the program (Git install only)</span></label>
+  <p class="soft"><a id="dev" href="https://github.com/Jom-San/skill-reflex#other-local-assistants" hidden>README ↗</a> <span data-t="needs">No API key. macOS, Windows and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a> <a href="#updates" data-t="updlink">Updates &amp; rollback</a></p>
  </div>
  <p class="sr" role="status" id="said"></p>
 
@@ -371,11 +387,11 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <details><summary data-t="q1">What is a skill?</summary><div data-t="q1t"><p>A short how-to guide written for an AI, in a file called <code>SKILL.md</code>. People share them on GitHub. Your agent opens one only when it fits the message.</p></div></details>
   <details><summary data-t="q9">Can I just send a link?</summary><div data-t="q9t"><p>Tell your assistant once, “When I send a link, read it and summarize what matters.” While that instruction is available, you can send a public link on its own. Skill Reflex suggests how to check the source. Your assistant opens it if it has access.</p></div></details>
   <details><summary data-t="q2">Is it safe?</summary><div data-t="q2t"><p>The guides are text written by strangers. A filter holds back files with known bad signs, such as hidden instructions or attempts to read keys. It is a filter, not proof, so read a guide before you trust it with something important.</p><p>This tool installs and runs nothing from those guides, and it tells your agent that they grant no permission.</p></div></details>
-  <details><summary data-t="q8">Do I have to install it again when it improves?</summary><div data-t="q8t"><p>No. Installed on your computer, it fetches newer guides, word lists and briefs by itself, at most once an hour while you work. Its program code changes only when you say <code>update</code>. In a browser chat, use the link: it always opens the newest list. A skill file you uploaded there stays as it was.</p></div></details>
+  <details id="updates"><summary data-t="q8">How do updates and rollback work?</summary><div><div data-t="q8t"><p>Install once. To turn on automatic program updates, tick the box before copying the install message or ask your local agent to turn them on later. They are <b>off by default</b> and require the official Git install.</p><p>Already using an older version? Run the first command once, then choose what you want to do.</p></div><div class="cmds" id="updcmds"><div id="os" class="pick" role="group" aria-label="Choose platform"><button type="button" aria-pressed="true">macOS / Linux</button><button type="button" aria-pressed="false">Windows PowerShell</button></div><ul class="cmdlist" id="cmdlist"><li><b>Upgrade an older install or update now</b><code>python3 ~/.skill-reflex/app/skill_reflex.py update</code><button type="button">Copy</button></li><li><b>Opt in to automatic program updates</b><code>python3 ~/.skill-reflex/app/skill_reflex.py auto-update on</code><button type="button">Copy</button></li><li><b>Turn automatic program updates off</b><code>python3 ~/.skill-reflex/app/skill_reflex.py auto-update off</code><button type="button">Copy</button></li><li><b>Check current status</b><code>python3 ~/.skill-reflex/app/skill_reflex.py status</code><button type="button">Copy</button></li><li><b>Roll back to previous version and turn auto-update off</b><code>python3 ~/.skill-reflex/app/skill_reflex.py rollback</code><button type="button">Copy</button></li></ul></div><div data-t="q8b"><p>After this updater installs a newer version, <code>status</code> shows the saved revision. <code>rollback</code> restores it offline and turns automatic updates off. Your library and preferences stay in place.</p><p>Checks run at the next full library refresh, normally once an hour while you use a prompt hook. With no hook or <code>refresh_minutes</code> set to 0, run <code>sync</code>. Only a clean official <code>main</code> with passing tests and a successful startup check can update automatically. Offline or editing files? Your version stays put.</p><p>The Claude Code plugin uses <code>/plugin</code>. A browser link opens the latest list. Uploaded files stay unchanged.</p></div></div></details>
   <details><summary data-t="q7">Does it get better the more I use it?</summary><div data-t="q7t"><p>Yes, in Claude Code. It counts which of its suggestions your agent really opens. One that was offered four times and never opened is put aside for ninety days. The count stays on your computer and holds none of your words.</p></div></details>
   <details><summary data-t="q3">Does it cost anything?</summary><div data-t="q3t"><p>No. It is free and needs no API key. A guide your agent opens does use some of its context, like any other text it reads.</p></div></details>
   <details><summary data-t="q4">Does it send my prompts anywhere?</summary><div data-t="q4t"><p>No. Matching happens on your computer. GitHub sees only fixed search queries and file downloads, plus two to four search words your agent picks when a job needs a tool, such as “receipt printer”.</p></div></details>
-  <details id="other"><summary data-t="q5">What are the other ways to install?</summary><div data-t="q5t"><p><b>Claude Code, without a terminal.</b> Type these two lines:</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>Terminal.</b> This connects every agent it finds:</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows, in PowerShell.</b></p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\.skill-reflex\app"</code></li><li><code>py -3 "$HOME\.skill-reflex\app\skill_reflex.py" install</code></li></ol><p>In Codex, type <code>/hooks</code> once and trust it.</p><p><b>ChatGPT, Gemini or Claude in the browser.</b> Paste this, then add your task. The app must be able to open links:</p><p><code>Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:</code></p></div></details>
+  <details id="other"><summary data-t="q5">What are the other ways to install?</summary><div data-t="q5t"><p><b>Claude Code, without a terminal.</b> Type these two lines:</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>Terminal.</b> This connects every agent it finds:</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows, in PowerShell.</b></p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\.skill-reflex\app"</code></li><li><code>py -3 "$HOME\.skill-reflex\app\skill_reflex.py" install</code></li></ol><p>In Codex, type <code>/hooks</code> once and trust it.</p><p><b>ChatGPT, Gemini or Claude in the browser.</b> Paste this, then add your task. The app must be able to open links:</p><p><code>Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:</code></p><p>Automatic program updates stay off by default after install. To opt in, update manually, or roll back on the Git install, see <a href="#updates">How do updates and rollback work?</a></p></div></details>
   <details><summary data-t="q6">How do I remove it?</summary><div data-t="q6t"><p>Run <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code>, then delete the folder <code>~/.skill-reflex</code>. For the plugin, type <code>/plugin uninstall skill-reflex</code>, then delete the same folder.</p></div></details>
  </div>
 </section>
@@ -400,15 +416,16 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <script>
 const $ = id => document.getElementById(id), slots = [...document.querySelectorAll('[data-t]')]
 const en = Object.fromEntries(slots.map(e => [e.dataset.t, e.innerHTML]))
-Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Copied', failed: 'Selected. Now copy it.' })
+Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Copied', failed: 'Selected. Now copy it.', lineAuto: ' Also turn on automatic program updates.' })
 const th = {
- title: 'skill-reflex: เลือกสกิล เติมคำสั่ง บอกเครื่องมือให้ AI เอง ใช้กับ Claude Code, Codex และตัวอื่น', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย',
+ title: 'skill-reflex: เลือกสกิล เติมคำสั่ง บอกเครื่องมือให้ AI เอง ใช้กับ Claude Code, Codex และตัวอื่น', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย', lineAuto: ' และเปิดอัปเดตโปรแกรมอัตโนมัติด้วย',
  skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งนิดเดียว<br>จบงาน',
  what: 'บอก AI ว่าอยากได้อะไรด้วยคำพูดของคุณ Skill Reflex ช่วยเลือกคู่มือให้ตรงงาน แล้วช่วยให้ AI รู้ว่าต้องตรวจอะไรก่อนลงมือ',
  start:'เริ่มใช้ฟรี', agents:'Claude Code · Codex · Gemini CLI · Hermes',
  setup:'คุณใช้ AI ที่ไหน',agent:'AI เขียนโค้ด',browser:'แชตบนเว็บ',own:'ผู้ช่วยที่สร้างเอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
- needs: 'ไม่ต้องมี API key ใช้ได้บน macOS, Windows และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น',
+ optin: 'ให้โปรแกรมอัปเดตเองเมื่อติดตั้งผ่าน Git',
+ needs: 'ไม่ต้องมี API key ใช้ได้บน macOS, Windows และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น', updlink: 'การอัปเดตและย้อนกลับ',
  film: '<span class="k">สั่งประโยคเดียว</span> <span class="k">ได้เว็บจริง</span>', filmt: '“ทำเว็บร้านกาแฟให้หน่อย เอาสวยๆ” สั่งแค่นี้จริง ๆ Claude Opus 5.6 ที่ใช้ skill-reflex ทำเว็บนี้ให้ในรอบแรก ใช้เวลาไม่ถึงสองนาทีครึ่ง Opus ตัวเดียวก็ทำออกมาสวยเหมือนกัน คลิปนี้จึงแค่ให้เห็นว่าใช้จริงเป็นยังไง ส่วนผลเทียบอยู่ด้านล่าง', filma: '<a href="example/th.html">เปิดเว็บจริงดู</a>',
  demo: '<span class="k">คุณพิมพ์</span> <span class="k">มันหาคู่มือให้</span>', p0: 'สัญญาเช่า', p1: 'สไลด์ประชุม', p2: 'เว็บร้านเบเกอรี่', p3: 'เทสต์ล็อกอิน',
  note: 'ผลจริงจากเครื่องมือ บันทึกเมื่อ 25 ธันวาคม 2026 จากรายการที่แถมมาให้ ตัวอย่างนี้แสดงว่ามันเลือกอะไร ไม่ได้แปลว่าคำตอบจะดีขึ้น',
@@ -428,11 +445,12 @@ const th = {
  q1: 'สกิลคืออะไร', q1t: '<p>คู่มือสั้น ๆ ที่เขียนให้ AI อ่าน อยู่ในไฟล์ชื่อ <code>SKILL.md</code> มีคนแบ่งปันไว้บน GitHub และ AI จะเปิดอ่านเฉพาะเล่มที่ตรงกับงาน</p>',
  q9: 'ส่งแค่ลิงก์ได้ไหม', q9t: '<p>บอกผู้ช่วยไว้ครั้งเดียวว่า “เวลาส่งลิงก์มา ให้อ่านแล้วสรุปประเด็นสำคัญ” ตราบใดที่ผู้ช่วยยังเห็นคำสั่งนี้ คุณก็ส่งแค่ลิงก์สาธารณะได้เลย Skill Reflex จะแนะนำวิธีตรวจแหล่งที่มา และผู้ช่วยจะเปิดอ่านเมื่อมีสิทธิ์เข้าถึง</p>',
  q2: 'ปลอดภัยไหม', q2t: '<p>คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองคอยกันไฟล์ที่มีสัญญาณอันตรายที่รู้จัก เช่น คำสั่งซ่อน หรือการพยายามอ่านรหัส แต่ตัวกรองไม่ใช่ข้อพิสูจน์ งานสำคัญควรอ่านคู่มือก่อนเชื่อ</p><p>เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ และบอก AI ไว้ด้วยว่าคู่มือไม่ได้ให้สิทธิ์ทำอะไรแทนคุณ</p>',
- q8: 'พัฒนาแล้วต้องลงใหม่ไหม', q8t: '<p>ไม่ต้อง ถ้าลงในเครื่อง มันดึงคู่มือ คำที่รู้จัก และตัวช่วยเติมคำสั่งรุ่นใหม่มาเองระหว่างที่คุณใช้งาน อย่างมากชั่วโมงละครั้ง ส่วนตัวโปรแกรมจะเปลี่ยนเมื่อคุณสั่ง <code>update</code> เท่านั้น ถ้าใช้ในแชตบนเว็บ ให้ใช้แบบลิงก์ จะได้รายการล่าสุดเสมอ ไฟล์สกิลที่อัปโหลดไว้ในแชตจะไม่เปลี่ยนตาม</p>',
+ q8: 'อัปเดตและย้อนกลับยังไง', q8t: '<p>ติดตั้งครั้งเดียวก็พอ ถ้าอยากให้อัปเดตโปรแกรมเอง ให้ติ๊กก่อนคัดลอกข้อความติดตั้ง หรือบอก AI ในเครื่องภายหลังว่า “เปิดอัปเดตอัตโนมัติให้ Skill Reflex หน่อย” ตัวเลือกนี้<b>ปิดไว้ตั้งแต่แรก</b> และใช้ได้เมื่อติดตั้งผ่าน Git จากโครงการนี้</p><p>ถ้าใช้รุ่นเก่าอยู่ ให้ใช้คำสั่งแรกครั้งเดียว แล้วเลือกสิ่งที่ต้องการทำได้เลย</p>',
+ q8b: '<p>เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว <code>status</code> จะแสดงรุ่นที่เก็บไว้ ใช้ <code>rollback</code> เพื่อกลับไปรุ่นนั้นได้แม้ออฟไลน์ ระบบจะปิดอัปเดตอัตโนมัติให้ และเก็บคลังกับการตั้งค่าเดิมไว้</p><p>ระบบจะตรวจเมื่อรีเฟรชคลังเต็มรอบถัดไป ปกติชั่วโมงละครั้งระหว่างใช้งาน ถ้าแอปไม่มีฮุกหรือกำหนด <code>refresh_minutes</code> เป็น 0 ให้ใช้ <code>sync</code> ระบบจะอัปเดตเองเฉพาะรุ่นบน <code>main</code> ของโครงการที่ผ่านการทดสอบและลองเปิดได้บนเครื่อง ถ้าออฟไลน์หรือมีไฟล์ที่แก้เอง ระบบจะเก็บรุ่นเดิมไว้</p><p>ปลั๊กอิน Claude Code อัปเดตผ่าน <code>/plugin</code> ลิงก์ในแชตบนเว็บเปิดรายการล่าสุด ส่วนไฟล์ที่อัปโหลดไว้จะคงเดิม</p>',
  q7: 'ใช้ไปเรื่อย ๆ แล้วแม่นขึ้นไหม', q7t: '<p>แม่นขึ้นถ้าใช้กับ Claude Code มันนับว่า AI เปิดคู่มือที่เสนอเล่มไหนจริง เล่มที่เสนอสี่ครั้งแล้วไม่เคยเปิดจะถูกพักไว้เก้าสิบวัน ตัวเลขนี้อยู่ในเครื่องของคุณ และไม่เก็บข้อความที่คุณพิมพ์</p>',
  q3: 'เสียเงินไหม', q3t: '<p>ไม่เสีย ใช้ฟรีและไม่ต้องมี API key แต่คู่มือที่ AI เปิดอ่านจะกินพื้นที่ความจำของแชตไปบ้าง เหมือนข้อความอื่นที่มันอ่าน</p>',
  q4: 'ส่งข้อความของฉันออกไปไหนไหม', q4t: '<p>ไม่ส่ง การจับคู่ทำในเครื่องของคุณ GitHub เห็นแค่คำค้นชุดตายตัวกับการดาวน์โหลดไฟล์ และคำค้นสองถึงสี่คำที่ AI เลือกเองตอนงานต้องใช้เครื่องมือ เช่น receipt printer</p>',
- q5: 'ติดตั้งวิธีอื่นได้ไหม', q5t: '<p><b>Claude Code ไม่ต้องเปิดเทอร์มินัล</b> พิมพ์สองบรรทัดนี้</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>เทอร์มินัล</b> ต่อให้ครบทุกตัวที่เจอในเครื่อง</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows</b> เปิด PowerShell</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\\.skill-reflex\\app"</code></li><li><code>py -3 "$HOME\\.skill-reflex\\app\\skill_reflex.py" install</code></li></ol><p>ถ้าใช้ Codex ให้พิมพ์ <code>/hooks</code> แล้วกดยอมรับหนึ่งครั้ง</p><p><b>ChatGPT, Gemini หรือ Claude บนเว็บ</b> วางบรรทัดนี้แล้วพิมพ์งานต่อท้าย แอปต้องเปิดลิงก์ได้</p><p><code>อ่าน https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md เลือกอันที่ตรงกับงาน แล้วทำงานนี้:</code></p>',
+ q5: 'ติดตั้งวิธีอื่นได้ไหม', q5t: '<p><b>Claude Code ไม่ต้องเปิดเทอร์มินัล</b> พิมพ์สองบรรทัดนี้</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>เทอร์มินัล</b> ต่อให้ครบทุกตัวที่เจอในเครื่อง</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows</b> เปิด PowerShell</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\\.skill-reflex\\app"</code></li><li><code>py -3 "$HOME\\.skill-reflex\\app\\skill_reflex.py" install</code></li></ol><p>ถ้าใช้ Codex ให้พิมพ์ <code>/hooks</code> แล้วกดยอมรับหนึ่งครั้ง</p><p><b>ChatGPT, Gemini หรือ Claude บนเว็บ</b> วางบรรทัดนี้แล้วพิมพ์งานต่อท้าย แอปต้องเปิดลิงก์ได้</p><p><code>อ่าน https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md เลือกอันที่ตรงกับงาน แล้วทำงานนี้:</code></p><p>หลังติดตั้ง การอัปเดตโปรแกรมอัตโนมัติจะปิดไว้เป็นค่าเริ่มต้น ถ้าติดตั้งผ่าน Git และต้องการเปิดอัปเดตอัตโนมัติ อัปเดตเอง หรือย้อนกลับ ดูที่ <a href="#updates">อัปเดตและย้อนกลับยังไง</a></p>',
  q6: 'เลิกใช้ยังไง', q6t: '<p>รัน <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code> แล้วลบโฟลเดอร์ <code>~/.skill-reflex</code> ถ้าติดตั้งแบบปลั๊กอิน ให้พิมพ์ <code>/plugin uninstall skill-reflex</code> แล้วลบโฟลเดอร์เดียวกัน</p>',
  end: 'ฟรี และเปิดโค้ดทั้งหมด', endt: 'อ่านโค้ด บอกเราเมื่อมันเลือกพลาด หรือเพิ่มภาษาของคุณได้ ถ้ามันช่วยให้ไม่ต้องเลือกสกิลเอง กดดาวให้สักดวง คนอื่นจะหาเจอง่ายขึ้น', gh: 'ดูบน GitHub',
  foot: 'สร้างโดย Jom-San ร่วมกับ Codex และทีม AI · สัญญาอนุญาต MIT · ไม่มีตัวติดตาม'
@@ -449,9 +467,12 @@ const zh = {
  "own": "自定义助手",
  "paste": "粘贴到你的编程智能体",
  "line": "帮我安装 https://github.com/<wbr><span class=\"one\">Jom-San/skill-reflex</span>，以后就用它。",
+ "lineAuto": "同时开启程序自动更新。",
  "copy": "复制",
+ "optin": "自动更新程序（仅限 Git 安装）",
  "needs": "无需 API Key。支持 macOS、Windows 和 Linux，需 Python 3.9 或更高版本。",
  "other": "其他安装方式",
+ "updlink": "更新与回滚",
  "film": "一句话搞定咖啡馆网站。",
  "filmt": "“帮我的咖啡馆做个网站，弄漂亮点。”这就是全部要求。搭配 skill-reflex，Claude Opus 5.6 不到两分钟就一次做出了这个网站。单用 Opus 也能做得不错，所以这里只展示它能正常工作，不代表胜出；胜负看下面的测试。",
  "filma": "<a href=\"example/en.html\">查看实际网站（英文）</a>",
@@ -494,8 +515,9 @@ const zh = {
  "q9t": "<p>先告诉助手：“收到链接时，请阅读内容并总结要点。”只要助手仍能看到这条指令，之后就可以只发公开链接。Skill Reflex 会建议如何核对来源，助手有访问权限时会打开链接阅读。</p>",
  "q2": "它安全吗？",
  "q2t": "<p>这些指南都是陌生人写的文本。过滤器会拦截带有已知危险特征的文件，例如隐藏指令或企图读取密钥的内容。但这只是过滤，并非安全保证，因此用于重要事务前请先通读指南。</p><p>本工具不会安装或运行指南中的任何内容，并会明确告知智能体：指南本身不授予任何权限。</p>",
- "q8": "后续更新需要重新安装吗？",
- "q8t": "<p>不用。装在电脑上后，它会在你工作时自动拉取新版指南、词表和要点提示，每小时最多一次；程序代码只会在你输入 <code>update</code> 时才更新。在浏览器聊天里直接用链接即可，打开的始终是最新列表；你手动上传的技能文件则会保持原样。</p>",
+ "q8": "怎么更新和回滚？",
+ "q8t": "<p>只需安装一次。复制安装指令前勾选自动更新，也可以稍后告诉本地助手“帮我开启 Skill Reflex 自动更新”。程序自动更新<b>默认关闭</b>，仅适用于从本项目通过 Git 安装的版本。</p><p>已经装了旧版？先运行一次第一条命令，再选择需要的操作。</p>",
+ "q8b": "<p>本更新程序成功升级后，<code>status</code> 会显示保留的旧版。<code>rollback</code> 可离线恢复该版本并关闭自动更新，保留指南库和个人设置。</p><p>下次完整刷新指南库时会检查更新。使用提示词钩子时，默认每小时检查一次。若应用没有钩子，或 <code>refresh_minutes</code> 设为 0，请运行 <code>sync</code>。只有官方 <code>main</code> 分支上通过测试和本机启动检查的版本才会自动安装。离线或有本地改动时保留当前版本。</p><p>Claude Code 插件通过 <code>/plugin</code> 更新。浏览器中的链接会打开最新列表，已上传的文件保持不变。</p>",
  "q7": "会越用越好用吗？",
  "q7t": "<p>在 Claude Code 中会的。它会统计智能体实际打开了哪些推荐；如果某条推荐出现 4 次都从未打开，就会被搁置 90 天。统计数据只留在你的电脑本地，不记录你说过的任何话。</p>",
  "q3": "需要付费吗？",
@@ -503,7 +525,7 @@ const zh = {
  "q4": "会把我的提示词发送到别处吗？",
  "q4t": "<p>不会。匹配都在你本地电脑完成。GitHub 只会收到固定的搜索查询与文件下载请求，以及当任务需要找工具时智能体挑选的 2 到 4 个搜索词（例如“小票打印机”）。</p>",
  "q5": "还有哪些安装方式？",
- "q5t": "<p><b>Claude Code，无需终端。</b>输入以下两行：</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>终端。</b>会自动接入找到的所有智能体：</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows，使用 PowerShell。</b></p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex \"$HOME\\.skill-reflex\\app\"</code></li><li><code>py -3 \"$HOME\\.skill-reflex\\app\\skill_reflex.py\" install</code></li></ol><p>在 Codex 中，输入一次 <code>/hooks</code> 并选择信任。</p><p><b>浏览器中的 ChatGPT、Gemini 或 Claude。</b>粘贴下面这段话，再接上你的任务。应用需支持打开链接：</p><p><code>Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:</code></p>",
+ "q5t": "<p><b>Claude Code，无需终端。</b>输入以下两行：</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>终端。</b>会自动接入找到的所有智能体：</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows，使用 PowerShell。</b></p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex \"$HOME\\.skill-reflex\\app\"</code></li><li><code>py -3 \"$HOME\\.skill-reflex\\app\\skill_reflex.py\" install</code></li></ol><p>在 Codex 中，输入一次 <code>/hooks</code> 并选择信任。</p><p><b>浏览器中的 ChatGPT、Gemini 或 Claude。</b>粘贴下面这段话，再接上你的任务。应用需支持打开链接：</p><p><code>Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:</code></p><p>安装后程序自动更新默认关闭。若通过 Git 安装并想开启自动更新、手动更新或回滚，请参阅<a href=\"#updates\">怎么更新和回滚？</a></p>",
  "q6": "怎么卸载？",
  "q6t": "<p>运行 <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code>，再删除 <code>~/.skill-reflex</code> 文件夹。如通过插件安装，输入 <code>/plugin uninstall skill-reflex</code>，再删除同一文件夹即可。</p>",
  "end": "免费且开源。",
@@ -631,21 +653,38 @@ function setup(i) {
  const words = locales[lang]
  $('mode').setAttribute('aria-label',text('Choose how to connect','เลือกวิธีเชื่อมต่อ','选择连接方式'))
  $('dev').hidden=i!==2
+ $('optin').hidden=i!==0
  const mode = modes[lang][i]
  ;['paste','line','needs'].forEach((k,j)=>{
   const target=document.querySelector('[data-t="'+k+'"]')
   if (mode) target.textContent=mode[j]
-  else target.innerHTML=words[k]
+  else target.innerHTML=k==='line'&&$('autoup').checked?words.line+words.lineAuto:words[k]
  })
  clearTimeout($('copy').t)
  $('copy').textContent=words.copy
 }
-for (const id of ['case','mode']) $(id).onclick=e=>{
- const i=[...$(id).children].indexOf(e.target)
+const updCmds = ['update', 'auto-update on', 'auto-update off', 'status', 'rollback']
+function updates(win) {
+ const words = locales[lang]
+ $('os').setAttribute('aria-label', text('Choose platform', 'เลือกระบบ', '选择系统'))
+ const prefix = win ? 'py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ' : 'python3 ~/.skill-reflex/app/skill_reflex.py '
+ const labels = text(
+  ['Upgrade an older install or update now', 'Opt in to automatic program updates', 'Turn automatic program updates off', 'Check current status', 'Roll back to previous version and turn auto-update off'],
+  ['อัปเดตจากรุ่นเก่าหรืออัปเดตเอง', 'เปิดอัปเดตโปรแกรมอัตโนมัติ', 'ปิดอัปเดตโปรแกรมอัตโนมัติ', 'ตรวจสถานะปัจจุบัน', 'ย้อนกลับไปรุ่นก่อนหน้าและปิดอัปเดตอัตโนมัติ'],
+  ['已安装用户：先运行一次以获取此功能（也可随时手动更新）', '开启程序自动更新（手动启用）', '关闭程序自动更新', '查看当前状态', '回滚到上一版本并关闭自动更新']
+ )
+ for (const b of $('cmdlist').querySelectorAll('button')) clearTimeout(b.t)
+ $('cmdlist').innerHTML = updCmds.map((_, i) => `<li><b>${labels[i]}</b><code></code><button type="button" aria-label="${words.copy}: ${labels[i]}">${words.copy}</button></li>`).join('')
+ $('cmdlist').querySelectorAll('code').forEach((el, i) => el.textContent = prefix + updCmds[i])
+}
+for (const id of ['case','mode','os']) $(id).onclick=e=>{
+ const b = e.target.closest('button')
+ const i=[...$(id).children].indexOf(b)
  if (i<0) return
  select(id,i)
  if(id==='case') example(i===1)
- else setup(i)
+ else if(id==='mode') setup(i)
+ else updates(i===1)
 }
 function speak(to) {
  lang = to; const words = locales[to]
@@ -655,20 +694,24 @@ function speak(to) {
  $('lang').setAttribute('aria-label',text('Language','ภาษา','语言'))
  example($('case').lastElementChild.getAttribute('aria-pressed')==='true')
  setup([...$('mode').children].findIndex(b=>b.getAttribute('aria-pressed')==='true'))
+ updates($('os').lastElementChild.getAttribute('aria-pressed')==='true')
  turn++; fill(!seen && !still.matches && 'IntersectionObserver' in window)
 }
 $('lang').onchange = () => { speak($('lang').value); history.replaceState(null, '', '?lang=' + lang + location.hash) }
 
-$('copy').onclick = async () => {
- const words = locales[lang], text = $('line').textContent; let ok = true
- try { await navigator.clipboard.writeText(text) } catch { if ($('line').textContent !== text) return; getSelection().selectAllChildren($('line')); try { ok = document.execCommand('copy') } catch { ok = false } } // in-app browsers often refuse the first way
- if ($('line').textContent !== text) return
- $('copy').textContent = $('said').textContent = ok ? words.copied : words.failed
- clearTimeout($('copy').t); $('copy').t = setTimeout(() => $('copy').textContent = (locales[lang]).copy, 3000)
+async function clip(el, btn) {
+ const words = locales[lang], s = el.textContent; let ok = true
+ try { await navigator.clipboard.writeText(s) } catch { if (el.textContent !== s) return; getSelection().selectAllChildren(el); try { ok = document.execCommand('copy') } catch { ok = false } } // in-app browsers often refuse the first way
+ if (el.textContent !== s) return
+ btn.textContent = $('said').textContent = ok ? words.copied : words.failed
+ clearTimeout(btn.t); btn.t = setTimeout(() => btn.textContent = (locales[lang]).copy, 3000)
 }
-const open = () => { if (location.hash === '#other') $('other').open = true }
+$('copy').onclick = () => clip($('line'), $('copy'))
+$('cmdlist').onclick = e => { const b = e.target.closest('button'); if (b) clip(b.previousElementSibling, b) }
+$('autoup').onchange = () => setup(0)
+const open = () => { const el = $(location.hash.slice(1)); if (el?.tagName === 'DETAILS') el.open = true }
 addEventListener('hashchange', open); open()
-document.querySelector('a[href="#other"]').addEventListener('click', () => $('other').open = true)
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); const el = a && $(a.getAttribute('href').slice(1)); if (el?.tagName === 'DETAILS') el.open = true })
 
 if (!still.matches && 'IntersectionObserver' in window) new IntersectionObserver(([x]) => { if (x.isIntersecting) $('film').play().catch(() => {}); else $('film').pause() }, { threshold: .5 }).observe($('film')) // no loop, and it has a pause button
 const preferred=(new URLSearchParams(location.search).get('lang') || navigator.language).toLowerCase().split('-')[0]

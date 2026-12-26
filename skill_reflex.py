@@ -165,6 +165,20 @@ def suspect(name, text):
     return SUSPECT.search(text) or SUSPECT.search(re.sub('[._-]+', ' ', name) + '\n' + published(meta(text)[1]))
 
 
+def try_lock(lock):
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (BlockingIOError, PermissionError):
+        return False
+    return True
+
+
 def sync(only=(), quiet=False, seconds=0):
     try: _sync(only, quiet, seconds)
     finally:
@@ -179,15 +193,7 @@ def _sync(only, quiet, seconds):
     HOME.mkdir(parents=True, exist_ok=True)
     # Keep the same inode. Closing the descriptor releases the lock even after a crash.
     with (HOME / 'sync.lock').open('a+b') as lock:
-        try:
-            if os.name == 'nt':
-                import msvcrt
-                lock.seek(0)
-                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-            else:
-                import fcntl
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except (BlockingIOError, PermissionError):
+        if not try_lock(lock):
             if quiet: return
             raise RuntimeError('another refresh is running')
         c, tok, t0 = cfg(), token(), time.time()
@@ -242,6 +248,7 @@ def _sync(only, quiet, seconds):
         if only:
             settings = load('config.json', {}); settings['pin'] = sorted(set(settings.get('pin', [])) | set(only))
             save('config.json', settings)
+        if not only and not seconds: auto_update(quiet)
         if not quiet: print('%d new or changed · %d skills ready · %d duplicates left out · %d held back · %.0f s' % (new, total, dup, len(bad), time.time() - t0))
 
 
@@ -402,7 +409,7 @@ def words_ok(name, raw):
 
 
 def own_words():
-    """The word lists, tool sets and brief of this tool, from its own repository, so an installed copy keeps getting better. Text only: its code changes only with `update`."""
+    """The word lists, tool sets and brief of this tool, from its own repository, so an installed copy keeps getting better. Text only. Program updates are separate."""
     if not cfg()['words']: return
     for name in ['brief.txt', 'tools.json'] + ['lang/' + f.name for f in (HERE / 'lang').glob('*.json')]:
         try: raw = get(raw_url('Jom-San/skill-reflex', 'main', name))
@@ -795,7 +802,7 @@ def clear():
         if NAME.fullmatch(n) and (d / 'SKILL.md').exists():
             (d / 'SKILL.md').unlink()
             if not any(d.iterdir()): d.rmdir()
-    for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer'): (HOME / (n + '.json')).unlink(missing_ok=True)
+    for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer', 'updates'): (HOME / (n + '.json')).unlink(missing_ok=True)
     for f in (HOME / 'words').rglob('*'):
         if f.is_file(): f.unlink()
     for d in (HOME / 'words/lang', HOME / 'words', HOME / 'skills', HOME):
@@ -952,12 +959,136 @@ def setup(apps, on):
     if failed: raise RuntimeError('not changed: ' + ', '.join(AGENTS[a] for a in failed))
 
 
+# ---------------------------------------------------------------- Git installs
+
+OFFICIAL = 'https://github.com/Jom-San/skill-reflex'
+
+
+def git(*args):
+    # A prompt hook may inherit Git variables pointing at the user's project.
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env['GIT_TERMINAL_PROMPT'] = '0'
+    try:
+        r = subprocess.run(['git', '-C', str(HERE), *args], env=env, stdin=subprocess.DEVNULL,
+                           capture_output=True, timeout=60)
+    except subprocess.TimeoutExpired: raise RuntimeError('git timed out')
+    if r.returncode: raise RuntimeError('git %s failed in the Skill Reflex install' % args[0])
+    return r.stdout.decode('utf-8').rstrip('\r\n')
+
+
+def updates():
+    state = load('updates.json', {})
+    return state if isinstance(state, dict) and state.get('app') == str(HERE) else {'app': str(HERE)}
+
+
+def checked_main():
+    response = api('repos/Jom-San/skill-reflex/actions/workflows/test.yml/runs?branch=main&event=push&status=success&per_page=1', '')
+    rows = response.get('workflow_runs') if isinstance(response, dict) else None
+    run = rows[0] if isinstance(rows, list) and rows and isinstance(rows[0], dict) else {}
+    repo, sha = run.get('head_repository'), run.get('head_sha')
+    if (isinstance(repo, dict) and repo.get('full_name') == 'Jom-San/skill-reflex'
+            and run.get('event') == 'push' and run.get('head_branch') == 'main' and run.get('conclusion') == 'success'
+            and isinstance(sha, str) and re.fullmatch('[0-9a-f]{40}', sha)): return sha
+    raise RuntimeError('could not confirm passing tests on main')
+
+
+def official():
+    if git('remote', 'get-url', 'origin').removesuffix('.git') != OFFICIAL:
+        raise RuntimeError('automatic updates require the official HTTPS origin')
+
+
+def clean_head():
+    if git('symbolic-ref', '--short', 'HEAD') != 'main' or git('status', '--porcelain', '--untracked-files=all'):
+        raise RuntimeError('need a clean main branch; keep your local work')
+    return git('rev-parse', 'HEAD')
+
+
+def program(action):
+    if not (HERE / '.git').is_dir(): raise RuntimeError('requires a Git install. For the plugin use /plugin')
+    with (HERE / '.git/skill-reflex.lock').open('a+b') as lock:
+        if not try_lock(lock): raise RuntimeError('another program update is running')
+        state = updates()
+        if action == 'auto' and state.get('enabled') is not True: return
+        if action in ('on', 'off'):
+            if action == 'on': official(); clean_head()
+            state.pop('error', None)
+            save('updates.json', dict(state, enabled=action == 'on'))
+            return 'auto-update ' + action
+        if action == 'auto':
+            try: result = advance(clean_head(), state, True)
+            except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+                message = str(e) if isinstance(e, RuntimeError) else 'local or network error'
+                if updates() == state: save('updates.json', dict(state, error=message))
+                raise
+            if 'error' in state and updates() == state:
+                state.pop('error')
+                save('updates.json', state)
+            return result
+        before = clean_head()
+        if action == 'rollback':
+            previous = state.get('previous')
+            if before != state.get('installed') or not isinstance(previous, str) or not re.fullmatch('[0-9a-f]{40}', previous):
+                raise RuntimeError('no saved rollback for this revision')
+            git('merge-base', '--is-ancestor', previous, before)
+            state.pop('error', None)
+            save('updates.json', dict(state, enabled=False))
+            git('reset', '--keep', previous)
+            return 'Restored %s · auto-update off' % previous[:12]
+        return advance(before, state, False)
+
+
+def advance(before, state, automatic):
+    if automatic:
+        official()
+        target = checked_main()
+        if target == before: return 'Already up to date'
+        git('fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main')
+        if git('rev-parse', 'refs/remotes/origin/main') != target:
+            raise RuntimeError('waiting for passing tests on the current main')
+    else:
+        git('fetch', '--no-tags')
+        target = git('rev-parse', '@{upstream}')
+        if target == before: return 'Already up to date'
+    git('merge-base', '--is-ancestor', before, target)
+    # Check startup with this Python before touching the working tree.
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        script = Path(tmp) / 'skill_reflex.py'
+        script.write_text(git('show', target + ':skill_reflex.py'), encoding='utf-8')
+        try:
+            subprocess.run([sys.executable, '-IB', str(script), '--help'], cwd=tmp, timeout=15, check=True,
+                           env=dict(os.environ, SKILL_REFLEX_HOME=tmp), stdin=subprocess.DEVNULL, capture_output=True)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            raise RuntimeError('new version failed to start; kept the installed version')
+    if automatic: official()
+    if clean_head() != before or updates() != state or (HOME / 'stop').exists():
+        raise RuntimeError('installation changed during update')
+    save('updates.json', dict(app=str(HERE), enabled=state.get('enabled') is True, previous=before, installed=target))
+    try: git('merge', '--ff-only', '--no-overwrite-ignore', target)
+    except (OSError, RuntimeError):
+        if git('rev-parse', 'HEAD') == before: save('updates.json', state)
+        raise
+    return 'Updated %s to %s · rollback available' % (before[:12], target[:12])
+
+
+def auto_update(quiet=False):
+    if updates().get('enabled') is not True: return
+    try:
+        result = program('auto')
+        if result and not quiet: print(result)
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+        message = str(e) if isinstance(e, RuntimeError) else 'local or network error'
+        if not quiet: print('Program update skipped: ' + message, file=sys.stderr)
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(prog='skill_reflex.py', description='Your agent picks its own skills.'); s = a.add_subparsers(dest='do', required=True)
     x = s.add_parser('sync', help='refresh the library from GitHub now'); x.add_argument('--quiet', action='store_true')
     for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('discover', 'look for more guides on the public skills.sh leaderboard; the words are not sent'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
     for n in ('install', 'uninstall'): s.add_parser(n, help={'install': 'connect every agent found on this computer', 'uninstall': 'undo everything'}[n]).add_argument('app', nargs='*', help='only these: ' + ', '.join(AGENTS))
     s.add_parser('context', help='read one request from stdin and print the note for it, or nothing')
+    s.add_parser('auto-update', help='check for tested program updates during full refreshes').add_argument('mode', choices=('on', 'off'))
+    s.add_parser('rollback', help='restore the previous program and turn off automatic updates')
     s.add_parser('hook').add_argument('--plugin', action='store_true'); s.add_parser('status', help='what is in the library'); s.add_parser('update', help='get the newest version of this tool'); s.add_parser('catalog', help='write catalog.md and starter.json from the library'); o = a.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'): stream.reconfigure(encoding='utf-8', errors='replace')  # Windows consoles still start with an old code page
@@ -991,13 +1122,21 @@ def main(argv=None):
         elif o.do == 'catalog':
             catalog()
             if token(): fresh_tools(token())
-        elif o.do == 'update':
-            if not (HERE / '.git').exists(): raise RuntimeError('not a git copy. For the plugin run: claude plugin update skill-reflex@skill-reflex')
-            print(subprocess.run(['git', '-C', str(HERE), 'pull', '--ff-only'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120).stdout.decode('utf-8', 'replace').strip())
+        elif o.do in ('update', 'auto-update', 'rollback'):
+            print(program(o.mode if o.do == 'auto-update' else o.do))
         elif o.do == 'add':
             sync(o.words)
         elif o.do == 'status':
             cfg(); r, q, l = load('index.json', []), load('quarantine.json', {}), load('last.json', {}); print('%d skills from %d places · %d held back · last refresh %s · %s' % (len(r), len({x['repo'] for x in r}), len(q), time.strftime('%Y-%m-%d %H:%M', time.localtime(l['at'])) if 'changed' in l else 'not finished yet', HOME))
+            if (HERE / '.git').is_dir():
+                u = updates()
+                try: revision = git('rev-parse', '--short=12', 'HEAD')
+                except (OSError, RuntimeError): revision = 'unknown'
+                print('Program %s · auto-update %s' % (revision, 'on' if u.get('enabled') is True else 'off'))
+                if isinstance(u.get('previous'), str) and str(u.get('installed')).startswith(revision):
+                    print('Rollback available: ' + u['previous'][:12])
+                if u.get('error'): print('Last check: ' + str(u['error']))
+            else: print('Program auto-update requires a Git install')
         else:
             if set(o.app) - set(AGENTS): raise RuntimeError('known names: ' + ', '.join(AGENTS))
             setup(o.app, o.do == 'install')
