@@ -386,8 +386,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 </div>
 
 <section class="score"><div class="wrap">
- <h2 data-t="big"><b>87<i>–24</i></b>192 new orders, with and without it.</h2>
-  <p data-t="pairs">We gave Claude Sonnet 5.6 in Claude Code 192 new orders, with and without Skill Reflex. A model from another company compared the answers, not told which was which or who was asking. It preferred the ones with Skill Reflex 87 times, the ones without it 24 times, and saw no difference 81 times. On the larger Claude Opus 5.6, 24 orders gave 11 to 3, with 10 ties. Answers take about half again as long. Small tests, not proof.</p>
+ <h2 data-t="big"><b>98<i>–30</i></b>224 new orders, with and without it.</h2>
+  <p data-t="pairs">We gave Claude Sonnet 5.6 in Claude Code 224 new orders, with and without Skill Reflex. A model from another company compared the answers, not told which was which or who was asking. It preferred the ones with Skill Reflex 98 times, the ones without it 30 times, and saw no difference 96 times. On the larger Claude Opus 5.6, 24 orders gave 11 to 3, with 10 ties. Answers take about half again as long. Small tests, not proof.</p>
 </div></section>
 
 <div class="demo">
@@ -446,7 +446,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <p class="intro soft" data-t="numt">Each dot is one test message. Your agent decides for itself whether a guide fits. For most everyday jobs it needs none, and the brief does the work.</p>
  <div class="rows">
   <div class="row"><h3 data-t="n1">20 things to look at or print: 16 came out better, none worse.</h3><div class="dots" data-on="16" data-all="20" aria-hidden="true"></div></div>
-  <div class="row"><h3 data-t="n2">100 everyday orders in Thai and English: 41 better, 14 worse.</h3><div class="dots" data-on="41" data-all="100" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n2">132 everyday orders in Thai and English: 52 better, 20 worse.</h3><div class="dots" data-on="52" data-all="132" aria-hidden="true"></div></div>
   <div class="row"><h3 data-t="n3">70 messages that needed nothing: 55 got silence.</h3><div class="dots silent" data-on="55" data-all="70" aria-hidden="true"></div></div>
  </div>
  <p class="key soft" data-t="key">Filled dot: better with it, or rightly silent. Empty dot: no better, or a miss.</p>
@@ -541,9 +541,9 @@ const th = {
  "effects": "<ol><li>ทรายเรียบเหมือนพลาสติก ลองเพิ่มเม็ดทรายเล็กใหญ่คละกัน <small lang=\"en\">(Procedural noise)</small></li><li>หินแบนเหมือนรูปวาด ให้แสงจับรอยนูนเล็ก ๆ โดยไม่เปลี่ยนขอบหิน <small lang=\"en\">(Normal mapping)</small></li><li>ถ้าทุกอย่างเงาเท่ากัน ให้สีรถสะท้อนแสงชัดกว่ายางเปื้อนฝุ่น <small lang=\"en\">(Roughness map)</small></li><li>ถ้าซุ้มล้อดูตื้น ให้มุมอับที่แสงเข้าไม่ถึงมืดลงนิดหนึ่ง <small lang=\"en\">(Ambient occlusion)</small></li><li>เมื่อล้อแตะพื้นแล้ว ให้เงาทอดตามแดด ชัดตรงใต้ยางและนุ่มลงเมื่อไกลออกไป <small lang=\"en\">(Soft directional shadows)</small></li><li>ถ้าธงบางดูหนาเป็นแผ่นไม้ ลองให้แสงจากด้านหลังลอดและกระจายในผ้า <small lang=\"en\">(Subsurface scattering)</small></li><li>ผิวน้ำนิ่งดูว่าง ให้เห็นเงาสะท้อนของวิวที่เปลี่ยนตามมุมกล้อง <small lang=\"en\">(Planar reflection)</small></li><li>ถ้าน้ำตื้นใสดูนิ่งทื่อ ให้แสงบนพื้นใต้น้ำไหวตามระลอกคลื่น <small lang=\"en\">(Water caustics)</small></li><li>ถ้าตัวรถกลืนกับฉาก ให้ขอบที่มองเฉียง ๆ สะท้อนแสงชัดขึ้น <small lang=\"en\">(Fresnel effect)</small></li><li>ถ้าผาไกลชัดเท่าถนนใกล้ ให้ฝุ่นบาง ๆ ในอากาศช่วยแยกระยะ <small lang=\"en\">(Volumetric fog)</small></li><li>ไฟดูเหมือนสีส้มแปะไว้ ให้ขอบเปลวไฟเรืองนิดเดียวจนยังเห็นรูปทรง <small lang=\"en\">(Emissive bloom)</small></li><li>แดดจ้าจนสีรถขาวโพลน ค่อย ๆ ลดความจ้าส่วนที่สว่างที่สุดให้เห็นรายละเอียด <small lang=\"en\">(ACES filmic tone mapping)</small></li></ol><p><a href=\"https://www.youtube.com/shorts/FGpDUv2Lark\">ดูคลิปต้นฉบับของ AugmentClaude</a></p>",
  else: 'บางงานใช้เครื่องมืออื่นดีกว่า ถ้าทีมต้องการสกิลชุดตายตัวที่ตรวจแล้ว ให้ใช้ <a href="https://github.com/midudev/autoskills">autoskills</a> ถ้ารู้อยู่แล้วว่าอยากได้สกิลไหน ให้ใช้ <a href="https://github.com/vercel-labs/skills">skills</a>',
  num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'หนึ่งจุดคือหนึ่งข้อความทดสอบ AI ของคุณตัดสินใจเองว่าคู่มือตรงกับงานไหม งานทั่วไปส่วนใหญ่ไม่ต้องใช้คู่มือ ตัวช่วยเติมคำสั่งทำหน้าที่แทน',
- n1: '<span class="k">ของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น</span> <span class="k">ดีขึ้น 16 ไม่แย่ลงเลย</span>', n2: '<span class="k">คำสั่งทั่วไป 100 ข้อ ไทยและอังกฤษ</span> <span class="k">ดีขึ้น 41 แย่ลง 14</span>', n3: '<span class="k">ข้อความที่ไม่ต้องช่วย 70 ข้อ</span> <span class="k">เงียบถูก 55</span>',
- key: 'จุดทึบคือดีขึ้น หรือเงียบถูก จุดโปร่งคือไม่ดีขึ้น หรือพลาด', big: '<b>87<i>–24</i></b><span class="k">คำสั่งใหม่ 192 ข้อ</span> <span class="k">มีกับไม่มีตัวช่วย</span>',
- pairs: 'เราให้ Claude Sonnet 5.6 ใน Claude Code ทำคำสั่งใหม่ 192 ข้อ แบบมีและไม่มี Skill Reflex แล้วให้โมเดลของอีกค่ายเทียบ โดยไม่บอกว่าอันไหนเป็นอันไหนและใครเป็นคนถาม มันชอบแบบมีตัวช่วย 87 ครั้ง ไม่มี 24 ครั้ง ไม่ต่างกัน 81 ครั้ง ส่วน Claude Opus 5.6 ที่ใหญ่กว่า ลอง 24 ข้อ ได้ 11 ต่อ 3 ไม่ต่างกัน 10 ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์',
+ n1: '<span class="k">ของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น</span> <span class="k">ดีขึ้น 16 ไม่แย่ลงเลย</span>', n2: '<span class="k">คำสั่งทั่วไป 132 ข้อ ไทยและอังกฤษ</span> <span class="k">ดีขึ้น 52 แย่ลง 20</span>', n3: '<span class="k">ข้อความที่ไม่ต้องช่วย 70 ข้อ</span> <span class="k">เงียบถูก 55</span>',
+ key: 'จุดทึบคือดีขึ้น หรือเงียบถูก จุดโปร่งคือไม่ดีขึ้น หรือพลาด', big: '<b>98<i>–30</i></b><span class="k">คำสั่งใหม่ 224 ข้อ</span> <span class="k">มีกับไม่มีตัวช่วย</span>',
+ pairs: 'เราให้ Claude Sonnet 5.6 ใน Claude Code ทำคำสั่งใหม่ 224 ข้อ แบบมีและไม่มี Skill Reflex แล้วให้โมเดลของอีกค่ายเทียบ โดยไม่บอกว่าอันไหนเป็นอันไหนและใครเป็นคนถาม มันชอบแบบมีตัวช่วย 98 ครั้ง ไม่มี 30 ครั้ง ไม่ต่างกัน 96 ครั้ง ส่วน Claude Opus 5.6 ที่ใหญ่กว่า ลอง 24 ข้อ ได้ 11 ต่อ 3 ไม่ต่างกัน 10 ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์',
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
  a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'Windows: ทดสอบการต่อบนเครื่องจริงทุกครั้งแล้ว แต่ยังไม่ได้ลองใช้กับ AI ตั้งแต่ต้นจนจบ',
  q: 'คำถามที่พบบ่อย',
@@ -584,8 +584,8 @@ const zh = {
  "film": "一句话，走进一家咖啡馆。",
  "filmt": "“帮我做个咖啡馆网站。” 这是我们继续改进后的示例。选一杯饮品，查看分层，加一份浓缩，再核对总价并复制点单内容。店铺与价格均为示例。",
  "filma": "<a href=\"example/zh.html\">试试定制一杯 ↗</a>",
- "big": "<b>87<i>–24</i></b>192 条新指令，用与不用的对比。",
- "pairs": "我们让 Claude Code 里的 Claude Sonnet 5.6 完成 192 条新指令，分别使用和不使用 Skill Reflex。由另一家公司的模型比较，它不知道哪份是哪份，也不知道提问者是谁：87 次偏好使用的版本，24 次偏好不使用的版本，81 次无差别。在较大的 Claude Opus 5.6 上试了 24 条：11 比 3，10 次无差别。回答耗时约增加一半。只是小规模测试，不算定论。",
+ "big": "<b>98<i>–30</i></b>224 条新指令，用与不用的对比。",
+ "pairs": "我们让 Claude Code 里的 Claude Sonnet 5.6 完成 224 条新指令，分别使用和不使用 Skill Reflex。由另一家公司的模型比较，它不知道哪份是哪份，也不知道提问者是谁：98 次偏好使用的版本，30 次偏好不使用的版本，96 次无差别。在较大的 Claude Opus 5.6 上试了 24 条：11 比 3，10 次无差别。回答耗时约增加一半。只是小规模测试，不算定论。",
  "demo": "你来输入，它找指南。",
  "p0": "租房合同",
  "p1": "笔记转幻灯片",
@@ -621,7 +621,7 @@ const zh = {
  "num": "它偶尔也会失手，频率如下。",
  "numt": "每个圆点代表一条测试消息。由智能体自行判断某份指南是否适用。多数日常任务并不需要指南，单靠要点提示就能起效。",
  "n1": "20 件要看或要打印的东西：16 件更好，没有一件更差。",
- "n2": "100 条泰语和英语日常指令：41 条更好，14 条更差。",
+ "n2": "132 条泰语和英语日常指令：52 条更好，20 条更差。",
  "n3": "70 条无需帮忙的消息：55 条保持安静。",
  "key": "实心点：更好，或该安静时安静。空心点：没有更好，或失手。",
  "ag": "可接入 8 款智能体，其中 4 款已实测运行。",

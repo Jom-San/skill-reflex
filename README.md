@@ -125,19 +125,22 @@ Check the result, too. For a mobile page, a useful test is whether someone can r
 
 ## A lazy order, with and without it
 
-We gave Claude Sonnet 5.6 in Claude Code 192 new orders, like "can u make a thankyou card for my sons teacher shes leaving". Each was done three times: with this version, with no helper and with the version before. A model from another company compared the answers in pairs. It was not told which was which, nor anything about the person who asked. It saw every pair twice with the sides swapped, and where its two verdicts differed we counted no difference.
+We gave Claude Sonnet 5.6 in Claude Code 224 new orders, like "can u make a thankyou card for my sons teacher shes leaving". Each was done three times: with this version, with no helper and with the version before. A model from another company compared the answers in pairs. It was not told which was which, nor anything about the person who asked. It saw every pair twice with the sides swapped, and where its two verdicts differed we counted no difference.
 
 | New orders | Against no helper: better, worse, no difference | Against the version before |
 |---|---|---|
 | 50 everyday orders in Thai | 21, 7, 22 | 17, 6, 27 |
 | 50 everyday orders in English | 20, 7, 23 | 23, 9, 18 |
+| 32 everyday orders, half Thai and half English, written by another company | 11, 6, 15 | 12, 7, 13 |
 | 24 everyday orders in Chinese | 9, 5, 10 | 8, 4, 12 |
 | 20 things to look at, print or click, compared as pictures | 16, 0, 4 | 16, 1, 3 |
 | 24 orders from people about their own field | 12, 2, 10 | 8, 3, 13 |
 | 24 coding jobs | 9, 3, 12 | 7, 3, 14 |
-| **All 192** | **87, 24, 81** | **79, 26, 87** |
+| **All 224** | **98, 30, 96** | **91, 33, 100** |
 
-On the larger Claude Opus 5.6 we ran 24 of the everyday orders against no helper: 11 better, 3 worse, 10 no different. Answers took about half again as long, 18 seconds instead of 12 on average. These are small tests, not proof. Claude wrote most of the orders. The judge's company wrote the coding jobs and the ones about people's own field. A few fixes came after the count, and every one of the 192 orders still gets the same note.
+On the larger Claude Opus 5.6 we ran 24 of the everyday orders against no helper: 11 better, 3 worse, 10 no different. Answers took about half again as long, 17 seconds instead of 11 on average. These are small tests, not proof. Claude wrote most of the orders, and on the everyday ones that the judge's company wrote the lead is smaller. That company also wrote the coding jobs and the ones about people's own field. A few fixes came after the count, and every one of the 224 orders still gets the same note.
+
+**Agents without a prompt hook.** Those that only read skills, such as Cursor, now get one short page instead of a long one. We tried it in Claude Code with the hook off, on 76 orders. Against no helper it came out better 42 times, worse 13 and no different 21. Against the long page: 29, 12, 35. The gain is mostly in things to look at, print or click: of those 20, 18 came out better than with no helper and none worse. One safety sentence was added after the first 52. We have not run it in Cursor itself.
 
 **Why the note is short.** By 27 December it had grown to about 4,000 characters, and on 16 orders for a file it did worse than no helper at all: 4 better, 8 worse, 4 no different. So an everyday order for words alone now gets one short paragraph and nothing else. Other work gets a second one about making a file, and the names of the guides. The rules for guides, tools and plugins come when the agent opens one. The 27 to 4 that stood here before belongs to an older, longer brief.
 
@@ -343,7 +346,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 เรื่องที่ควรรู้
 
 - สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้ทำแบบคนที่ทำเรื่องนี้เป็นอาชีพ ส่งของที่หยิบไปใช้ได้เลย และบอกสั้น ๆ ตอนท้ายถ้ามีเรื่องที่คุณน่าจะไม่รู้แต่ควรรู้
-- เทียบแบบปิดชื่อกับคำสั่งใหม่ 192 ข้อใน Claude Code (Claude Sonnet 5.6) ดีกว่าไม่มีตัวช่วย 87 ข้อ แย่กว่า 24 ไม่ต่างกัน 81 เห็นชัดสุดคือของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น ดีกว่า 16 ไม่แย่กว่าเลย ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์
+- เทียบแบบปิดชื่อกับคำสั่งใหม่ 224 ข้อใน Claude Code (Claude Sonnet 5.6) ดีกว่าไม่มีตัวช่วย 98 ข้อ แย่กว่า 30 ไม่ต่างกัน 96 เห็นชัดสุดคือของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น ดีกว่า 16 ไม่แย่กว่าเลย ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์
 - งานที่ต้องใช้เครื่องมือ เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ AI เปิดดูรายการเครื่องมือฟรีที่เตรียมไว้ได้ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
 - เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำขอบคุณ ส่วนใหญ่จะไม่มีอะไรเพิ่มเข้าไป
 - ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด

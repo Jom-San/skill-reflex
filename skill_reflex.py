@@ -872,7 +872,7 @@ LINK_CONSENT = (' With the user’s explicit request or standing permission, rea
 
 
 # Programs use the prompt hook too: a finished background task, another agent, an app that wraps what was typed.
-MACHINE = re.compile(r'\s*(?:\[SYSTEM NOTIFICATION[^<]*)?<(task-notification|agent-message|relay|wake|system-reminder)\b[^>]*>.*?</\1>(?!(?:(?!<\1\b).)*?</\1>)\s*', re.S)  # a closing tag quoted inside a notice does not end it
+MACHINE = re.compile(r'\s*(?:\[SYSTEM NOTIFICATION[^<]*)?<(task-notification|agent-message|project_claude_message|relay|wake|system-reminder)\b[^>]*>.*?</\1>(?!(?:(?!<\1\b).)*?</\1>)\s*', re.S)  # a closing tag quoted inside a notice does not end it
 TYPED = re.compile(r'<(message|cited)\b(?=[^>]*\s(?:from="human"|author="user"))[^>]*>((?:(?!<\1\b).)*)</\1>', re.S)
 
 
@@ -881,7 +881,7 @@ def typed(text):
     from html import unescape
     said = []
     while m := MACHINE.match(text):
-        if m[1] in ('wake', 'relay'): said += [unescape(x[2]) for x in TYPED.finditer(m[0])]  # the others can carry a web page that says it is a person
+        if m[1] in ('wake', 'relay', 'project_claude_message'): said += [unescape(x[2]) for x in TYPED.finditer(m[0])]  # the others can carry a web page that says it is a person
         text = text[m.end():]
     return '\n'.join(said + [text] if text else said)
 
