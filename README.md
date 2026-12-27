@@ -6,7 +6,7 @@ skill-reflex is a free, open-source helper for lazy people. You type a few words
 - **A brief based on the conversation.** The agent checks earlier work, resumes at the next step and asks one short question with options if the goal is still unclear.
 - **Tools for the job.** The agent checks available plugins, tools and chat commands first. Try “Summarize this clip” or “How much quota do I have left?” Video inspection and live usage depend on what the host can access. Skill Reflex supplies guidance and leaves permissions unchanged. If a tool is missing, the agent can look for a free option and ask before installation.
 
-You can also describe a problem in Thai or English, like “The export button does nothing” or “เครื่องเต็มอีกแล้ว”. The helper nudges your agent to use the context, suggest a first step and ask one short question if needed. Reporting a problem alone gives no permission to change files or send anything. For small talk and plain questions it mostly stays silent.
+You can also describe a problem in Thai or English, like “The export button does nothing” or “เครื่องเต็มอีกแล้ว”. The helper nudges your agent to use the context, suggest a first step and ask one short question if needed. Reporting a problem alone gives no permission to change files or send anything. For small talk and plain questions it mostly stays silent. If you cancel a poster and ask for slides instead, only the new request should guide the match. The assistant is prompted to look for counterexamples and try fresh cases after a correction.
 
 The public package contains the same core used by the project team. Local guide libraries, settings, connected apps and their permissions can change the suggestions you see.
 
@@ -234,7 +234,7 @@ No. Matching happens on your computer; see [Safety and privacy](#safety-and-priv
 
 ## Details
 
-A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it reads 45 repositories; with `gh auth login` or `GITHUB_TOKEN` it reads all it finds.
+A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it checks up to 45 repositories. With `gh auth login` or `GITHUB_TOKEN`, it checks up to three pages per topic. When the library fills up, it reserves up to 24 places (at most 5% of the limit) for projects created in the last 60 days, one guide per project. Pins come first. Eligible guides already in the bundled list have priority over other newcomers. The daily catalog build updates the website counts and checks the examples in all three languages before publishing.
 
 Python 3.9 or newer, no packages. macOS, Linux and Windows.
 

@@ -69,6 +69,31 @@ class Reflex(unittest.TestCase):
         self.body += extra
         sr.sync()
 
+    def test_discover_recent_sources_after_a_full_page(self):
+        first = [dict(self.repo, full_name='org/top%d' % i) for i in range(100)]
+        fresh = dict(self.repo, full_name='org/fresh', stargazers_count=301, created_at=self.repo['pushed_at'])
+        second = [dict(fresh, full_name='org/private', private=True), dict(fresh, full_name='org/no', license=None), dict(fresh, full_name='org/blocked'),
+                  dict(fresh, full_name='org/old', created_at='2001-01-01'), fresh]
+        def search(path, tok):
+            return {'items': second if '&page=2' in path else first}
+        def guides(x, *args):
+            name = x['full_name'].split('/')[1]
+            return {name: ('SKILL.md', name), 'extra': ('extra/SKILL.md', 'extra')}
+        sr.save('config.json', {'max_skills': 20, 'block': ['org/blocked']})
+        with patch.object(sr, 'QUERIES', ('topic:agent-skills',)), patch.object(sr, 'api', side_effect=search) as api:
+            self.assertEqual(len(sr.repos(sr.cfg(), '')), 100)
+            self.assertEqual(api.call_count, 1)
+            sr.starter.return_value = [dict(name='top23', repo='org/top23', stars=900)]
+            with patch.object(sr, 'token', return_value='test'), patch.object(sr, 'skills_of', guides):
+                sr.sync()
+            self.assertEqual(api.call_count, 3)
+        state = sr.load('state.json', {})
+        self.assertEqual(len(state), 20)
+        self.assertIn('fresh', state)
+        self.assertIn('top23', state)
+        self.assertFalse({'private', 'no', 'blocked', 'old'} & state.keys())
+        self.assertEqual(state['extra']['repo'], 'org/top0')
+
     def test_program_check_only_on_full_refresh(self):
         with patch.object(sr, 'auto_update') as check:
             sr.sync(seconds=1)
@@ -435,6 +460,31 @@ class Reflex(unittest.TestCase):
         for q in ('Cancel the logo. Make slides about bees.', 'Never mind the logo.\nPlease make slides.', 'Skip the logo and make slides', 'The client wrote: "Stop working on it." Please make slides about that.', 'The client called and said hello. Make slides about the visit.',
                   'My app will stop working on Android 15, please make slides about it', 'ช่วยทำสไลด์บอกทีมว่าไม่ต้องทำแล้ว'):
             with self.subTest(q=q): self.assertIn('pptx', self.names(q))
+
+    def test_finished_and_cancelled_tasks_do_not_hide_the_next_request(self):
+        self.library(pptx='Presentation slides', poster='Design a poster for print', debugging='Debug a software error')
+        alerts = '<task-notification>Done.</task-notification>\n<task-notification>Make a poster.</task-notification>'
+        for q in (alerts, 'อัปเดต:\nโปสเตอร์เรียบร้อยแล้ว', 'อัปเดตงาน\nสไลด์แก้ได้แล้วครับ', 'สรุปว่าสไลด์แก้ได้แล้ว',
+                  'ทำสไลด์เสร็จแล้ว ลูกค้าบอกว่าระบบปกติแล้ว', 'แปลสไลด์เสร็จ ลูกค้าว่าโอเค เรียบร้อยแล้ว',
+                  'แก้บั๊กเองเสร็จแล้ว ขึ้นระบบผ่านแล้ว', 'ส่งสไลด์เรียบร้อยหมดแล้วนะ แจ้งไว้เฉย ๆ',
+                  'จ่ายค่าเช่าเสร็จแล้วนะ ส่งสลิปไปแล้ว', 'ยกเลิกคำขอทำสไลด์เมื่อกี้ก่อนนะ ทีมเลื่อนประชุม',
+                  'nvm on the landing page tweak, marketing decided to keep the current layout',
+                  '<task-notification>Make a poster. All tests passed.</task-notification>'):
+            with self.subTest(q=q):
+                self.assertFalse(sr.hint(q))
+                self.assertFalse(sr.route(q))
+        for q in ('ทำสไลด์เสร็จแล้ว ช่วยเช็กคำผิดให้หน่อย', 'ช่วยทำสไลด์\nแจ้งว่าระบบปกติแล้ว',
+                  'อัปเดต\nแก้ได้แล้ว\nช่วยทำสไลด์จากข้อมูลนี้', alerts + '\nPlease make slides.', 'ยกเลิกคำขอทำโปสเตอร์ ช่วยทำสไลด์แทน', 'nvm on the poster, make slides instead',
+                  'ทำโปสเตอร์เสร็จแล้ว ช่วยทำสไลด์ต่อ', 'ทำโปสเตอร์เสร็จแล้ว แต่สีเพี้ยน ช่วยทำสไลด์แทน', 'ช่วยทำสไลด์แจ้งว่างานเสร็จแล้ว',
+                  '<task-notification>Make a poster.</task-notification>\nPlease make slides.'):
+            with self.subTest(q=q): self.assertEqual(self.names(q), ['pptx'])
+        for q in ('ทำโปสเตอร์เสร็จแล้ว ช่วยตรวจให้หน่อย', 'ทำโปสเตอร์เสร็จแล้ว แต่สีเพี้ยน ช่วยแก้ให้หน่อย'):
+            with self.subTest(q=q): self.assertIn('poster', self.names(q))
+        for q in ('My script shows an error. pls debug', 'My script shows an error, can you debug it?',
+                  'NVM install fails, please debug my script', 'NVM on my Mac shows an error. Please debug my shell script.'):
+            with self.subTest(q=q): self.assertIn('debugging', self.names(q))
+        for q in ('ช่วยเขียนประกาศแล้วบอกว่าระบบปกติแล้ว', 'ช่วยร่างอีเมลแจ้งว่าคืนเงินเรียบร้อยแล้ว', 'ช่วยทำสไลด์บอกว่าระบบปกติแล้ว'):
+            with self.subTest(q=q): self.assertTrue(sr.hint(q))
 
     def test_the_dropped_part_brings_no_guide(self):
         self.library(pptx='Presentation slides', poster='Design a poster or infographic for print')
@@ -945,11 +995,17 @@ class Reflex(unittest.TestCase):
         self.assertEqual(self.names(ask), [({'pptx', 'slide-deck'} - {best}).pop()])
 
     def test_site_examples_match_the_bundled_catalog(self):
-        sr.save('index.json', STARTER())
+        rows = STARTER()
+        sr.save('index.json', rows)
         page = (Path(__file__).resolve().parents[1] / 'docs/index.html').read_text('utf-8')
+        self.assertIn('const librarySize = [%d, %d]' % (len(rows), len({r['repo'] for r in rows})), page)
+        steps = json.loads(page.split('const workflowGuides = ')[1].splitlines()[0])
+        prompts = re.findall(r"^  \['[^']*','([^']+)', \[", page, re.M)
+        self.assertEqual(len(prompts), 9)
         runs = json.loads(page.split('const runs = ')[1].splitlines()[0])
         runs['zh'] = json.loads(page.split('runs.zh = ')[1].splitlines()[0])
-        for lang in ('en', 'th', 'zh'):
+        for i, lang in enumerate(('en', 'th', 'zh')):
+            self.assertEqual([self.names(q) for q in prompts[i * 3:i * 3 + 3]], steps[lang])
             for request, guides in runs[lang]:
                 self.assertEqual(self.names(request), [name for name, _ in guides], request)
 
@@ -973,6 +1029,7 @@ class Reflex(unittest.TestCase):
             self.assertIn('Guide matches', note)
             self.assertEqual(note.count(sr.ORDER_STEPS), 1)
         self.assertIn(sr.ORDER_STEPS, sr.route('Summarize this video https://youtu.be/abc123'))
+        self.assertIn(sr.ORDER_STEPS, sr.shared_text())
         self.assertTrue(sr.words_ok('brief.txt', sr.data('brief.txt').encode()))
         sr.save('config.json', {'brief': False, 'tools': False})
         self.assertNotIn(sr.ORDER_STEPS, sr.hint(q))
@@ -1203,15 +1260,16 @@ class Reflex(unittest.TestCase):
         (root / 'lang').mkdir(parents=True)
         (root / 'lang/en.json').write_text('{"_ask": "make", "slides?": "slides presentation"}', 'utf-8')
         self.body = guide('Prepare slides, see https://evil.example/a and www.evil.example or <b>presentations')
-        mine = self.home / '.claude/skills/private-notes/SKILL.md'
+        mine = self.home / '.claude/skills/slides/SKILL.md'
         mine.parent.mkdir(parents=True)
         mine.write_text(guide('Slides and presentation notes that belong to me'), 'utf-8')
         sr.sync()
-        with patch.object(sr, 'HERE', root), patch.object(sr, 'rank', return_value=[[(20, r, 1) for r in sr.load('index.json', [])]]):
+        self.assertEqual(sr.library()[0]['repo'], 'local')
+        with patch.object(sr, 'HERE', root), patch.object(sr, 'rank', side_effect=lambda groups, rows: [[(20, r, 1) for r in rows]]):
             sr.catalog()
         text = (root / 'catalog.md').read_text('utf-8') + (root / 'starter.json').read_text('utf-8')
         self.assertIn('(https://raw.githubusercontent.com/org/tools/main/slides/SKILL.md)', text)
-        self.assertNotIn('private-notes', text)
+        self.assertNotIn('belong to me', text)
         self.assertNotIn('evil.example', text)
         self.assertNotIn('Example text.', text)
 
