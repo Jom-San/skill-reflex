@@ -667,6 +667,28 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('video understanding', sr.hint('Explain this video ' + link))
         self.fetch.assert_not_called()
 
+    def test_first_app_plan(self):
+        self.library(create_prd='Product requirements PRD', brainstorm='Brainstorm ideas')
+        for q in ('ช่วยวางแผนทำแอปบันทึกมื้ออาหารฟรี', 'อยากทำแอปจดมื้ออาหาร เริ่มยังไงดี',
+                  'ช่วยเปลี่ยนไอเดียแอปให้เป็นแผน MVP', 'Plan a free meal tracker app',
+                  'ช่วยวางแผนการทำแอปจดรายจ่าย',
+                  'Turn my app idea into an MVP plan', 'Plan an MVP for my weather app',
+                  '请帮我规划一个免费的饮食记录应用'):
+            with self.subTest(q=q):
+                self.assertEqual(self.names(q)[:1], ['create-prd'])
+                self.assertIn('one core task', sr.hint(q))
+                self.assertIn('purchases', sr.hint(q))
+        for q in ('ไม่ต้องวางแผนทำแอป', 'ช่วยแปล “วางแผนทำแอป”', 'ช่วยคิดชื่อแอป',
+                  'ช่วยวางแผนทำแอปเปิลอบ', 'Plan an app launch', 'Plan a trip with this app',
+                  'Plan a demo of my app', 'Write a plan for my app launch', '帮我找一款能规划预算的应用',
+                  '推荐几款好用的日程规划应用？', '有没有可以规划预算的应用？',
+                  'What is an MVP?', 'Do not make an MVP plan for my app', '不用规划一个手机应用', '请帮我规划应用的图标'):
+            self.assertNotIn('create-prd', self.names(q), q)
+            self.assertNotIn('one core task', sr.hint(q), q)
+        sr.save('config.json', {'brief': False})
+        self.assertNotIn('one core task', sr.hint('Plan a free meal tracker app'))
+        self.fetch.assert_not_called()
+
     def test_direct_a_new_shot(self):
         self.library(prompt_engineering='Prompt engineering', editing_videos='Video editing trim clip')
         for q in ('ทำคลิปหมาเล่นเซิร์ฟตอนพระอาทิตย์ตก', 'ช่วยสร้างวิดีโอแมววิ่งกลางฝน',

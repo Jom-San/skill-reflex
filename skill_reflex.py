@@ -407,6 +407,7 @@ def project_match(topic, stack, guide):
 
 POLISH = 'frontend design ui polish'
 SHOT = 'video prompt engineering'
+APP_PLAN = 'app mvp product requirements prd'
 
 
 def topics(text, stages=None, infer=False, said=None):
@@ -442,8 +443,8 @@ def topics(text, stages=None, infer=False, said=None):
                 candidate = re.sub(existing, lambda x: ' ' * len(x[0]), text, flags=re.I)
             m = re.search('(?:%s)(?![\u0e31\u0e34-\u0e3a\u0e47-\u0e4e])' % pat, candidate, re.I)  # a Thai vowel or tone mark next means the match stopped inside a longer word
             if not m or not words(en or m[0]): continue
-            if (en in PROJECT or en in (POLISH, SHOT)) and re.search(REFUSED, candidate[max(0, m.start()-80):m.start()].lower()): continue
-            if en in (POLISH, SHOT):
+            if (en in PROJECT or en in (POLISH, SHOT, APP_PLAN)) and re.search(REFUSED, candidate[max(0, m.start()-80):m.start()].lower()): continue
+            if en in (POLISH, SHOT, APP_PLAN):
                 before = candidate[max(0, m.start()-60):m.start()]
                 if re.search(r'ไม่(?:ต้องการ|อยาก)(?:ให้|จะ)?\s*(?:ช่วย)?\s*$', before): continue
             if en == POLISH:
@@ -1023,7 +1024,7 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     # For one deliverable, prefer its explicit file format over incidental subject matches.
     formats = set(re.findall(r'(?<![a-z0-9])(?:excel|xlsx|powerpoint|pptx|word|docx|pdf)(?![a-z0-9])', low)) if not several else set()
     formats.update(ext for app, ext in [('excel', 'xlsx'), ('word', 'docx'), ('powerpoint', 'pptx')] if app in formats)
-    picks.sort(key=lambda x: (x[1]['name'] not in named, formats.isdisjoint(x[2].split()), x[2] not in (POLISH, SHOT), -x[0]))
+    picks.sort(key=lambda x: (x[1]['name'] not in named, formats.isdisjoint(x[2].split()), x[2] not in (POLISH, SHOT, APP_PLAN), -x[0]))
     # Reserve one match per step before filling spare slots with other jobs.
     steps = {x[3] for x in picks}
     sequence, selected = len(steps) > 1, []
@@ -1055,6 +1056,10 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     if learn: offered([(r['name'], topic) for r, topic in got])
     lines = ([how] if how else []) if companion else ['[skill-reflex] ' + (how or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]
     if (got or order) and cfg()['brief'] and ORDER_STEPS not in how: lines.append(ORDER_STEPS)
+    if order and APP_PLAN in groups and cfg()['brief']:
+        lines.append('Identify the audience, their problem and one core task for the first version. Show the shortest path through it, '
+                     'a check with sample data and what can wait. For a plan only, stop there. Keep free apps free. '
+                     'Only when requested, address payments or publishing. Distinguish previews from store approval and downloads from purchases.')
     if order and SHOT in groups and cfg()['brief']:
         lines.append('Turn the idea into a shot. Keep the subject and action. Choose lighting, camera angle and movement that fit the scene. '
                      'For a prompt only, give a ready-to-use prompt and stop. Before rendering, verify model access, hardware and cost. '
