@@ -1,0 +1,1 @@
+I started making soap in my kitchen last winter, mostly because my skin was awful. Then my sister said I should sell it, and after two church fairs it turns out people will actually buy it (nobody was more shocked than me). I make small batches here in our small town: oat and honey, lavender, and a plain unscented one. My dog helps by being in the way the entire time.

@@ -1,4 +1,4 @@
-import sys, unittest
+import os, re, subprocess, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,7 +20,15 @@ class Market(unittest.TestCase):
             for n, i in enumerate(s['steps'], 1): self.assertIn('\n%d. %s' % (n, pack.ITEMS[i]['name']), text, s['id'])
 
     def test_the_published_page_matches_its_source(self):
-        self.assertEqual((ROOT / 'docs/market.html').read_text('utf-8'), build.render())
+        self.assertEqual((ROOT / 'docs' / build.PAGE).read_text('utf-8'), build.render())
+
+    def test_english(self):
+        """The same checks on the English market, and no Thai word left on its page."""
+        if pack.WORDS:
+            shown = re.sub(r'(?s)/\*<pick>\*/.*?/\*</pick>\*/|/\*.*?\*/', '', build.render())
+            return self.assertEqual(re.findall('[\u0e00-\u0e7f][^<]*', re.sub(r'(?m)\s//.*$', '', shown)), ['ไทย'])
+        r = subprocess.run([sys.executable, __file__], env=dict(os.environ, MARKET='en'), capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_answers_cannot_bring_code_into_the_page(self):
         out = build.markdown('<img src=x onerror=alert(1)> [a](javascript:alert(1)) `<b>`')

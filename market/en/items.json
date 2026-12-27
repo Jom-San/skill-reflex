@@ -1,0 +1,433 @@
+{
+ "tail": "Think it through before you answer. Do what I asked as well as someone who does this for a living. I am not from this field, I read on a phone and I will use the result as it is. If there is something I probably do not know but should in this case, say it briefly at the end.",
+ "once": "When I give you a task, think it through before you answer and do it as well as someone who does it for a living. I am not from that field, I read on a phone and I will use the result as it is. If there is something I probably do not know but should in that case, say it briefly at the end. If I am only asking or chatting, answer short as usual.",
+ "steps": "Work one step at a time. Answer step one first, and end with one line: type \"next\" for step two, and what it is. Each later step uses what I already chose. If I ask for a change, make it first.",
+ "why": [
+  [
+   "Won 36 of 50",
+   "50 new orders that were never used to tune the text. The same AI answered each one twice, once typed as it is and once taken from the market. An AI from another company then picked the better answer without knowing which was which. 13 ties, 1 loss"
+  ],
+  [
+   "What we have not tested",
+   "One AI wrote all the answers. We have not run this in the real ChatGPT and Gemini apps, so what you get may differ. Check important figures before you use them"
+  ]
+ ],
+ "sets": [
+  {
+   "id": "open-shop",
+   "name": "Open an online shop",
+   "say": "I am opening an online shop that sells {what|homemade scented candles}. Each one costs me {how much|$3.20 to make}. My buyers are {who|people who want to unwind after work}. I will sell on {which app|Instagram}",
+   "steps": [
+    "name",
+    "price",
+    "bio",
+    "caption",
+    "calendar"
+   ]
+  },
+  {
+   "id": "idea-to-app",
+   "name": "From idea to app",
+   "say": "I have an idea for an app that {does what|finds someone nearby to go running with}. It is for {who|office workers in the city who have no one to run with}. I {can or cannot|cannot} write code",
+   "steps": [
+    "survey",
+    "app",
+    "name",
+    "web",
+    "launch"
+   ]
+  },
+  {
+   "id": "new-job",
+   "name": "Get a new job",
+   "say": "I am applying for a job as {which job|a dental assistant}. I have worked as {what|a pharmacy shop assistant for 1 year, looking after stock and the till}. I finished {which school|high school}",
+   "steps": [
+    "resume",
+    "email",
+    "interview"
+   ]
+  },
+  {
+   "id": "real-shop",
+   "name": "Open a real shop and keep it",
+   "say": "I want to open {what|a noodle bar} {where|at the entrance of a weekend market}. I have {how much|$8,000}",
+   "steps": [
+    "risk",
+    "plan",
+    "hire",
+    "sop"
+   ]
+  },
+  {
+   "id": "class",
+   "name": "Ready to teach tomorrow",
+   "say": "Tomorrow I teach {which subject and topic|maths, telling the time} to {which class, how many|28 pupils aged 8}. I have {how long|60 minutes}",
+   "steps": [
+    "lesson",
+    "quiz"
+   ]
+  }
+ ],
+ "stalls": [
+  {
+   "id": "sell",
+   "name": "Selling",
+   "items": [
+    {
+     "id": "caption",
+     "name": "Sales caption",
+     "get": "a caption ready to post",
+     "say": "Write a caption to sell {what|second-hand shirts} for {how much|$8 each}. People want it because {why|there is fresh stock every Friday, washed and ironed}. It goes on {which app|Instagram}"
+    },
+    {
+     "id": "reply",
+     "name": "Answer a customer",
+     "get": "a reply ready to send",
+     "say": "A customer wrote {paste their message|\"I ordered a week ago and still have nothing\"}. My shop sells {what|scented candles}. What really happened: {the truth|it shipped 4 days ago and the courier is slow before New Year}. Write my answer"
+    },
+    {
+     "id": "calendar",
+     "name": "A month of posts",
+     "get": "a whole month you can follow",
+     "say": "Plan 4 weeks of posts for a shop that sells {what|house plants} on {which app|Facebook and TikTok}, {how many|3 posts} a week. Made by {who|one person with a phone}"
+    },
+    {
+     "id": "price",
+     "name": "Set a price",
+     "get": "a price to sell at, with the profit",
+     "say": "What should I charge for {what|a box of 8 cookies}? It costs me {how much|$2.10 a box}. I sell through {where|WhatsApp, delivered in town}. Others charge {how much, if you know|$4 to $6}"
+    },
+    {
+     "id": "name",
+     "name": "Pick a name",
+     "get": "names to choose from, with one favourite",
+     "say": "Name {which shop or product|a coffee shop in an old garage}. Customers are {who|city people on a slow weekend}. It should feel {how|cool, shady and unhurried}"
+    },
+    {
+     "id": "promo",
+     "name": "Run a promotion",
+     "get": "an offer that does not lose money",
+     "say": "Plan an offer for {when|Mother's Day} at {which shop|a massage shop}. The normal price is {how much|$30 an hour}. I can spend {how much|$150}. I want {what|new customers}"
+    },
+    {
+     "id": "slow",
+     "name": "Not selling. Now what?",
+     "get": "the cause, and what to try now",
+     "say": "I sell {what|drawing classes for children} for {how much|$90 for 8 lessons}. It is not selling. People usually {where they stop|ask, then go quiet}. How do I get them to buy?"
+    },
+    {
+     "id": "bio",
+     "name": "Shop bio",
+     "get": "a short bio ready to paste",
+     "say": "Write the {which app|Instagram} bio for {which shop|a birthday cake shop} in {where|Leeds}. What makes us different: {what|we shape your own dog or cat on the cake}. People order through {where|WhatsApp}",
+     "facts": {
+      "on": "2026-12-28",
+      "title": "For reference, not something I told you: how much fits on Instagram",
+      "lines": [
+       "The bio holds up to 150 characters. Keep the name field within 30. Spaces and emoji all count."
+      ],
+      "src": [
+       [
+        "WordCounterTool, updated Oct 2026",
+        "https://www.wordcountertool.net/character-limits/instagram"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "slogan",
+     "name": "Slogan",
+     "get": "a short line for your sign",
+     "say": "Write a slogan for {which shop|a soy milk stall called Grandma's Soy}. It sells {where and when|outside the market in the morning}. What makes it good: {what|pressed fresh every day}"
+    },
+    {
+     "id": "web",
+     "name": "Words for a web page",
+     "get": "a full page of words, ready to paste",
+     "say": "Write the web page for {what service|air conditioner cleaning at home} in {where|Austin}. Price {how much|from $79}. What makes us different: {what|we come the same day}"
+    },
+    {
+     "id": "carousel",
+     "name": "Swipe post",
+     "get": "the words for every picture",
+     "say": "Make a swipe post about {what|how to choose coffee you will like} for {which shop|Morning Roast, which sells coffee beans}. It is for {who|people who just started drinking black coffee}"
+    },
+    {
+     "id": "script",
+     "name": "Short video script",
+     "get": "a script you can film alone",
+     "say": "Write a {how long|30 second} video script about {what|a leak-proof lunch box for $12} for {which app|TikTok}. I film with {what|one phone in my kitchen}"
+    },
+    {
+     "id": "launch",
+     "name": "Launch something new",
+     "get": "a countdown plan you can keep",
+     "say": "I am launching {what|homemade jasmine rice soap} {when|early next month}. There are {how many|2} of us. We sell {where|on Facebook and at a weekend market}. Budget {how much|$250}"
+    }
+   ]
+  },
+  {
+   "id": "office",
+   "name": "Office work",
+   "items": [
+    {
+     "id": "email",
+     "name": "Write an email",
+     "get": "an email ready to send",
+     "say": "Write an email to {who|Mr Harris, a client} about {what|the quote I sent last week}. I want him or her to {do what|answer by Friday}"
+    },
+    {
+     "id": "minutes",
+     "name": "Meeting notes",
+     "get": "a short summary for the group chat",
+     "say": "Sum up this meeting so I can send it to the group chat\n{paste your notes or the chat|Kay: the second branch opens late, the tiles are delayed, maybe done by 15 Feb\nTom: do we order the shop sign now? The sign maker wants half up front, $180\nKay: yes, Tom pays it tomorrow\nNina: two new people start on 1 Feb, somebody has to train them\nKay: Nina, you do it. The opening offer is not settled, 20% off or a free drink. We talk on Friday}"
+    },
+    {
+     "id": "report",
+     "name": "Report to the boss",
+     "get": "a report read in one minute",
+     "say": "Write this week's report for my boss. This week I {what, with numbers|talked to 5 customers, closed 2 for $2,600 and sent 3 quotes}. Stuck on {what|one customer who moved to next month}. Next week I {will do what|visit a client in Leeds}"
+    },
+    {
+     "id": "slides",
+     "name": "Slides",
+     "get": "the words for every slide",
+     "say": "Make {how many|5} slides for {who|my boss} about {what|buying a new printer}. What I have: {numbers or reasons|the old one was repaired 4 times this year for $340, a new one is $480}"
+    },
+    {
+     "id": "tidy",
+     "name": "Tidy a messy list",
+     "get": "a clean table to paste into Excel",
+     "say": "Put this in a table. I will use it to {do what|pack orders}\n{paste it|Sam 2 boxes London 24\nsam lee 2boxes london £24\nMs Mary  1 box Leeds 12.-\nmary 1 leeds 12\nVera 3 boxes Manchestr 36\nPRIYA 5 london 60}"
+    },
+    {
+     "id": "numbers",
+     "name": "Look at my sales",
+     "get": "what is going on, and what to do next",
+     "say": "Look at these numbers. I want to know {your question|why I sell more but have less money left}\n{paste the numbers|Oct: sold 120 boxes, sales 4800, goods 2100, shipping 600, ads 500\nNov: sold 180 boxes, sales 6300, goods 3150, shipping 1080, ads 900}"
+    },
+    {
+     "id": "proposal",
+     "name": "Proposal",
+     "get": "a short offer ready to send",
+     "say": "Write a proposal for {what work|a booking system} for {the client|a pet clinic}. Price {how much|$1,500}. It takes {how long|6 weeks}"
+    },
+    {
+     "id": "human",
+     "name": "Make it sound human",
+     "get": "the same message, like a person wrote it",
+     "say": "Make this sound like a person wrote it. It goes on {where|a coffee shop's page}\n{paste the text|In today's fast-paced world, our shop is committed to delivering an elevated experience. It is not just coffee, it is inspiration. We carefully select quality beans from Chiang Rai, freshly roasted every Tuesday. Open 7 am to 3 pm}"
+    },
+    {
+     "id": "sop",
+     "name": "How-to sheet for staff",
+     "get": "steps for the wall, for a new person",
+     "say": "Write the steps to {do what|open a bubble tea shop in the morning} so that {who|a new worker} can do it alone. It must be done by {when|10 am}"
+    },
+    {
+     "id": "goal",
+     "name": "Team goals",
+     "get": "goals you can measure, month by month",
+     "say": "Set goals for {which team, how many|a sales team of 3} for {when|next quarter}. We want {what|20% more sales}. Now we are at {how much|$9,000 a month}"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Money and contracts",
+   "items": [
+    {
+     "id": "save",
+     "name": "Savings plan",
+     "get": "month by month, and when you get there",
+     "say": "Make me a savings plan. I earn {how much|$1,900 a month}. I always pay {what|rent 700, food 350, phone 60, family 150}. I want {how much|$3,000} within {how long|one year}"
+    },
+    {
+     "id": "rent",
+     "name": "Check a rental contract",
+     "get": "what is bad for you, and what to ask for",
+     "say": "Read this rental contract and tell me what is bad for me. The home is in {which country or state|Ohio, USA}\n{paste the contract|1. One year, $950 a month, due on the 5th. Late: $30 a day\n2. Deposit of 3 months, returned within 90 days after moving out, less any damage the landlord thinks right\n3. If the tenant leaves early, the whole deposit is kept\n4. The landlord may raise the rent with 15 days' notice\n5. The landlord may enter at any time to check the home}"
+    },
+    {
+     "id": "contract",
+     "name": "Work contract",
+     "get": "plain words, ready to print and sign",
+     "say": "Draft a contract for {what work|building a website}. Price {how much|$1,200}, paid {how|in 3 parts}. It takes {how long|45 days}. I am the one who {hires or does the work|hires}. We are in {which country or state|Ontario, Canada}"
+    },
+    {
+     "id": "maid",
+     "name": "Agreement with a house helper",
+     "get": "clear terms, fair to both sides",
+     "say": "Write an agreement for a helper at home, {how much|R6,000} a month. Day off {which day|Sunday}. The work is {what|cleaning, laundry and cooking dinner}. The helper lives {where|with us}. We are in {which country or state|Cape Town, South Africa}"
+    },
+    {
+     "id": "nda",
+     "name": "Keep a secret",
+     "get": "a short agreement ready to sign",
+     "say": "Write a confidentiality agreement for {who|someone who is coming to see my sauce recipe} to sign first. The secret is {what|the recipe and how it is made}. They may use it only to {do what|decide whether to invest}. We are in {which country or state|California}"
+    },
+    {
+     "id": "policy",
+     "name": "Privacy page",
+     "get": "a short policy for your site",
+     "say": "Write a privacy policy for {which site|a site that sells T-shirts}. It keeps {what|name, address, phone number and payment slip}. It is passed on to {who|the delivery company}. My customers are in {which country|the UK}"
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "name": "Learning and teaching",
+   "items": [
+    {
+     "id": "tutor",
+     "name": "Explain it to me",
+     "get": "simple words, and one to try",
+     "say": "Explain {what|fractions} to {who|a 10-year-old}. The confusing part is {what|adding them when the bottom numbers are different}"
+    },
+    {
+     "id": "quiz",
+     "name": "Make a quiz",
+     "get": "ready to print, with answers",
+     "say": "Write a quiz on {which subject and topic|science, the parts of a plant} for {which class|children aged 9 to 10}, {how many, what kind|10 questions with 4 choices}"
+    },
+    {
+     "id": "study",
+     "name": "Study timetable",
+     "get": "week by week until the exam",
+     "say": "Make a study timetable for {which exam|the IELTS test}. I have {how long|6 weeks} left and can study {when|one hour on weekdays and all weekend}. I am weak at {what|writing}"
+    },
+    {
+     "id": "lesson",
+     "name": "Lesson plan",
+     "get": "one lesson, ready to walk in with",
+     "say": "Plan a lesson on {which subject and topic|English, colours} for {which class, how many|35 pupils aged 7}, {how long|50 minutes}. The room has {what it has or lacks|a board but no projector}"
+    },
+    {
+     "id": "thesis",
+     "name": "Research outline",
+     "get": "the whole outline, ready to start",
+     "say": "Outline a study on {which topic|how older people shop online} for {which level|a master's degree}. I have {how long|8 months}"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "name": "Jobs and hiring",
+   "items": [
+    {
+     "id": "resume",
+     "name": "Résumé",
+     "get": "one page that fits the job",
+     "say": "Write a one-page résumé for {which job|a social media assistant}. I have {what you have done|worked 2 years as a shop cashier, sold my own things online for about $600 a month and answered 40 chats a day}. I finished {which school|high school}"
+    },
+    {
+     "id": "interview",
+     "name": "Practise an interview",
+     "get": "the questions, and answers you can say",
+     "say": "Tomorrow I have an interview for {which job|a sales job}. I have {what you have done|3 years in office admin, never in sales}. I worry about {what|being told I have no experience}. Help me practise"
+    },
+    {
+     "id": "hire",
+     "name": "Job ad",
+     "get": "an ad ready to post",
+     "say": "Write a job ad for {who|a waiter} at {which shop, where|a Thai restaurant in Austin}. Pay {how much|$16 an hour}. Hours {when|10 am to 8 pm}. Day off {which day|Monday}"
+    },
+    {
+     "id": "selfreview",
+     "name": "Self review",
+     "get": "a review with proof in it",
+     "say": "Write my year-end self review. I work in {what|accounts}. This year I {what you did|closed the books on time every month, cut payroll from 3 days to 1 and trained 2 new people}. What went wrong: {what|one tax form went in late}"
+    }
+   ]
+  },
+  {
+   "id": "think",
+   "name": "Think first",
+   "items": [
+    {
+     "id": "risk",
+     "name": "Where will it fail?",
+     "get": "the biggest risk, and a cheap way to test it",
+     "say": "I want to {do what|open a $9 all-you-can-eat barbecue}. It will cost {how much|$12,000}. I expect {what you hope|a crowd, because a factory is close by}. Tell me where it will fail"
+    },
+    {
+     "id": "decide",
+     "name": "A hard decision",
+     "get": "a clear answer, with the numbers",
+     "say": "Should I {do what|quit my job and open my own shop}? Right now {money, time, people|I have $6,000 saved and earn $2,100 a month, we have one small child and my partner earns $1,400}"
+    },
+    {
+     "id": "plan",
+     "name": "Business plan",
+     "get": "a short plan with a money table",
+     "say": "Write a business plan for {which shop|a coin laundry}. I need it to {do what|borrow $25,000 from a bank}. My own money is {how much|$8,000}. The place is {where|in front of a student dorm}"
+    },
+    {
+     "id": "app",
+     "name": "Plan an app",
+     "get": "a first version you can start now",
+     "say": "I want to make an app that {does what|notes down meals} for {who|people whose doctor told them to watch their sugar}, because {what goes wrong now|they forget what they ate}. I {can or cannot|cannot} write code. Budget {how much|nothing, if possible}. How do I start?"
+    },
+    {
+     "id": "rival",
+     "name": "Beat a rival",
+     "get": "where you can win, and what to do",
+     "say": "I sell {what, for how much|office salads for $7}. The others {sell how|are shop A, $6 with free delivery, and shop B, $10 and organic}. How do I win?"
+    },
+    {
+     "id": "survey",
+     "name": "Write a survey",
+     "get": "short questions people will answer",
+     "say": "Write a short survey for {who|customers of a barber shop}. I want to know {what|why they do not come back}. I will send it by {what|text message}"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "name": "At home",
+   "items": [
+    {
+     "id": "trip",
+     "name": "Plan a trip",
+     "get": "day by day, with the cost per person",
+     "say": "Plan a trip to {where|Lisbon} for {how long|3 days} with {who|my parents, both over 60}. Budget {how much|$900 in total without flights}. We get around by {how|tram and on foot}"
+    },
+    {
+     "id": "idea",
+     "name": "Gifts and other ideas",
+     "get": "ideas to choose from, with one favourite",
+     "say": "Ideas for {what|a birthday present} for {who|my mum, 60, who loves her garden}. Budget {how much|$40}"
+    },
+    {
+     "id": "complain",
+     "name": "Write a complaint",
+     "get": "polite, but it works",
+     "say": "Write a complaint to {who|the building manager} about {what happened|the flat next door playing loud music after 11 almost every night}. I want {what|them to be warned, and an answer}"
+    },
+    {
+     "id": "cook",
+     "name": "What can I cook?",
+     "get": "a meal from what you have",
+     "say": "In my kitchen there is {what|eggs, spinach, tofu and minced pork}. I am cooking for {how many|3} and have {how long|half an hour}. What can I make?"
+    },
+    {
+     "id": "doctor",
+     "name": "Before the doctor",
+     "get": "your story in short, and what to ask",
+     "say": "I am seeing a doctor about {what|stomach pain after meals}. It started {when|3 weeks ago}. I take {which medicine|blood pressure pills}. Help me get ready"
+    },
+    {
+     "id": "translate",
+     "name": "Translate naturally",
+     "get": "a translation ready to use",
+     "say": "Translate this into {which language|Spanish} for {who|guests at my homestay}\n{paste the text|Check-in is from 2 pm. If you arrive late, just call Nora. The key hangs behind the wooden door. Let the hot water run for two minutes first}"
+    }
+   ]
+  }
+ ],
+ "vs": {
+  "q": "ok so long story, i started making soap in my kitchen last winter mostly because my skin was awful … now i want one of those little profile bios for the page … can you do me a short one that sounds like a normal person",
+  "plain": "Reads well",
+  "market": "Reads just as well, and warns about a claim that can get a soap seller into trouble. The highlight is ours. The answer is unchanged"
+ }
+}

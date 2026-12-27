@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skill Reflex · One request, the right skills in order</title>
-<meta name="description" content="Describe the result once. Skill Reflex helps your AI select guides, plan steps and check the finished work. Free and open source.">
+<meta name="description" content="Describe the result once. Skill Reflex finds your AI the right guides and tools and asks it to work like someone who does this for a living. Free and open source.">
 <link rel="canonical" href="https://jom-san.github.io/skill-reflex/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="skill-reflex">
 <meta property="og:url" content="https://jom-san.github.io/skill-reflex/">
 <meta property="og:title" content="Skill Reflex · One request, the right skills in order">
-<meta property="og:description" content="Describe the result once. Skill Reflex helps your AI select guides, plan steps and check the finished work. Free and open source.">
+<meta property="og:description" content="Describe the result once. Skill Reflex finds your AI the right guides and tools and asks it to work like someone who does this for a living. Free and open source.">
 <meta property="og:image" content="https://jom-san.github.io/skill-reflex/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Skill Reflex shows how one website request connects design, accessibility and browser tests.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Skill Reflex · One request, the right skills in order">
-<meta name="twitter:description" content="Describe the result once. Skill Reflex helps your AI select guides, plan steps and check the finished work. Free and open source.">
+<meta name="twitter:description" content="Describe the result once. Skill Reflex finds your AI the right guides and tools and asks it to work like someone who does this for a living. Free and open source.">
 <meta name="twitter:image" content="https://jom-san.github.io/skill-reflex/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23275eee%22%20d%3D%22m18%201%2017%209-17%209L1%2010z%22/%3E%3Cpath%20fill%3D%22%237546d9%22%20d%3D%22m1%2015%2017%209%2017-9v6l-17%209-17-9z%22/%3E%3Cpath%20fill%3D%22%23117979%22%20d%3D%22m1%2024%2017%209%2017-9v3L18%2036%201%2027z%22/%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -75,7 +75,7 @@ header select { border-radius:99px; background:var(--mist); max-width:8rem }
 h1 span { color:#3751cf; background:linear-gradient(115deg,#0067cd 5%,#5344d7 56%,#932bb5); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent }
 .hero .intro p { max-width:37em; margin:1.2rem auto 0; font-size:clamp(1.06rem,1.6vw,1.33rem); color:#454955; font-weight:450; line-height:1.5; text-wrap:balance }
 .intro .go { display:inline-flex; min-width:0; align-items:center; gap:1rem; text-decoration:none; margin-top:1.35rem; font-size:1.1rem; min-height:52px }
-.market { display:none } :root[lang=th] .market { display:block; width:fit-content; margin:1rem auto 0; padding:.6rem 0; color:#153c9b; font-weight:650; text-underline-offset:.25em }
+.market { display:none } :root[lang=th] .market[lang=th], :root[lang=en] .market[lang=en] { display:block; width:fit-content; margin:1rem auto 0; padding:.6rem 0; color:#153c9b; font-weight:650; text-underline-offset:.25em }
 .intro small, .flow small { display:block; margin-top:.8rem; font-size:.93rem; color:var(--soft) }
 .flow { max-width:65rem; margin:clamp(2rem,4vw,3.6rem) auto 0; padding:clamp(1.4rem,3vw,2.25rem) 1.5rem; border-radius:2.2rem; background:radial-gradient(ellipse at 24% 5%,#dceaff 0,transparent 60%),radial-gradient(ellipse at 90% 0%,#efdeff 0,transparent 62%),linear-gradient(#ebf0ff,#f6f8fc) }
 #jobs { width:fit-content; margin:0 auto; gap:0; padding:4px; background:#e0e5f4; border-radius:2rem; justify-content:center }
@@ -196,7 +196,7 @@ section { padding-block: clamp(5rem, 15vh, 10rem) }
 .key { font-size: 1rem; margin-top: 1.25rem }
 .score { background: #131620; color: #fff }
 .score p { max-width: 38em; margin-top: 1.5rem; color: #d6d6d6; font-size: 1.2rem }
-.score h2 b { display: block; font-size: clamp(8rem, 30vw, 25rem); line-height: .9; letter-spacing: -.045em; color: #91beff; white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
+.score h2 b { display: block; font-size: clamp(5rem, 30vw, 25rem); line-height: .9; letter-spacing: -.045em; color: #91beff; white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
 .plain { margin-top: clamp(3rem, 8vh, 5rem); max-width: 42em }
 .plain p + p { margin-top: 1rem }
 .plain .big { font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: max(1.3, calc(var(--head) + .1)); font-weight: 650; letter-spacing: calc(var(--tight) / 2); word-spacing: .04em }
@@ -304,8 +304,9 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <div class="hero wrap">
  <div class="intro">
   <h1 data-t="h1">One request.<br><span>Skills in the right order.</span></h1>
-  <p data-t="what">Describe the result you want. Skill Reflex helps your AI pick the right guides and tools, plan the work and check the result.</p>
+  <p data-t="what">Describe the result you want. Skill Reflex finds your AI the right guides and tools and asks it to work like someone who does this for a living.</p>
   <a href="#start" class="go"><span data-t="start">Get started free</span><span aria-hidden="true">↓</span></a>
+  <a class="market" lang="en" href="market-en.html">Not a coder? Go to the Skill Market →</a>
   <a class="market" lang="th" href="market.html">ไม่ได้เขียนโค้ด เข้าตลาดสกิลเลย →</a>
   <small data-t="agents">Claude Code · Codex · Gemini CLI · Hermes &amp; more</small>
  </div>
@@ -385,8 +386,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 </div>
 
 <section class="score"><div class="wrap">
- <h2 data-t="big"><b>27<i>–4</i></b>A closer look at 32 short requests.</h2>
-  <p data-t="pairs">We gave 32 short orders it had never seen to Claude Opus 5.6 with and without the brief. A model from another company, not told which was which, preferred the brief 27 times, the other 4 times, and saw no difference once. The smaller Claude Sonnet 5.6 gave 23 to 8. Answers take about half again as long. Everyday orders typed in Thai now get one short line instead of the brief. On 50 new ones in Claude Code, a judge who was told nothing about the person asking preferred the answers with that line 25 times, the answers with no helper 5 times, and saw no difference 20 times. Small tests, not proof.</p>
+ <h2 data-t="big"><b>87<i>–24</i></b>192 new orders, with and without it.</h2>
+  <p data-t="pairs">We gave Claude Sonnet 5.6 in Claude Code 192 new orders, with and without Skill Reflex. A model from another company compared the answers, not told which was which or who was asking. It preferred the ones with Skill Reflex 87 times, the ones without it 24 times, and saw no difference 81 times. On the larger Claude Opus 5.6, 24 orders gave 11 to 3, with 10 ties. Answers take about half again as long. Small tests, not proof.</p>
 </div></section>
 
 <div class="demo">
@@ -394,16 +395,16 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <div>
    <h2 data-t="demo">You type. It finds the guides.</h2>
    <div class="pick" id="pick" role="group" aria-label="Choose a message">
-    <button type="button" aria-pressed="true" data-t="p0">Rental contract</button>
+    <button type="button" aria-pressed="true" data-t="p0">Stock sheet</button>
     <button type="button" aria-pressed="false" data-t="p1">Slides from notes</button>
     <button type="button" aria-pressed="false" data-t="p2">Bakery page</button>
     <button type="button" aria-pressed="false" data-t="p3">Login tests</button>
    </div>
   </div>
   <div class="chat" id="chat">
-   <p class="me" id="job">Read this rental contract and tell me what I should worry about.</p>
+   <p class="me" id="job">Make an Excel sheet to track my stock.</p>
    <p class="sees soft" data-t="sees">What your agent also sees, and you do not</p>
-   <ul class="cards" id="cards"><li><b>general-counsel-advisor</b><span>for legal contract review counsel</span></li></ul>
+   <ul class="cards" id="cards"><li><b>minimax-xlsx</b><span>for spreadsheet xlsx excel</span></li></ul>
    <p class="me thanks" id="thanks">thanks, keep going</p>
    <p class="none soft" id="none" data-t="none">Small talk. Nothing added.</p>
   </div>
@@ -415,8 +416,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <h2 data-t="why">Three things you never have to do again.</h2>
  <div class="points">
   <div><h3 data-t="w1">Find skills</h3><p class="soft" data-t="w1t">It checks your own guides first. Name a framework and it can match separate guides for Python setup, documentation and running the app, in the order you ask.</p></div>
-  <div><h3 data-t="w2">Write good prompts</h3><p class="soft" data-t="w2t">It asks your assistant to check the result, look for a case that could prove it wrong and try a fresh example after a fix.</p></div>
-  <div><h3 data-t="w3">Know the tools</h3><p class="soft" data-t="w3t">A 3D world, a video, a shop: it names the free tools people combine. For any other job your agent finds one on GitHub. Nothing is installed without your yes.</p></div>
+  <div><h3 data-t="w2">Write good prompts</h3><p class="soft" data-t="w2t">A few words are enough. It asks your assistant to work like a professional, hand over something you can use as it is, and tell you what you may not know.</p></div>
+  <div><h3 data-t="w3">Know the tools</h3><p class="soft" data-t="w3t">A 3D world, a video, a shop: your agent can open a ready list of free tools people combine, or find one on GitHub. Nothing is installed without your yes.</p></div>
  </div>
  <div class="faq" id="easy">
   <h3 data-t="simple">“The car in my game looks like it’s floating. Help the tires grip the sand.”</h3>
@@ -444,11 +445,11 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <h2 data-t="num">It misses sometimes. Here is how often.</h2>
  <p class="intro soft" data-t="numt">Each dot is one test message. Your agent decides for itself whether a guide fits. For most everyday jobs it needs none, and the brief does the work.</p>
  <div class="rows">
-  <div class="row"><h3 data-t="n1">27 of 32 lazy orders got a better answer on Claude Opus 5.6.</h3><div class="dots" data-on="27" data-all="32" aria-hidden="true"></div></div>
-  <div class="row"><h3 data-t="n2">23 of 32 on the smaller Claude Sonnet 5.6.</h3><div class="dots" data-on="23" data-all="32" aria-hidden="true"></div></div>
-  <div class="row"><h3 data-t="n3">40 of 48 small talk messages got silence.</h3><div class="dots silent" data-on="40" data-all="48" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n1">20 things to look at or print: 16 came out better, none worse.</h3><div class="dots" data-on="16" data-all="20" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n2">100 everyday orders in Thai and English: 41 better, 14 worse.</h3><div class="dots" data-on="41" data-all="100" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n3">70 messages that needed nothing: 55 got silence.</h3><div class="dots silent" data-on="55" data-all="70" aria-hidden="true"></div></div>
  </div>
- <p class="key soft" data-t="key">Filled dot: it did what you would want. Empty dot: a miss.</p>
+ <p class="key soft" data-t="key">Filled dot: better with it, or rightly silent. Empty dot: no better, or a miss.</p>
 </section>
 
 <section class="agents">
@@ -475,7 +476,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <details><summary data-t="q2">Is it safe?</summary><div data-t="q2t"><p>The guides are text written by strangers. A filter holds back files with known bad signs, such as hidden instructions or attempts to read keys. It is a filter, not proof, so read a guide before you trust it with something important.</p><p>This tool installs and runs nothing from those guides, and it tells your agent that they grant no permission. A Thai request to move a cache to an external drive can now surface a safe-move guide when one is available. The guide cannot move or delete files by itself.</p></div></details>
   <details id="updates"><summary data-t="q8">How do updates and rollback work?</summary><div><div data-t="q8t"><p>The public library gets a daily check. A GitHub sign-in lets Skill Reflex look through up to three pages per topic and set aside up to 24 places for projects created in the past 60 days. Your pinned sources come first.</p><p>To turn on automatic program updates, tick the box before copying the install message or ask your local agent to turn them on later. They are <b>off by default</b> and require the official Git install.</p><p>Already using an older version? Run the first command once, then choose what you want to do.</p></div><div class="cmds" id="updcmds"><div id="os" class="pick" role="group" aria-label="Choose platform"><button type="button" aria-pressed="true">macOS / Linux</button><button type="button" aria-pressed="false">Windows PowerShell</button></div><ul class="cmdlist" id="cmdlist"><li><b>Upgrade an older install or update now</b><code>python3 ~/.skill-reflex/app/skill_reflex.py update</code><button type="button">Copy</button></li><li><b>Opt in to automatic program updates</b><code>python3 ~/.skill-reflex/app/skill_reflex.py auto-update on</code><button type="button">Copy</button></li><li><b>Turn automatic program updates off</b><code>python3 ~/.skill-reflex/app/skill_reflex.py auto-update off</code><button type="button">Copy</button></li><li><b>Check current status</b><code>python3 ~/.skill-reflex/app/skill_reflex.py status</code><button type="button">Copy</button></li><li><b>Roll back to previous version and turn auto-update off</b><code>python3 ~/.skill-reflex/app/skill_reflex.py rollback</code><button type="button">Copy</button></li></ul></div><div data-t="q8b"><p>After this updater installs a newer version, <code>status</code> shows the saved revision. <code>rollback</code> restores it offline and turns automatic updates off. Your library and preferences stay in place.</p><p>Checks run at the next full library refresh, normally once an hour while you use a prompt hook. With no hook or <code>refresh_minutes</code> set to 0, run <code>sync</code>. Only a clean official <code>main</code> with passing tests and a successful startup check can update automatically. Offline or editing files? Your version stays put.</p><p>The Claude Code plugin uses <code>/plugin</code>. A browser link opens the latest list. Uploaded files stay unchanged.</p></div></div></details>
   <details><summary data-t="q7">Does it get better the more I use it?</summary><div data-t="q7t"><p>Yes, in Claude Code. It counts which of its suggestions your agent really opens. One that was offered four times and never opened is put aside for ninety days. The count stays on your computer and holds none of your words.</p></div></details>
-  <details><summary data-t="q3">Does it cost anything?</summary><div data-t="q3t"><p>We built Skill Reflex to share it freely with everyone. It needs no API key. Your AI provider may charge for usage, including the guides your assistant reads.</p><p>Skill Reflex trims overlapping suggestions while keeping distinct steps in order. For a simple task, your assistant can go straight to the tool. If you authorize teamwork, one lead coordinates independent tasks and checks the combined result.</p></div></details>
+  <details><summary data-t="q3">Does it cost anything?</summary><div data-t="q3t"><p>We built Skill Reflex to share it freely with everyone. It needs no API key. Your AI provider may charge for usage, including the guides your assistant reads.</p><p>Skill Reflex trims overlapping suggestions while keeping distinct steps in order. For a simple task, your assistant can go straight to the tool.</p></div></details>
   <details><summary data-t="q4">Does it send my prompts anywhere?</summary><div data-t="q4t"><p>No. Matching happens on your computer. GitHub sees only fixed search queries and file downloads, plus two to four search words your agent picks when a job needs a tool, such as “receipt printer”.</p></div></details>
   <details id="other"><summary data-t="q5">What are the other ways to install?</summary><div data-t="q5t"><p><b>Claude Code, without a terminal.</b> Type these two lines:</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>Terminal.</b> This connects every agent it finds:</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows, in PowerShell.</b></p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\.skill-reflex\app"</code></li><li><code>py -3 "$HOME\.skill-reflex\app\skill_reflex.py" install</code></li></ol><p>In Codex, type <code>/hooks</code> once and trust it.</p><p><b>ChatGPT, Gemini or Claude in the browser.</b> Paste this, then add your task. The app must be able to open links:</p><p><code>Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:</code></p><p>Automatic program updates stay off by default after install. To opt in, update manually, or roll back on the Git install, see <a href="#updates">How do updates and rollback work?</a></p></div></details>
   <details><summary data-t="q6">How do I remove it?</summary><div data-t="q6t"><p>Run <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code>, then delete the folder <code>~/.skill-reflex</code>. For the plugin, type <code>/plugin uninstall skill-reflex</code>, then delete the same folder.</p></div></details>
@@ -508,7 +509,7 @@ const th = {
  worked:'คำตอบนี้มาจากไหน', workedText:'เปิดรายงานเพื่อตรวจตัวเลขทีละรายการ หรือเลือกเทียบใบเสนอราคาแล้วลองเปลี่ยนวันรับของ ดูว่าเจ้าไหนยังส่งทัน',
  title: 'Skill Reflex · สั่งครั้งเดียว ให้ AI เลือกวิธีทำ', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย', lineAuto: ' และเปิดอัปเดตโปรแกรมอัตโนมัติด้วย',
  skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งครั้งเดียว<br><span>ให้ AI เลือกวิธีทำ</span>',
- what: 'บอกแค่ว่าอยากได้อะไร Skill Reflex ช่วย AI เลือกสกิลและเครื่องมือ เรียงลำดับงาน แล้วตรวจผลก่อนส่งให้คุณ',
+ what: 'บอกแค่ว่าอยากได้อะไร Skill Reflex หาสกิลและเครื่องมือให้ แล้วบอก AI ให้ทำแบบคนที่ทำเรื่องนี้เป็นอาชีพ',
  start:'เริ่มใช้ฟรี', agents:'Claude Code · Codex · Gemini CLI · Hermes',
  setup:'คุณใช้ AI ที่ไหน',agent:'AI เขียนโค้ด',browser:'แชตบนเว็บ',own:'ผู้ช่วยที่สร้างเอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
@@ -520,8 +521,8 @@ const th = {
  sees: 'สิ่งที่ AI เห็นเพิ่ม โดยที่คุณไม่เห็น', none: 'แค่คุยเล่น ไม่มีอะไรเพิ่มเข้าไป',
  why: '<span class="k">สามเรื่อง</span><span class="k">ที่ไม่ต้องทำเองอีก</span>',
  w1: 'หาสกิล', w1t: 'ระบบดูคู่มือในเครื่องก่อน พอบอกชื่อเฟรมเวิร์ก ก็เลือกคู่มือเตรียม Python ค้นเอกสาร และรันแอปแยกกันตามลำดับที่ขอได้',
- w2: 'เขียนคำสั่งให้เก่ง', w2t: 'ระบบชวน AI ตรวจผลงาน ลองหากรณีที่อาจทำให้พลาด แล้วทดสอบด้วยตัวอย่างใหม่หลังแก้',
- w3: 'รู้จักเครื่องมือ', w3t: 'งาน 3 มิติ ตัดคลิป เปิดร้าน มันบอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุด งานอื่น AI ไปหาบน GitHub ให้เอง และไม่ติดตั้งอะไรถ้าคุณไม่ตกลง',
+ w2: 'เขียนคำสั่งให้เก่ง', w2t: 'พิมพ์สั้น ๆ ก็พอ มันบอก AI ให้ทำแบบมืออาชีพ ส่งของที่หยิบไปใช้ได้เลย และบอกเรื่องที่คุณอาจยังไม่รู้',
+ w3: 'รู้จักเครื่องมือ', w3t: 'งาน 3 มิติ ตัดคลิป เปิดร้าน AI เปิดดูรายการเครื่องมือฟรีที่เตรียมไว้ได้ หรือไปหาบน GitHub ให้เอง และไม่ติดตั้งอะไรถ้าคุณไม่ตกลง',
  "shot": "“ทำคลิปลูกแมววิ่งริมหาดตอนเช้า”",
  "shotWhy": "บอกแค่ภาพที่อยากเห็น ให้ AI ช่วยเลือกแสง มุมกล้อง และวิธีตามตัวละคร ถ้าต้องการแค่ข้อความสำหรับนำไปใช้ ให้พิมพ์ว่า “ช่วยเขียนพรอมต์วิดีโอให้ Wan”",
  "shotLabel": "ดูตัวอย่างคำสั่งสำหรับฉาก 5 วินาที",
@@ -540,9 +541,9 @@ const th = {
  "effects": "<ol><li>ทรายเรียบเหมือนพลาสติก ลองเพิ่มเม็ดทรายเล็กใหญ่คละกัน <small lang=\"en\">(Procedural noise)</small></li><li>หินแบนเหมือนรูปวาด ให้แสงจับรอยนูนเล็ก ๆ โดยไม่เปลี่ยนขอบหิน <small lang=\"en\">(Normal mapping)</small></li><li>ถ้าทุกอย่างเงาเท่ากัน ให้สีรถสะท้อนแสงชัดกว่ายางเปื้อนฝุ่น <small lang=\"en\">(Roughness map)</small></li><li>ถ้าซุ้มล้อดูตื้น ให้มุมอับที่แสงเข้าไม่ถึงมืดลงนิดหนึ่ง <small lang=\"en\">(Ambient occlusion)</small></li><li>เมื่อล้อแตะพื้นแล้ว ให้เงาทอดตามแดด ชัดตรงใต้ยางและนุ่มลงเมื่อไกลออกไป <small lang=\"en\">(Soft directional shadows)</small></li><li>ถ้าธงบางดูหนาเป็นแผ่นไม้ ลองให้แสงจากด้านหลังลอดและกระจายในผ้า <small lang=\"en\">(Subsurface scattering)</small></li><li>ผิวน้ำนิ่งดูว่าง ให้เห็นเงาสะท้อนของวิวที่เปลี่ยนตามมุมกล้อง <small lang=\"en\">(Planar reflection)</small></li><li>ถ้าน้ำตื้นใสดูนิ่งทื่อ ให้แสงบนพื้นใต้น้ำไหวตามระลอกคลื่น <small lang=\"en\">(Water caustics)</small></li><li>ถ้าตัวรถกลืนกับฉาก ให้ขอบที่มองเฉียง ๆ สะท้อนแสงชัดขึ้น <small lang=\"en\">(Fresnel effect)</small></li><li>ถ้าผาไกลชัดเท่าถนนใกล้ ให้ฝุ่นบาง ๆ ในอากาศช่วยแยกระยะ <small lang=\"en\">(Volumetric fog)</small></li><li>ไฟดูเหมือนสีส้มแปะไว้ ให้ขอบเปลวไฟเรืองนิดเดียวจนยังเห็นรูปทรง <small lang=\"en\">(Emissive bloom)</small></li><li>แดดจ้าจนสีรถขาวโพลน ค่อย ๆ ลดความจ้าส่วนที่สว่างที่สุดให้เห็นรายละเอียด <small lang=\"en\">(ACES filmic tone mapping)</small></li></ol><p><a href=\"https://www.youtube.com/shorts/FGpDUv2Lark\">ดูคลิปต้นฉบับของ AugmentClaude</a></p>",
  else: 'บางงานใช้เครื่องมืออื่นดีกว่า ถ้าทีมต้องการสกิลชุดตายตัวที่ตรวจแล้ว ให้ใช้ <a href="https://github.com/midudev/autoskills">autoskills</a> ถ้ารู้อยู่แล้วว่าอยากได้สกิลไหน ให้ใช้ <a href="https://github.com/vercel-labs/skills">skills</a>',
  num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'หนึ่งจุดคือหนึ่งข้อความทดสอบ AI ของคุณตัดสินใจเองว่าคู่มือตรงกับงานไหม งานทั่วไปส่วนใหญ่ไม่ต้องใช้คู่มือ ตัวช่วยเติมคำสั่งทำหน้าที่แทน',
- n1: '<span class="k">สั่งสั้น ๆ 32 ข้อ</span> <span class="k">ดีขึ้น 27 ข้อ กับ Claude Opus 5.6</span>', n2: '<span class="k">รุ่นเล็กกว่า Claude Sonnet 5.6</span> <span class="k">ดีขึ้น 23 จาก 32 ข้อ</span>', n3: '<span class="k">คุยเล่น 48 ข้อความ</span> <span class="k">เงียบถูก 40</span>',
- key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<b>27<i>–4</i></b><span class="k">สั่งแบบขี้เกียจ</span> <span class="k">คำตอบดีกว่าเดิม</span>',
- pairs: 'เราให้ Claude Opus 5.6 ทำคำสั่งสั้น ๆ 32 ข้อที่ไม่เคยเห็นมาก่อน แบบมีและไม่มีตัวช่วยเติมคำสั่ง แล้วให้โมเดลของอีกค่ายเทียบโดยไม่บอกว่าอันไหนเป็นอันไหน มันชอบแบบมีตัวช่วย 27 ครั้ง ไม่มี 4 ครั้ง ไม่ต่างกัน 1 ครั้ง ส่วน Claude Sonnet 5.6 ที่เล็กกว่าได้ 23 ต่อ 8 ใช้เวลาเพิ่มราวครึ่งหนึ่ง ส่วนงานทั่วไปที่สั่งเป็นภาษาไทย ตอนนี้เติมให้แค่บรรทัดเดียว ลองใน Claude Code กับคำสั่งใหม่ 50 ข้อ กรรมการที่ไม่รู้ว่าใครเป็นคนถามชอบแบบมีตัวช่วย 25 ครั้ง ไม่มี 5 ครั้ง ไม่ต่างกัน 20 ครั้ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์',
+ n1: '<span class="k">ของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น</span> <span class="k">ดีขึ้น 16 ไม่แย่ลงเลย</span>', n2: '<span class="k">คำสั่งทั่วไป 100 ข้อ ไทยและอังกฤษ</span> <span class="k">ดีขึ้น 41 แย่ลง 14</span>', n3: '<span class="k">ข้อความที่ไม่ต้องช่วย 70 ข้อ</span> <span class="k">เงียบถูก 55</span>',
+ key: 'จุดทึบคือดีขึ้น หรือเงียบถูก จุดโปร่งคือไม่ดีขึ้น หรือพลาด', big: '<b>87<i>–24</i></b><span class="k">คำสั่งใหม่ 192 ข้อ</span> <span class="k">มีกับไม่มีตัวช่วย</span>',
+ pairs: 'เราให้ Claude Sonnet 5.6 ใน Claude Code ทำคำสั่งใหม่ 192 ข้อ แบบมีและไม่มี Skill Reflex แล้วให้โมเดลของอีกค่ายเทียบ โดยไม่บอกว่าอันไหนเป็นอันไหนและใครเป็นคนถาม มันชอบแบบมีตัวช่วย 87 ครั้ง ไม่มี 24 ครั้ง ไม่ต่างกัน 81 ครั้ง ส่วน Claude Opus 5.6 ที่ใหญ่กว่า ลอง 24 ข้อ ได้ 11 ต่อ 3 ไม่ต่างกัน 10 ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์',
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
  a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'Windows: ทดสอบการต่อบนเครื่องจริงทุกครั้งแล้ว แต่ยังไม่ได้ลองใช้กับ AI ตั้งแต่ต้นจนจบ',
  q: 'คำถามที่พบบ่อย',
@@ -553,7 +554,7 @@ const th = {
  q8: 'อัปเดตและย้อนกลับยังไง', q8t: '<p>ระบบตรวจคลังสาธารณะทุกวัน เมื่อเชื่อม GitHub แล้ว ระบบจะค้นได้ถึง 3 หน้าต่อหัวข้อ และกันที่ไว้สูงสุด 24 เล่มให้โครงการที่เพิ่งสร้างในช่วง 60 วัน โดยให้สิทธิ์แหล่งที่คุณปักหมุดไว้ก่อน</p><p>ถ้าอยากให้อัปเดตโปรแกรมเอง ให้ติ๊กก่อนคัดลอกข้อความติดตั้ง หรือบอก AI ในเครื่องภายหลังว่า “เปิดอัปเดตอัตโนมัติให้ Skill Reflex หน่อย” ตัวเลือกนี้<b>ปิดไว้ตั้งแต่แรก</b> และใช้ได้เมื่อติดตั้งผ่าน Git จากโครงการนี้</p><p>ถ้าใช้รุ่นเก่าอยู่ ให้ใช้คำสั่งแรกครั้งเดียว แล้วเลือกสิ่งที่ต้องการทำได้เลย</p>',
  q8b: '<p>เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว <code>status</code> จะแสดงรุ่นที่เก็บไว้ ใช้ <code>rollback</code> เพื่อกลับไปรุ่นนั้นได้แม้ออฟไลน์ ระบบจะปิดอัปเดตอัตโนมัติให้ และเก็บคลังกับการตั้งค่าเดิมไว้</p><p>ระบบจะตรวจเมื่อรีเฟรชคลังเต็มรอบถัดไป ปกติชั่วโมงละครั้งระหว่างใช้งาน ถ้าแอปไม่มีฮุกหรือกำหนด <code>refresh_minutes</code> เป็น 0 ให้ใช้ <code>sync</code> ระบบจะอัปเดตเองเฉพาะรุ่นบน <code>main</code> ของโครงการที่ผ่านการทดสอบและลองเปิดได้บนเครื่อง ถ้าออฟไลน์หรือมีไฟล์ที่แก้เอง ระบบจะเก็บรุ่นเดิมไว้</p><p>ปลั๊กอิน Claude Code อัปเดตผ่าน <code>/plugin</code> ลิงก์ในแชตบนเว็บเปิดรายการล่าสุด ส่วนไฟล์ที่อัปโหลดไว้จะคงเดิม</p>',
  q7: 'ใช้ไปเรื่อย ๆ แล้วแม่นขึ้นไหม', q7t: '<p>แม่นขึ้นถ้าใช้กับ Claude Code มันนับว่า AI เปิดคู่มือที่เสนอเล่มไหนจริง เล่มที่เสนอสี่ครั้งแล้วไม่เคยเปิดจะถูกพักไว้เก้าสิบวัน ตัวเลขนี้อยู่ในเครื่องของคุณ และไม่เก็บข้อความที่คุณพิมพ์</p>',
- q3: 'เสียเงินไหม', q3t: '<p>เราทำ Skill Reflex ขึ้นมาเพื่อแบ่งปันให้ทุกคนใช้ฟรี ตัวสกิลไม่ต้องใช้ API key ส่วนบริการ AI ที่คุณเลือกอาจคิดค่าใช้งาน รวมถึงตอนที่ AI อ่านคู่มือ</p><p>Skill Reflex ลดคู่มือที่แนะนำซ้ำกันและเรียงตามขั้นตอน งานง่ายให้ AI ใช้เครื่องมือได้เลย ถ้าคุณอนุญาตให้แบ่งงาน หัวหน้าคนเดียวจะแยกงานที่ทำพร้อมกันได้และตรวจผลรวม</p>',
+ q3: 'เสียเงินไหม', q3t: '<p>เราทำ Skill Reflex ขึ้นมาเพื่อแบ่งปันให้ทุกคนใช้ฟรี ตัวสกิลไม่ต้องใช้ API key ส่วนบริการ AI ที่คุณเลือกอาจคิดค่าใช้งาน รวมถึงตอนที่ AI อ่านคู่มือ</p><p>Skill Reflex ลดคู่มือที่แนะนำซ้ำกันและเรียงตามขั้นตอน งานง่ายให้ AI ใช้เครื่องมือได้เลย</p>',
  q4: 'ส่งข้อความของฉันออกไปไหนไหม', q4t: '<p>ไม่ส่ง การจับคู่ทำในเครื่องของคุณ GitHub เห็นแค่คำค้นชุดตายตัวกับการดาวน์โหลดไฟล์ และคำค้นสองถึงสี่คำที่ AI เลือกเองตอนงานต้องใช้เครื่องมือ เช่น receipt printer</p>',
  q5: 'ติดตั้งวิธีอื่นได้ไหม', q5t: '<p><b>Claude Code ไม่ต้องเปิดเทอร์มินัล</b> พิมพ์สองบรรทัดนี้</p><ol><li><code>/plugin marketplace add Jom-San/skill-reflex</code></li><li><code>/plugin install skill-reflex@skill-reflex</code></li></ol><p><b>เทอร์มินัล</b> ต่อให้ครบทุกตัวที่เจอในเครื่อง</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex ~/.skill-reflex/app</code></li><li><code>python3 ~/.skill-reflex/app/skill_reflex.py install</code></li></ol><p><b>Windows</b> เปิด PowerShell</p><ol><li><code>git clone https://github.com/Jom-San/skill-reflex "$HOME\\.skill-reflex\\app"</code></li><li><code>py -3 "$HOME\\.skill-reflex\\app\\skill_reflex.py" install</code></li></ol><p>ถ้าใช้ Codex ให้พิมพ์ <code>/hooks</code> แล้วกดยอมรับหนึ่งครั้ง</p><p><b>ChatGPT, Gemini หรือ Claude บนเว็บ</b> วางบรรทัดนี้แล้วพิมพ์งานต่อท้าย แอปต้องเปิดลิงก์ได้</p><p><code>อ่าน https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md เลือกอันที่ตรงกับงาน แล้วทำงานนี้:</code></p><p>หลังติดตั้ง การอัปเดตโปรแกรมอัตโนมัติจะปิดไว้เป็นค่าเริ่มต้น ถ้าติดตั้งผ่าน Git และต้องการเปิดอัปเดตอัตโนมัติ อัปเดตเอง หรือย้อนกลับ ดูที่ <a href="#updates">อัปเดตและย้อนกลับยังไง</a></p>',
  q6: 'เลิกใช้ยังไง', q6t: '<p>รัน <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code> แล้วลบโฟลเดอร์ <code>~/.skill-reflex</code> ถ้าติดตั้งแบบปลั๊กอิน ให้พิมพ์ <code>/plugin uninstall skill-reflex</code> แล้วลบโฟลเดอร์เดียวกัน</p>',
@@ -565,7 +566,7 @@ const zh = {
  "worked":"答案从哪里来？", "workedText":"打开报告，逐项核对数字。也可以切换到报价对比，修改交货期限，看看哪些供应商还能按时交货。",
  "skip": "跳至正文",
  "h1": "说出目标，<br><span>让 AI 选好每一步。</span>",
- "what": "只需说明你想要的结果。Skill Reflex 帮 AI 选择技能和工具、安排先后顺序，并在交付前核对结果。",
+ "what": "只需说明你想要的结果。Skill Reflex 帮 AI 找到合适的技能和工具，并让它像内行一样把事情做好。",
  "start": "免费开始",
  "agents": "Claude Code · Codex · Gemini CLI · Hermes",
  "setup": "你在哪里使用 AI？",
@@ -583,8 +584,8 @@ const zh = {
  "film": "一句话，走进一家咖啡馆。",
  "filmt": "“帮我做个咖啡馆网站。” 这是我们继续改进后的示例。选一杯饮品，查看分层，加一份浓缩，再核对总价并复制点单内容。店铺与价格均为示例。",
  "filma": "<a href=\"example/zh.html\">试试定制一杯 ↗</a>",
- "big": "<b>27<i>–4</i></b>细看 32 条简短请求。",
- "pairs": "我们把 32 条它从未见过的简短指令交给 Claude Opus 5.6，分别对比带与不带要点提示的效果。由另一家公司的模型盲评：27 次偏好带要点提示的版本，4 次偏好不带的版本，1 次无差别。较小的 Claude Sonnet 5.6 结果为 23 比 8。回答耗时约增加一半。用泰语写的日常指令现在只补充一行提示，不再附上完整要点。在 Claude Code 里用 50 条新指令测试，评审不知道提问者是谁：25 次偏好带提示的版本，5 次偏好不带的版本，20 次无差别。只是小规模测试，不算定论。",
+ "big": "<b>87<i>–24</i></b>192 条新指令，用与不用的对比。",
+ "pairs": "我们让 Claude Code 里的 Claude Sonnet 5.6 完成 192 条新指令，分别使用和不使用 Skill Reflex。由另一家公司的模型比较，它不知道哪份是哪份，也不知道提问者是谁：87 次偏好使用的版本，24 次偏好不使用的版本，81 次无差别。在较大的 Claude Opus 5.6 上试了 24 条：11 比 3，10 次无差别。回答耗时约增加一半。只是小规模测试，不算定论。",
  "demo": "你来输入，它找指南。",
  "p0": "租房合同",
  "p1": "笔记转幻灯片",
@@ -597,9 +598,9 @@ const zh = {
  "w1": "寻找技能",
  "w1t": "优先查找你自己的指南。说出框架名称后，它可以按你要求的顺序，分别匹配配置 Python 环境、查阅文档和运行应用的指南。",
  "w2": "写好提示词",
- "w2t": "它会提醒智能体核对结果，主动寻找反例，修正后再用新例子验证。",
+ "w2t": "几个字就够了。它会让智能体像内行一样做事，交出可以直接使用的成果，并告诉你可能不知道的事。",
  "w3": "了解工具",
- "w3t": "无论是 3D 世界、视频还是网店，它都能列出大家常用的免费工具组合。其他任务则由智能体去 GitHub 查找。未经你同意，绝不安装任何东西。",
+ "w3t": "无论是 3D 世界、视频还是网店，智能体都能打开一份现成的免费工具清单，或者去 GitHub 查找。未经你同意，绝不安装任何东西。",
  "shot": "“请生成一段小猫清晨在海滩奔跑的视频。”",
  "shotWhy": "只要说出画面，AI 就能帮你选择光线、拍摄角度和运镜方式。只要提示词，可以说“帮我写视频提示词”。",
  "shotLabel": "查看五秒镜头的提示词",
@@ -619,10 +620,10 @@ const zh = {
  "else": "有时别的工具更合适。如果团队项目需要固定、经审核的技能，请用 <a href=\"https://github.com/midudev/autoskills\">autoskills</a>；如果你已经明确想要哪个技能，请用 <a href=\"https://github.com/vercel-labs/skills\">skills</a>。",
  "num": "它偶尔也会失手，频率如下。",
  "numt": "每个圆点代表一条测试消息。由智能体自行判断某份指南是否适用。多数日常任务并不需要指南，单靠要点提示就能起效。",
- "n1": "在 Claude Opus 5.6 上，32 条偷懒指令中有 27 条得到了更好的回答。",
- "n2": "在较小的 Claude Sonnet 5.6 上，32 条中有 23 条。",
- "n3": "48 条闲聊消息中，有 40 条保持安静。",
- "key": "实心点：合乎预期。空心点：失手。",
+ "n1": "20 件要看或要打印的东西：16 件更好，没有一件更差。",
+ "n2": "100 条泰语和英语日常指令：41 条更好，14 条更差。",
+ "n3": "70 条无需帮忙的消息：55 条保持安静。",
+ "key": "实心点：更好，或该安静时安静。空心点：没有更好，或失手。",
  "ag": "可接入 8 款智能体，其中 4 款已实测运行。",
  "ta": "智能体",
  "tb": "验证进度",
@@ -645,7 +646,7 @@ const zh = {
  "q7": "会越用越好用吗？",
  "q7t": "<p>在 Claude Code 中会的。它会统计智能体实际打开了哪些推荐；如果某条推荐出现 4 次都从未打开，就会被搁置 90 天。统计数据只留在你的电脑本地，不记录你说过的任何话。</p>",
  "q3": "需要付费吗？",
- "q3t": "<p>我们开发 Skill Reflex 是为了让每个人都能免费使用它。它无需 API 密钥。你选择的 AI 服务可能按用量收费，包括助手阅读指南时产生的用量。</p><p>Skill Reflex 会精简重复的指南建议，并保留不同步骤的先后顺序。简单任务可直接使用工具。经你授权后，一名协调者会分配可以并行的任务，再核对整体结果。</p>",
+ "q3t": "<p>我们开发 Skill Reflex 是为了让每个人都能免费使用它。它无需 API 密钥。你选择的 AI 服务可能按用量收费，包括助手阅读指南时产生的用量。</p><p>Skill Reflex 会精简重复的指南建议，并保留不同步骤的先后顺序。简单任务可直接使用工具。</p>",
  "q4": "会把我的提示词发送到别处吗？",
  "q4t": "<p>不会。匹配都在你本地电脑完成。GitHub 只会收到固定的搜索查询与文件下载请求，以及当任务需要找工具时智能体挑选的 2 到 4 个搜索词（例如“小票打印机”）。</p>",
  "q5": "还有哪些安装方式？",
@@ -668,7 +669,7 @@ en.note = `Tested against ${guides} public guides from ${sources} repositories. 
 th.note = `ทดสอบกับคู่มือสาธารณะ ${guides} เล่มจาก ${sources} แหล่ง ถ้าคุณมีคู่มือในเครื่อง ผลที่ได้อาจต่างออกไป`
 zh.note = `使用来自 ${sources} 个代码库的 ${guides} 份公开指南实测。添加自己的指南后，匹配结果可能有所不同。`
 const workflowGuides = {"en": [["taste-skill", "accessibility-engineering", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]], "th": [["frontend-ui-engineering", "better-accessibility", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]], "zh": [["frontend-ui-engineering", "better-accessibility", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]]}
-const runs = {"en": [["Read this rental contract and tell me what I should worry about.", [["general-counsel-advisor", "legal contract review counsel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ทำตาราง Excel คุมสต็อกให้หน่อย", [["minimax-xlsx", "spreadsheet xlsx excel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
+const runs = {"en": [["Make an Excel sheet to track my stock.", [["minimax-xlsx", "spreadsheet xlsx excel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ทำตาราง Excel คุมสต็อกให้หน่อย", [["minimax-xlsx", "spreadsheet xlsx excel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
 runs.zh = [["帮我看看这份租房合同，哪些条款需要留意？", [["general-counsel-advisor", "legal contract review counsel"]]], ["把这份会议记录做成六页幻灯片", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["帮面包店做一个网站", [["taste-skill", "frontend design website taste"]]], ["帮我写登录功能的测试", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]
 const bye = { zh: '谢谢你', en: 'thanks, keep going', th: 'ขอบคุณ ทำต่อเลย' }
 const still = matchMedia('(prefers-reduced-motion: reduce)'), sleep = ms => new Promise(r => setTimeout(r, ms))

@@ -3,10 +3,10 @@
 We built skill-reflex as a free, open-source project for everyone to use and share. You type a few words, as badly as you like. It looks at each message and quietly hands your AI agent three things:
 
 - **The skills that fit.** Agent Skills (`SKILL.md` guides), picked for you from a large public library.
-- **A brief based on the conversation.** The agent checks earlier work, resumes at the next step and asks one short question with options if the goal is still unclear.
+- **A short brief.** It asks the agent to do the job as well as someone who does it for a living, to hand over something you can use as it is, and to say briefly at the end what you may not know but should. Something to look at, print or click comes as one file that opens with one tap.
 - **Tools for the job.** The agent checks available plugins, tools and chat commands first. Try “Summarize this clip” or “How much quota do I have left?” Video inspection and live usage depend on what the host can access. Skill Reflex supplies guidance and leaves permissions unchanged. If a tool is missing, the agent can look for a free option and ask before installation.
 
-You can also describe a problem in Thai or English, like “The export button does nothing” or “เครื่องเต็มอีกแล้ว”. The helper nudges your agent to use the context, suggest a first step and ask one short question if needed. Reporting a problem alone gives no permission to change files or send anything. For small talk and plain questions it mostly stays silent. If you cancel a poster and ask for slides instead, only the new request should guide the match. The assistant is prompted to look for counterexamples and try fresh cases after a correction.
+You can also describe a problem in Thai or English, like “The export button does nothing” or “เครื่องเต็มอีกแล้ว”. The helper nudges your agent to use the context, suggest a first step and ask one short question if needed. Reporting a problem alone gives no permission to change files or send anything. Write “resume where we left off” and it asks your agent to check the earlier work and go on from the first unfinished step. For small talk it mostly stays silent. If you cancel a poster and ask for slides instead, only the new request should guide the match.
 
 For a software project, name the framework and the steps you want. For example, if you have the [Reflex framework guides](https://reflex.dev/docs/ai/integrations/skills/), try “Check the Reflex docs, then run the Reflex app.” The helper looks for matching guides in that order. If a guide is missing, it still suggests what to check for each step. Your AI provider may charge for usage.
 
@@ -51,6 +51,8 @@ No Git or Python yet? Run `winget install Git.Git` and `winget install Python.Py
 1. Copy: `Read https://raw.githubusercontent.com/Jom-San/skill-reflex/main/catalog.md, pick what fits, then:`
 2. Add your task after it.
 3. Send. The app must be able to open links.
+
+Not a coder? The [Skill Market](https://jom-san.github.io/skill-reflex/market-en.html) is easier. Type the job or take one off a shelf, then paste it into the app you use.
 
 ### Updates and rollback
 
@@ -102,32 +104,44 @@ You write:
 Turn these meeting notes into a 6 slide deck for the quarterly review.
 ```
 
-Your agent also sees a short note (you do not). It holds the brief, which tells it to find the right terms, picture the finished result, check facts and finish the job, and the names of a few guides:
+Your agent also sees a short note (you do not). It holds the brief and the names of a few guides:
 
 ```text
-[skill-reflex] How to take this order. Infer the intended result and terminology ...
-Guide matches, ranked by relevance. Choose only what the current step needs ...
+[skill-reflex] Think it through before you answer. Do what the user asked as well as someone who does this for a living, and hand over something they can use as it is ...
+Guide matches, in suggested sequence. Open only what the current step needs: ...
 - summarize-meeting (for meeting transcript minutes summarize)
-- pptx (for slides presentation deck pptx)
+- pptx-en (for slides presentation deck pptx)
 ```
 
 It opens what fits, uses it to catch what it would have missed, and ends with one line naming the guides it used. Write "thanks" or "keep going" and nothing is added at all.
 
-For a single task, Skill Reflex favors one guide per need. Ask for two specific guides if you want to compare them, or use `find` to see alternatives. Simple tasks can go straight to the tool. When you authorize delegation, the brief asks one lead to split independent work, reuse verified results and check quality on the same task.
+For a single task, Skill Reflex favors one guide per need. Ask for two specific guides if you want to compare them, or use `find` to see alternatives. Simple tasks can go straight to the tool.
 
 For multi-step requests such as “Check the totals in Excel, then make slides and finally export a PDF”, Skill Reflex prioritizes a guide for each recognized step before using spare slots for distinct needs. Clues such as *then*, *แล้ว* and *最后* help it suggest a sequence. The assistant still checks the actual inputs, available tools and permissions. A guide cannot grant access or run a tool. You can ask for an outcome without naming a skill. If you name a collection, the tool favors relevant members of that collection. For example, “Use Superpowers to brainstorm a feature then write a plan” can select `brainstorming` followed by `writing-plans` when both are indexed.
 
 A short goal can suggest a check. For example, asking for a page everyone can use can bring up accessibility, and asking to prevent a crash from returning can bring up regression testing. These are suggestions for the assistant to evaluate.
 
-Check the result, too. For a mobile page, a useful test is whether someone can reach and use the main button at a narrow width. A guide for building native apps would miss the point. The brief asks the assistant to check compatibility, replace poor matches and test the result again. Opening a guide is not evidence that the work passed. If the selector caused a failure, reproduce it with a synthetic request and add a regression test before changing the rules. Keep private prompts out of fixtures.
+Check the result, too. For a mobile page, a useful test is whether someone can reach and use the main button at a narrow width. A guide for building native apps would miss the point. Opening a guide is not evidence that the work passed. If the selector caused a failure, reproduce it with a synthetic request and add a regression test before changing the rules. Keep private prompts out of fixtures.
 
 ## A lazy order, with and without it
 
-We gave 32 short orders ("a poster for our garage sale saturday", "คิดโปรร้านซักผ้าให้หน่อย เงียบมาก"), none of them used while building the tool, to Claude Sonnet 5.6 twice, once with the brief and once without. Another company's model compared the answers without knowing which was which. It preferred the answer with the brief 23 times and the one without it 8 times, and saw no difference once. The answers with the brief took longer, 20 seconds instead of 14 on average, and were about a third longer. With the larger Claude Opus 5.6 the same 32 orders gave 27 to 4, with one tie, in 61 seconds instead of 40. These are small tests, not proof. The brief has one more rule since then, not counted in these numbers: do not hand the person steps the agent can do itself.
+We gave Claude Sonnet 5.6 in Claude Code 192 new orders, like "can u make a thankyou card for my sons teacher shes leaving". Each was done three times: with this version, with no helper and with the version before. A model from another company compared the answers in pairs. It was not told which was which, nor anything about the person who asked. It saw every pair twice with the sides swapped, and where its two verdicts differed we counted no difference.
 
-**Everyday orders typed in Thai now get one line, not the brief.** By 28 December the whole note had grown to about 4,000 characters. On 30 everyday Thai orders in Claude Code (Claude Sonnet 5.6) the answers with it won 9 times, lost 9 and tied 12 against no helper at all, so for these orders it earned nothing. We replaced it with one line that tells the agent who is asking: someone outside the field, on a phone, who will use the answer as it is and does not know what they do not know. On 50 new orders, written by another company's model and never used while building it, that line won 38, lost 3 and tied 9 against no helper. The same blind judge, when told nothing about the person, gave 25, 5 and 20. Told just as little, it preferred the new answers to those of the version before 23 times, the old ones 4 times, and saw no difference 23 times. An everyday order that also asks for a file or a picture gets the line and the guides. Code, video and other craft work still get the brief, and so do English and Chinese: the line has not been tried there.
+| New orders | Against no helper: better, worse, no difference | Against the version before |
+|---|---|---|
+| 50 everyday orders in Thai | 21, 7, 22 | 17, 6, 27 |
+| 50 everyday orders in English | 20, 7, 23 | 23, 9, 18 |
+| 24 everyday orders in Chinese | 9, 5, 10 | 8, 4, 12 |
+| 20 things to look at, print or click, compared as pictures | 16, 0, 4 | 16, 1, 3 |
+| 24 orders from people about their own field | 12, 2, 10 | 8, 3, 13 |
+| 24 coding jobs | 9, 3, 12 | 7, 3, 14 |
+| **All 192** | **87, 24, 81** | **79, 26, 87** |
 
-When does it speak? Two other AI companies wrote 164 fresh messages. The brief came with 63 of the 80 jobs, and stayed away from 61 of the 84 messages that needed none (small talk, questions, follow-ups, corrections). A few small fixes came after that count.
+On the larger Claude Opus 5.6 we ran 24 of the everyday orders against no helper: 11 better, 3 worse, 10 no different. Answers took about half again as long, 18 seconds instead of 12 on average. These are small tests, not proof. Claude wrote most of the orders. The judge's company wrote the coding jobs and the ones about people's own field. A few fixes came after the count, and every one of the 192 orders still gets the same note.
+
+**Why the note is short.** By 27 December it had grown to about 4,000 characters, and on 16 orders for a file it did worse than no helper at all: 4 better, 8 worse, 4 no different. So an everyday order for words alone now gets one short paragraph and nothing else. Other work gets a second one about making a file, and the names of the guides. The rules for guides, tools and plugins come when the agent opens one. The 27 to 4 that stood here before belongs to an older, longer brief.
+
+When does it speak? We tried 230 other messages, written by Claude and Gemini and not used to build this version. A note came with 133 of the 160 jobs, and stayed away from 55 of the 70 messages that needed none (small talk, "go ahead", timers and lights).
 
 ## Why this and not something else
 
@@ -141,13 +155,12 @@ They also work together: skills you installed yourself are searched first.
 
 ## How well it works
 
-The brief is the part that makes answers better: 27 to 4 on Claude Opus 5.6 and 23 to 8 on Claude Sonnet 5.6, on 32 orders neither had seen. For everyday orders in Thai one line now does better than the whole note did: 23 to 4 with 23 ties on 50 new orders (both above).
+The brief is the part that makes answers better (table above).
 
 Guides are a smaller help, and we measured that too:
 
-- We wrote 56 short guides of our own for everyday jobs and put each one on trial: same orders, same brief, with and without the guide, judged blind by a model from another company. On 168 orders the guide won 86 times and lost 73, with 9 ties. That is too close to a coin toss, so none of them is in the tool.
-- Your agent now decides whether a guide fits; the word match only proposes. In the version before this one the word match decided, and 29 of its 67 suggestions did not fit. We have not counted the new way on this version yet.
-- Two other AI companies wrote 192 everyday jobs and 48 bits of small talk. All 192 jobs got the brief. 40 of the 48 small talk messages got silence; the other 8 got the brief by mistake.
+- We wrote 56 short guides of our own for everyday jobs and put each one on trial: same orders, same brief, with and without the guide, judged blind by a model from another company. On 168 orders the guide won 84 times and lost 75, with 9 ties. That is too close to a coin toss, so none of them is in the tool.
+- Your agent now decides whether a guide fits; the word match only proposes. In an early version the word match decided, and 29 of its 67 suggestions did not fit. We have not counted the new way on this version yet.
 
 Public guides are strong on code, design, documents and business. For everyday writing, such as cards, flyers and short messages, a good model with the brief did as well without a guide. All of these are small tests, not proof.
 
@@ -173,7 +186,7 @@ For example, send two public release pages with “Summarize these pages”. The
 
 ## Plugins from every AI company
 
-Nothing to switch on. When a job clearly needs a plugin you do not have, the agent asks you one short question. Say yes and it installs the plugin. Say "yes and stop asking" and it adds later ones by itself.
+Nothing to switch on. When a job needs a plugin you do not have, the agent can look one up and ask you one short question. Say yes and it installs the plugin. Say "yes and stop asking" and it adds later ones by itself.
 
 A plugin made for one agent does not run in another, so each agent gets plugins from the catalogue of its own maker:
 
@@ -295,7 +308,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 ## ภาษาไทย
 
-**เราทำ skill-reflex เพื่อให้ทุกคนใช้และแบ่งปันกันได้ฟรี** เครื่องมือนี้เลือกสกิลให้ AI อัตโนมัติ ใช้กับ Claude Code, Codex, Gemini CLI และ AI ตัวอื่น สำหรับคนที่ขี้เกียจเลือก skill เอง พิมพ์งานตามปกติ แล้ว AI จะได้คู่มือที่ตรงกับงานนั้นเอง ถ้าไม่มีอันไหนตรงก็เงียบ
+**เราทำ skill-reflex เพื่อให้ทุกคนใช้และแบ่งปันกันได้ฟรี** เครื่องมือนี้เลือกสกิลให้ AI อัตโนมัติ ใช้กับ Claude Code, Codex, Gemini CLI และ AI ตัวอื่น สำหรับคนที่ขี้เกียจเลือก skill เอง พิมพ์งานตามปกติ แล้ว AI จะทำให้แบบคนที่ทำเรื่องนี้เป็นอาชีพ พร้อมคู่มือที่ตรงกับงานนั้นถ้ามี
 
 **AI ตัวไหนก็ได้** วางประโยคนี้ลงไป:
 
@@ -329,10 +342,10 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 เรื่องที่ควรรู้
 
-- สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้หาศัพท์ที่ถูก หาข้อมูลเมื่อจำเป็น นึกภาพงานตอนเสร็จ แล้วทำจนจบ เทียบแบบปิดชื่อกับคำสั่งใหม่ 32 งาน แบบมีตัวช่วยชนะ 27 แพ้ 4 เสมอ 1 กับ Claude Opus 5.6 และชนะ 23 แพ้ 8 เสมอ 1 กับ Claude Sonnet 5.6 (ช้าลงราวครึ่งหนึ่ง)
-- งานทั่วไปที่สั่งเป็นภาษาไทย ตอนนี้เติมให้แค่บรรทัดเดียวว่าคนสั่งเป็นใคร แทนข้อความยาว สอบกับคำสั่งใหม่ 50 ข้อใน Claude Code (Claude Sonnet 5.6) ชนะแบบไม่มีตัวช่วย 25 แพ้ 5 เสมอ 20 และชนะรุ่นก่อนหน้า 23 แพ้ 4 เสมอ 23 โดยกรรมการไม่รู้ว่าใครเป็นคนถาม งานโค้ด งานวิดีโอ และภาษาอื่นยังใช้แบบเดิม
-- บอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุดของงานนั้น เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
-- เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำสั่งสั้น ๆ อย่าง "ทำต่อเลย" จะไม่มีอะไรเพิ่มเข้าไป
+- สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้ทำแบบคนที่ทำเรื่องนี้เป็นอาชีพ ส่งของที่หยิบไปใช้ได้เลย และบอกสั้น ๆ ตอนท้ายถ้ามีเรื่องที่คุณน่าจะไม่รู้แต่ควรรู้
+- เทียบแบบปิดชื่อกับคำสั่งใหม่ 192 ข้อใน Claude Code (Claude Sonnet 5.6) ดีกว่าไม่มีตัวช่วย 87 ข้อ แย่กว่า 24 ไม่ต่างกัน 81 เห็นชัดสุดคือของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น ดีกว่า 16 ไม่แย่กว่าเลย ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์
+- งานที่ต้องใช้เครื่องมือ เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ AI เปิดดูรายการเครื่องมือฟรีที่เตรียมไว้ได้ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
+- เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำขอบคุณ ส่วนใหญ่จะไม่มีอะไรเพิ่มเข้าไป
 - ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด
 - คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองช่วยคัด แต่ไม่ได้รับประกันว่าปลอดภัยทุกอัน เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ
 - ติดตั้งครั้งเดียวไม่ต้องลงใหม่ ข้อมูลคลังรีเฟรชเองระหว่างใช้งาน ส่วนการอัปเดตตัวโปรแกรมปิดไว้เป็นค่าเริ่มต้น (เฉพาะการติดตั้งผ่าน Git ใน `~/.skill-reflex/app` บน `main`) ผู้ใช้เดิมรัน `python3 ~/.skill-reflex/app/skill_reflex.py update` ครั้งเดียว แล้วใช้ `auto-update on` / `auto-update off` / `status` / `rollback` (Windows PowerShell ใช้ `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ...`) หรือบอก AI ในเครื่องให้รันแทนได้ เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว `status` จะแสดงรุ่นที่เก็บไว้ คำสั่ง `rollback` จะย้อนกลับไปรุ่นนั้น ปิดอัปเดตอัตโนมัติ และคงคลังกับการตั้งค่าไว้เหมือนเดิม

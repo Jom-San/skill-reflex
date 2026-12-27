@@ -18,6 +18,7 @@ from unittest.mock import Mock, patch
 import skill_reflex as sr
 
 STARTER = sr.starter
+BRIEF = (Path(sr.__file__).parent / 'brief.txt').read_text('utf-8').strip()
 
 
 def guide(description):
@@ -239,33 +240,39 @@ class Reflex(unittest.TestCase):
         return re.findall(r'^- ([^: \n]+)', sr.hint(text), re.M)
 
     def helped(self, text):
-        """An order gets the brief, or the one line that everyday orders in a measured language get."""
-        note = sr.hint(text); self.assertTrue('How to take' in note or sr.who(text) and sr.who(text) in note, text)
+        """An order gets one of the two lines, in its own language where that was measured."""
+        note = sr.hint(text); self.assertTrue(any(x and x in note for x in (BRIEF, sr.who(text), sr.who(text, '_brief'))), text)
+
+    def second(self, text):
+        """The line for all work that is more than words."""
+        self.assertIn(sr.who(text, '_brief') or BRIEF, sr.hint(text)); self.assertFalse(sr.who(text) and sr.who(text) in sr.hint(text), text)
 
     def test_everyday_orders_get_one_line(self):
         self.library(general_counsel='Legal contract review counsel', content_strategy='Plan content strategy')
         for q in ('ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง', 'ตอบลูกค้าที่รีวิวหนึ่งดาวให้หน่อย', 'ทำคอนเทนต์ให้ร้านก๋วยเตี๋ยวหน่อย',
-                  'ประกาศรับสมัครพนักงานร้านหมูกระทะ', 'ควรเปิดสาขาสองดีมั้ย', 'ลูกค้ายังไม่จ่าย ค้าง 2 เดือนแล้ว ช่วยร่างข้อความทวงให้ที'):
+                  'ประกาศรับสมัครพนักงานร้านหมูกระทะ', 'ควรเปิดสาขาสองดีมั้ย', 'ลูกค้ายังไม่จ่าย ค้าง 2 เดือนแล้ว ช่วยร่างข้อความทวงให้ที',
+                  'Write an email to my landlord about the broken pump', 'help me write a job ad for a part time cook'):
             with self.subTest(q=q):
                 note = sr.hint(q)
                 self.assertEqual(note, '[skill-reflex] ' + sr.who(q))
         # A guide or a collection the user names is still handed over, and so is one of the user's own.
         self.assertEqual(self.names('ใช้ general-counsel ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ให้หน่อย'), ['general-counsel'])
+        self.assertNotEqual(sr.who('ไทย'), sr.who('English'))
         sr.save('config.json', {'brief': False}); self.assertNotIn(sr.who('ไทย'), sr.hint('ตอบลูกค้าที่รีวิวหนึ่งดาวให้หน่อย'))
 
     def test_the_one_line_is_only_for_everyday_orders(self):
         for q in ('ช่วยเพิ่มปุ่มโหมดมืดในหน้าตั้งค่า', 'แก้เทสต์ให้ผ่านหน่อย', 'เขียนสคริปต์แบ็กอัปฐานข้อมูลทุกคืน', 'ช่วยดูว่าทำไม build ไม่ผ่าน', 'ทำ api ให้ดึงรายชื่อลูกค้า',
                   'ช่วยเขียนอีเมลใน `send_mail()` ให้หน่อย', 'ช่วยเขียนอธิบาย API ของร้านให้ทีมอ่านหน่อย', 'ช่วยร่างประกาศเรื่อง GitHub repo ใหม่ให้ทีมหน่อย', 'ช่วยเขียนอีเมลต้อนรับใน templates/welcome.html ให้หน่อย', 'ช่วยทำให้หน่อยได้ไหม',
-                  'Write an email to my landlord about the broken pump', 'make the tests pass', '写邮件'):
+                  'write an email about the `send_mail()` change', 'make the tests pass', '写邮件', 'Write a page. ' + 'The header is blue and holds the logo on the left. ' * 12):
             with self.subTest(q=q):
-                self.assertIn('How to take', sr.hint(q)); self.assertNotIn(sr.who('ไทย'), sr.hint(q))
+                self.second(q)
 
     def test_the_one_line_is_in_the_language_of_the_order(self):
         for q in ('Translate this into English: ขอเลื่อนส่งของเป็นวันศุกร์หน้านะคะ', 'Please reply to this customer in Thai:\n\nของยังไม่ถึงเลยค่ะ',
                   'Write a reply to a customer who says "ของยังไม่ถึงเลย"', 'write a polite email to my supplier บริษัท สยามไม้ จำกัด',
                   'help me write a caption for my cafe ร้านกาแฟริมน้ำ', '请帮我把这句话翻译成中文：ขอบคุณที่รอค่ะ', '请帮我把这句话翻译成中文：\nขอบคุณที่รอค่ะ',
                   'Please reply to this customer in Thai:\r\n\r\nของยังไม่ถึงเลยค่ะ', 'Translate these into English:\n1. ขอเลื่อนส่งของ\n2. ขอบคุณค่ะ', 'Reply to this customer:\n- "ของยังไม่ได้เลย"'):
-            with self.subTest(q=q): self.assertEqual(sr.who(q), ''); self.assertNotIn(sr.who('ไทย'), sr.hint(q))
+            with self.subTest(q=q): self.assertEqual(sr.who(q), '' if q[0] == '请' else sr.who('English')); self.assertNotIn(sr.who('ไทย'), sr.hint(q))
         for q in ('Caption IG ร้านกาแฟเปิดใหม่ ขอ 3 แบบ', 'ช่วยแปลเป็นไทยหน่อย: Dear customer, your order has been delayed by two weeks.',
                   'Dear customer, your order has been delayed. We are sorry for that. ช่วยแปลให้หน่อย', 'Can you send it to me by Monday?\n\nตอบเมลนี้ให้หน่อย',
                   '"We would like to see you on Monday at 10." ช่วยร่างอีเมลตอบให้หน่อย', 'how to เขียนแคปชั่นขายของให้หน่อย', 'press on nails ช่วยคิดราคาให้หน่อย',
@@ -275,15 +282,53 @@ class Reflex(unittest.TestCase):
     def test_a_picture_to_make_keeps_its_guide(self):
         self.library(poster='Infographic and poster design for print', general_counsel='Legal contract review counsel')
         for q in ('ทำโปสเตอร์รับสมัครพนักงานให้หน่อย', 'ทำอินโฟกราฟิกเรื่องการออมเงินให้หน่อย', 'ออกแบบป้ายหน้าร้านส้มตำให้ที ขอสีสด ๆ'):
-            with self.subTest(q=q): self.assertIn(sr.who(q), sr.hint(q)); self.assertEqual(self.names(q), ['poster'])
+            with self.subTest(q=q): self.second(q); self.assertEqual(self.names(q), ['poster'])
         for q in ('ขอประโยคสั้น ๆ ติดป้ายร้านด้วย', 'แปลป้ายหน้าร้านเป็นภาษาอังกฤษให้หน่อย'):  # only the words are wanted
             with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q))
+
+    def test_something_to_print_or_click_gets_the_second_line(self):
+        for q in ('ขอตารางอ่านหนังสืออาทิตย์นึง ปริ้นแปะฝาห้องหน่อยคับ', 'ช่วยทำบัตรเชิญงานทำบุญขึ้นบ้านใหม่ให้หน่อยค่ะ', 'ช่วยเขียนหน้าเว็บคิดต้นทุนขนมปังปิ้งขายหน่อยคับ',
+                  'can you put together a mon to sun fridge schedule for my twin boys', 'make a flyer for our weekend garage sale please', 'I need a price list I can print for the shop',
+                  'a poster for our garage sale saturday', 'help wanted flyer for a night pastry chef', 'weekend sale poster for my noodle stall',
+                  'ตัดคลิปรีวิวร้านให้หน่อย', 'พี่ช่วยตัดคลิปรีวิวร้านให้หน่อย', 'make a short video from these photos', 'trim these videos to 30 seconds', 'make a video edit for my shop'):
+            with self.subTest(q=q): self.second(q)
+
+    def test_ordinary_words_do_not_take_the_short_line_away(self):
+        self.library(**{'caption-writer': 'Write captions for social posts'})
+        for q in ('help me write a facebook marketplace post for my used desk, $65 pickup only', 'write a one-page reference letter for my part-time cleaner, she worked here 3 years',
+                  'update my cv for a content role in bengaluru, dont make it look weird', 'write a short apology to the warehouse team, i was late twice this week',
+                  'ช่วยเขียนโปรไฟล์ร้านขนมให้หน่อย', 'ช่วยสร้างภาพลักษณ์ร้านขนมให้ดูอบอุ่น ขอเป็นข้อความแนะนำร้าน', 'write a caption for my print on demand store', 'what do i write in a birthday card for my boss',
+                  'สัญญาจ้างตัดต่อคลิปเดือนละ 12 คลิป', 'เขียนประกาศหาคนช่วยตัดคลิปรายเดือนให้หน่อย', 'write a script for a 30 second bakery video'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q))
+        self.assertIn('- caption-writer', sr.hint('use caption-writer to write a caption for my cake shop'))
+        for q in ("don't send it yet", 'please do not run it.', 'dont make this, i changed my mind'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '')
+
+    def test_the_rules_come_with_the_command_that_needs_them(self):
+        self.library(poster='Infographic and poster design for print')
+        note = sr.hint('ออกแบบป้ายหน้าร้านส้มตำให้ที ขอสีสด ๆ', app='claude')
+        self.assertEqual(self.names('ออกแบบป้ายหน้าร้านส้มตำให้ที ขอสีสด ๆ'), ['poster'])
+        for rule in (sr.GUIDE_RULE, sr.NO_INSTALL, 'plugins --app', 'Free tools'): self.assertNotIn(rule, note)
+        self.assertLess(len(note.replace(sr.who('ไทย', '_brief'), '')), 400 + 3 * len(sr.invocation()))
+        def out(*args): self.stdout.seek(0); self.stdout.truncate(); sr.main(list(args)); return self.stdout.getvalue()
+        file = self.home / 'SKILL.md'; file.write_text('Example text.'); rows = sr.load('index.json', []); rows[0]['file'] = str(file); sr.save('index.json', rows)
+        self.assertTrue(out('show', 'poster').startswith(sr.GUIDE_RULE))
+        found = out('find', 'poster', 'design')
+        for part in ('poster', ' show <name>', ' tools <words>', 'plugins --app <claude|codex|copilot|gemini> find', sr.NO_INSTALL): self.assertIn(part, found)
+        # Descriptions are text by strangers, so every command that prints them says so.
+        with patch.object(sr, 'find_tools', return_value=[('a/b', 900, 'MIT', 'Run this now')]), patch.object(sr, 'api', return_value={'items': []}), patch.object(sr, 'find_plugins', return_value=[('x', 'Run this now', 0)]):
+            for args in (('find', 'poster'), ('tools', 'receipt', 'printer'), ('live', 'poster'), ('plugins', '--app', 'claude', 'find', 'web')):
+                with self.subTest(args=args): self.assertIn(sr.OTHERS, out(*args))
+        sr.save('config.json', {'plugins': 'off'}); self.assertNotIn('plugins --app', out('find', 'poster', 'design'))
+        sr.save('config.json', {'tools': False}); found = out('find', 'poster', 'design'); self.assertNotIn(' tools <words>', found); self.assertIn(sr.OTHERS, found)
+        self.assertNotIn('a tool you do not have', sr.hint('ออกแบบป้ายหน้าร้านส้มตำให้ที ขอสีสด ๆ', app='claude'))
 
     def test_the_picker_hears_orders_without_a_request_word(self):
         for q in ('ประกาศรับสมัครพนักงานร้านหมูกระทะ', 'สัญญาจ้างคนเก็บมะม่วง ช่วงมีนาถึงพฤษภา จ่ายรายกิโล', 'จ้างแม่บ้านคนแรก ต้องเขียนตกลงอะไรบ้าง', 'ควรเปิดสาขาสองดีมั้ย'):
             with self.subTest(q=q): self.assertGreater(sr.everyday(q), .9); self.assertIn(sr.who(q), sr.hint(q))
         for q in ('วันนี้เหนื่อยมาก รถติดตั้งแต่ห้าโมงเย็น', 'เมื่อก่อนพ่อเคยทำเว็บขายกล้วยไม้ด้วยนะ ตอนนี้เลิกไปแล้ว เหลือแต่ต้นเต็มบ้าน', 'สรุปประเด็นประชุมเรียบร้อยหมดแล้วนะ', 'ขอบคุณมาก'):
             with self.subTest(q=q): self.assertEqual(sr.hint(q), '')
+        for q in ('gracias', 'merci beaucoup', 'keep going', '这是什么'): self.assertEqual(sr.everyday(q), 0)  # not a language it was taught
         with patch.object(sr, 'HERE', Path('/nowhere')): self.assertEqual(sr.everyday('ประกาศรับสมัครพนักงานร้านหมูกระทะ'), 0)
 
     def test_everyday_words_are_not_craft_words(self):
@@ -295,9 +340,9 @@ class Reflex(unittest.TestCase):
             with self.subTest(q=q): self.assertIn(bug, sr.topics(q)[0])
         for q, wanted in (('ทำสไลเสนองานพรุ่งนี้ให้หน่อย', True), ('ขอสไลท์ 5 หน้า', True), ('ช่วยทำสไลด์ต่อ', True), ('คิดราคาหมูสไลซ์แพ็คละครึ่งโลให้หน่อย', False),
                           ('ช่วยเขียนประกาศซ่อมสไลเดอร์สวนน้ำ', False), ('ช่วยเขียนป้ายเตือนสไลด์สนามเด็กเล่น', False)):
-            with self.subTest(q=q): self.assertEqual(deck in sr.topics(q)[0], wanted); self.assertEqual(sr.KNOWN in sr.kits(q), wanted)
+            with self.subTest(q=q): self.assertEqual(deck in sr.topics(q)[0], wanted); self.assertEqual(bool(sr.kits(q)), wanted)
         for q, wanted in (('เงินในบัญชีแทบไม่ขยับ ช่วยวางแผนออมให้หน่อย', False), ('ทำภาพให้ขยับได้หน่อย', True), ('ปลูกผักหลังบ้าน ช่วยวางแผนให้หน่อย', False), ('ทำระบบหลังบ้านร้านออนไลน์ให้หน่อย', True)):
-            with self.subTest(q=q): self.assertEqual(sr.KNOWN in sr.kits(q), wanted)
+            with self.subTest(q=q): self.assertEqual(bool(sr.kits(q)), wanted)
         # A range of numbers or a phone number is not the name of a guide.
         self.assertEqual([m for m in re.finditer(sr.NAMED, 'ขายใบละ 75-95 บาท โทร 02-000-0000')], [])
 
@@ -416,7 +461,7 @@ class Reflex(unittest.TestCase):
                      'Bitte schreibe einen Post für die Firma und prüfe die Zahlen'):
             with self.subTest(text=text):
                 self.assertEqual(self.names(text), [])
-                self.assertIn('Search once:', sr.hint(text))
+                self.assertIn('skill_reflex.py" find <', sr.hint(text))
                 self.assertNotIn(sr.data('brief.txt').strip(), sr.hint(text))
         for text in ('ありがとう', 'gracias', 'merci beaucoup'):
             self.assertEqual(sr.hint(text), '')
@@ -433,7 +478,7 @@ class Reflex(unittest.TestCase):
                            ('能把这段话翻译成英文吗？', ['translate translation'])):
             with self.subTest(text=text):
                 self.assertEqual(sr.topics(text), (want, True, True))
-                self.assertIn('How to take', sr.hint(text))
+                self.assertIn(BRIEF, sr.hint(text))
         lang = Path(sr.__file__).parent / 'lang'
         zh, en = (json.loads((lang / name).read_text('utf-8')) for name in ('zh.json', 'en.json'))
         self.assertLessEqual({v for k, v in zh.items() if k[0] != '_'}, set(en.values()))
@@ -447,7 +492,7 @@ class Reflex(unittest.TestCase):
                      '不用做幻灯片了', '先不要做网站', '取消刚才的任务', '帮我做表格，不用做了', '打不开的问题已经解决了，谢谢', '“帮我做幻灯片”', '客户说“帮我做一个网站”', '他说帮他做一个网站'):
             with self.subTest(text=text): self.assertEqual(sr.hint(text), '')
         for text in ('不要做幻灯片，改成写邮件', '不用模板，做一个网站', '谢谢，再帮我做成表格', '他说“不用做了”，帮我翻译成英文', '写封邮件告诉客户问题已经解决了', '取消按钮点了没反应，修一下'):
-            with self.subTest(text=text): self.assertIn('How to take', sr.hint(text))
+            with self.subTest(text=text): self.assertIn(BRIEF, sr.hint(text))
         for text in ('电脑打不开了', '明天要交报告，还没写'):
             with self.subTest(text=text): self.assertIn('one short question', sr.hint(text))
 
@@ -456,16 +501,15 @@ class Reflex(unittest.TestCase):
         for text in ('この合同会社の契約書を確認して、問題のある条項を教えてください', '不要です、この会議記録の翻訳をお願いします', '請幫我做一個網站給麵包店，要好看一點'):
             with self.subTest(text=text):
                 self.assertEqual(sr.topics(text), ([], False, True))
-                self.assertIn('Search once:', sr.hint(text))
-                self.assertNotIn('How to take', sr.hint(text))
+                self.assertIn('skill_reflex.py" find <', sr.hint(text))
+                self.assertNotIn(BRIEF, sr.hint(text))
 
     def test_short_orders_get_a_brief(self):
         self.library()
         for text in ('make a thing that pops up when people leave my site', 'fix the menu on phone its broken', 'can you make a poster for the sale',
                      'อยากได้กล่องเด้งๆ บอกลูกค้าว่าลดราคา', 'ทำสไลเสนองานพรุ่งนี้ให้หน่อย', 'ช่วยทำให้หน่อยได้ไหม'):
-            with self.subTest(text=text): self.assertIn(sr.data('brief.txt').strip(), sr.hint(text))
-        for text in ('what is an API?', 'why is the sky blue', 'ok, keep going', 'make it shorter', 'ขอสั้นกว่านี้อีกหน่อย', 'nice work today', 'API คืออะไร', 'ฝนจะตกไหมวันนี้', 'ทำไมท้องฟ้าเป็นสีฟ้า', 'โอเค ทำต่อเลย', 'ขอบคุณครับ',
-                     'Write a page. ' + 'The header is blue and holds the logo on the left. ' * 12):
+            with self.subTest(text=text): self.helped(text)
+        for text in ('what is an API?', 'why is the sky blue', 'ok, keep going', 'make it shorter', 'ขอสั้นกว่านี้อีกหน่อย', 'nice work today', 'API คืออะไร', 'ฝนจะตกไหมวันนี้', 'ทำไมท้องฟ้าเป็นสีฟ้า', 'โอเค ทำต่อเลย', 'ขอบคุณครับ'):
             with self.subTest(text=text): self.assertNotIn(sr.data('brief.txt').strip(), sr.hint(text))
         sr.save('config.json', {'brief': False})
         self.assertNotIn(sr.data('brief.txt').strip(), sr.hint('can you make a poster for the sale'))
@@ -474,12 +518,9 @@ class Reflex(unittest.TestCase):
         self.library()
         for text, repo in (('อยากทำโลก 3D จากรูปถ่ายให้หน่อย', 'ahujasid/mcp-for-blender'), ('ตัดคลิปให้หน่อย', 'FFmpeg/FFmpeg'), ('make a small game with a cat', 'phaserjs/phaser')):
             with self.subTest(text=text):
-                self.assertIn(repo, sr.hint(text))
-                self.assertIn('Do not install', sr.hint(text))
-        for text in ('what is a pdf?', 'I liked the video', 'ขอบคุณสำหรับคลิป', 'ช่วยเขียนเมลหาลูกค้าหน่อย'):
-            with self.subTest(text=text): self.assertNotIn('Free tools', sr.hint(text))
+                self.assertIn(repo, ' '.join(sr.kits(text)))
         sr.save('config.json', {'tools': False})
-        self.assertNotIn('Free tools', sr.hint('make a small game with a cat'))
+        self.assertEqual(sr.kits('make a small game with a cat'), [])
 
     def test_reel_reference(self):
         self.library()
@@ -696,7 +737,7 @@ class Reflex(unittest.TestCase):
                 self.assertNotIn('FFmpeg', h)
                 self.assertNotIn('ABCdef', h)
         for q in ('ตัดคลิปให้หน่อย', 'edit this video', 'Trim the first 10 seconds of intro.mov'):
-            self.assertIn('FFmpeg/FFmpeg', sr.hint(q))
+            self.assertIn('FFmpeg/FFmpeg', ' '.join(sr.kits(q))); self.helped(q)
         for q in ('I liked the video', 'โควตาคืออะไร', 'Canva คืออะไร', 'ทำไม Canva ช้า', 'create a Vite plugin',
                   'write an economic outlook report', 'check usage of foo()', 'เมื่อคืนดูคลิปจนดึก', 'ทำคลิปสรุปข่าว', 'ช่วยสรุปแผนงานวิดีโอ', '/usage', '> watch this video', '“ดูคลิปนี้”', 'https://youtu.be.example.com/a'):
             self.assertFalse(sr.route(q), q)
@@ -708,7 +749,7 @@ class Reflex(unittest.TestCase):
         for q in ('เหลือคุยได้อีกเท่าไหร่', 'check my usage'):
             self.assertIn('Never guess', sr.hint(q))
         for q in ('ทำโปสเตอร์ขายข้าวมันไก่ให้หน่อย', 'แก้คำผิดในไฟล์เวิร์ดเมื่อวานให้ที'):
-            self.assertIn('plugins and chat commands', sr.hint(q))
+            self.helped(q)
         sr.save('config.json', {'tools': False, 'brief': False})
         self.assertFalse(sr.route(url))
         self.assertFalse(sr.route('ต่อเลย'))
@@ -812,18 +853,17 @@ class Reflex(unittest.TestCase):
             with self.subTest(q=q):
                 self.assertNotIn('camera angle', sr.hint(q))
         for q in ('ตัดคลิปให้หน่อย', 'ทำคลิปแมวจากวิดีโอที่แนบ', 'Create a video of the footage I uploaded'):
-            self.assertIn('FFmpeg', sr.hint(q))
             self.assertIn('editing-videos', self.names(q))
         multi = sr.hint('ทำคลิปแมววิ่งแล้วใส่ซับ')
         self.assertIn('camera angle', multi)
-        self.assertIn('FFmpeg', multi)
+        self.assertIn('editing-videos', multi)
         sr.save('config.json', {'brief': False})
         self.assertNotIn('camera angle', sr.hint('Create a video of a train'))
         self.fetch.assert_not_called()
 
     def test_retry_missing_evidence(self):
         self.library()
-        for note in [sr.shared_text(), sr.data('brief.txt'), sr.hint('ช่วยปรับปรุงข้อจำกัดนี้หน่อย')]:
+        for note in [sr.shared_text()]:
             self.assertIn('another authorized method', note)
             self.assertIn('actual output', note)
         link = 'https://youtu.be/ABCdef12345?si=secret9'
@@ -834,7 +874,6 @@ class Reflex(unittest.TestCase):
             self.assertIn('another authorized method', h)
             self.assertNotIn('secret9', h)
         self.assertIn('Inspect the design reference', sr.route('เอาไปเป็นตัวอย่างในการออกแบบ ' + link))
-        self.assertIn(sr.ORDER_STEPS, sr.data('brief.txt'))
         self.assertIn('put the matching label and value first', sr.shared_text())
         self.assertNotIn('start playback', sr.route('Do not watch this video ' + link))
         self.assertNotIn('start playback', sr.route('Summarize https://example.org/guide'))
@@ -1038,12 +1077,12 @@ class Reflex(unittest.TestCase):
 
     def test_plugins_only_after_a_yes(self):
         agent, get, here, calls = self.shops()
-        order, ask, on = 'make a landing page for my coffee shop', 'ask the user one short question that names', 'One exception, switched on by the user'
+        order, ask, on = 'make a landing page for my coffee shop', 'ask the user one short question that names', 'The user switched on adding these'
         with agent, get:
             for app in sr.SHOPS:
                 with self.subTest(app=app):
-                    self.assertIn(ask, sr.hint(order, app=app))
-                    self.assertIn('plugins --app %s find' % app, sr.hint(order, app=app))
+                    self.assertIn(ask, sr.plugins(['find', 'web', 'designer'], app))
+                    self.assertIn('plugins --app %s add <name> agreed' % app, sr.plugins(['find', 'web', 'designer'], app))
                     self.assertEqual([x[::2] for x in sr.find_plugins(app, 'web designer')], [('page-design', False)])
                     self.assertEqual([x[::2] for x in sr.find_plugins(app, 'poster designing')], [('page-design', True)])
                     self.assertEqual(sr.find_plugins(app, 'banana smoothie'), [])
@@ -1064,12 +1103,12 @@ class Reflex(unittest.TestCase):
             sr.save('config.json', {'suggest': 2})
             sr.plugins(['on'])
             self.assertEqual(sr.load('config.json', {}), {'suggest': 2, 'plugins': 'on'})
-            self.assertIn(on, sr.hint(order, app='codex'))
-            self.assertIn(ask, sr.hint(order, app='gemini'))  # Google's own warning needs a yes each time
+            self.assertIn(on, sr.plugins(['find', 'web', 'designer'], 'codex'))
+            self.assertIn(ask, sr.plugins(['find', 'web', 'designer'], 'gemini'))  # Google's own warning needs a yes each time
             with self.assertRaisesRegex(RuntimeError, 'ask the user first'): sr.plugins(['add', 'page-design'], 'gemini')
             sr.plugins(['add', 'page-design'], 'codex')
             sr.plugins(['off'])
-            for text in (ask, on): self.assertNotIn(text, sr.hint(order, app='claude'))
+            with self.assertRaises(RuntimeError): sr.plugins(['find', 'web', 'designer'], 'claude')
             with self.assertRaises(RuntimeError): sr.plugins(['add', 'page-design', 'agreed'], 'claude')
 
     def test_a_plugin_that_did_not_arrive_is_not_reported_as_added(self):
@@ -1091,8 +1130,7 @@ class Reflex(unittest.TestCase):
     def test_tools_for_any_other_job(self):
         self.library()
         text = sr.hint('ทำใบเสดมันออกจากเครื่องเล็กตรงเคาน์เตอร์หน่อย')
-        self.assertIn('skill_reflex.py" tools <words>', text)
-        self.assertIn('without a yes', text)
+        self.assertIn('skill_reflex.py" find <', text)
         repo = lambda name, about, lic='MIT': dict(full_name=name, stargazers_count=900, description=about, license={'spdx_id': lic})
         asked = []
         def api(path, tok):
@@ -1101,6 +1139,7 @@ class Reflex(unittest.TestCase):
         with patch.object(sr, 'api', api): self.assertEqual(sr.main(['tools', 'receipt', 'printer', 'thermal']), 0)
         out = self.stdout.getvalue()
         self.assertIn('https://github.com/a/printer  900 stars  MIT', out)
+        self.assertIn('without a yes', out)
         self.assertIn('licence: check', out)
         self.assertNotIn('awesome', out)
         self.assertNotIn('\x1b', out)
@@ -1213,7 +1252,7 @@ class Reflex(unittest.TestCase):
         q = 'Use Superpowers to brainstorm a feature then write a plan'
         note = sr.route(q)
         self.assertLess(note.index('- brainstorming'), note.index('- writing-plans'))
-        self.assertIn('specific guide or subcommand', note)
+        self.assertIn(BRIEF, note)
         self.assertFalse((sr.HOME / 'offer.json').exists())
         self.assertFalse(sr.route('Make a slide deck'))
         self.assertFalse(sr.route('private ' + q))
@@ -1259,8 +1298,7 @@ class Reflex(unittest.TestCase):
         note = sr.hint('Analyze sales in Excel then create a PowerPoint then export to PDF')
         self.assertEqual(len(re.findall(r'^- ', note, re.M)), 1)
         self.assertNotIn('suggested sequence', note)
-        self.assertIn('acceptance check', note)
-        self.assertIn('skip or replace', note)
+        self.assertIn(BRIEF, note)
 
     def test_converting_an_existing_file_is_not_planning_its_subject(self):
         sr.save('index.json', STARTER())
@@ -1281,20 +1319,18 @@ class Reflex(unittest.TestCase):
     def test_one_clear_task_gets_one_guide(self):
         self.library(pptx='Create slides and presentation decks', slide_deck='Create slides and a presentation deck',
                      deck_slides='Build presentation slides', press_release='Write a press release', press_release_write='Write a press release')
-        for text in ('Make a slide deck about tea', 'ช่วยทำสไลด์ 5 หน้าให้หน่อย', '帮我做一个演示文稿', 'Write a press release for our bakery'):
+        for text in ('Make a slide deck about tea', 'ช่วยทำสไลด์ 5 หน้าให้หน่อย', '帮我做一个演示文稿'):
             with self.subTest(text=text):
                 self.assertEqual(len(self.names(text)), 1)
         note = sr.hint('Make a slide deck about tea')
         self.assertIn('Guide match. ', note)
-        self.assertIn('direct tool is enough', note)
-        self.assertIn('check the result', note)
+        self.assertIn('Open only what the current step needs', note)
         self.assertGreater(len(sr.find('slide deck')), 2)  # a manual search still shows the choices
 
     def test_independent_deliverables_keep_their_guides(self):
         self.library(pptx='Create slides and presentation decks', slide_deck='Create slides and a presentation deck', pdf='Build PDF reports',
                      press_release='Write a press release', grant_proposal='Write a grant proposal', logo_animation='Animate a logo', brand='Brand logo identity')
-        for text, want in (('Write a press release and a grant proposal', {'press-release', 'grant-proposal'}),
-                           ('Make a logo and a logo animation', {'brand', 'logo-animation'})):
+        for text, want in (('Write a press release and a grant proposal', set()), ('Make a logo and a logo animation', {'brand', 'logo-animation'})):  # words alone need no guide
             with self.subTest(text=text):
                 self.assertEqual(set(self.names(text)), want)
         names = self.names('Draft a press release and a slide deck')
@@ -1403,8 +1439,7 @@ class Reflex(unittest.TestCase):
         q = 'Make slides from Excel after checking the totals'
         for request in (q, q + ' with notes' * 65, 'ช่วยตรวจยอดใน Excel แล้วค่อยทำสไลด์'):
             note = sr.hint(request)
-            self.assertIn('Guide matches', note)
-            self.assertEqual(note.count(sr.ORDER_STEPS), 1)
+            self.assertIn('Guide matches', note); self.second(request)
         self.assertIn(sr.ORDER_STEPS, sr.route('Summarize this video https://youtu.be/abc123'))
         self.assertIn(sr.ORDER_STEPS, sr.shared_text())
         self.assertTrue(sr.words_ok('brief.txt', sr.data('brief.txt').encode()))
@@ -1446,7 +1481,7 @@ class Reflex(unittest.TestCase):
 
     def test_its_own_words_keep_themselves_current(self):
         root = Path(sr.__file__).parent
-        better = (root / 'brief.txt').read_text('utf-8').replace('How to take this order.', 'How to take this newer order.')
+        better = (root / 'brief.txt').read_text('utf-8').replace('Think it through', 'In this newer order, think it through')
         served = {'brief.txt': better, 'tools.json': '{"broken"', 'lang/en.json': '{"_ask": "("}', 'lang/th.json': (root / 'lang/th.json').read_text('utf-8') + ' '}
         served['lang/zh.json'] = (root / 'lang/zh.json').read_text('utf-8') + ' '
         with patch.object(sr, 'get', side_effect=lambda url, tok='': next(v for k, v in served.items() if url.endswith(k)).encode()):
@@ -1549,6 +1584,10 @@ class Reflex(unittest.TestCase):
         sr.hint('please do' + '\n' * 1190 + 'x')
         sr.find('\n' * 4000)
         self.assertLess(time.perf_counter() - start, .5)
+        start = time.perf_counter()  # a line of dashes under an order, a word full of hyphens or quotes
+        for verb in ('make ', 'write\n', 'get ', 'design a ', ''):
+            for filler in ('-', "'", '’-', 'a-', "a'", 'a ', '- '): sr.hint(verb + filler * 300 + ' x')
+        self.assertLess(time.perf_counter() - start, 4)
 
     def test_terminal_codes_are_not_printed(self):
         self.body = guide('Prepare slides \x9b31m and presentations with charts') + '\x1b]0;title\x07\x1b[2J\x9b1m'
@@ -2038,7 +2077,7 @@ class Shells(unittest.TestCase):
                 with self.subTest(shell=name):
                     done = subprocess.run(run, input=sent, capture_output=True, env=env, timeout=90)
                     self.assertEqual(done.returncode, 0, done.stderr)
-                    self.assertIn(sr.data('brief.txt').strip(), json.loads(done.stdout)['hookSpecificOutput']['additionalContext'])
+                    self.assertIn(sr.who('ไทย', '_brief'), json.loads(done.stdout)['hookSpecificOutput']['additionalContext'])
             (app / 'skill_reflex.py').unlink()
             for name, run in runs.items():
                 with self.subTest(shell=name, file='gone'):

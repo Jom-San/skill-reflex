@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Build the market page from items.json, samples/ and page.html. Standard library only.
 
-    python3 market/build.py            write docs/market.html
+    python3 market/build.py            write docs/market.html (Thai) and docs/market-en.html (English)
 """
-import html, json, pathlib, re, sys
+import html, json, os, pathlib, re, subprocess, sys
 sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from pack import BLANK, DATA, ITEMS, SETS
+from pack import BLANK, DATA, HERE as SHELF, ITEMS, SETS, WORDS
 
 DOCS = HERE.parent / 'docs'
-SAMPLES = HERE / 'samples'
+SAMPLES = SHELF / 'samples'
+PAGE = 'market-en.html' if WORDS else 'market.html'
 
 
 def inline(s):
@@ -171,13 +172,17 @@ def render():
         'WHY': '<div class="why">%s</div>' % ''.join('<div><p class="big">%s</p><p>%s</p></div>' % (html.escape(a), inline(b)) for a, b in DATA['why']) if DATA['why'] else '',
         'DATA': json.dumps(dict(tail=DATA['tail'], steps=DATA['steps'], items=data, sets={i: dict(name=s['name'], say=say(s['say']), steps=s['steps'], sample=[markdown(x) for x in chat(i)]) for i, s in SETS.items()}), ensure_ascii=False).replace('</', '<\\/'),
     }
-    return re.sub(r'\{\{([A-Z]+)\}\}', lambda m: put[m[1]], page)
+    page = re.sub(r'\{\{([A-Z]+)\}\}', lambda m: put[m[1]], page)
+    if WORDS: page = page.replace('\u00a0ๆ', ' ๆ')
+    for th in sorted(WORDS, key=len, reverse=True): page = page.replace(th, WORDS[th])
+    return page
 
 
 def main():
     page = render()
-    (DOCS / 'market.html').write_text(page, 'utf-8')
-    print('docs/market.html', len(page.encode()) // 1024, 'KB ·', len(ITEMS), 'งาน · ตัวอย่างจริง', sum(bool(sample(i)) for i in ITEMS))
+    (DOCS / PAGE).write_text(page, 'utf-8')
+    print('docs/' + PAGE, len(page.encode()) // 1024, 'KB ·', len(ITEMS), 'งาน · ตัวอย่างจริง', sum(bool(sample(i)) for i in ITEMS))
+    if not WORDS: subprocess.run([sys.executable, __file__], env=dict(os.environ, MARKET='en'), check=True)
 
 
 if __name__ == '__main__':

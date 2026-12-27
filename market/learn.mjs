@@ -1,9 +1,10 @@
 // Teaches the page which job an order asks for, from example orders. Run: node market/learn.mjs   (writes docs/market-pick.js)
+// MARKET=en teaches the English page from en/orders.tsv: one picker per language, a mixed one reads both worse.
 // The scoring code is read from page.html, so what is measured here is what the page does.
 import fs from 'node:fs'
 const HERE = new URL('.', import.meta.url).pathname, page = fs.readFileSync(HERE + 'page.html', 'utf8')
 export const { bits, guess, parts, SURE } = new Function(page.split('/*<pick>*/')[1].split('/*</pick>*/')[0] + ';return{bits,guess,parts,SURE}')()
-const SIZE = 8192, ROUNDS = 30
+const SIZE = 8192, ROUNDS = 30, LANG = process.env.MARKET || ''
 
 export function learn(rows) {
   const ids = [...new Set(rows.map(r => r[0]))].sort(), K = ids.length, X = rows.map(r => bits(r[1], SIZE)), Y = rows.map(r => ids.indexOf(r[0]))
@@ -45,11 +46,12 @@ export function score(M, orders) {
 }
 
 if (process.argv[1].endsWith('learn.mjs')) {
-  const rows = tsv('orders.tsv')
+  const rows = tsv(LANG + '/orders.tsv')
   if (process.argv[2] === 'check') { const held = (_, i) => i % 5 === 0; console.log('กันไว้หนึ่งในห้า:', score(learn(rows.filter((r, i) => !held(r, i))), rows.filter(held))) }
   const M = learn(rows)
   for (const f of process.argv.slice(3)) console.log(f.split('/').pop() + ':', score(M, JSON.parse(fs.readFileSync(f, 'utf8')).map(x => [x.ids.join('+') || 'none', x.q])))
   const P = { size: M.size, ids: M.ids, step: +M.step.toFixed(5), b: M.b.map(x => +x.toFixed(4)) }
-  fs.writeFileSync(HERE + '../docs/market-pick.js', 'PICK=' + JSON.stringify({ ...P, w: Buffer.from(M.w).toString('base64') }))
-  console.log('docs/market-pick.js', Math.round(fs.statSync(HERE + '../docs/market-pick.js').size / 1024), 'KB ·', rows.length, 'คำสั่ง')
+  const to = 'docs/market-pick' + (LANG && '-' + LANG) + '.js'
+  fs.writeFileSync(HERE + '../' + to, 'PICK=' + JSON.stringify({ ...P, w: Buffer.from(M.w).toString('base64') }))
+  console.log(to, Math.round(fs.statSync(HERE + '../' + to).size / 1024), 'KB ·', rows.length, 'คำสั่ง')
 }
