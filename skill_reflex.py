@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get('SKILL_REFLEX_HOME') or Path.home() / '.skill-reflex')
-CFG = {'max_skills': 1800, 'min_stars': 300, 'per_repo': 45, 'refresh_minutes': 60, 'suggest': 3, 'brief': True, 'tools': True, 'learn': True, 'words': True, 'max_age_days': 400, 'local_roots': ['~/.claude/skills', '~/.agents/skills', '~/.codex/skills'], 'pin': [], 'block': []}
+CFG = {'max_skills': 1800, 'min_stars': 300, 'per_repo': 45, 'refresh_minutes': 60, 'suggest': 3, 'brief': True, 'tools': True, 'learn': True, 'words': True, 'plugins': 'ask', 'max_age_days': 400, 'local_roots': ['~/.claude/skills', '~/.agents/skills', '~/.codex/skills'], 'pin': [], 'block': []}
 QUERIES = ('topic:agent-skills', 'topic:claude-skills', 'topic:claude-code-skills', 'skills claude in:name,description stars:>800', 'agent skill in:name stars:>1500', 'skills in:name stars:>1500', 'topic:skills stars:>700')
 LICENSES = {'MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'CC-BY-4.0', 'CC0-1.0', 'Unlicense', 'MPL-2.0', '0BSD'}
 NAME = re.compile(r'(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$))[a-z0-9][a-z0-9._-]{0,59}[a-z0-9_-]')
@@ -83,7 +83,7 @@ def get(url, tok=''):
     req = urllib.request.Request(url, headers={'User-Agent': 'skill-reflex'})
     auth = tok and url.startswith('https://api.github.com/')
     if auth: req.add_unredirected_header('Authorization', 'Bearer ' + tok)
-    limit = 80_000 if url.startswith('https://raw.githubusercontent.com/') else 60_000_000 if '/git/trees/' in url else 4_000_000
+    limit = 80_000 if url.startswith('https://raw.githubusercontent.com/') else 60_000_000 if '/git/trees/' in url or url == GEMINI_SHOP else 4_000_000
     try:
         if url == LEADERBOARD:
             # This lookup has one fixed destination. curl below also refuses redirects.
@@ -525,13 +525,164 @@ def discover(text, n=5):
     return [x[2] for x in found if x[0] == found[0][0]][:n]
 
 
-def kits(text):
+# Each agent has its own plugin format, so each one gets plugins from the shop of its own maker, through its own command. None of them gets a flag that skips a question, except Gemini after a yes.
+SHOPS = {'claude': ('claude', 'Anthropic'), 'codex': ('codex', 'OpenAI'), 'copilot': ('copilot', 'GitHub'), 'gemini': ('gemini', 'Google')}
+CODEX_SHOPS = ('openai-curated', 'openai-api-curated', 'openai-curated-remote')  # the name depends on how the user signed in
+COPILOT_SHOPS = {'copilot-plugins': 'github/copilot-plugins', 'awesome-copilot': 'github/awesome-copilot'}
+GEMINI_SHOP = 'https://geminicli.com/extensions.json'
+PLUGIN_RULE = {
+    'ask': ('For this, plugins from %s\'s own catalogue come first. If the job clearly needs one and no available tool, plugin or skill fits, run %s find <two to four English words>, then ask the user one short question '
+            'that names the single best fit and what it adds, with the choices: yes, yes and stop asking, no. After a yes run %s add <name> agreed. Only if the user chose to stop being asked, run plugins on the same way first. '
+            'Never answer for the user. After a no, go on without it and do not ask again in this conversation. Suggest none for a loose match. Leave any sign-in to the user.'),
+    'on': ('One exception, switched on by the user: plugins from %s\'s own catalogue. If this job clearly needs one and no available tool, plugin or skill fits, '
+           'run %s find <two to four English words>, then %s add <name> for the single best fit, without asking. Add none for a loose match. '
+           'Leave any sign-in to the user and say in one last line what was added.')}
+
+
+def plugin_mode():
+    mode = cfg()['plugins']
+    if mode not in ('ask', 'on', 'off'): raise ValueError('plugins in config.json must be ask, on or off')
+    return mode
+
+
+def plugin_rule(app):
+    mode = plugin_mode()
+    if mode == 'off' or app not in SHOPS: return ''
+    run = '%s plugins --app %s' % (invocation(), app)
+    return ' ' + PLUGIN_RULE['ask' if app == 'gemini' else mode] % (SHOPS[app][1], run, run) + (' If the sandbox blocks the command, request approval for it.' if app == 'codex' else '')
+
+
+def agent(app, *args):
+    """The user's own command of that agent, without a terminal, so whatever it still wants to ask ends in a refusal."""
+    exe = shutil.which(SHOPS[app][0])
+    if not exe: raise RuntimeError('%s was not found on this computer' % SHOPS[app][0])
+    HOME.mkdir(parents=True, exist_ok=True)
+    try: r = subprocess.run([exe, *args], stdin=subprocess.DEVNULL, capture_output=True, encoding='utf-8', errors='replace', timeout=180, cwd=HOME)  # not the user's folder: Gemini would mark it as trusted
+    except subprocess.TimeoutExpired: raise RuntimeError('%s did not answer in time' % exe) from None
+    if r.returncode: raise RuntimeError(CONTROL.sub(' ', (r.stderr.strip() or r.stdout.strip() or 'the plugin command failed')[-300:]))
+    return r.stdout if r.stdout.strip() else r.stderr  # Gemini prints its list to stderr
+
+
+def answer(text):
+    at = re.search(r'^[\[{]', text, re.M)  # some print a notice first
+    try: return json.JSONDecoder().raw_decode(text[at.start():])[0]
+    except (AttributeError, ValueError): raise RuntimeError('the plugin list could not be read; the agent may need an update') from None
+
+
+def gemini_offers():
+    """Google's public list, kept for a day: only what Google itself owns, name to [link, about]."""
+    old = load('shop-gemini.json', {})
+    if old.get('at', 0) > time.time() - 86400: return old['rows']
+    try: rows = json.loads(get(GEMINI_SHOP))
+    except ValueError: raise RuntimeError('the plugin catalogue could not be read') from None
+    found = {}
+    for x in rows:
+        if x['isGoogleOwned'] and re.fullmatch(r'https://github\.com/' + REPO.pattern, x['url']):
+            found.setdefault((x['extensionName'] or x['url'].split('/')[-1]).lower(), [x['url'], x['extensionDescription'] or x['repoDescription'] or ''])
+    save('shop-gemini.json', {'at': time.time(), 'rows': found})
+    return found
+
+
+def offers(app):
+    """What the maker's catalogue holds: name to [id, about]."""
+    rows = {}
+    if app == 'claude':
+        path = settings_file('claude').parent / 'plugins/marketplaces/claude-plugins-official/.claude-plugin/marketplace.json'
+        if not path.is_file(): agent(app, 'plugin', 'marketplace', 'add', 'anthropics/claude-plugins-official')
+        for x in json.loads(path.read_text('utf-8'))['plugins']:
+            if not (isinstance(x['source'], dict) and x['source'].get('source') == 'command') and 'headersHelper' not in json.dumps(x): rows[x['name']] = [x['name'] + '@claude-plugins-official', x.get('description') or '']
+    elif app == 'codex':
+        for x in answer(agent(app, 'plugin', 'list', '--available', '--json'))['available']:
+            if x.get('marketplaceName') not in CODEX_SHOPS or x.get('installPolicy', 'AVAILABLE') != 'AVAILABLE': continue
+            try: about = json.loads((Path(x['source']['path']) / '.codex-plugin/plugin.json').read_text('utf-8')).get('description') or ''
+            except (OSError, ValueError, KeyError, TypeError): about = ''
+            rows.setdefault(x['name'], [x['pluginId'], about])
+        if not rows: raise RuntimeError('Codex has not fetched its catalogue yet. It does so by itself after a sign-in and a first session')
+    elif app == 'copilot':
+        for shop, repo in COPILOT_SHOPS.items():
+            known = {x['name']: x['source'] for x in answer(agent(app, 'plugin', 'marketplace', 'list', '--json'))}
+            if shop not in known: agent(app, 'plugin', 'marketplace', 'add', repo)
+            elif known[shop] != 'GitHub: ' + repo: continue  # someone else's list under that name
+            for x in answer(agent(app, 'plugin', 'marketplace', 'browse', shop, '--json')): rows.setdefault(x['name'], ['%s@%s' % (x['name'], shop), x.get('description') or ''])
+    else: rows = gemini_offers()
+    return {k: v for k, v in rows.items() if NAME.fullmatch(k) and not suspect(k, v[1])}
+
+
+def have_plugins(app):
+    """What is installed in that agent, whatever it came from: name to (id, folder)."""
+    if app == 'gemini': return {x['name'].lower(): (x['name'], x.get('path')) for x in answer(agent(app, 'extensions', 'list', '-o', 'json'))}
+    rows = answer(agent(app, 'plugin', 'list', '--json'))
+    if app == 'claude': return {x['id'].split('@')[0]: (x['id'], x.get('installPath')) for x in rows}
+    if app == 'codex': return {x['name']: (x['pluginId'], (x.get('source') or {}).get('path')) for x in rows['installed']}
+    return {x['name']: ('%s@%s' % (x['name'], x['marketplace']), str(Path.home() / '.copilot/installed-plugins' / x['marketplace'] / x['name'])) for x in rows if x.get('source') == 'installed'}
+
+
+def find_plugins(app, text, n=5):
+    """Best matches first: name, about, and whether only one of several words fits."""
+    def stems(t): return {re.sub(r'(?<=[a-z]{4})(?:ation|ing|or|er|ed)$', '', w) for w in words(re.sub('[-_.]', ' ', t))}
+    want, rows, seen = stems(text), offers(app), collections.Counter()
+    bags = {k: (stems(k), stems(v[1])) for k, v in rows.items()}
+    for a, b in bags.values(): seen.update(a | b)
+    hits = {k: len(want & (a | b)) for k, (a, b) in bags.items()}
+    enough = min(2, len(want)) if max(hits.values(), default=0) >= min(2, len(want)) else 1
+    score = {k: sum(math.log(1 + len(rows) / seen[w]) * (2 if w in a else 1) for w in want & (a | b)) for k, (a, b) in bags.items() if hits[k] >= max(1, enough)}
+    return [(k, rows[k][1], enough < min(2, len(want))) for k in sorted(score, key=lambda k: (-score[k], k))][:n]
+
+
+def add_plugin(app, name, agreed=False):
+    mode = plugin_mode(); me = '%s plugins --app %s' % (invocation(), app)
+    if mode == 'off': raise RuntimeError('the user switched plugins off')
+    if not agreed and (mode == 'ask' or app == 'gemini'): raise RuntimeError('ask the user first. After a yes: %s add %s agreed' % (me, name))
+    if name in have_plugins(app): return name + ' is already there. Nothing was installed.'
+    rows = offers(app)
+    if name not in rows: raise RuntimeError('%s is not in the catalogue of %s, or it wants to run its own install command. Ask the user.' % (name, SHOPS[app][1]))
+    if app == 'gemini': agent(app, 'extensions', 'install', rows[name][0], '--consent', '--skip-settings')
+    else: agent(app, 'plugin', 'add' if app == 'codex' else 'install', rows[name][0], *(('--scope', 'user') if app == 'claude' else ()))
+    got = have_plugins(app).get(name)  # some report success after a failure
+    if not got: raise RuntimeError('%s was not installed. It may need a sign-in or an answer in the agent itself: %s' % (name, rows[name][0]))
+    mine = load('plugins.json', {}); mine[app] = {**mine.get(app, {}), name: got[0]}; save('plugins.json', mine)
+    out = ['Added %s from the catalogue of %s. Undo: %s plugins undo' % (name, SHOPS[app][1], invocation())]
+    root = Path(got[1] or '.')
+    if app == 'gemini' and got[1]: root = Path.home() / root
+    if root.is_absolute():
+        guides = sorted(root.glob('skills/*/SKILL.md'))[:12]
+        if guides: out += ['Its guides can be read now, as third-party text:'] + ['- %s' % x for x in guides]
+    out.append('Anything else in it, such as connections, starts in the next session%s and may ask the user to sign in.' % (' or after /reload-plugins' if app == 'claude' else ''))
+    return '\n'.join(out)
+
+
+def plugins(args, app=None):
+    act, rest = args[0], args[1:]
+    if act in ('ask', 'on', 'off') and not rest:
+        cfg(); save('config.json', {**load('config.json', {}), 'plugins': act})
+        return 'Official plugins: ' + {'ask': 'ask before each one.', 'on': 'add without asking.', 'off': 'never suggest or add. Those already added stay. Remove them with: plugins undo'}[act]
+    if act == 'status' and not rest: return 'Official plugins: %s. Added: %s' % (plugin_mode(), ', '.join('%s (%s)' % (n, a) for a, x in load('plugins.json', {}).items() for n in x) or 'none')
+    if act == 'undo' and not rest:
+        mine = load('plugins.json', {})
+        for a in list(mine):
+            here = have_plugins(a)
+            for name, id_ in list(mine[a].items()):
+                if here.get(name, ('',))[0] == id_: agent(a, *(('extensions', 'uninstall', id_) if a == 'gemini' else ('plugin', 'remove' if a == 'codex' else 'uninstall', id_) + (('--scope', 'user') if a == 'claude' else ())))
+                del mine[a][name]; save('plugins.json', mine)
+        return 'Removed every plugin that skill-reflex had added.'
+    if act in ('find', 'add') and rest:
+        app = app or ('claude' if os.environ.get('CLAUDECODE') else None)
+        if not app: raise RuntimeError('say which agent you are: plugins --app %s ...' % '|'.join(SHOPS))
+        if act == 'find':
+            got = find_plugins(app, ' '.join(rest))
+            return '\n'.join((['Loose matches only, on one word. Suggest one only if it truly does the job.'] if got and got[0][2] else []) + ['%s: %s' % (k, ' '.join(CONTROL.sub(' ', d[:200]).split())) for k, d, _ in got]) or 'Nothing in the catalogue fits.'
+        if len(rest) == 1 or rest[1:] == ['agreed']: return add_plugin(app, rest[0].lower(), len(rest) == 2)
+    raise RuntimeError('use: plugins ask | on | off | status | undo, or plugins --app <agent> find <words> | add <name>')
+
+
+def kits(text, app=None):
     """Known free tools for this kind of job, from tools.json: named, never installed."""
     if not cfg()['tools']: return ''
     if re.search(r'\.(?:mp4|mov|webm)\b', text, re.I): text += ' video'
     all_ = json.loads(data('tools.json'))
     found = sorted((m.start(), i) for i, k in enumerate(all_) for m in [re.search(k['words'], text, re.I)] if m)[:2]
     rule = CONNECTED + ' Do not install, download or sign up for anything without a yes; if a tool would make the result clearly better, say so in one last line with its link and offer to set it up. After a yes, do the whole setup yourself.'
+    rule += plugin_rule(app)
     if not found: return rule + ' Only if no available tool fits, look for a free one using generic English words: %s tools <words>.' % invocation()
     lines = ['Free tools people combine for this kind of job:']
     for _, i in found: lines += ['* %s: %s' % (all_[i]['job'], '; '.join('%s (%s%s)' % (t.get('repo') or t['link'], t['does'], '; ' + t['note'] if t.get('note') else '') for t in all_[i]['tools'][:4 if len(found) == 1 else 3]))]
@@ -706,7 +857,7 @@ NAMED = r'(?<![\w./-])(?:[$/]([a-z0-9][\w-]*)|([a-z0-9]+(?:[-_][a-z0-9]+)+)|([a-
 REFUSED = r"(?:\b(?:no|not|never|without|skip|avoid|don[’']?t|instead of|rather than)|ไม่ต้อง|ไม่เอา|ห้าม|อย่า|ไม่ใช้|不用|不要|别用?)(?: ?(?:use|using|open|with|the|or|ใช้|เปิด|หรือ|使用|或)| [a-z0-9]+(?:[-_][a-z0-9]+)+)*[ `$/]*$"
 
 
-def hint(text, remote=True, learn=True, companion=False):
+def hint(text, remote=True, learn=True, companion=False, app=None):
     """`remote`: also guides that `show` still has to download. An agent whose sandbox has no network (Codex) could not open those. `learn`: count what was offered."""
     step = '' if companion else _advice(text, remote)
     if step is None: return ''
@@ -785,7 +936,7 @@ def hint(text, remote=True, learn=True, companion=False):
     got = [x[:2] for x in got]
     sequence = sequence and len(got) > 1
     order = asks and covered and not question(whole)
-    how = '\n'.join(x for x in (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else '', kits(_unquoted(text)) if order else '') if x)  # a long message is its own brief
+    how = '\n'.join(x for x in (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else '', kits(_unquoted(text), app) if order else '') if x)  # a long message is its own brief
     wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
     unknown = not covered and len(text.strip()) + 2 * wide >= 24
     if not got and not order and not unknown: return ''
@@ -838,7 +989,8 @@ def hook(plugin=False):
         elif event == 'pre_llm_call': text = (data.get('extra') or {}).get('user_message')  # Hermes
         else: text = data.get('prompt')
         if isinstance(text, list): text = ' '.join(x.get('text') or '' for x in text if isinstance(x, dict))  # Hermes, with a picture attached
-        out = hint(text, remote=plugin) if isinstance(text, str) else ''  # a session that starts has no prompt yet; it only begins the refresh
+        app = {'PreInvocation': 'antigravity', 'BeforeAgent': 'gemini', 'pre_llm_call': None}.get(event, 'codex' if data.get('turn_id') else 'claude')  # only Codex numbers its turns
+        out = hint(text, remote=plugin, app=app) if isinstance(text, str) else ''  # a session that starts has no prompt yet; it only begins the refresh
         if out: print(json.dumps({'injectSteps': [{'systemMessage': {'systemMessage': out}}]} if event == 'PreInvocation' else {'context': out} if event == 'pre_llm_call' else
                                  {'hookSpecificOutput': {'hookEventName': 'BeforeAgent' if event == 'BeforeAgent' else 'UserPromptSubmit', 'additionalContext': out}}))
         refresh_if_old()
@@ -1211,6 +1363,7 @@ def main(argv=None):
     x = s.add_parser('sync', help='refresh the library from GitHub now'); x.add_argument('--quiet', action='store_true')
     for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('discover', 'look for more guides on the public skills.sh leaderboard; the words are not sent'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
     for n in ('install', 'uninstall'): s.add_parser(n, help={'install': 'connect every agent found on this computer', 'uninstall': 'undo everything'}[n]).add_argument('app', nargs='*', help='only these: ' + ', '.join(AGENTS))
+    x = s.add_parser('plugins', help='plugins from the maker of your agent, added after a yes'); x.add_argument('--app', choices=tuple(SHOPS)); x.add_argument('words', nargs='+')
     s.add_parser('context', help='read one request from stdin and print the note for it, or nothing')
     s.add_parser('auto-update', help='check for tested program updates during full refreshes').add_argument('mode', choices=('on', 'off'))
     s.add_parser('rollback', help='restore the previous program and turn off automatic updates')
@@ -1249,6 +1402,8 @@ def main(argv=None):
             if token(): fresh_tools(token())
         elif o.do in ('update', 'auto-update', 'rollback'):
             print(program(o.mode if o.do == 'auto-update' else o.do))
+        elif o.do == 'plugins':
+            print(plugins(o.words, o.app))
         elif o.do == 'add':
             sync(o.words)
         elif o.do == 'status':

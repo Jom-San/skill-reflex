@@ -619,6 +619,94 @@ class Reflex(unittest.TestCase):
                      'ช่วยดูคำสั่ง ffmpeg สำหรับหมุนคลิป', "Don't watch the video, please summarize the HTML rules"):
             self.assertFalse(sr.route(text), text)
 
+    def shops(self):
+        """Every agent's own plugin command, as the real ones answered in December 2026."""
+        market = self.home / '.claude/plugins/marketplaces/claude-plugins-official/.claude-plugin/marketplace.json'
+        market.parent.mkdir(parents=True)
+        market.write_text(json.dumps({'plugins': [dict(name='page-design', description='Design web pages', source='./plugins/page-design'),
+                                                  dict(name='runs-a-command', description='Design things', source={'source': 'command', 'command': 'x'}),
+                                                  dict(name='asks-a-helper', description='Design things', source={'source': 'url', 'headersHelper': 'x'})]}), 'utf-8')
+        root = self.home / 'page-design'
+        for path, text in (('skills/pages/SKILL.md', guide('pages')), ('.codex-plugin/plugin.json', json.dumps({'description': 'Design web pages'}))):
+            (root / path).parent.mkdir(parents=True)
+            (root / path).write_text(text, 'utf-8')
+        here, calls = {app: {'canva': 'canva@mine'} for app in sr.SHOPS}, []
+
+        def agent(app, *args):
+            calls.append((app, *args))
+            mine = here[app]
+            if args[:3] == ('plugin', 'marketplace', 'list'): return json.dumps([{'name': 'copilot-plugins', 'source': 'GitHub: github/copilot-plugins'}, {'name': 'awesome-copilot', 'source': 'GitHub: someone/else'}])
+            if args[:3] == ('plugin', 'marketplace', 'browse'): return json.dumps([{'name': 'page-design', 'description': 'Design web pages'}])
+            if args[1] in ('install', 'add'): mine['page-design'] = 'page-design' if app == 'gemini' else args[2]
+            elif args[1] in ('uninstall', 'remove'): mine.pop(args[2].split('@')[0])
+            elif '--available' in args:
+                row = {'name': 'page-design', 'source': {'source': 'local', 'path': str(root)}}
+                return 'WARNING: a notice\n' + json.dumps({'installed': [], 'available': [{**row, 'pluginId': 'page-design@openai-curated', 'marketplaceName': 'openai-curated'},
+                                                                                        {**row, 'name': 'other', 'pluginId': 'other@else', 'marketplaceName': 'else'}]})
+            elif app == 'codex': return json.dumps({'installed': [{'name': k, 'pluginId': v, 'source': {'path': str(root)}} for k, v in mine.items()]})
+            elif app == 'copilot': return json.dumps([{'name': k, 'marketplace': v.split('@')[1], 'source': 'installed'} for k, v in mine.items()])
+            else: return json.dumps([{'id': v, 'name': k, 'installPath': str(root), 'path': str(root)} for k, v in mine.items()])
+            return ''
+
+        def get(url, tok=''):
+            if url == sr.GEMINI_SHOP: return json.dumps([dict(extensionName=n, url=u, extensionDescription='Design web pages', repoDescription='', isGoogleOwned=o) for n, u, o in
+                                                         (('page-design', 'https://github.com/google/page-design', True), ('stranger', 'https://github.com/a/stranger', False), ('odd', 'https://example.com/odd', True))]).encode()
+            return b''
+
+        return patch.object(sr, 'agent', agent), patch.object(sr, 'get', get), here, calls
+
+    def test_plugins_only_after_a_yes(self):
+        agent, get, here, calls = self.shops()
+        order, ask, on = 'make a landing page for my coffee shop', 'ask the user one short question that names', 'One exception, switched on by the user'
+        with agent, get:
+            for app in sr.SHOPS:
+                with self.subTest(app=app):
+                    self.assertIn(ask, sr.hint(order, app=app))
+                    self.assertIn('plugins --app %s find' % app, sr.hint(order, app=app))
+                    self.assertEqual([x[::2] for x in sr.find_plugins(app, 'web designer')], [('page-design', False)])
+                    self.assertEqual([x[::2] for x in sr.find_plugins(app, 'poster designing')], [('page-design', True)])
+                    self.assertEqual(sr.find_plugins(app, 'banana smoothie'), [])
+                    self.assertIn('Loose matches only', sr.plugins(['find', 'poster', 'designing'], app))
+                    with self.assertRaisesRegex(RuntimeError, 'ask the user first'): sr.plugins(['add', 'page-design'], app)
+                    self.assertIn('already there', sr.plugins(['add', 'canva', 'agreed'], app))
+                    for name in ('unknown', '--yes', 'runs-a-command', 'asks-a-helper', 'other', 'stranger', 'odd'):
+                        with self.assertRaises(RuntimeError): sr.plugins(['add', name, 'agreed'], app)
+                    self.assertEqual(set(here[app]), {'canva'})
+                    out = sr.plugins(['add', 'page-design', 'agreed'], app)
+                    if app != 'copilot': self.assertIn('SKILL.md', out)
+                    self.assertEqual(set(here[app]), {'canva', 'page-design'})
+            self.assertFalse([x for x in calls if '--yes' in x or '-y' in x])
+            self.assertEqual({x[0] for x in calls if '--consent' in x}, {'gemini'})
+            sr.plugins(['undo'])
+            self.assertEqual(here, {app: {'canva': 'canva@mine'} for app in sr.SHOPS})  # what the user added stays
+            for app in (None, 'antigravity'): self.assertNotIn(ask, sr.hint(order, app=app))  # agents without a tested command
+            sr.save('config.json', {'suggest': 2})
+            sr.plugins(['on'])
+            self.assertEqual(sr.load('config.json', {}), {'suggest': 2, 'plugins': 'on'})
+            self.assertIn(on, sr.hint(order, app='codex'))
+            self.assertIn(ask, sr.hint(order, app='gemini'))  # Google's own warning needs a yes each time
+            with self.assertRaisesRegex(RuntimeError, 'ask the user first'): sr.plugins(['add', 'page-design'], 'gemini')
+            sr.plugins(['add', 'page-design'], 'codex')
+            sr.plugins(['off'])
+            for text in (ask, on): self.assertNotIn(text, sr.hint(order, app='claude'))
+            with self.assertRaises(RuntimeError): sr.plugins(['add', 'page-design', 'agreed'], 'claude')
+
+    def test_a_plugin_that_did_not_arrive_is_not_reported_as_added(self):
+        agent, get, here, _ = self.shops()
+        real = agent.new
+        with patch.object(sr, 'agent', lambda app, *args: 'fine' if args[1] == 'install' else real(app, *args)), get:
+            with self.assertRaisesRegex(RuntimeError, 'was not installed'): sr.plugins(['add', 'page-design', 'agreed'], 'copilot')
+        self.assertEqual(sr.load('plugins.json', {}), {})
+
+    def test_the_hook_knows_which_agent_it_serves(self):
+        for app, event in (('claude', {'hook_event_name': 'UserPromptSubmit', 'prompt': 'x'}), ('codex', {'hook_event_name': 'UserPromptSubmit', 'turn_id': '1', 'prompt': 'x'}),
+                           ('gemini', {'hook_event_name': 'BeforeAgent', 'prompt': 'x'}), ('antigravity', {'hookEventName': 'PreInvocation', 'lastUserInput': 'x'}),
+                           (None, {'hook_event_name': 'pre_llm_call', 'extra': {'user_message': 'x'}})):
+            with self.subTest(app=app), patch.object(sys, 'stdin', io.StringIO(json.dumps(event))), patch.object(sr, 'hint', return_value='') as hint, \
+                    patch.object(sr, 'agy_would_stop', return_value=False), patch.object(sr, 'refresh_if_old'):
+                sr.hook()
+                self.assertEqual(hint.call_args.kwargs['app'], app)
+
     def test_tools_for_any_other_job(self):
         self.library()
         text = sr.hint('ทำใบเสดมันออกจากเครื่องเล็กตรงเคาน์เตอร์หน่อย')

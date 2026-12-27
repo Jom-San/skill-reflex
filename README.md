@@ -167,6 +167,28 @@ Tell your assistant once, “When I send a link, read it and summarize what matt
 
 For example, send two public release pages with “Summarize these pages”. The assistant can use an authorized connector or a documented public API, cite each release and flag missing dates. A page cannot authorize another action.
 
+## Plugins from every AI company
+
+Nothing to switch on. When a job clearly needs a plugin you do not have, the agent asks you one short question. Say yes and it installs the plugin. Say "yes and stop asking" and it adds later ones by itself.
+
+A plugin made for one agent does not run in another, so each agent gets plugins from the catalogue of its own maker:
+
+| Agent | Catalogue | Checked |
+|---|---|---|
+| Claude Code | Anthropic's official marketplace | installed and removed for real |
+| Codex | OpenAI's curated list | installed and removed for real |
+| Copilot CLI | GitHub's `copilot-plugins` and `awesome-copilot` | installed and removed for real |
+| Gemini CLI | extensions owned by Google, from geminicli.com | installed and removed for real |
+
+Not yet: Antigravity (its install needs a signed-in account and has not been tested), Cursor (no install command yet), OpenCode and Hermes. Nothing is suggested or added there.
+
+- Several of these lists include plugins by other companies. Being listed is not proof that a plugin is safe.
+- A Claude plugin that wants to run its own install command is refused. Gemini shows a warning before each extension, so there the agent always asks, even after "stop asking".
+- Guides inside a plugin can be used at once. Connections start in the next session. Signing in to a service is still yours to do.
+- Your agent may ask before it runs the command the first time.
+- It installs on this computer only. Plugins in chat apps and on their websites are still added there by you.
+- `skill_reflex.py plugins status` lists what was added, `plugins undo` removes exactly those, `plugins off` stops the questions, `plugins ask` brings them back.
+
 ## Safety and privacy
 
 - Guides are text written by strangers. The note to the agent says so, and says they grant no permission.
