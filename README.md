@@ -1,12 +1,14 @@
 # skill-reflex: automatic skill picker for Claude Code, Codex, Gemini CLI and other AI agents
 
-skill-reflex is a free, open-source helper for lazy people. You type a few words, as badly as you like. It looks at each message and quietly hands your AI agent three things:
+We built skill-reflex as a free, open-source project for everyone to use and share. You type a few words, as badly as you like. It looks at each message and quietly hands your AI agent three things:
 
 - **The skills that fit.** Agent Skills (`SKILL.md` guides), picked for you from a large public library.
 - **A brief based on the conversation.** The agent checks earlier work, resumes at the next step and asks one short question with options if the goal is still unclear.
 - **Tools for the job.** The agent checks available plugins, tools and chat commands first. Try “Summarize this clip” or “How much quota do I have left?” Video inspection and live usage depend on what the host can access. Skill Reflex supplies guidance and leaves permissions unchanged. If a tool is missing, the agent can look for a free option and ask before installation.
 
 You can also describe a problem in Thai or English, like “The export button does nothing” or “เครื่องเต็มอีกแล้ว”. The helper nudges your agent to use the context, suggest a first step and ask one short question if needed. Reporting a problem alone gives no permission to change files or send anything. For small talk and plain questions it mostly stays silent. If you cancel a poster and ask for slides instead, only the new request should guide the match. The assistant is prompted to look for counterexamples and try fresh cases after a correction.
+
+For a software project, name the framework and the steps you want. For example, if you have the [Reflex framework guides](https://reflex.dev/docs/ai/integrations/skills/), try “Check the Reflex docs, then run the Reflex app.” The helper looks for matching guides in that order. If a guide is missing, it still suggests what to check for each step. Your AI provider may charge for usage.
 
 The public package contains the same core used by the project team. Local guide libraries, settings, connected apps and their permissions can change the suggestions you see.
 
@@ -291,7 +293,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 ## ภาษาไทย
 
-**skill-reflex คือเครื่องมือฟรีที่เลือกสกิลให้ AI อัตโนมัติ** ใช้กับ Claude Code, Codex, Gemini CLI และ AI ตัวอื่น สำหรับคนที่ขี้เกียจเลือก skill เอง พิมพ์งานตามปกติ แล้ว AI จะได้คู่มือที่ตรงกับงานนั้นเอง ถ้าไม่มีอันไหนตรงก็เงียบ
+**เราทำ skill-reflex เพื่อให้ทุกคนใช้และแบ่งปันกันได้ฟรี** เครื่องมือนี้เลือกสกิลให้ AI อัตโนมัติ ใช้กับ Claude Code, Codex, Gemini CLI และ AI ตัวอื่น สำหรับคนที่ขี้เกียจเลือก skill เอง พิมพ์งานตามปกติ แล้ว AI จะได้คู่มือที่ตรงกับงานนั้นเอง ถ้าไม่มีอันไหนตรงก็เงียบ
 
 **AI ตัวไหนก็ได้** วางประโยคนี้ลงไป:
 

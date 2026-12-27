@@ -385,6 +385,26 @@ def cuts(text):
 DISK = 'safe move clean free disk space delete backup'  # the topic of an order to move a cache or clear a disk, in lang/*.json
 
 
+# A technical verb alone is a poor reason to pick a guide for a different framework.
+PROJECT = {
+    'setup python virtual environment venv': 'Check the existing Python environment and dependency files before creating or installing anything.',
+    'framework docs documentation reference lookup': 'Match the project version against its official reference. Verify the API you intend to use.',
+    'run server process restart reload': 'Check the project’s own run command and current process first. Verify the requested app responds. Leave unrelated processes alone.',
+}
+
+
+PROJECT_WORDS = set(words(' '.join(PROJECT) + ' app application web project new read consult search check create local development launch start set install component api event dependencies package using virtualenv configure existing initialize prepare'))
+
+
+def project_match(topic, stack, guide):
+    name = set(words(guide['name']))
+    if topic.startswith('setup '):
+        # A setup guide can name the framework only in its description.
+        return bool(name & {'python', 'venv'} and name & {'env', 'venv', 'setup', 'environment'} and stack & (name | set(words(guide['about']))))
+    phase = set(words('docs documentation reference' if topic.startswith('framework ') else 'process run server runtime restart'))
+    return bool(name & stack and name & phase)
+
+
 def topics(text, stages=None, infer=False, said=None):
     """The English search words for every line of lang/*.json that the text matches; whether a language file covers the text; whether it asks for anything. `said`: the words of the message behind each topic."""
     text = re.sub(r'\s{2,}', lambda m: '\n' if '\n' in m[0] else ' ', text)  # a thousand blank lines would keep the patterns busy for seconds
@@ -416,6 +436,8 @@ def topics(text, stages=None, infer=False, said=None):
                 candidate = re.sub(existing, lambda x: ' ' * len(x[0]), text, flags=re.I)
             m = re.search('(?:%s)(?![\u0e31\u0e34-\u0e3a\u0e47-\u0e4e])' % pat, candidate, re.I)  # a Thai vowel or tone mark next means the match stopped inside a longer word
             if not m or not words(en or m[0]): continue
+            if en in PROJECT and re.search(REFUSED, candidate[max(0, m.start()-80):m.start()].lower()): continue
+            if en in PROJECT and said is not None: said.setdefault(en, set()).update(words(m[0]))
             name = en or m[0]
             if name not in out: out.append(name)
             if said is not None: said.setdefault(name, set()).update(w for x in re.finditer(pat, candidate, re.I) for w in words(x[0])[:1] + words(x[0])[-1:])  # the ends only: "draft a press release and a blog" spans another job
@@ -924,6 +946,11 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
         if topic and stage_count > 1 and ranked and ranked[0][2] and not need:
             floor = .9  # a named format in a multi-step request can be a short word like PDF
         ranked = [x for x in ranked if (remote or not x[1].get('file', '').startswith('https:')) and x[1]['name'] not in refused]
+        if topic in PROJECT:
+            stack = set(words(re.sub(r'\bskill[-_ ]reflex\b', ' ', _unquoted(text), flags=re.I))) - PROJECT_WORDS
+            stack = stack & said.get(topic, set()) or stack
+            ranked = [x for x in ranked if project_match(topic, stack, x[1]) or x[1]['name'] in named]
+            floor = 0
         wanted = [x for x in ranked if x[1]['name'] in named and (not topic or x[0] >= floor)]
         ranked = [x for x in ranked if x[2] >= need]
         near = [x for x in ranked if x[0] >= max(floor, ranked[0][0] * .8)][:2 if topic else None]
@@ -936,13 +963,20 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
             # The runner-up does the same job as the best match, so it is left out unless the user asked for it.
             homes = [x[1]['repo'] for x in near]
             picks += [(*x[:2], topic, stages.get(topic, len(text))) for n, x in enumerate(near) if not n or x in wanted or named_collection(homes[n], raw) and homes[n] not in homes[:n]]
-            if near: used |= said.get(topic, set())
+            if near or topic in PROJECT: used |= said.get(topic, set())
             continue
         for x in near:  # a job the word lists do not know: only when words are left that no other guide covers
             fresh = raw & set(words(x[1]['name'].replace('-', ' '))) - used
             if x[1] in [p[1] for p in picks] or x not in wanted and len(fresh) < (1 if several else 2): continue
             at = re.search(r'\b(?:%s)' % '|'.join(map(re.escape, [x[1]['name']] if x in wanted else fresh)), low)
             picks.append((*x[:2], topic, len(cuts(low[:at.start()])) if at else 0)); used |= fresh
+    project = [t for t in stages if t in PROJECT]
+    # "Check documentation" is not a request to generate documentation.
+    specific = {step for _, _, topic, step in picks if topic in PROJECT}
+    if len(project) > 1: specific.update(stages[t] for t in project)
+    if specific:
+        incidental = ('backend api server', 'documentation docs generate', 'frontend ui interface responsive')
+        picks = [x for x in picks if x[3] not in specific or x[1]['name'] in named or x[2] not in incidental]
     # For one deliverable, prefer its explicit file format over incidental subject matches.
     formats = set(re.findall(r'(?<![a-z0-9])(?:excel|xlsx|powerpoint|pptx|word|docx|pdf)(?![a-z0-9])', low)) if not several else set()
     formats.update(ext for app, ext in [('excel', 'xlsx'), ('word', 'docx'), ('powerpoint', 'pptx')] if app in formats)
@@ -978,6 +1012,8 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     if learn: offered([(r['name'], topic) for r, topic in got])
     lines = ([how] if how else []) if companion else ['[skill-reflex] ' + (how or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]
     if (got or order) and cfg()['brief'] and ORDER_STEPS not in how: lines.append(ORDER_STEPS)
+    if order and project and cfg()['brief']:
+        lines.extend(PROJECT[t] for t in sorted(project, key=stages.get) if stages[t] in specific)
     if got:
         label = 'Guide match' if len(got) == 1 else 'Guide matches, ' + ('in suggested sequence' if sequence else 'ranked by relevance')
         lines.append('%s. Open only what the current step needs with %s show <name>. If none fits or a direct tool is enough, use the simplest tool and check the result.' % (label, me))

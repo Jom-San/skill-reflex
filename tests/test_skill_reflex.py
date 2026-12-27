@@ -229,6 +229,61 @@ class Reflex(unittest.TestCase):
     def names(self, text):
         return re.findall(r'^- ([^: \n]+)', sr.hint(text), re.M)
 
+    def test_project_guides_follow_the_named_stack_and_requested_stages(self):
+        self.library(setup_python_env='Create a Python environment and install Juniper dependencies.',
+                     juniper_docs='Juniper framework reference for components and events.',
+                     juniper_process_management='Compile, run or restart a Juniper server and view logs.',
+                     cedar_process_management='Run and restart a Cedar development server.',
+                     documentation_lookup='Look up current framework docs.',
+                     backend_patterns='Create backend server API routes.')
+        setup, docs, run = 'setup-python-env', 'juniper-docs', 'juniper-process-management'
+        for q in ('Set up the Python environment for Juniper, then check the Juniper docs, then run the server',
+                  'ช่วยเตรียมสภาพแวดล้อม Python ให้แอป Juniper แล้วดูคู่มือ Juniper จากนั้นรันเซิร์ฟเวอร์',
+                  '帮我配置 Juniper 的 Python 环境，然后查文档，最后启动服务器'):
+            with self.subTest(q=q):
+                self.assertEqual(self.names(q), [setup, docs, run])
+        self.assertEqual(self.names('Restart my Cedar server'), ['cedar-process-management'])
+        self.assertIn(run, self.names('Do not touch the database, just restart the Juniper server'))
+        self.assertEqual(self.names('Check the Juniper docs then restart my Juniper server'), [docs, run])
+        self.assertEqual(self.names('Run the Juniper app then check the Juniper docs'), [run, docs])
+        self.assertNotIn(run, self.names('Restart my Spruce server'))
+        self.assertNotIn(setup, self.names('Set up the Python environment for Spruce'))
+        self.assertNotIn(run, self.names('Check Juniper docs, do not restart the Juniper server'))
+        self.assertNotIn(run, self.names('Translate "restart the Juniper server" into Thai'))
+        self.assertNotIn(run, self.names('The Juniper server is running now'))
+        self.assertNotIn(run, self.names('Explain the Juniper app logo'))
+        self.assertNotIn(setup, self.names('Set up a Python environment for Spruce and install dependencies'))
+        self.assertNotIn(docs, self.names('Check the Cedar docs then run the Juniper server'))
+        self.assertNotIn(run, self.names('ช่วยดูคู่มือ Juniper ไม่ต้องรันเซิร์ฟเวอร์'))
+        self.assertNotIn(run, self.names('帮我查 Juniper 文档，不要启动服务器'))
+
+    def test_our_name_does_not_request_a_framework(self):
+        self.library(reflex_docs='Framework documentation and reference for Reflex.',
+                     reflex_process_management='Run or restart the Reflex server.')
+        self.assertEqual(self.names('Check Reflex docs then run the Reflex app'), ['reflex-docs', 'reflex-process-management'])
+        for q in ('Check the Skill Reflex docs', 'Check the skill-reflex docs', 'Run the Skill Reflex app'):
+            with self.subTest(q=q):
+                self.assertEqual(self.names(q), [])
+
+    def test_project_words_in_ordinary_requests(self):
+        for q in ('ช่วยตรวจเอกสารนี้ให้หน่อย', 'เปิดแอปธนาคารไม่ได้', 'ช่วยสร้าง Python script ให้หน่อย', '帮我查看这个文档'):
+            with self.subTest(q=q):
+                said = {}
+                sr.topics(q, said=said)
+                self.assertFalse(set(said) & set(sr.PROJECT))
+
+    def test_project_checks_work_without_a_matching_guide(self):
+        self.library(document_generate='Generate docs and documentation', backend_patterns='Backend API server')
+        hint = sr.hint('Set up a Python environment for Spruce then run the Spruce app')
+        self.assertLess(hint.index('existing Python environment'), hint.index('current process'))
+        self.assertNotIn('official reference', hint)
+        self.assertEqual(self.names('Check documentation then run the Spruce server'), [])
+        self.assertNotIn('official reference', sr.hint('Check Google Docs for the totals'))
+        for q in ('Check the code and generate documentation then restart the server', '帮我检查代码，然后生成文档，再启动服务器'):
+            with self.subTest(q=q):
+                self.assertNotIn('official reference', sr.hint(q))
+        self.assertNotIn('current process', sr.hint('Translate "run the app" into Thai'))
+
     def test_hint_picks_by_topic(self):
         self.library(pptx='Create slides and presentation decks', summarize_meeting='Turn a meeting transcript into minutes',
                      debugging='Find the root cause of a bug or error', cut='Cut features from a game plan')
