@@ -4,7 +4,7 @@
 Keeps a local library of public SKILL.md files from GitHub, refreshes it by itself, and tells the
 agent which ones fit each message, or stays silent. Python 3.9+, standard library only, no model calls.
 """
-import argparse, collections, hashlib, json, math, os, re, shlex, shutil, subprocess, sys, time, urllib.parse
+import argparse, base64, collections, hashlib, json, math, os, re, shlex, shutil, subprocess, sys, time, unicodedata, urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -747,6 +747,9 @@ def plugins(args, app=None):
     raise RuntimeError('use: plugins ask | on | off | status | undo, or plugins --app <agent> find <words> | add <name>')
 
 
+KNOWN = 'Free tools people combine for this kind of job:'
+
+
 def kits(text, app=None, shot=False):
     """Known free tools for this kind of job, from tools.json: named, never installed."""
     if not cfg()['tools']: return ''
@@ -757,7 +760,7 @@ def kits(text, app=None, shot=False):
     rule = CONNECTED + ' Do not install, download or sign up for anything without a yes; if a tool would make the result clearly better, say so in one last line with its link and offer to set it up. After a yes, do the whole setup yourself.'
     rule += plugin_rule(app)
     if not found: return rule + ' Only if no available tool fits, look for a free one using generic English words: %s tools <words>.' % invocation()
-    lines = ['Free tools people combine for this kind of job:']
+    lines = [KNOWN]
     for _, i in found: lines += ['* %s: %s' % (all_[i]['job'], '; '.join('%s (%s%s)' % (t.get('repo') or t['link'], t['does'], '; ' + t['note'] if t.get('note') else '') for t in all_[i]['tools'][:4 if len(found) == 1 else 3]))]
     return '\n'.join(lines + [rule])
 
@@ -785,6 +788,51 @@ def opened(name):
         use[key][1] += 1
         try: save('use.json', use)
         except OSError: pass  # a sandbox: then nothing is learned, and nothing is put aside
+
+
+# Topics that take writing or thinking, not a craft tool. On these orders one line about who is asking (`_who` in lang/) beat both the long rules below and no note at all.
+EVERYDAY = {'accounting finance budget statement', 'ads paid creative', 'article writing content', 'brainstorm brainstorming idea name', 'budget planner finance', 'business plan strategy',
+    'cash runway cfo finance unit economics', 'cold email outreach prospecting', 'competitor competitive market research', 'content strategy', 'copywriting landing page copy', 'customer feedback research sentiment',
+    'customer reply tone email', 'customer support ops ticket', 'data analysis analyst', 'email draft reply drafter', 'event planning', 'event planning campaign', 'expense report', 'financial statement cash flow budget finance',
+    'hiring job description interview', 'humanizer editing prose writing', 'interface copy copywriting', 'launch announcement press release', 'launch plan product', 'legal contract review counsel', 'lesson quiz teaching',
+    'marketing plan campaign', 'meeting transcript minutes summarize', 'okr performance review', 'persona customer journey', 'personal finance budget', 'pricing packaging',
+    'prioritization feature request', 'privacy policy compliance', 'privacy policy terms compliance', 'proposal quote writer', 'proposal writer', 'report weekly', 'resume job', 'risk mortem plan challenge', 'sales forecast',
+    'social media content', 'social media content calendar', 'sop steps policy document', 'survey design questionnaire', 'survey responses analyst', 'translate translation', 'vendor procurement', 'vendor procurement supplier',
+    'video script storyboard content', 'writing plans implementation task breakdown'}
+# Craft words that everyday orders use too ("ทำคลิป", "มือถือ", "ร้านพัง"): on orders it had not seen, the picker was right 378 times of 405 when it disagreed with these.
+LOOSE = {'cohort retention churn analysis', 'deep research source', 'frontend design website taste', 'frontend ui interface responsive', 'image generation edit', 'infographic poster print', 'kpi dashboard',
+    'mobile native phone', 'performance optimization', 'spreadsheet xlsx excel', 'systematic debugging error root cause bug', 'video editing trim clip'}
+FILES = r'(?<![a-z])(?:excel|xlsx|csv|powerpoint|pptx|word|docx|pdf)(?![a-z])|ไฟล์|แนบ'
+CODE = r'`|\w\(\)|[a-z]_[a-z]|\b[a-z]{3,}[A-Z][a-z]|(?<!\S)--[a-z]|\w\.(?:py|jsx?|tsx?|go|rs|java|rb|php|css|html|json|ya?ml|toml|sh|sql)\b|\b(?:api|deploy|docker|endpoint|git|github|npm|refactor|regex|repo|sdk|sql)\b|\bbuild (?:ไม่|พัง|fail)'  # someone who writes this is from the field
+
+
+def who(text):
+    """Who is asking and what they need, in the language of the order. Only a language whose line won its own blind test has one."""
+    text = _unquoted(text)
+    lead = re.split('[\u0e00-\u0e7f]', text, maxsplit=1)[0]
+    last = re.split(r'[.!?]\s|[。！？]|(?<![:\n])\n', lead)[-1]  # "Translate this: ขอบคุณค่ะ" is an order in English, "Dear customer, ... two weeks. แปลให้หน่อย" is not
+    w = re.findall('[a-z]+', last.lower()); common = sum(x in ENGLISH for x in w)
+    other = re.search('[\u3040-\u9fff\uac00-\ud7af]', last) or common and re.search(r':\s*$', last) or common > 1 and len(w) > 2
+    name = 'th' if lead != text and not other else 'zh' if re.search('[\u3400-\u9fff]', text) and 'zh.json' in dict(languages(text)) else 'en'
+    return json.loads(data('lang/%s.json' % name)).get('_who', '')
+
+
+def everyday(text):
+    """How sure the picker of docs/market.html is that this message is one of that page's everyday jobs, 0 to 1. Many orders hold no word that asks: "ของขวัญให้หัวหน้า ซื้ออะไรดี"."""
+    try: m = json.loads((HERE / 'docs/market-pick.js').read_text('utf-8')[5:])
+    except (OSError, ValueError): return 0
+    text = re.sub('[0-9๐-๙]+', '0', unicodedata.normalize('NFC', text).lower())
+    text = ' %s ' % ' '.join(''.join(c if c == '0' or unicodedata.category(c)[0] in 'LM' else ' ' for c in text).split())
+    spots = set()
+    for n in 2, 3, 4:
+        for i in range(len(text) - n + 1):
+            h = 2166136261
+            for c in text[i:i + n]: h = (h ^ ord(c)) * 16777619 & 0xffffffff
+            spots.add((h ^ h >> 15) % m['size'])
+    w, size, step = base64.b64decode(m['w']), len(m['ids']), m['step'] / (len(spots) ** .5 or 1)
+    s = [b + step * sum((w[(x * size + k) // 2] >> (x * size + k) % 2 * 4 & 15) - 7 for x in spots) for k, b in enumerate(m['b'])]
+    s = [math.exp(x - max(s)) for x in s]
+    return sum(x for x, name in zip(s, m['ids']) if name not in ('none', 'app', 'slides', 'web')) / sum(s)
 
 
 ORDER_STEPS = 'Follow the user’s order and the inputs each step needs. Set an observable acceptance check for each step. Check a guide against the actual input, tools and desired output, then skip or replace a poor fit. Check the actual output against its acceptance check. If a check fails, pause only dependent steps. Find the cause, fix it within scope or try another authorized method. Retest the original and a fresh case. For important decisions, try a counterexample. Distinguish real runs from simulations. Report only relevant gaps that remain and what you tried.'
@@ -960,7 +1008,7 @@ def _intent(t):
 
 
 # A guide the user names: "pptx-en", "/tdd", "$tdd", "`tdd`", "the tdd skill". REFUSED is what stands before one they do not want.
-NAMED = r'(?<![\w./-])(?:[$/]([a-z0-9][\w-]*)|([a-z0-9]+(?:[-_][a-z0-9]+)+)|([a-z0-9][\w-]*) (?:skill|guide)\b)(?![\w/-]|\.\w)|`([a-z0-9][\w.-]*)`|(?:สกิล|技能)\s*([a-z0-9][\w-]*)'
+NAMED = r'(?<![\w./-])(?:[$/]([a-z0-9][\w-]*)|((?=[\w-]*[a-z])[a-z0-9]+(?:[-_][a-z0-9]+)+)|([a-z0-9][\w-]*) (?:skill|guide)\b)(?![\w/-]|\.\w)|`([a-z0-9][\w.-]*)`|(?:สกิล|技能)\s*([a-z0-9][\w-]*)'
 REFUSED = r"(?:\b(?:no|not|never|without|skip|avoid|don[’']?t|instead of|rather than)|ไม่ต้อง|ไม่เอา|ห้าม|อย่า|ไม่ใช้|不用|不要|别用?)(?: ?(?:use|using|open|with|the|or|ใช้|เปิด|หรือ|使用|或)| [a-z0-9]+(?:[-_][a-z0-9]+)+)*[ `$/]*$"
 
 
@@ -1057,9 +1105,17 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
         if len(got) < limit and x[1] not in [r for r, *_ in got]: got.append(x[1:])
     if sequence: got.sort(key=lambda x: x[2])
     got = [x[:2] for x in got]
-    sequence = sequence and len(got) > 1
     order = asks and covered and not question(whole)
-    how = '\n'.join(x for x in (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else '', kits(_unquoted(text), app, SHOT in groups and 'video editing trim clip' not in groups) if order else '') if x)  # a long message is its own brief
+    sets = kits(_unquoted(text), app, SHOT in groups and 'video editing trim clip' not in groups) if order else ''
+    # An everyday order gets one line and nothing else, unless a craft, a file or a guide of the user's choice is part of it.
+    line = who(text) if cfg()['brief'] and not companion and not re.search(CODE, re.sub(r'https?://\S+', ' ', whole), re.A) else ''
+    plain = line and set(groups) <= EVERYDAY | LOOSE and everyday(text) >= (.6 if order else .9)
+    if not (plain or order and set(groups) & EVERYDAY and (stage_count < 2 or set(groups) <= EVERYDAY)): line = ''
+    if line and (plain or set(groups) <= EVERYDAY and not sets.startswith(KNOWN)) and not named and not re.search(FILES, low) and not any(named_collection(x[0]['repo'], raw) for x in got):
+        got = [x for x in got if x[0]['repo'] == 'local']
+        if not got: return '[skill-reflex] ' + line
+    sequence = sequence and len(got) > 1
+    how = '\n'.join(x for x in (line or (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else ''), sets) if x)  # a long message is its own brief
     wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
     unknown = not covered and len(text.strip()) + 2 * wide >= 24
     if not got and not order and not unknown: return ''
@@ -1070,7 +1126,7 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
         if not (sequence or named): return ''
     if learn: offered([(r['name'], topic) for r, topic in got])
     lines = ([how] if how else []) if companion else ['[skill-reflex] ' + (how or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]
-    if (got or order) and cfg()['brief'] and ORDER_STEPS not in how: lines.append(ORDER_STEPS)
+    if (got or order) and cfg()['brief'] and not line and ORDER_STEPS not in how: lines.append(ORDER_STEPS)
     if order and APP_PLAN in groups and cfg()['brief']:
         lines.append('Identify the audience, their problem and one core task for the first version. Show the shortest path through it, '
                      'a check with sample data and what can wait. For a plan only, stop there. Keep free apps free. '

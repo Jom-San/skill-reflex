@@ -20,7 +20,7 @@ Try the updated café demo in [English](https://jom-san.github.io/skill-reflex/e
 
 ## Install
 
-[简体中文 · 查看示例和使用方法](https://jom-san.github.io/skill-reflex/?lang=zh) · [ภาษาไทย · ลองใช้](https://jom-san.github.io/skill-reflex/?lang=th)
+[简体中文 · 查看示例和使用方法](https://jom-san.github.io/skill-reflex/?lang=zh) · [ภาษาไทย · ลองใช้](https://jom-san.github.io/skill-reflex/?lang=th) · [ตลาดสกิล หยิบงานไปวางในแชตได้เลย](https://jom-san.github.io/skill-reflex/market.html)
 
 **Any AI agent.** Paste this into the one you use:
 
@@ -125,6 +125,8 @@ Check the result, too. For a mobile page, a useful test is whether someone can r
 
 We gave 32 short orders ("a poster for our garage sale saturday", "คิดโปรร้านซักผ้าให้หน่อย เงียบมาก"), none of them used while building the tool, to Claude Sonnet 5.6 twice, once with the brief and once without. Another company's model compared the answers without knowing which was which. It preferred the answer with the brief 23 times and the one without it 8 times, and saw no difference once. The answers with the brief took longer, 20 seconds instead of 14 on average, and were about a third longer. With the larger Claude Opus 5.6 the same 32 orders gave 27 to 4, with one tie, in 61 seconds instead of 40. These are small tests, not proof. The brief has one more rule since then, not counted in these numbers: do not hand the person steps the agent can do itself.
 
+**Everyday orders typed in Thai now get one line, not the brief.** By 28 December the whole note had grown to about 4,000 characters. On 30 everyday Thai orders in Claude Code (Claude Sonnet 5.6) the answers with it won 9 times, lost 9 and tied 12 against no helper at all, so for these orders it earned nothing. We replaced it with one line that tells the agent who is asking: someone outside the field, on a phone, who will use the answer as it is and does not know what they do not know. On 50 new orders, written by another company's model and never used while building it, that line won 38, lost 3 and tied 9 against no helper. The same blind judge, when told nothing about the person, gave 25, 5 and 20. Orders about code, files, video and other craft work still get the brief and the guides, and so do English and Chinese: the line has not been tried there.
+
 When does it speak? Two other AI companies wrote 164 fresh messages. The brief came with 63 of the 80 jobs, and stayed away from 61 of the 84 messages that needed none (small talk, questions, follow-ups, corrections). A few small fixes came after that count.
 
 ## Why this and not something else
@@ -139,7 +141,7 @@ They also work together: skills you installed yourself are searched first.
 
 ## How well it works
 
-The brief is the part that makes answers better: 27 to 4 on Claude Opus 5.6 and 23 to 8 on Claude Sonnet 5.6, on 32 orders neither had seen (above).
+The brief is the part that makes answers better: 27 to 4 on Claude Opus 5.6 and 23 to 8 on Claude Sonnet 5.6, on 32 orders neither had seen. For everyday orders in Thai one line did better than the brief: 25 to 5 with 20 ties on 50 new orders (both above).
 
 Guides are a smaller help, and we measured that too:
 
@@ -323,9 +325,12 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 2. พิมพ์งานต่อท้าย
 3. กดส่ง (แอปต้องเปิดลิงก์ได้)
 
+ไม่ได้เขียนโค้ด ใช้ [ตลาดสกิล](https://jom-san.github.io/skill-reflex/market.html) ง่ายกว่า พิมพ์งานหรือหยิบจากแผง แล้ววางในแอปที่ใช้อยู่
+
 เรื่องที่ควรรู้
 
 - สั่งสั้น ๆ ด้วยคำบ้าน ๆ ได้เลย มันบอก AI ให้หาศัพท์ที่ถูก หาข้อมูลเมื่อจำเป็น นึกภาพงานตอนเสร็จ แล้วทำจนจบ เทียบแบบปิดชื่อกับคำสั่งใหม่ 32 งาน แบบมีตัวช่วยชนะ 27 แพ้ 4 เสมอ 1 กับ Claude Opus 5.6 และชนะ 23 แพ้ 8 เสมอ 1 กับ Claude Sonnet 5.6 (ช้าลงราวครึ่งหนึ่ง)
+- งานทั่วไปที่สั่งเป็นภาษาไทย ตอนนี้เติมให้แค่บรรทัดเดียวว่าคนสั่งเป็นใคร แทนข้อความยาว สอบกับคำสั่งใหม่ 50 ข้อใน Claude Code (Claude Sonnet 5.6) ชนะแบบไม่มีตัวช่วย 25 แพ้ 5 เสมอ 20 โดยกรรมการไม่รู้ว่าใครเป็นคนถาม งานโค้ด งานไฟล์ และภาษาอื่นยังใช้แบบเดิม
 - บอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุดของงานนั้น เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
 - เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำสั่งสั้น ๆ อย่าง "ทำต่อเลย" จะไม่มีอะไรเพิ่มเข้าไป
 - ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด

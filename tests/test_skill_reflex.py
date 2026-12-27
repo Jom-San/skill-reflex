@@ -238,6 +238,60 @@ class Reflex(unittest.TestCase):
     def names(self, text):
         return re.findall(r'^- ([^: \n]+)', sr.hint(text), re.M)
 
+    def helped(self, text):
+        """An order gets the brief, or the one line that everyday orders in a measured language get."""
+        note = sr.hint(text); self.assertTrue('How to take' in note or sr.who(text) and sr.who(text) in note, text)
+
+    def test_everyday_orders_get_one_line(self):
+        self.library(general_counsel='Legal contract review counsel', content_strategy='Plan content strategy')
+        for q in ('ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง', 'ตอบลูกค้าที่รีวิวหนึ่งดาวให้หน่อย', 'ทำคอนเทนต์ให้ร้านก๋วยเตี๋ยวหน่อย',
+                  'ประกาศรับสมัครพนักงานร้านหมูกระทะ', 'ควรเปิดสาขาสองดีมั้ย', 'ลูกค้ายังไม่จ่าย ค้าง 2 เดือนแล้ว ช่วยร่างข้อความทวงให้ที'):
+            with self.subTest(q=q):
+                note = sr.hint(q)
+                self.assertEqual(note, '[skill-reflex] ' + sr.who(q))
+        # A guide or a collection the user names is still handed over, and so is one of the user's own.
+        self.assertEqual(self.names('ใช้ general-counsel ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ให้หน่อย'), ['general-counsel'])
+        sr.save('config.json', {'brief': False}); self.assertNotIn(sr.who('ไทย'), sr.hint('ตอบลูกค้าที่รีวิวหนึ่งดาวให้หน่อย'))
+
+    def test_the_one_line_is_only_for_everyday_orders(self):
+        for q in ('ช่วยเพิ่มปุ่มโหมดมืดในหน้าตั้งค่า', 'แก้เทสต์ให้ผ่านหน่อย', 'เขียนสคริปต์แบ็กอัปฐานข้อมูลทุกคืน', 'ช่วยดูว่าทำไม build ไม่ผ่าน', 'ทำ api ให้ดึงรายชื่อลูกค้า',
+                  'ช่วยเขียนอีเมลใน `send_mail()` ให้หน่อย', 'ช่วยเขียนอีเมลต้อนรับใน templates/welcome.html ให้หน่อย', 'ช่วยทำให้หน่อยได้ไหม',
+                  'Write an email to my landlord about the broken pump', 'make the tests pass', '写邮件'):
+            with self.subTest(q=q):
+                self.assertIn('How to take', sr.hint(q)); self.assertNotIn(sr.who('ไทย'), sr.hint(q))
+
+    def test_the_one_line_is_in_the_language_of_the_order(self):
+        for q in ('Translate this into English: ขอเลื่อนส่งของเป็นวันศุกร์หน้านะคะ', 'Please reply to this customer in Thai:\n\nของยังไม่ถึงเลยค่ะ',
+                  'Write a reply to a customer who says "ของยังไม่ถึงเลย"', 'write a polite email to my supplier บริษัท สยามไม้ จำกัด',
+                  'help me write a caption for my cafe ร้านกาแฟริมน้ำ', '请帮我把这句话翻译成中文：ขอบคุณที่รอค่ะ'):
+            with self.subTest(q=q): self.assertEqual(sr.who(q), ''); self.assertNotIn(sr.who('ไทย'), sr.hint(q))
+        for q in ('Caption IG ร้านกาแฟเปิดใหม่ ขอ 3 แบบ', 'ช่วยแปลเป็นไทยหน่อย: Dear customer, your order has been delayed by two weeks.',
+                  'Dear customer, your order has been delayed. We are sorry for that. ช่วยแปลให้หน่อย', 'Can you send it to me by Monday?\n\nตอบเมลนี้ให้หน่อย',
+                  '"We would like to see you on Monday at 10." ช่วยร่างอีเมลตอบให้หน่อย', 'how to เขียนแคปชั่นขายของให้หน่อย', 'press on nails ช่วยคิดราคาให้หน่อย'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who('ไทย'))
+
+    def test_the_picker_hears_orders_without_a_request_word(self):
+        for q in ('ประกาศรับสมัครพนักงานร้านหมูกระทะ', 'สัญญาจ้างคนเก็บมะม่วง ช่วงมีนาถึงพฤษภา จ่ายรายกิโล', 'จ้างแม่บ้านคนแรก ต้องเขียนตกลงอะไรบ้าง', 'ควรเปิดสาขาสองดีมั้ย'):
+            with self.subTest(q=q): self.assertGreater(sr.everyday(q), .9); self.assertIn(sr.who(q), sr.hint(q))
+        for q in ('วันนี้เหนื่อยมาก รถติดตั้งแต่ห้าโมงเย็น', 'เมื่อก่อนพ่อเคยทำเว็บขายกล้วยไม้ด้วยนะ ตอนนี้เลิกไปแล้ว เหลือแต่ต้นเต็มบ้าน', 'สรุปประเด็นประชุมเรียบร้อยหมดแล้วนะ', 'ขอบคุณมาก'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '')
+        with patch.object(sr, 'HERE', Path('/nowhere')): self.assertEqual(sr.everyday('ประกาศรับสมัครพนักงานร้านหมูกระทะ'), 0)
+
+    def test_everyday_words_are_not_craft_words(self):
+        bug, deck = 'systematic debugging error root cause bug', 'slides presentation deck pptx'
+        for q in ('ช่วยเขียนแคปชั่นให้หน่อย ลงไอจีอาทิตย์ละสองครั้งพอ', 'ปั๊มน้ำพัง ช่วยเขียนข้อความบอกเจ้าของห้องให้หน่อย', 'ลูกค้ายังไม่จ่าย ค้าง 2 เดือนแล้ว ช่วยร่างข้อความทวงให้ที',
+                  'ช่วยร่างสัญญาจ้างช่าง งานไม่ผ่านยังไม่จ่ายงวดสุดท้าย', 'ทักลูกค้าไปแล้วเงียบไปเลย ช่วยเขียนข้อความตามให้หน่อย'):
+            with self.subTest(q=q): self.assertNotIn(bug, sr.topics(q)[0])
+        for q in ('เว็บล่มอีกแล้ว ช่วยแก้ให้หน่อย', 'กดปุ่มสั่งซื้อแล้วค้าง แก้ให้ที', 'แอปพังสองครั้งแล้ว ช่วยดูให้หน่อย', 'อัปโหลดไฟล์ไม่ผ่าน ช่วยแก้ให้หน่อย', 'ช่วยดูหน่อยว่าสคริปต์เงียบไปเลยเพราะอะไร'):
+            with self.subTest(q=q): self.assertIn(bug, sr.topics(q)[0])
+        for q, wanted in (('ทำสไลเสนองานพรุ่งนี้ให้หน่อย', True), ('ขอสไลท์ 5 หน้า', True), ('ช่วยทำสไลด์ต่อ', True), ('คิดราคาหมูสไลซ์แพ็คละครึ่งโลให้หน่อย', False),
+                          ('ช่วยเขียนประกาศซ่อมสไลเดอร์สวนน้ำ', False), ('ช่วยเขียนป้ายเตือนสไลด์สนามเด็กเล่น', False)):
+            with self.subTest(q=q): self.assertEqual(deck in sr.topics(q)[0], wanted); self.assertEqual(sr.KNOWN in sr.kits(q), wanted)
+        for q, wanted in (('เงินในบัญชีแทบไม่ขยับ ช่วยวางแผนออมให้หน่อย', False), ('ทำภาพให้ขยับได้หน่อย', True), ('ปลูกผักหลังบ้าน ช่วยวางแผนให้หน่อย', False), ('ทำระบบหลังบ้านร้านออนไลน์ให้หน่อย', True)):
+            with self.subTest(q=q): self.assertEqual(sr.KNOWN in sr.kits(q), wanted)
+        # A range of numbers or a phone number is not the name of a guide.
+        self.assertEqual([m for m in re.finditer(sr.NAMED, 'ขายใบละ 75-95 บาท โทร 02-000-0000')], [])
+
     def test_project_guides_follow_the_named_stack_and_requested_stages(self):
         self.library(setup_python_env='Create a Python environment and install Juniper dependencies.',
                      juniper_docs='Juniper framework reference for components and events.',
@@ -323,7 +377,7 @@ class Reflex(unittest.TestCase):
                   "ทำโปสเตอร์ให้หน่อย เขียนว่าลดราคา",
                   "เปลี่ยนสีพื้นหลังเป็นฟ้า",
                   "เอาต่อจากเมื่อกี้ แล้วเพิ่มหน้าราคาให้หน่อย",
-        ): self.assertIn('How to take', sr.hint(q), q)
+        ): self.helped(q)
         for q in (
                   "my brother built a treehouse for his kids last summer",
                   "i sold my old bike today and got a good price for it",
@@ -504,7 +558,7 @@ class Reflex(unittest.TestCase):
                 self.assertFalse(sr.hint(q))
                 self.assertFalse(sr.route(q))
         for q in ('ยังไม่ต้องส่ง ช่วยเขียนคำตอบให้หน่อย', 'Do not email anyone, draft a reply instead', 'เครื่องหายแล้ว ช่วยทำตารางหน่อย', 'shorten this abstract to 150 words, dont lose the results'):
-            self.assertIn('How to take', sr.hint(q), q)
+            self.helped(q)
 
     def test_long_message_that_ends_by_calling_it_off(self):
         self.library(pptx='Presentation slides')
@@ -613,7 +667,7 @@ class Reflex(unittest.TestCase):
                 self.assertFalse(sr.hint(q))
                 self.assertFalse(sr.route(q))
         for q in ('เขาบอกว่า "ยังไม่ต้องทำ" ช่วยแปลให้หน่อย', 'ไม่ต้องทำสไลด์ ช่วยเขียนเมลแทน', 'The printer is broken, please make a poster'):
-            self.assertIn('How to take', sr.hint(q), q)
+            self.helped(q)
         self.assertIn('pptx', self.names('ทำสไลด์'))
 
 
@@ -892,7 +946,7 @@ class Reflex(unittest.TestCase):
                   '帮我写一封邮件，附上链接 https://example.com/shop'):
             with self.subTest(writing=q):
                 self.assertEqual(sr.route(q), '')
-                self.assertIn('How to take', sr.hint(q))
+                self.helped(q)
         sr.save('config.json', {'tools': False})
         for q in ('https://example.com/article', 'https://example.com/a\nhttps://example.org/b', 'https://youtu.be/ABCdef12345'):
             with self.subTest(tools_off=q):
@@ -908,9 +962,9 @@ class Reflex(unittest.TestCase):
 
     def test_thai_content_requests(self):
         self.library(content_strategy='Plan content strategy', social_media='Write social media content')
-        self.assertIn('content-strategy', self.names('ทำคอนเทนต์'))
-        self.assertIn('social-media', self.names('เขียนโพสต์โปรโมตร้านกาแฟในไอจีให้หน่อย'))
-        self.assertIn('social-media', self.names('เขียนโพสต์ขอบคุณลูกค้าให้หน่อย'))
+        self.assertIn('content strategy', sr.topics('ทำคอนเทนต์')[0])
+        self.assertIn('social media content', sr.topics('เขียนโพสต์โปรโมตร้านกาแฟในไอจีให้หน่อย')[0])
+        self.assertIn('social media content', sr.topics('เขียนโพสต์ขอบคุณลูกค้าให้หน่อย')[0])
         for q in ('ทำโปสเตอร์ให้ร้านอาหาร', 'ทำโพสเตอร์ให้ร้านอาหารหน่อย',
                   'ช่วยโพสต์อิทโน้ตไว้หน่อย', 'ทำโพสต์โปรดักชันวิดีโอให้หน่อย'):
             with self.subTest(q=q):

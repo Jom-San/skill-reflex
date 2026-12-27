@@ -75,6 +75,7 @@ header select { border-radius:99px; background:var(--mist); max-width:8rem }
 h1 span { color:#3751cf; background:linear-gradient(115deg,#0067cd 5%,#5344d7 56%,#932bb5); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent }
 .hero .intro p { max-width:37em; margin:1.2rem auto 0; font-size:clamp(1.06rem,1.6vw,1.33rem); color:#454955; font-weight:450; line-height:1.5; text-wrap:balance }
 .intro .go { display:inline-flex; min-width:0; align-items:center; gap:1rem; text-decoration:none; margin-top:1.35rem; font-size:1.1rem; min-height:52px }
+.market { display:none } :root[lang=th] .market { display:block; width:fit-content; margin:1rem auto 0; padding:.6rem 0; color:#153c9b; font-weight:650; text-underline-offset:.25em }
 .intro small, .flow small { display:block; margin-top:.8rem; font-size:.93rem; color:var(--soft) }
 .flow { max-width:65rem; margin:clamp(2rem,4vw,3.6rem) auto 0; padding:clamp(1.4rem,3vw,2.25rem) 1.5rem; border-radius:2.2rem; background:radial-gradient(ellipse at 24% 5%,#dceaff 0,transparent 60%),radial-gradient(ellipse at 90% 0%,#efdeff 0,transparent 62%),linear-gradient(#ebf0ff,#f6f8fc) }
 #jobs { width:fit-content; margin:0 auto; gap:0; padding:4px; background:#e0e5f4; border-radius:2rem; justify-content:center }
@@ -305,6 +306,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <h1 data-t="h1">One request.<br><span>Skills in the right order.</span></h1>
   <p data-t="what">Describe the result you want. Skill Reflex helps your AI pick the right guides and tools, plan the work and check the result.</p>
   <a href="#start" class="go"><span data-t="start">Get started free</span><span aria-hidden="true">↓</span></a>
+  <a class="market" lang="th" href="market.html">ไม่ได้เขียนโค้ด เข้าตลาดสกิลเลย →</a>
   <small data-t="agents">Claude Code · Codex · Gemini CLI · Hermes &amp; more</small>
  </div>
  <div class="flow">
@@ -384,7 +386,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 
 <section class="score"><div class="wrap">
  <h2 data-t="big"><b>27<i>–4</i></b>A closer look at 32 short requests.</h2>
-  <p data-t="pairs">We gave 32 short orders it had never seen to Claude Opus 5.6 with and without the brief. A model from another company, not told which was which, preferred the brief 27 times, the other 4 times, and saw no difference once. The smaller Claude Sonnet 5.6 gave 23 to 8. Answers take about half again as long. Small tests, not proof.</p>
+  <p data-t="pairs">We gave 32 short orders it had never seen to Claude Opus 5.6 with and without the brief. A model from another company, not told which was which, preferred the brief 27 times, the other 4 times, and saw no difference once. The smaller Claude Sonnet 5.6 gave 23 to 8. Answers take about half again as long. Everyday orders typed in Thai now get one short line instead of the brief. On 50 new ones in Claude Code, a judge who was told nothing about the person asking preferred the answers with that line 25 times, the others 5 times, and saw no difference 20 times. Small tests, not proof.</p>
 </div></section>
 
 <div class="demo">
@@ -513,7 +515,7 @@ const th = {
  optin: 'ให้โปรแกรมอัปเดตเองเมื่อติดตั้งผ่าน Git',
  needs: 'ไม่ต้องมี API key ใช้ได้บน macOS, Windows และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น', updlink: 'การอัปเดตและย้อนกลับ',
  film: 'จากคำสั่งสั้น ๆ สู่เว็บที่ลองเล่นได้', filmt: '“ทำเว็บร้านกาแฟให้หน่อย” ลองดูตัวอย่างที่เราพัฒนาต่อ เลือกเครื่องดื่ม ดูส่วนผสมแต่ละชั้น แล้วเพิ่มช็อตเพื่อดูราคาก่อนคัดลอกคำสั่ง ร้านและราคาเป็นข้อมูลสมมติ', filma: '<a href="example/th.html">ลองจัดแก้วของคุณ ↗</a>',
- demo: '<span class="k">คุณพิมพ์</span> <span class="k">มันหาคู่มือให้</span>', p0: 'สัญญาเช่า', p1: 'สไลด์ประชุม', p2: 'เว็บร้านเบเกอรี่', p3: 'เทสต์ล็อกอิน',
+ demo: '<span class="k">คุณพิมพ์</span> <span class="k">มันหาคู่มือให้</span>', p0: 'ตารางสต็อก', p1: 'สไลด์ประชุม', p2: 'เว็บร้านเบเกอรี่', p3: 'เทสต์ล็อกอิน',
  note: 'ตัวอย่างนี้ทดสอบกับคลังที่มากับโปรแกรม ถ้าคุณมีคู่มือในเครื่อง ผลที่ได้อาจต่างออกไป',
  sees: 'สิ่งที่ AI เห็นเพิ่ม โดยที่คุณไม่เห็น', none: 'แค่คุยเล่น ไม่มีอะไรเพิ่มเข้าไป',
  why: '<span class="k">สามเรื่อง</span><span class="k">ที่ไม่ต้องทำเองอีก</span>',
@@ -540,7 +542,7 @@ const th = {
  num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'หนึ่งจุดคือหนึ่งข้อความทดสอบ AI ของคุณตัดสินใจเองว่าคู่มือตรงกับงานไหม งานทั่วไปส่วนใหญ่ไม่ต้องใช้คู่มือ ตัวช่วยเติมคำสั่งทำหน้าที่แทน',
  n1: '<span class="k">สั่งสั้น ๆ 32 ข้อ</span> <span class="k">ดีขึ้น 27 ข้อ กับ Claude Opus 5.6</span>', n2: '<span class="k">รุ่นเล็กกว่า Claude Sonnet 5.6</span> <span class="k">ดีขึ้น 23 จาก 32 ข้อ</span>', n3: '<span class="k">คุยเล่น 48 ข้อความ</span> <span class="k">เงียบถูก 40</span>',
  key: 'จุดทึบคือทำได้อย่างที่ควร จุดโปร่งคือพลาด', big: '<b>27<i>–4</i></b><span class="k">สั่งแบบขี้เกียจ</span> <span class="k">คำตอบดีกว่าเดิม</span>',
- pairs: 'เราให้ Claude Opus 5.6 ทำคำสั่งสั้น ๆ 32 ข้อที่ไม่เคยเห็นมาก่อน แบบมีและไม่มีตัวช่วยเติมคำสั่ง แล้วให้โมเดลของอีกค่ายเทียบโดยไม่บอกว่าอันไหนเป็นอันไหน มันชอบแบบมีตัวช่วย 27 ครั้ง ไม่มี 4 ครั้ง ไม่ต่างกัน 1 ครั้ง ส่วน Claude Sonnet 5.6 ที่เล็กกว่าได้ 23 ต่อ 8 ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์',
+ pairs: 'เราให้ Claude Opus 5.6 ทำคำสั่งสั้น ๆ 32 ข้อที่ไม่เคยเห็นมาก่อน แบบมีและไม่มีตัวช่วยเติมคำสั่ง แล้วให้โมเดลของอีกค่ายเทียบโดยไม่บอกว่าอันไหนเป็นอันไหน มันชอบแบบมีตัวช่วย 27 ครั้ง ไม่มี 4 ครั้ง ไม่ต่างกัน 1 ครั้ง ส่วน Claude Sonnet 5.6 ที่เล็กกว่าได้ 23 ต่อ 8 ใช้เวลาเพิ่มราวครึ่งหนึ่ง ส่วนงานทั่วไปที่สั่งเป็นภาษาไทย ตอนนี้เติมให้แค่บรรทัดเดียว ลองใน Claude Code กับคำสั่งใหม่ 50 ข้อ กรรมการที่ไม่รู้ว่าใครเป็นคนถามชอบแบบมีตัวช่วย 25 ครั้ง ไม่มี 5 ครั้ง ไม่ต่างกัน 20 ครั้ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์',
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
  a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'Windows: ทดสอบการต่อบนเครื่องจริงทุกครั้งแล้ว แต่ยังไม่ได้ลองใช้กับ AI ตั้งแต่ต้นจนจบ',
  q: 'คำถามที่พบบ่อย',
@@ -582,7 +584,7 @@ const zh = {
  "filmt": "“帮我做个咖啡馆网站。” 这是我们继续改进后的示例。选一杯饮品，查看分层，加一份浓缩，再核对总价并复制点单内容。店铺与价格均为示例。",
  "filma": "<a href=\"example/zh.html\">试试定制一杯 ↗</a>",
  "big": "<b>27<i>–4</i></b>细看 32 条简短请求。",
- "pairs": "我们把 32 条它从未见过的简短指令交给 Claude Opus 5.6，分别对比带与不带要点提示的效果。由另一家公司的模型盲评：27 次偏好带要点提示的版本，4 次偏好不带的版本，1 次无差别。较小的 Claude Sonnet 5.6 结果为 23 比 8。回答耗时约增加一半。只是小规模测试，不算定论。",
+ "pairs": "我们把 32 条它从未见过的简短指令交给 Claude Opus 5.6，分别对比带与不带要点提示的效果。由另一家公司的模型盲评：27 次偏好带要点提示的版本，4 次偏好不带的版本，1 次无差别。较小的 Claude Sonnet 5.6 结果为 23 比 8。回答耗时约增加一半。用泰语写的日常指令现在只补充一行提示，不再附上完整要点。在 Claude Code 里用 50 条新指令测试，评审不知道提问者是谁：25 次偏好带提示的版本，5 次偏好不带的版本，20 次无差别。只是小规模测试，不算定论。",
  "demo": "你来输入，它找指南。",
  "p0": "租房合同",
  "p1": "笔记转幻灯片",
@@ -666,7 +668,7 @@ en.note = `Tested against ${guides} public guides from ${sources} repositories. 
 th.note = `ทดสอบกับคู่มือสาธารณะ ${guides} เล่มจาก ${sources} แหล่ง ถ้าคุณมีคู่มือในเครื่อง ผลที่ได้อาจต่างออกไป`
 zh.note = `使用来自 ${sources} 个代码库的 ${guides} 份公开指南实测。添加自己的指南后，匹配结果可能有所不同。`
 const workflowGuides = {"en": [["taste-skill", "accessibility-engineering", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]], "th": [["frontend-ui-engineering", "better-accessibility", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]], "zh": [["frontend-ui-engineering", "better-accessibility", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]]}
-const runs = {"en": [["Read this rental contract and tell me what I should worry about.", [["general-counsel-advisor", "legal contract review counsel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง", [["general-counsel-advisor", "legal contract review counsel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
+const runs = {"en": [["Read this rental contract and tell me what I should worry about.", [["general-counsel-advisor", "legal contract review counsel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ทำตาราง Excel คุมสต็อกให้หน่อย", [["minimax-xlsx", "spreadsheet xlsx excel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
 runs.zh = [["帮我看看这份租房合同，哪些条款需要留意？", [["general-counsel-advisor", "legal contract review counsel"]]], ["把这份会议记录做成六页幻灯片", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["帮面包店做一个网站", [["taste-skill", "frontend design website taste"]]], ["帮我写登录功能的测试", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]
 const bye = { zh: '谢谢你', en: 'thanks, keep going', th: 'ขอบคุณ ทำต่อเลย' }
 const still = matchMedia('(prefers-reduced-motion: reduce)'), sleep = ms => new Promise(r => setTimeout(r, ms))

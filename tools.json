@@ -182,7 +182,7 @@
  },
  {
   "job": "slides",
-  "words": "\\bslides?\\b|presentation|\\bpptx?\\b|\\bdeck\\b|สไลด์|สไล|พรีเซน",
+  "words": "\\bslides?\\b|presentation|\\bpptx?\\b|\\bdeck\\b|(?<!หมู)(?<!เนื้อ)(?<!ปลา)สไล(?:[ดตท]์|ด(?!์)|(?![ดตทซ์]))(?!เดอร์|(?:ที่|ใน|ของ)?(?:สนามเด็กเล่น|สวนสนุก|สวนน้ำ|สระ))|พรีเซน",
   "tools": [
    {
     "repo": "marp-team/marp",
@@ -270,7 +270,7 @@
  },
  {
   "job": "moving web pages",
-  "words": "\\banimat|parallax|scroll effect|แอนิเมชั่?น|ขยับ|เลื่อนแล้ว",
+  "words": "\\banimat|parallax|scroll effect|แอนิเมชั่?น|(?:เว็บ|ภาพ|รูป|ปุ่ม|การ์ตูน|โลโก้|ไอคอน|หน้าจอ).{0,30}(?:ขยับ|เลื่อนแล้ว)",
   "tools": [
    {
     "repo": "greensock/GSAP",
@@ -397,7 +397,7 @@
  },
  {
   "job": "back end and login",
-  "words": "\\bback ?end|\\blog ?in\\b.{0,20}(?:system|page|for)|\\bdatabase|หลังบ้าน|ฐานข้อมูล|ระบบสมาชิก|ระบบล็อกอิน",
+  "words": "\\bback ?end|\\blog ?in\\b.{0,20}(?:system|page|for)|\\bdatabase|(?:ระบบ|เว็บ|แอป|แอพ|แอดมิน|ออนไลน์|โปรแกรม).{0,25}หลังบ้าน|หลังบ้าน.{0,25}(?:ระบบ|เว็บ|แอป|แอพ|แอดมิน|ออนไลน์|โปรแกรม|ออเดอร์)|ฐานข้อมูล|ระบบสมาชิก|ระบบล็อกอิน",
   "tools": [
    {
     "repo": "supabase/supabase",
