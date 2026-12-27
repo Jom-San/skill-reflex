@@ -644,6 +644,43 @@ class Reflex(unittest.TestCase):
         self.assertFalse(sr.route('https://example.org/' + 'a' * 8100))
         self.fetch.assert_not_called()
 
+    def test_plain_video_explanation(self):
+        self.library()
+        link = 'https://youtube.com/shorts/ABCdef12345?si=secret9'
+        for q in ('อธิบายคลิปนี้ให้เข้าใจง่ายทั้งหมด', 'ช่วยแกะให้ครบทุกขั้นตอน', 'ช่วยอธิบายทั้งหมดแบบภาษาคน', 'Explain everything in plain English', 'Break it down for me',
+                  'Walk me through this video step by step', '用大白话讲解这个视频的每一步'):
+            with self.subTest(q=q):
+                h = sr.route(link + '\n' + q)
+                self.assertIn('Use video understanding', h)
+                self.assertIn('every distinct step', h)
+                self.assertIn('unavailable', h)
+                self.assertNotRegex(h, 'youtube|secret9|ABCdef')
+                self.assertEqual(sr.hint(q + ' ' + link), '[skill-reflex] ' + h)
+        for q in ('สรุปคลิปนี้แล้วอธิบายให้หน่อย', 'ช่วยแกะคำพูดในคลิปนี้', 'Please watch this video and explain what happens'):
+            with self.subTest(legacy=q):
+                self.assertIn('Use video understanding', sr.route(link + '\n' + q))
+        for q in ("Don't explain the clip", 'ไม่ต้องอธิบายคลิปนี้', '不要讲解这个视频', 'Explain the invoice',
+                  'Explain this video then make slides', 'อธิบายคลิปนี้แล้วทำสไลด์', '讲解这个视频然后制作幻灯片'):
+            with self.subTest(q=q):
+                self.assertNotIn('video understanding', sr.route(q + ' ' + link))
+        sr.save('config.json', {'tools': False})
+        self.assertNotIn('video understanding', sr.hint('Explain this video ' + link))
+        self.fetch.assert_not_called()
+
+    def test_plain_visual_problem(self):
+        self.library()
+        for q in ('รถดูลอย ช่วยให้เหมือนวิ่งบนทรายจริง ๆ', 'ทำเกมแข่งรถให้ดูสมจริง',
+                  'Make my game look realistic', 'Make this game realistic', 'Fix the floating wheels in my 3D scene', '让赛车游戏更真实', '让3D 场景更真实'):
+            with self.subTest(q=q):
+                self.assertIn('ground contact', sr.hint(q))
+        for q in ('My game has floating point errors', 'Make the game budget realistic', 'Is our game plan realistic?',
+                  'ช่วยดูหน่อย ขับเร็วแล้วรถลอยไม่ติดพื้น', 'ไม่ต้องทำเกมให้สมจริง', 'Write a realistic game budget', 'Make my sales projections realistic',
+                  'Explain “make the game look realistic”', '不要让游戏更真实', 'I feel like I am floating'):
+            with self.subTest(q=q):
+                self.assertNotIn('ground contact', sr.hint(q))
+        sr.save('config.json', {'brief': False})
+        self.assertNotIn('ground contact', sr.hint('Make the game look realistic'))
+
     def test_video_link_route_preserves_start_and_drops_blanket_ask(self):
         self.library()
         for q in ('https://youtu.be/ABCdef12345?si=secret9', 'https://www.facebook.com/share/r/CANARYREEL/',
@@ -1057,6 +1094,11 @@ class Reflex(unittest.TestCase):
         rows = STARTER()
         sr.save('index.json', rows)
         page = (Path(__file__).resolve().parents[1] / 'docs/index.html').read_text('utf-8')
+        examples = re.findall(r'(?:data-t="simple">|"simple": ")“([^”]+)”', page)
+        self.assertEqual(len(examples), 3)
+        for q in examples:
+            with self.subTest(q=q):
+                self.assertIn('ground contact', sr.hint(q))
         self.assertIn('const librarySize = [%d, %d]' % (len(rows), len({r['repo'] for r in rows})), page)
         steps = json.loads(page.split('const workflowGuides = ')[1].splitlines()[0])
         prompts = re.findall(r"^  \['[^']*','([^']+)', \[", page, re.M)

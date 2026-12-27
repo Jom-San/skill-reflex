@@ -895,11 +895,21 @@ def _intent(t):
     # Watching must be asked of the clip itself: "ช่วยดูคำสั่ง ffmpeg" asks about a command.
     if link and re.search(r'(?:เอาไป|เก็บ|ใช้).{0,16}(?:ตัวอย่าง|เรฟ|อ้างอิง)', t) and not re.search(r'ไม่ต้อง|อย่า(?!ง)|ห้าม', t):
         return CONNECTED + ' Use video understanding to inspect the design reference. Save only with explicit permission. Report unavailable parts.'
+    # Only consume a request to explain the clip. Leave other deliverables to normal matching.
+    explain = re.search(r'\b(?:explain|break (?:it |this )?down|walk me through)\b|อธิบาย|แกะ|讲解|解释', t)
+    if explain:
+        rest = re.sub(r'\b(?:videos?|clips?|everything|plain|simple|terms|words|simply|steps?|by|to|for|me)\b'
+                      r'|คลิป|วิดีโอ|วีดีโอ|เข้าใจ|ง่าย|ครบ|ขั้นตอน|ทีละ|แบบ|ภาษาคน|ใช้คำ|用大白话|通俗|每一?步|这个|的',
+                      ' ', t[:explain.start()] + ' ' + t[explain.end():])
+        explain = not re.search(r'[^\W\d]', re.sub(READ_WORDS, ' ', rest))
+        only = only or explain
     if not only and not re.search(r'ช่วย(?:เปิด)?ดู(?:คลิป|วิดีโอ|วีดีโอ|ยูทูบ|ลิงก์|ให้|หน่อย|นี้|ที)|^ดู(?:คลิป|วิดีโอ|วีดีโอ|ให้|หน่อย)|(?:สรุป|วิเคราะห์)(?:.{0,12}(?:คลิป|วิดีโอ|วีดีโอ|ยูทูบ)|.{0,10}ให้)|ถอดเสียง|แกะคำพูด|พูดว่า|(?:^|\b(?:please|you|briefly) )(?:watch|summari[sz]e|analy[sz]e|transcribe|describe)\b|what (?:happens|is said)', t): return ''
     if re.search(r"แผนงาน|เอกสาร|บทความ|ไม่ต้องเปิด|ไม่ต้องดู|\b(?:document|article|project plan|do not watch|without watching|no need to watch)\b|\bdon[’']?t watch\b", t): return ''
     return (CONNECTED + ' Use video understanding to inspect the requested visuals and audio. '
             'For local files without direct playback, use installed tools to inspect frames and audio. '
             'Do not save anything if the user forbids saving. Distinguish viewed footage from captions or title alone. Report unavailable parts.'
+            + (' Explain every distinct step in everyday language. Start with the result, then what changed, why and when it helps. '
+               'Check labels against the footage, flag gaps and give one usable example. No need to ask for jargon.' if explain else '')
             + (LINK_CONSENT if link or page else '') + (READ_PAGES if page else ''))
 
 
@@ -1012,6 +1022,10 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     if learn: offered([(r['name'], topic) for r, topic in got])
     lines = ([how] if how else []) if companion else ['[skill-reflex] ' + (how or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]
     if (got or order) and cfg()['brief'] and ORDER_STEPS not in how: lines.append(ORDER_STEPS)
+    if order and '3d rendering materials lighting' in groups and cfg()['brief'] and infer:
+        lines.append('Start with the visible problem. For floating objects check ground contact and motion before contact shadows. '
+                     'For flat surfaces check texture, roughness and light. Choose only relevant fixes, check the same view before '
+                     'and after, and explain the visible difference in everyday language. No need to ask for effect names.')
     if order and project and cfg()['brief']:
         lines.extend(PROJECT[t] for t in sorted(project, key=stages.get) if stages[t] in specific)
     if got:
