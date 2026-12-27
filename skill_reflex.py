@@ -201,6 +201,10 @@ def _sync(only, quiet, seconds):
         if not try_lock(lock):
             if quiet: return
             raise RuntimeError('another refresh is running')
+        for f in HOME.glob('tmp????????'):  # some sandboxes let atomic_write make its file but not rename or remove it
+            try:
+                if time.time() - f.stat().st_mtime > 3600: f.unlink()
+            except OSError: pass
         c, tok, t0 = cfg(), token(), time.time()
         state, seen, bad = load('state.json', {}), load('repos.json', {}), load('quarantine.json', {})
         if only:

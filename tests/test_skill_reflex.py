@@ -103,6 +103,14 @@ class Reflex(unittest.TestCase):
             sr.sync(quiet=True)
             check.assert_called_once_with(True)
 
+    def test_a_refresh_clears_writes_that_a_sandbox_left_behind(self):
+        self.lib.mkdir()
+        old, fresh, own = (self.lib / n for n in ('tmpab12_xyz', 'tmpcd34_xyz', 'tmp-notes.txt'))
+        for f in (old, fresh, own): f.write_text('{}')
+        for f in (old, own): os.utime(f, (time.time() - 7200,) * 2)
+        sr.sync()
+        self.assertEqual([f.exists() for f in (old, fresh, own)], [False, True, True])  # a write under way elsewhere is left alone
+
     def test_sync_lifecycle(self):
         file = self.lib / 'skills/slides/SKILL.md'
         sr.sync()
