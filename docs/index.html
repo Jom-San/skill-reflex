@@ -421,6 +421,11 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <p data-t="solve">First check where the tires touch the sand. If there is a gap, fix the wheel position. If they already touch, check the shadows. Replay the same turn to see whether the wheels still float.</p>
   <details><summary data-t="tips">12 visual fixes from one short clip, in plain language</summary><div data-t="effects"><ol><li>Give smooth sand a fine, uneven grain so it looks less like plastic. <small lang="en">(Procedural noise)</small></li><li>Make light catch tiny bumps on rocks. The outline stays the same. <small lang="en">(Normal mapping)</small></li><li>Let paint reflect a sharper highlight than dusty tires. <small lang="en">(Roughness map)</small></li><li>Darken tight crevices where less light reaches, such as inside a wheel arch. <small lang="en">(Ambient occlusion)</small></li><li>Once tires touch the ground, anchor them with shadows that follow the sun and soften with distance. <small lang="en">(Soft directional shadows)</small></li><li>When a thin flag looks opaque, soften the backlight passing through the fabric. <small lang="en">(Subsurface scattering)</small></li><li>On still, flat water, show the reflected scenery from the camera’s angle. <small lang="en">(Planar reflection)</small></li><li>Add moving bands of light on the bottom of a clear, shallow pool. <small lang="en">(Water caustics)</small></li><li>Make edges catch more reflection when you see the surface at a shallow angle. <small lang="en">(Fresnel effect)</small></li><li>Use a little dust in the air to separate distant cliffs from the road. <small lang="en">(Volumetric fog)</small></li><li>Give bright flames a faint halo without hiding their shape. <small lang="en">(Emissive bloom)</small></li><li>If detail disappears in bright sunlight, soften the brightest tones before they turn pure white. <small lang="en">(ACES filmic tone mapping)</small></li></ol><p><a href="https://www.youtube.com/shorts/FGpDUv2Lark">Watch the original clip by AugmentClaude</a></p></div></details>
  </div>
+ <div class="faq" id="shot">
+  <h3 data-t="shot">“Create a video of a kitten running along a beach at sunrise.”</h3>
+  <p data-t="shotWhy">Start with one idea. Your assistant can choose the light and camera movement. For a prompt only, say “Write a video prompt for Wan.”</p>
+  <details><summary data-t="shotLabel">Read the five-second shot plan</summary><div data-t="shotBody"><p>Follow a kitten at paw height as it runs across damp sand. Track alongside at its pace. Warm morning light falls from the side. End as it stops to watch a wave wash away its tracks.</p><p>This is a shot plan. Rendering needs a connected video tool. Check the model and hardware first. The <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2">ComfyUI guide</a> gives an 8 GB example for Wan 2.2 5B with memory offloading.</p></div></details>
+ </div>
  <div class="faq" id="polish">
   <h3 data-t="polish">“Polish this dashboard. How many orders do I still need to make?”</h3>
   <p data-t="polishWhy">Start with the question the barista needs answered. Keep all three numbers, but put the work left to do first.</p>
@@ -514,6 +519,10 @@ const th = {
  w1: 'หาสกิล', w1t: 'ระบบดูคู่มือในเครื่องก่อน พอบอกชื่อเฟรมเวิร์ก ก็เลือกคู่มือเตรียม Python ค้นเอกสาร และรันแอปแยกกันตามลำดับที่ขอได้',
  w2: 'เขียนคำสั่งให้เก่ง', w2t: 'ระบบชวน AI ตรวจผลงาน ลองหากรณีที่อาจทำให้พลาด แล้วทดสอบด้วยตัวอย่างใหม่หลังแก้',
  w3: 'รู้จักเครื่องมือ', w3t: 'งาน 3 มิติ ตัดคลิป เปิดร้าน มันบอกเครื่องมือฟรีที่ใช้ต่อกันเป็นชุด งานอื่น AI ไปหาบน GitHub ให้เอง และไม่ติดตั้งอะไรถ้าคุณไม่ตกลง',
+ "shot": "“ทำคลิปลูกแมววิ่งริมหาดตอนเช้า”",
+ "shotWhy": "บอกแค่ภาพที่อยากเห็น ให้ AI ช่วยเลือกแสง มุมกล้อง และวิธีตามตัวละคร ถ้าต้องการแค่ข้อความสำหรับนำไปใช้ ให้พิมพ์ว่า “ช่วยเขียนพรอมต์วิดีโอให้ Wan”",
+ "shotLabel": "ดูตัวอย่างคำสั่งสำหรับฉาก 5 วินาที",
+ "shotBody": "<p>ลูกแมววิ่งบนทรายเปียก แสงเช้าสีทองส่องจากด้านข้าง กล้องอยู่ต่ำระดับอุ้งเท้า เคลื่อนขนานไปกับลูกแมวด้วยความเร็วเท่ากัน จบตอนลูกแมวหยุดมองคลื่นซัดรอยเท้าหายไป</p><p>นี่เป็นคำสั่งสำหรับสร้างฉาก ก่อนสร้างวิดีโอจริงต้องเช็กเครื่องมือที่เชื่อมอยู่ รุ่นโมเดล และเครื่องที่ใช้ ตัวอย่างการ์ดจอ 8 GB ใน<a href=\"https://docs.comfy.org/tutorials/video/wan/wan2_2\">คู่มือ ComfyUI</a> ใช้ Wan 2.2 รุ่น 5B พร้อมย้ายข้อมูลบางส่วนออกจากหน่วยความจำการ์ดจอ</p>",
  "polish": "“ช่วยเกลาเว็บนี้หน่อย อยากเห็นทันทีว่าเหลือกี่ออเดอร์ที่ต้องทำ”",
  "polishWhy": "คนชงกาแฟต้องรู้ก่อนว่ายังเหลืองานเท่าไร เลยย้ายตัวเลขนั้นขึ้นมาให้เห็นชัด ส่วนยอดอื่นยังอยู่ครบ",
  "beforeOrders": "ก่อนปรับ",
@@ -587,6 +596,10 @@ const zh = {
  "w2t": "它会提醒智能体核对结果，主动寻找反例，修正后再用新例子验证。",
  "w3": "了解工具",
  "w3t": "无论是 3D 世界、视频还是网店，它都能列出大家常用的免费工具组合。其他任务则由智能体去 GitHub 查找。未经你同意，绝不安装任何东西。",
+ "shot": "“请生成一段小猫清晨在海滩奔跑的视频。”",
+ "shotWhy": "只要说出画面，AI 就能帮你选择光线、拍摄角度和运镜方式。只要提示词，可以说“帮我写视频提示词”。",
+ "shotLabel": "查看五秒镜头的提示词",
+ "shotBody": "<p>一只小猫在湿沙上奔跑，金色晨光从侧面照来。镜头降到猫爪的高度，与小猫同速平行跟拍。最后小猫停下，看海浪抹去脚印。</p><p>这是镜头提示词。生成视频前要确认工具已连接，并核对模型和硬件。<a href=\"https://docs.comfy.org/tutorials/video/wan/wan2_2\">ComfyUI 指南</a>中的 8 GB 显存示例针对启用了显存卸载的 Wan 2.2 5B。</p>",
  "polish": "“请美化这个网站，让我一眼看出还有几单要做。”",
  "polishWhy": "咖啡师最想知道还有几单要做。把待制作的数量放在最前面，另外两个数字也保留。",
  "beforeOrders": "调整前",

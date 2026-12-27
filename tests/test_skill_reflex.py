@@ -667,6 +667,40 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('video understanding', sr.hint('Explain this video ' + link))
         self.fetch.assert_not_called()
 
+    def test_direct_a_new_shot(self):
+        self.library(prompt_engineering='Prompt engineering', editing_videos='Video editing trim clip')
+        for q in ('ทำคลิปหมาเล่นเซิร์ฟตอนพระอาทิตย์ตก', 'ช่วยสร้างวิดีโอแมววิ่งกลางฝน',
+                  'ช่วยคิดพรอมต์วิดีโอให้ Wan แมววิ่งริมหาด', 'Create a video of a cat on a train',
+                  'Make a short clip of a kite flying', 'Write a video prompt for Wan',
+                  '请生成一段小狗冲浪的视频', '帮我写视频提示词'):
+            with self.subTest(q=q):
+                h = sr.hint(q)
+                self.assertIn('camera angle', h)
+                self.assertIn('prompt only', h)
+                self.assertIn('hardware', h)
+                self.assertNotIn('FFmpeg', h)
+                self.assertNotIn('- editing-videos', h)
+                self.assertIn('prompt-engineering', self.names(q))
+        for q in ('ช่วยตัดคลิปหมาเล่นเซิร์ฟ', 'ทำคลิปจากวิดีโอที่แนบ', 'ไม่ต้องทำคลิปแมววิ่ง',
+                  'ช่วยแปล “ทำคลิปแมววิ่ง”', 'ทำคลิปนี้ให้สั้นลง', 'ทำคลิปสรุปข่าว', 'ช่วยทำคลิปสั้นสรุปข่าว',
+                  'ทำคลิปสั้นจากไฟล์เดิม', 'ช่วยทำคลิปด้วย ffmpeg', 'ช่วยทำคลิปหน่อย', 'ทำคลิปใส่ซับภาษาไทย',
+                  'ทำคลิปแมวจากวิดีโอที่แนบ', 'ทำคลิปสั้นๆ จากไฟล์เดิม',
+                  'Create a video of the footage I uploaded', '帮我制作一个视频', '帮我把已有素材制作成小狗视频',
+                  'ไม่ต้องการให้ช่วยทำคลิปแมววิ่ง', 'Make a video call',
+                  'Create a video of this footage', 'Do not create a video of a train',
+                  'Trim this video', '请剪辑视频', '不要生成一段小狗冲浪的视频'):
+            with self.subTest(q=q):
+                self.assertNotIn('camera angle', sr.hint(q))
+        for q in ('ตัดคลิปให้หน่อย', 'ทำคลิปแมวจากวิดีโอที่แนบ', 'Create a video of the footage I uploaded'):
+            self.assertIn('FFmpeg', sr.hint(q))
+            self.assertIn('editing-videos', self.names(q))
+        multi = sr.hint('ทำคลิปแมววิ่งแล้วใส่ซับ')
+        self.assertIn('camera angle', multi)
+        self.assertIn('FFmpeg', multi)
+        sr.save('config.json', {'brief': False})
+        self.assertNotIn('camera angle', sr.hint('Create a video of a train'))
+        self.fetch.assert_not_called()
+
     def test_retry_missing_evidence(self):
         self.library()
         for note in [sr.shared_text(), sr.data('brief.txt'), sr.hint('ช่วยปรับปรุงข้อจำกัดนี้หน่อย')]:

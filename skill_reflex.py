@@ -406,6 +406,7 @@ def project_match(topic, stack, guide):
 
 
 POLISH = 'frontend design ui polish'
+SHOT = 'video prompt engineering'
 
 
 def topics(text, stages=None, infer=False, said=None):
@@ -441,10 +442,11 @@ def topics(text, stages=None, infer=False, said=None):
                 candidate = re.sub(existing, lambda x: ' ' * len(x[0]), text, flags=re.I)
             m = re.search('(?:%s)(?![\u0e31\u0e34-\u0e3a\u0e47-\u0e4e])' % pat, candidate, re.I)  # a Thai vowel or tone mark next means the match stopped inside a longer word
             if not m or not words(en or m[0]): continue
-            if (en in PROJECT or en == POLISH) and re.search(REFUSED, candidate[max(0, m.start()-80):m.start()].lower()): continue
-            if en == POLISH:
+            if (en in PROJECT or en in (POLISH, SHOT)) and re.search(REFUSED, candidate[max(0, m.start()-80):m.start()].lower()): continue
+            if en in (POLISH, SHOT):
                 before = candidate[max(0, m.start()-60):m.start()]
                 if re.search(r'ไม่(?:ต้องการ|อยาก)(?:ให้|จะ)?\s*(?:ช่วย)?\s*$', before): continue
+            if en == POLISH:
                 # “เกลาข้อความบนเว็บให้ดูโปร” asks for copy editing.
                 if re.search(r'(?:ข้อความ|ภาษา|สำนวน|คำผิด|รีวิว|คำโปรย|เนื้อหา|บทความ)\s*(?:บน|ใน|ของ)?\s*(?:หน้า)?\s*$', before): continue
                 if re.match(r'.{0,16}(?:เฉพาะ|แค่)(?:ข้อความ|ภาษา|สำนวน|คำผิด)', candidate[m.end():]): continue
@@ -456,6 +458,13 @@ def topics(text, stages=None, infer=False, said=None):
                 step = sum(pos <= m.start() for pos in ends)
                 if not step and source and m.start() >= source.end(): step = -1
                 stages[name] = min(stages.get(name, step), step)
+    if SHOT in out:
+        # A request to make a clip from supplied footage is still an edit.
+        source_clip = re.search(r'จาก\s*(?:ไฟล์|วิดีโอ|วีดีโอ|คลิป)|ที่แนบ|คลิปเก่า|\b(?:footage|uploaded|attached|recording)\b|素材|已有|上传|录屏', order, re.I)
+        if source_clip or not re.search(r'ตัดต่อ|ตัดคลิป|ใส่ซับ|\b(?:edit|trim|cut|subtitles?|captions?)\b|剪辑|字幕', order, re.I):
+            skip = SHOT if source_clip else 'video editing trim clip'
+            out = [x for x in out if x != skip]
+            if stages is not None: stages.pop(skip, None)
     if 'e2e browser testing' in out and any('website' in x or 'frontend' in x for x in out):
         out = [x for x in out if x != 'mobile native phone']
         if stages is not None: stages.pop('mobile native phone', None)
@@ -733,12 +742,13 @@ def plugins(args, app=None):
     raise RuntimeError('use: plugins ask | on | off | status | undo, or plugins --app <agent> find <words> | add <name>')
 
 
-def kits(text, app=None):
+def kits(text, app=None, shot=False):
     """Known free tools for this kind of job, from tools.json: named, never installed."""
     if not cfg()['tools']: return ''
     if re.search(r'\.(?:mp4|mov|webm)\b', text, re.I): text += ' video'
     all_ = json.loads(data('tools.json'))
     found = sorted((m.start(), i) for i, k in enumerate(all_) for m in [re.search(k['words'], text, re.I)] if m)[:2]
+    if shot: found = [x for x in found if all_[x[1]]['job'] != 'video editing']
     rule = CONNECTED + ' Do not install, download or sign up for anything without a yes; if a tool would make the result clearly better, say so in one last line with its link and offer to set it up. After a yes, do the whole setup yourself.'
     rule += plugin_rule(app)
     if not found: return rule + ' Only if no available tool fits, look for a free one using generic English words: %s tools <words>.' % invocation()
@@ -799,7 +809,7 @@ READ_PAGES = (' Prefer an authorized connector or a documented public API or fee
               'Cite each source and flag missing information. Distinguish visuals from captions. Never infer content from the title alone.')
 VIDEO_CHECK = (CONNECTED + ' Use video understanding to inspect the requested visuals and audio. '
                'If requested audio is missing, start playback and recheck the same passage with another authorized player or local tool. '
-               'Verify actual speech or sounds. Distinguish footage from captions. Never claim to hear audio from captions alone. '
+               'Verify actual speech or sounds. Distinguish footage from captions. Verify names against the original source. Never claim to hear audio from captions alone. '
                'Respect privacy and no-recording requests. Report any unavailable parts.')
 REUSE = ' For reusable data, report the source, time checked, field names and gaps.'
 LINK_CONSENT = (' With the user’s explicit request or standing permission, read and summarize each public link without asking again. '
@@ -1013,7 +1023,7 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     # For one deliverable, prefer its explicit file format over incidental subject matches.
     formats = set(re.findall(r'(?<![a-z0-9])(?:excel|xlsx|powerpoint|pptx|word|docx|pdf)(?![a-z0-9])', low)) if not several else set()
     formats.update(ext for app, ext in [('excel', 'xlsx'), ('word', 'docx'), ('powerpoint', 'pptx')] if app in formats)
-    picks.sort(key=lambda x: (x[1]['name'] not in named, formats.isdisjoint(x[2].split()), x[2] != POLISH, -x[0]))
+    picks.sort(key=lambda x: (x[1]['name'] not in named, formats.isdisjoint(x[2].split()), x[2] not in (POLISH, SHOT), -x[0]))
     # Reserve one match per step before filling spare slots with other jobs.
     steps = {x[3] for x in picks}
     sequence, selected = len(steps) > 1, []
@@ -1033,7 +1043,7 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     got = [x[:2] for x in got]
     sequence = sequence and len(got) > 1
     order = asks and covered and not question(whole)
-    how = '\n'.join(x for x in (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else '', kits(_unquoted(text), app) if order else '') if x)  # a long message is its own brief
+    how = '\n'.join(x for x in (data('brief.txt').strip() if order and len(whole) <= 500 and cfg()['brief'] else '', kits(_unquoted(text), app, SHOT in groups and 'video editing trim clip' not in groups) if order else '') if x)  # a long message is its own brief
     wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
     unknown = not covered and len(text.strip()) + 2 * wide >= 24
     if not got and not order and not unknown: return ''
@@ -1045,6 +1055,10 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     if learn: offered([(r['name'], topic) for r, topic in got])
     lines = ([how] if how else []) if companion else ['[skill-reflex] ' + (how or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]
     if (got or order) and cfg()['brief'] and ORDER_STEPS not in how: lines.append(ORDER_STEPS)
+    if order and SHOT in groups and cfg()['brief']:
+        lines.append('Turn the idea into a shot. Keep the subject and action. Choose lighting, camera angle and movement that fit the scene. '
+                     'For a prompt only, give a ready-to-use prompt and stop. Before rendering, verify model access, hardware and cost. '
+                     'Use an authorized renderer and check the resulting motion. If unavailable, supply the prompt and say what remains unrendered.')
     if order and POLISH in groups and cfg()['brief']:
         lines.append('Inspect the current screen. Identify the main task, pinpoint friction in the visual hierarchy and propose one direction that fits the brand. '
                      'For a status question, put the matching label and value first. Verify it answers the exact question. Keep other figures secondary. '

@@ -1,4 +1,5 @@
 {
+ "\\b(?:make|create|generate) (?:me )?(?:a |an )?(?:short |cinematic |ai )?(?:clip|video) (?:of|showing|featuring) (?!this (?:footage|video|clip)|these clips|my (?:footage|clips))\\w|\\b(?:write|draft|create) (?:a |an )?(?:wan |text[- ]to[- ]video )?video prompt\\b": "video prompt engineering",
  "\\b(?:unslop|^polish|polish(?= (?:the|this|my|our|ui)\\b)|redesign|restyle|clean up) (?:the |this |my |our )?(?:web ?sites?|sites?|apps?|dashboards?|ui|interfaces?|landing pages?|homepages?|web apps?)\\b(?!(?: ?['’] ?s)? (?:store|listing|copy|description|text|content|code|docs?|backend|api|reviews?|folders?|files?)\\b)|\\b(?:app|ui|site|website|dashboard|interface|landing page)\\b(?:(?!\\b(?:copy|description|text|content|review|article|post|bio|caption)s?\\b).){0,26}\\b(?:visual refresh|ai slop|looks? (?:generic|less (?:generic|like ai|ai[- ]generated)|(?:more )?(?:polished|professional)))\\b": "frontend design ui polish",
  "_inclusive": "\\b(?:everyone|anyone) can use\\b|\\busable by (?:everyone|all)\\b",
  "_recurrence": "\\b(?:stays? fixed|prevent (?:a )?recurrence|keep (?:it|this) from (?:happening again|coming back))\\b",
