@@ -1031,6 +1031,21 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('evil.example', out)
         self.assertEqual(len(asked), 2)
 
+    def test_web_search_then_present_in_english_and_chinese(self):
+        self.library(research='Deep research with sources', pptx='Create slides and presentation decks')
+        for q in ('Search the web for the latest numbers, then make slides', 'Look up bees online, then make slides',
+                  '上网搜一下最新资料，再做幻灯片', '先在网上查一下茶的历史，然后做幻灯片', '帮我搜索一下太空新闻，然后做幻灯片'):
+            self.assertEqual(self.names(q), ['research', 'pptx'], q)
+        for q in ('search online for space news and build a presentation', 'Google the history of tea and make a slide deck',
+                  'Can you find the latest news about tea and make slides'):
+            self.assertEqual(sorted(self.names(q)), ['pptx', 'research'], q)
+        for q in ("Don't search the web, just make slides", 'Make slides about tea, no need to search the web', 'Make slides about how people search the web',
+                  'Turn my Google Doc into slides', 'Make slides about the latest news in my notes', '不用上网查，直接做幻灯片', '做幻灯片，不要上网搜'):
+            self.assertEqual(self.names(q), ['pptx'], q)
+        for q in ('I searched the web and made the slides yesterday', 'ok thanks, you can stop now', 'Great, you can rest now'):
+            self.assertEqual(sr.hint(q), '', q)
+        self.assertIn('pptx', self.names('ok thanks, you can stop the search now and make slides'))
+
     def test_thai_web_search_then_present(self):
         self.library(research='Deep research with sources', pptx='Create slides and presentation decks')
         for q in ('ค้นข้อมูลจากเว็บแล้วทำสไลด์ PowerPoint', 'ค้นเว็บแล้วทำสไลด์', 'ค้นเว็บ แล้วค่อยสร้างสไลด์',

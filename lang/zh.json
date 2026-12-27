@@ -44,7 +44,7 @@
  "(?:客户|顾客|用户)的?(?:反馈|投诉|评价|意见)|差评": "customer feedback research sentiment",
  "问卷": "survey design questionnaire",
  "竞争对手|竞品|市场调研": "competitor competitive market research",
- "(?<!市场)调研|[查找].{0,6}资料|资料来源": "deep research source",
+ "(?<!市场)调研|[查找].{0,6}资料|资料来源|(?<!不用)(?<!不要)(?<!不必)(?<!别)(?<!不需要)(?<!无需)(?:上网|网上|在线)(?:再|先)?(?:搜|查|找)|搜索?一?下(?=.{0,20}(?:新闻|数据|信息|最新))": "deep research source",
  "数据分析|分析.{0,12}(?:数据|销售|销量|业绩)|销[售量]数据|卖得最好|统计": "data analysis analyst",
  "仪表盘|看板": "kpi dashboard",
  "图表|柱状图|折线图|饼图": "data visualization chart analyst",
