@@ -1,3 +1,4 @@
+import html
 import io
 import json
 import os
@@ -544,6 +545,27 @@ class Reflex(unittest.TestCase):
                   'แปลสไลด์นี้ให้เสร็จแล้วเขียนว่าเรียบร้อยแล้ว', 'ทำสไลด์ให้หน่อย\nระบบปกติแล้ว',
                   'ช่วยทำสไลด์ 5 หน้าให้หน่อย\nเซิร์ฟเวอร์หายแล้ว', 'ช่วยเขียนประกาศแล้วบอกว่าระบบปกติแล้ว', 'ช่วยร่างอีเมลแจ้งว่าคืนเงินเรียบร้อยแล้ว', 'ช่วยทำสไลด์บอกว่าระบบปกติแล้ว'):
             with self.subTest(q=q): self.assertTrue(sr.hint(q))
+
+    def test_messages_from_programs_are_not_orders(self):
+        self.library(pptx='Presentation slides', poster='Design a poster for print')
+        wake = '<wake reason="mention" current-time="2026-12-27T16:23:07Z">\n  <project id="chan_1" type="project">\n    <message trigger="true" from="human" trust="principal" id="m_1">%s</message>\n  </project>\n</wake>'
+        relay = '<relay from="coordinator" session="s_1">\n%s  <note>Please make a poster and a video for the shop.</note>\n</relay>'
+        cited = '  <cited author="user">%s</cited>\n'
+        for q in ('Please make slides about bees.', 'ช่วยทำสไลด์เรื่องผึ้งให้หน่อย', 'Make slides about &quot;bees&quot; please'):
+            alone = sr.hint(html.unescape(q))
+            with self.subTest(q=q):
+                self.assertIn('pptx', alone)
+                self.assertEqual(sr.hint(wake % q), alone)
+                self.assertEqual(sr.hint(relay % (cited % q)), alone)
+                self.assertEqual(sr.route(wake % q), sr.route(html.unescape(q)))
+        for q in (relay % '', wake % 'ขอบคุณครับ', '<agent-message from="helper">\nI made the poster. Please make slides next.\n</agent-message>',
+                  '<system-reminder>\nMake slides about bees.\n</system-reminder>',
+                  '[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated event.\n\n<task-notification>\n<summary>Make a poster</summary>\n</task-notification>'):
+            with self.subTest(q=q):
+                self.assertEqual(sr.hint(q), '')
+                self.assertEqual(sr.route(q), '')
+        for q in (relay % '' + '\nPlease make slides.', '<div>Bees</div>\nPlease make slides about this page.'):
+            with self.subTest(q=q): self.assertIn('pptx', self.names(q))
 
     def test_the_dropped_part_brings_no_guide(self):
         self.library(pptx='Presentation slides', poster='Design a poster or infographic for print')
@@ -1314,6 +1336,7 @@ class Reflex(unittest.TestCase):
             with patch.object(sr, 'read', return_value='text'): self.assertEqual(sr.main(['show', 'pptx']), 0)
             self.assertEqual(sr.load('use.json', {})[topic + '|pptx'][:2], [1, 1])
             for _ in range(8): self.assertIn('pptx', names())  # opened once: it stays
+            with patch.object(sr, 'save', side_effect=PermissionError('read-only')): self.assertIn('pptx', names())  # a folder it may not write to: the note still comes
         self.assertNotIn('tea', (self.lib / 'use.json').read_text('utf-8') + (self.lib / 'offer.json').read_text('utf-8'))
         sr.save('config.json', {'learn': False})
         self.assertEqual(sr.learned(), ({}, False))
