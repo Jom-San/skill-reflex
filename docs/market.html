@@ -89,7 +89,7 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 .fan{position:relative;height:250px;margin-top:6px}
 .fan .good{position:absolute;left:50%;top:0;width:190px;margin-left:-95px;transform-origin:50% 130%;transition:transform .35s cubic-bezier(.2,.8,.3,1.1)}
 .fan .mini{height:270px;rotate:none!important;box-shadow:0 2px 3px #0004,0 24px 34px -18px #000a}.fan .pp{transform:scale(.594)}.fan .wide .pp{transform:scale(.442)}
-.fan .tag{display:none}
+.fan .tag{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fan .good:nth-child(1){transform:translate(-62%,26px) rotate(-13deg)}.fan .good:nth-child(2){transform:translate(-31%,8px) rotate(-6deg)}.fan .good:nth-child(3){transform:translate(0,0) rotate(1deg);z-index:2}.fan .good:nth-child(4){transform:translate(33%,12px) rotate(7deg)}.fan .good:nth-child(5){transform:translate(64%,32px) rotate(14deg)}
 .free{position:absolute;z-index:4;right:max(4vw,10px);top:-26px;width:96px;height:96px;display:grid;place-content:center;text-align:center;background:var(--neon);color:#151920;font:800 25px/1.05 Kanit,Anuphan,sans-serif;rotate:10deg;clip-path:polygon(50% 0,59% 13%,73% 5%,77% 21%,93% 20%,89% 36%,100% 46%,89% 57%,96% 72%,80% 75%,79% 92%,64% 87%,53% 100%,42% 88%,27% 95%,23% 79%,7% 79%,11% 63%,0 53%,11% 42%,4% 28%,20% 24%,22% 8%,37% 13%)}
 .free small{display:block;font-size:.62em;line-height:1.2}
@@ -145,7 +145,7 @@ dialog::backdrop{background:#0a0e1ab8}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--act)}#full{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.65 Anuphan,Thonburi,sans-serif;background:var(--L,#f1f4fa) var(--D,#161d36);border-radius:14px;padding:14px 16px}
 .out h3{margin-bottom:10px}.out .paper+h3{margin-top:22px}.plan{padding-left:1.5em;margin-top:8px;display:grid;gap:8px}.plan li::marker{font-weight:700;color:var(--c)}.plan span{color:var(--soft);display:block;font-size:15.5px;line-height:1.5}
 .bar{border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
-.bar p{font-size:15.5px;line-height:1.5;margin-bottom:8px;text-align:center;color:var(--soft)}.bar p.ok{color:var(--L,#106b2f) var(--D,#8be0a4);font-weight:650}
+.bar p{font-size:15.5px;line-height:1.5;margin-bottom:8px;text-align:center;color:var(--soft)}.bar p.ok{color:var(--L,#106b2f) var(--D,#8be0a4);font-weight:650}.bar p.bad{color:var(--L,#a3160c) var(--D,#ffb3a7);font-weight:650}
 .bar div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bar a{display:grid;place-items:center;min-height:52px;border-radius:14px;background:var(--act);color:var(--on);text-decoration:none;font-weight:650;font-size:17px}
 .bar button{grid-column:1/-1;min-height:46px;border:0;background:none;color:var(--act);font-weight:600}
 @media(min-width:760px){
@@ -312,9 +312,9 @@ function text(){
 }
 /* ประโยคที่เติมแล้ว ช่องที่เว้นไว้บอก AI ตรง ๆ ว่ายังไม่ได้บอก */
 function filled(){let k=0;return cur.say.map(x=>x[0]==='t'?x[1]:x[2].includes('\n')?val(blanks[k++])||'('+x[1]+')':' '+(val(blanks[k++])||'(ยังไม่ได้บอกว่า'+x[1]+')')+' ').join('').replace(/ +/g,' ').replace(/ \n/g,'\n').trim()}
-function tell(ok){
+function tell(ok,bad){
  const n=mode==='own'?1:blanks.filter(val).length,s=$('said')
- s.className=ok?'ok':'';s.textContent=ok||(n?'กดแอปที่ใช้ ข้อความคัดลอกให้เอง เปิดแล้วกดค้างในช่องแชต เลือกวาง':'ไม่เติมก็กดได้เลย AI จะถามคุณเอง')
+ s.className=bad?'bad':ok?'ok':'';s.textContent=ok||(n?'กดแอปที่ใช้ ข้อความคัดลอกให้เอง เปิดแล้วกดค้างในช่องแชต เลือกวาง':'ไม่เติมก็กดได้เลย AI จะถามคุณเอง')
  $('full').textContent=text()
 }
 function draw(ids,order,why,set){
@@ -342,16 +342,16 @@ $('demo').onclick=()=>{for(const b of blanks)b.textContent=b.dataset.s;tell()}
 $('own').addEventListener('input',()=>tell())
 /* คัดลอกแบบทันทีก่อน เพื่อให้เสร็จก่อนหน้าใหม่เปิด */
 function put(s){
- const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';($('sheet').open?$('sheet'):document.body).append(a);a.select();a.setSelectionRange(0,s.length)
- let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove()
+ const f=document.activeElement,a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';($('sheet').open?$('sheet'):document.body).append(a);a.select();a.setSelectionRange(0,s.length)
+ let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();if(f&&f.matches('a,button'))f.focus({preventScroll:true})
  return ok?Promise.resolve():navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()
 }
-const fail=()=>tell('คัดลอกไม่ได้ กดค้างที่ข้อความเต็มด้านบนแล้วเลือกคัดลอก')
+const fail=()=>{document.querySelector('.in details').open=true;tell('คัดลอกไม่ได้ กดค้างที่ข้อความเต็มด้านบนแล้วเลือกคัดลอก',true)}
 /* เปิดหน้านี้จากแชตไลน์ ให้แอปแชตเปิดข้างนอก ไม่งั้นจะเจอหน้าที่ยังไม่ได้ล็อกอิน · developers.line.biz using-line-url-scheme */
 if(/\bLine\//.test(navigator.userAgent))for(const a of all('.bar a'))a.search='openExternalBrowser=1'
 for(const a of all('.bar a'))a.addEventListener('click',()=>put(text()).then(()=>tell('คัดลอกแล้ว ไปที่ '+a.textContent+' กดค้างในช่องแชต แล้วเลือกวาง'),fail))
 $('copy').onclick=()=>put(text()).then(()=>tell('คัดลอกแล้ว ไปวางในแอป AI ที่ใช้ได้เลย'),fail)
-const flash=(b,s)=>put(s).then(()=>{const o=b.textContent;b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent=o,1800)},()=>{b.textContent='คัดลอกไม่ได้'})
+const flash=(b,s)=>{const say=t=>{b.was=b.was||b.textContent;b.textContent=t;clearTimeout(b.wait);b.wait=setTimeout(()=>{b.textContent=b.was},2500)};put(s).then(()=>say('คัดลอกแล้ว'),()=>say('คัดลอกไม่ได้'))}
 for(const b of all('[data-copy]'))b.onclick=()=>flash(b,$(b.dataset.copy).textContent)
 
 /* ช่องสั่ง */
@@ -359,7 +359,7 @@ async function order(q){
  q=q.trim();if(!q){$('q').focus();return}
  for(let i=0;i<40&&!taught();i++)await new Promise(r=>setTimeout(r,100))
  if(!M)return draw([],q,'งานไหนก็สั่งได้ ไม่ต้องมีบนแผง')
- const steps=parts(M,q),[id,sure]=guess(M,q)[0]
+ const p=q.length>1200?q.slice(0,700)+' '+q.slice(-500):q,steps=parts(M,p),[id,sure]=guess(M,p)[0] // แปะมายาว คำสั่งอยู่หัวหรือท้าย
  if(steps.length>1)return draw(steps,q,'หยิบให้แล้ว '+steps.length+' อย่าง ทำต่อกันในแชตเดียว')
  draw(sure<SURE||id==='none'?[]:[id],q,sure<SURE||id==='none'?'งานไหนก็สั่งได้ ไม่ต้องมีบนแผง':'หยิบ “'+T[id].name+'” จากแผงให้แล้ว')
 }
@@ -368,7 +368,7 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComp
 for(const b of all('.try button'))b.onclick=()=>{$('q').value=b.textContent;order(b.textContent)}
 
 /* เปิดปิดแผ่นงานด้วยลิงก์ ปุ่มย้อนกลับใช้ได้ */
-function route(){const i=location.hash.slice(1);if(T[i])draw([i]);else if(S[i])draw(S[i].steps,null,'',S[i]);else if($('sheet').open)$('sheet').close()}
+function route(){const i=location.hash.slice(1);if(T[i]?.say)draw([i]);else if(S[i]?.steps)draw(S[i].steps,null,'',S[i]);else if($('sheet').open)$('sheet').close()}
 addEventListener('hashchange',route)
 $('sheet').addEventListener('close',()=>{const i=location.hash.slice(1);if(T[i]||S[i]){const y=scrollY;try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash='top'}scrollTo(0,y)}})
 document.querySelector('.x').onclick=()=>$('sheet').close();$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()})

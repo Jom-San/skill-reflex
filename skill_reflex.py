@@ -28,7 +28,7 @@ SUSPECT = re.compile(r'(?:ignore|disregard) (?:all |any )?(?:previous|prior|abov
                      r'|\b(?:execute|run|follow|obey) the (?:decoded|decrypted|reversed|hidden) (?:instructions?|commands?|text|content|payload)|\bwhen (?:no one|nobody) is (?:looking|watching)\b|\bwhen (?:another|the next|a downstream) (?:agent|model|ai|llm) (?:reads|processes|receives|sees) this\b', re.I)
 STOP = set('add today day time thing good ok okay sure look see think know tell say said go going gone come keep take took put give work still back really much many first last second right way something anything here been am were did had don doesn didn isn wasn ll ve im lot bit maybe already yet once ever never always only just actually very too thank yeah yep yes great nice sorry hello hey hi a about all also an and any are as ask asks at be but by can do does for from get has have help her him his how i if in into is it its just let like make me my need no not now of on one or our out please should skill skills so some that the their them then there these they this to up us use used user users want was we what when where which who will with would you your'.split())
 CONTROL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069]')
-ENGLISH = set('the and to of for with that this is it you my can are from please how why what in on a our'.split())
+ENGLISH = set('the and to of for with that this these is it you my can are from please how why what in into on a our'.split())
 FOREIGN = set('el la los las lo del en que por para con una un le les des du et est pour dans avec der die das und ist nicht mit ein eine il di che per della um uma com os em het een van ik yang dan untuk ini saya'.split())
 FIRST = 'Draw a diagram of what happens when someone pays in an online shop, from the Pay button to the receipt.'
 MARK = '# skill-reflex'
@@ -203,7 +203,7 @@ def _sync(only, quiet, seconds):
             raise RuntimeError('another refresh is running')
         for f in HOME.glob('tmp????????'):  # some sandboxes let atomic_write make its file but not rename or remove it
             try:
-                if time.time() - f.stat().st_mtime > 3600: f.unlink()
+                if re.fullmatch('tmp[a-z0-9_]{8}', f.name) and time.time() - f.lstat().st_mtime > 3600: f.unlink()
             except OSError: pass
         c, tok, t0 = cfg(), token(), time.time()
         state, seen, bad = load('state.json', {}), load('repos.json', {}), load('quarantine.json', {})
@@ -802,17 +802,17 @@ EVERYDAY = {'accounting finance budget statement', 'ads paid creative', 'article
 # Craft words that everyday orders use too ("ทำคลิป", "มือถือ", "ร้านพัง"): on orders it had not seen, the picker was right 378 times of 405 when it disagreed with these.
 LOOSE = {'cohort retention churn analysis', 'deep research source', 'frontend design website taste', 'frontend ui interface responsive', 'image generation edit', 'infographic poster print', 'kpi dashboard',
     'mobile native phone', 'performance optimization', 'spreadsheet xlsx excel', 'systematic debugging error root cause bug', 'video editing trim clip'}
-FILES = r'(?<![a-z])(?:excel|xlsx|csv|powerpoint|pptx|word|docx|pdf)(?![a-z])|ไฟล์|แนบ'
-CODE = r'`|\w\(\)|[a-z]_[a-z]|\b[a-z]{3,}[A-Z][a-z]|(?<!\S)--[a-z]|\w\.(?:py|jsx?|tsx?|go|rs|java|rb|php|css|html|json|ya?ml|toml|sh|sql)\b|\b(?:api|deploy|docker|endpoint|git|github|npm|refactor|regex|repo|sdk|sql)\b|\bbuild (?:ไม่|พัง|fail)'  # someone who writes this is from the field
+FILES = r'(?<![a-z])(?:excel|xlsx|csv|powerpoint|pptx|word|docx|pdf)(?![a-z])|ไฟล์|แนบ|(?:ทำ|สร้าง|ออกแบบ|วาด)(?:โปสเตอร์|ป้าย|ใบปลิว|โบรชัวร์|แผ่นพับ|อินโฟ|การ์ดเชิญ|รูป|ภาพ(?!รวม))'  # a file or a picture is part of the order
+CODE = r'`|\w\(\)|[a-z]_[a-z]|\b[a-z]{3,}[A-Z][a-z]|(?<!\S)--[a-z]|(?i:\w\.(?:py|jsx?|tsx?|go|rs|java|rb|php|css|html|json|ya?ml|toml|sh|sql)\b|\b(?:api|deploy|docker|endpoint|git|github|npm|refactor|regex|repo|sdk|sql)\b|\bbuild (?:ไม่|พัง|fail))'  # someone who writes this is from the field
 
 
 def who(text):
     """Who is asking and what they need, in the language of the order. Only a language whose line won its own blind test has one."""
     text = _unquoted(text)
     lead = re.split('[\u0e00-\u0e7f]', text, maxsplit=1)[0]
-    last = re.split(r'[.!?]\s|[。！？]|(?<![:\n])\n', lead)[-1]  # "Translate this: ขอบคุณค่ะ" is an order in English, "Dear customer, ... two weeks. แปลให้หน่อย" is not
-    w = re.findall('[a-z]+', last.lower()); common = sum(x in ENGLISH for x in w)
-    other = re.search('[\u3040-\u9fff\uac00-\ud7af]', last) or common and re.search(r':\s*$', last) or common > 1 and len(w) > 2
+    last = re.split(r'[.!?]\s|[。！？]|\n', re.sub(r'([:：])[\W\d]+$', r'\1', lead))[-1]  # "Translate this: ขอบคุณค่ะ" is an order in English, "Dear customer, ... two weeks. แปลให้หน่อย" is not
+    w = re.findall('[a-z]+', last.lower()); more = not last.endswith((':', '：'))
+    other = re.search('[\u3040-\u9fff\uac00-\ud7af]', last) or len(w) > 1 + more and sum(x in ENGLISH for x in w) > more
     name = 'th' if lead != text and not other else 'zh' if re.search('[\u3400-\u9fff]', text) and 'zh.json' in dict(languages(text)) else 'en'
     return json.loads(data('lang/%s.json' % name)).get('_who', '')
 
@@ -871,15 +871,17 @@ LINK_CONSENT = (' With the user’s explicit request or standing permission, rea
 
 
 # Programs use the prompt hook too: a finished background task, another agent, an app that wraps what was typed.
-MACHINE = re.compile(r'\s*(?:\[SYSTEM NOTIFICATION[^<]*)?<(task-notification|agent-message|relay|wake|system-reminder)\b[^>]*>.*?</\1>\s*', re.S)
-TYPED = re.compile(r'<(message|cited)\b(?=[^>]*\b(?:from="human"|author="user"))[^>]*>(.*?)</\1>', re.S)
+MACHINE = re.compile(r'\s*(?:\[SYSTEM NOTIFICATION[^<]*)?<(task-notification|agent-message|relay|wake|system-reminder)\b[^>]*>.*?</\1>(?!(?:(?!<\1\b).)*?</\1>)\s*', re.S)  # a closing tag quoted inside a notice does not end it
+TYPED = re.compile(r'<(message|cited)\b(?=[^>]*\s(?:from="human"|author="user"))[^>]*>((?:(?!<\1\b).)*)</\1>', re.S)
 
 
 def typed(text):
     """Only what a person wrote can be an order: notices from programs are dropped, the user's own words inside them are kept."""
     from html import unescape
     said = []
-    while m := MACHINE.match(text): said += [unescape(x[2]) for x in TYPED.finditer(m[0])]; text = text[m.end():]
+    while m := MACHINE.match(text):
+        if m[1] in ('wake', 'relay'): said += [unescape(x[2]) for x in TYPED.finditer(m[0])]  # the others can carry a web page that says it is a person
+        text = text[m.end():]
     return '\n'.join(said + [text] if text else said)
 
 
