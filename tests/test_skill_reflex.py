@@ -465,6 +465,7 @@ class Reflex(unittest.TestCase):
         self.library(pptx='Presentation slides', poster='Design a poster for print', debugging='Debug a software error')
         alerts = '<task-notification>Done.</task-notification>\n<task-notification>Make a poster.</task-notification>'
         for q in (alerts, 'อัปเดต:\nโปสเตอร์เรียบร้อยแล้ว', 'อัปเดตงาน\nสไลด์แก้ได้แล้วครับ', 'สรุปว่าสไลด์แก้ได้แล้ว',
+                  'ทำสไลด์แล้ว ลูกค้าบอกว่าระบบปกติแล้ว',
                   'ทำสไลด์เสร็จแล้ว ลูกค้าบอกว่าระบบปกติแล้ว', 'แปลสไลด์เสร็จ ลูกค้าว่าโอเค เรียบร้อยแล้ว',
                   'แก้บั๊กเองเสร็จแล้ว ขึ้นระบบผ่านแล้ว', 'ส่งสไลด์เรียบร้อยหมดแล้วนะ แจ้งไว้เฉย ๆ',
                   'จ่ายค่าเช่าเสร็จแล้วนะ ส่งสลิปไปแล้ว', 'ยกเลิกคำขอทำสไลด์เมื่อกี้ก่อนนะ ทีมเลื่อนประชุม',
@@ -483,7 +484,10 @@ class Reflex(unittest.TestCase):
         for q in ('My script shows an error. pls debug', 'My script shows an error, can you debug it?',
                   'NVM install fails, please debug my script', 'NVM on my Mac shows an error. Please debug my shell script.'):
             with self.subTest(q=q): self.assertIn('debugging', self.names(q))
-        for q in ('ช่วยเขียนประกาศแล้วบอกว่าระบบปกติแล้ว', 'ช่วยร่างอีเมลแจ้งว่าคืนเงินเรียบร้อยแล้ว', 'ช่วยทำสไลด์บอกว่าระบบปกติแล้ว'):
+        for q in ('ช่วยเขียนประกาศแล้วส่งให้ลูกค้าว่าระบบปกติแล้ว', 'ช่วยทำสไลด์แล้วเขียนว่าระบบปกติแล้ว',
+                  'ช่วยแก้สไลด์ให้เสร็จแล้วบอกลูกค้าว่าเรียบร้อยแล้ว', 'ช่วยร่างอีเมลแล้วก็ใส่ว่าคืนเงินเรียบร้อยแล้ว',
+                  'แปลสไลด์นี้ให้เสร็จแล้วเขียนว่าเรียบร้อยแล้ว', 'ทำสไลด์ให้หน่อย\nระบบปกติแล้ว',
+                  'ช่วยทำสไลด์ 5 หน้าให้หน่อย\nเซิร์ฟเวอร์หายแล้ว', 'ช่วยเขียนประกาศแล้วบอกว่าระบบปกติแล้ว', 'ช่วยร่างอีเมลแจ้งว่าคืนเงินเรียบร้อยแล้ว', 'ช่วยทำสไลด์บอกว่าระบบปกติแล้ว'):
             with self.subTest(q=q): self.assertTrue(sr.hint(q))
 
     def test_the_dropped_part_brings_no_guide(self):
