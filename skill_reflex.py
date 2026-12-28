@@ -567,9 +567,9 @@ def quiet(text):
 
 def find_tools(query, n=6):
     """Free tools for any job, from GitHub now: used by many, still maintained, open licence. Only the words given here are sent."""
-    ws = re.findall(r'[A-Za-z0-9+#.-]+', query)[:5]; since = time.strftime('%Y-%m-%d', time.gmtime(time.time() - cfg()['max_age_days'] * 86400)); got = {}
+    ws = re.findall(r'[A-Za-z0-9+#.-]+', query)[:5]; ago = lambda days: time.strftime('%Y-%m-%d', time.gmtime(time.time() - days * 86400)); got = {}
     while ws and len(got) < 3:  # too many words find nothing: drop the last one and look again
-        q = '%s in:name,description,topics stars:>%d pushed:>%s archived:false' % (' '.join(ws), cfg()['min_stars'], since)
+        q = '%s in:name,description,topics stars:>%d created:<%s pushed:>%s archived:false' % (' '.join(ws), cfg()['min_stars'], ago(NEWBORN), ago(cfg()['max_age_days']))
         for d in api('search/repositories?per_page=20&sort=stars&q=' + urllib.parse.quote(q), token()).get('items', []):
             lic = (d.get('license') or {}).get('spdx_id') or 'NOASSERTION'
             if REPO.fullmatch(d['full_name']) and not re.search(r'(?i)awesome|tutorial|course|interview|roadmap|cheat', d['full_name'] + ' ' + (d.get('description') or '')[:60]):

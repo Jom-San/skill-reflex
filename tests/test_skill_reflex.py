@@ -1581,10 +1581,12 @@ class Reflex(unittest.TestCase):
 
     def fail_like_github(self): raise RuntimeError('GitHub rate limit reached')
 
-    def test_live_shows_projects_that_add_should_take(self):
+    def test_days_old_projects_are_not_shown_live_or_as_tools(self):
         self.repo['created_at'] = self.repo['pushed_at']
         self.assertEqual(sr.main(['live', 'x']), 0)
         self.assertNotIn('org/tools', self.stdout.getvalue())
+        with patch.object(sr, 'token', return_value=''), patch.object(sr, 'api', return_value={'items': []}) as asked: sr.find_tools('receipt printer')
+        self.assertIn('created:<' + time.strftime('%Y-%m-%d', time.gmtime(time.time() - sr.NEWBORN * 86400)), urllib.parse.unquote(asked.call_args[0][0]))
 
     def test_discover_before_the_first_refresh_knows_the_starter_list(self):
         self.leaderboard(b'<a href="/a/b/podcast-one"><a href="/a/b/podcast-two">')
