@@ -146,7 +146,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
  .take .cols,.why,.vs{grid-template-columns:1fr 1fr}.take .cols{gap:48px}
  dialog{width:min(1080px,94vw);height:min(820px,92dvh);margin:auto;border-radius:24px}
  .in{grid-template-columns:1.05fr .95fr;gap:36px;padding:24px 30px}.quick{width:min(680px,94vw);height:fit-content;margin:auto}.quick .in{grid-template-columns:1fr}
- dialog:not(.quick) .bar{display:flex;align-items:center;gap:20px;padding:12px 24px}dialog:not(.quick) .bar p{margin:0;flex:1;text-align:left}dialog:not(.quick) .bar div{display:flex}.bar a{padding:0 22px}.bar button:not(.btn){padding:0 14px}
+ #real .bar{display:flex;align-items:center;gap:20px;padding:12px 24px}#real .bar p{margin:0;flex:1;text-align:left}#real .bar div{display:flex}#sheet:not(.quick) .bar div{grid-template-columns:1fr 1fr 1fr auto}#sheet:not(.quick) #copy{grid-column:auto;padding:0 14px}
 }
 @media(min-width:980px){
  .sets .shelf{grid-auto-columns:auto;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));overflow:visible;gap:34px 26px}.tray{width:auto}.sets .arrows{display:none}
@@ -264,14 +264,13 @@ const val=b=>(b.innerText||'').replace(/\u00a0/g,' ').trim()
 function text(){
  const steps=!!S[cur?.id]
  if(!cur)return pack($('own').value.trim()||D.lost,now)
- if(!blanks.some(val))return pack('I want to ask for this: “'+cur.say.map(x=>x[0]==='t'?x[1]:' ['+x[1]+'] ').join('').replace(/\s+/g,' ').replace(/ (?=[.,?!:;])/g,'').trim()+'” but I have not filled in the brackets.\nBefore you start, ask me only about the brackets, one short line each, all in one message. I may answer just some of them. Then start right away',now,steps)
- return pack(filled(),now,steps)
+ return pack(filled()+(blanks.every(val)?'':'\nBefore you start, ask me only about what is not filled in, one short line each, all in one message. I may answer just some of them. Then start right away'),now,steps)
 }
-/* ประโยคที่เติมแล้ว ช่องที่เว้นไว้บอก AI ตรง ๆ ว่ายังไม่ได้บอก */
-function filled(){let k=0;const v=[];return cur.say.map(x=>{if(x[0]==='t')return x[1];const a=val(blanks[k++]),long=x[2].includes('\n');v.push(a||(long?'('+x[1]+')':'(not told yet: '+x[1]+')'));return long?'\0':' \0 '}).join('').replace(/ +(?=[ .,?!:;])/g,'').replace(/ \n/g,'\n').trim().replace(/\0/g,()=>v.shift())}
+/* ประโยคที่เติมแล้ว ช่องที่เว้นไว้บอก AI ตรง ๆ ว่ายังไม่ได้เติม */
+function filled(){let k=0;const v=[];return cur.say.map(x=>{if(x[0]==='t')return x[1];v.push(val(blanks[k++])||'(not filled in: '+x[1]+')');return x[2].includes('\n')?'\0':' \0 '}).join('').replace(/ +(?=[ .,?!:;])/g,'').replace(/ \n/g,'\n').trim().replace(/\0/g,()=>v.shift())}
 function tell(ok,bad){
  const s=$('said')
- s.className=bad?'bad':ok?'ok':'';s.textContent=ok||((cur?blanks.some(val):$('own').value.trim())?tip||'No account yet? Try ChatGPT first, it may not ask for one':'No need to fill it in. The AI will ask you')
+ s.className=bad?'bad':ok?'ok':'';s.textContent=ok||((cur?blanks.every(val):$('own').value.trim())?tip||'No account yet? Try ChatGPT first, it may not ask for one':'No need to fill it in. The AI will ask you')
  aim($('full').textContent=text())
 }
 /* ข้อความไปกับลิงก์ เปิดแอปแล้วไม่ต้องวางเอง Gemini ไม่มีทางนี้ · shortcut: ลองจริงที่ลิงก์ยาว 2,000 ตัว เกิน 4,000 ให้วางเองจนกว่าจะได้ลอง
@@ -309,7 +308,7 @@ function put(s){
 const hold=matchMedia('(pointer:fine)').matches?'right-click it':'hold it'
 const fail=()=>{$('full').parentElement.open=true;tell('Could not copy. The full text is selected for you, '+hold+' and choose Copy',true);getSelection().selectAllChildren($('full'));$('full').scrollIntoView({block:'nearest'})}
 const after=async(s,ok,then)=>{try{await ok}catch{then=fail}if(text()===s)then()} // Copyเสร็จช้า แต่เปลี่ยนงานไปแล้ว ไม่ต้องทำอะไรต่อ
-for(const a of apps)a.addEventListener('click',e=>{const app=a.firstChild.textContent,to=a.href,full=a.full,s=text(),ok=put(s),wait=ok!==true&&!full;if(wait)e.preventDefault();after(s,ok,()=>{if(wait)open(to,'_blank','noopener');tell(full?app+' is open. If the chat box is still empty, '+hold+' and choose Paste':'Copied. Go to the chat box in '+app+', '+hold+' and choose Paste')})})
+for(const a of apps)a.addEventListener('click',e=>{const app=a.firstChild.textContent,to=a.href,full=a.full,s=text(),ok=put(s),wait=ok!==true&&!full;if(wait)e.preventDefault();after(s,ok,()=>{if(wait)open(to,'_blank','noopener');tell(full?app+' is open. Give it a few seconds to fill in your text. If it stays empty, '+hold+' and choose Paste':'Copied. Go to the chat box in '+app+', '+hold+' and choose Paste')})})
 $('copy').onclick=()=>{const s=text();after(s,put(s),()=>tell('Copied. Paste it into the AI app you use'))}
 const flash=(b,s)=>{const say=t=>{b.was=b.was||b.textContent;b.textContent=t;clearTimeout(b.wait);b.wait=setTimeout(()=>{b.textContent=b.was},2500)};Promise.resolve(put(s)).then(()=>say('Copied'),()=>say('Could not copy'))}
 for(const b of all('[data-copy]'))b.onclick=()=>flash(b,$(b.dataset.copy).textContent)
