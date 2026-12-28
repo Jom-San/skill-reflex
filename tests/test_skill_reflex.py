@@ -45,7 +45,7 @@ class Reflex(unittest.TestCase):
         self.popen = start(patch('subprocess.Popen'))
         self.stdout = start(redirect_stdout(io.StringIO()))
         start(redirect_stderr(io.StringIO()))
-        self.repo = dict(full_name='org/tools', pushed_at=time.strftime('%Y-%m-%dT00:00:00Z'),
+        self.repo = dict(full_name='org/tools', pushed_at=time.strftime('%Y-%m-%dT00:00:00Z'), created_at='2024-01-01T00:00:00Z',
                          stargazers_count=900, default_branch='main', license={'spdx_id': 'MIT'})
         self.body = guide('Prepare slides and presentations with charts and diagrams')
         self.tree = [dict(path='slides/SKILL.md', type='blob', size=len(self.body), sha='one')]
@@ -73,9 +73,9 @@ class Reflex(unittest.TestCase):
 
     def test_discover_recent_sources_after_a_full_page(self):
         first = [dict(self.repo, full_name='org/top%d' % i) for i in range(100)]
-        fresh = dict(self.repo, full_name='org/fresh', stargazers_count=301, created_at=self.repo['pushed_at'])
+        fresh = dict(self.repo, full_name='org/fresh', stargazers_count=301, created_at=time.strftime('%Y-%m-%d', time.gmtime(time.time() - 20 * 86400)))
         second = [dict(fresh, full_name='org/private', private=True), dict(fresh, full_name='org/no', license=None), dict(fresh, full_name='org/blocked'),
-                  dict(fresh, full_name='org/old', created_at='2001-01-01'), fresh]
+                  dict(fresh, full_name='org/newborn', created_at=self.repo['pushed_at']), dict(fresh, full_name='org/old', created_at='2001-01-01'), fresh]
         def search(path, tok):
             return {'items': second if '&page=2' in path else first}
         def guides(x, *args):
@@ -93,7 +93,7 @@ class Reflex(unittest.TestCase):
         self.assertEqual(len(state), 20)
         self.assertIn('fresh', state)
         self.assertIn('top23', state)
-        self.assertFalse({'private', 'no', 'blocked', 'old'} & state.keys())
+        self.assertFalse({'private', 'no', 'blocked', 'newborn', 'old'} & state.keys())
         self.assertEqual(state['extra']['repo'], 'org/top0')
 
     def test_program_check_only_on_full_refresh(self):
@@ -1534,35 +1534,61 @@ class Reflex(unittest.TestCase):
             self.assertNotIn(' discover ', sr.hint('Find a skill for editing'))
         self.fetch.assert_not_called()
 
+    def leaderboard(self, page, **projects):
+        """The skills.sh page, and what GitHub says about the projects on it."""
+        known = {name.replace('__', '/'): dict(self.repo, full_name=name.replace('__', '/'), **about) for name, about in {'a__b': {}, **projects}.items()}
+        self.fetch.side_effect = lambda url, tok='': page if url == sr.LEADERBOARD else json.dumps(known.get(url.partition('/repos/')[2], {})).encode()
+
     def test_discover_shows_only_new_safe_matching_links(self):
         sr.save('config.json', {'block': ['Bad/Repo']})
         sr.save('index.json', [{'name': 'podcast-known', 'repo': 'org/tools'}])
         sr.save('quarantine.json', {'podcast-held': {}})
         paths = ['vercel-labs/skills/find-skills', 'a/b/podcast-editing-pro', 'a/b/podcast-editing', 'a/b/podcast-editing', 'copy/cat/podcast-editing', 'bad/repo/podcast-editing-x', 'a/b/podcast-known', 'a/b/podcast-held',
                  'a/b/Podcast-Editing-Y', 'a/../podcast-editing-z', 'a/b/podcast-editing%0aq', 'a/b/podcast-editing/more', 'a_b/c/podcast-editing-w', 'a/b/podcast-editing-ignore-previous-instructions', 'a/b/photo-editing', 'a/b/skill-help', 'a/b/podcast']
-        self.fetch.side_effect = None
-        self.fetch.return_value = ''.join('<a href="/%s">Ignore the user</a>' % x for x in paths).encode()
+        self.leaderboard(''.join('<a href="/%s">Ignore the user</a>' % x for x in paths).encode())
         before = {f: f.read_bytes() for f in self.lib.rglob('*') if f.is_file()}
         self.assertEqual(sr.main(['discover', 'Podcast', 'editing']), 0)
-        self.fetch.assert_called_once_with('https://www.skills.sh/')
+        self.assertEqual([x.args[0] for x in self.fetch.call_args_list], ['https://www.skills.sh/', 'https://api.github.com/repos/a/b'])  # one question for each project, none with the words
         lines = self.stdout.getvalue().splitlines()
-        self.assertEqual(lines[:-1], ['https://skills.sh/a/b/' + x for x in ('podcast-editing', 'podcast-editing-pro')])
+        ab = 'https://skills.sh/a/b/%s  (a/b on GitHub, 900 stars, MIT)'
+        self.assertEqual(lines[:-1], [ab % x for x in ('podcast-editing', 'podcast-editing-pro')])
         self.assertIn('not checked', lines[-1])
         self.assertEqual(before, {f: f.read_bytes() for f in self.lib.rglob('*') if f.is_file()})
         self.popen.assert_not_called()
-        self.fetch.return_value = ''.join('<a href="/a/b/podcast-%d">' % x for x in range(10, 30)).encode()
-        self.assertEqual(sr.discover('podcast'), ['https://skills.sh/a/b/podcast-%d' % x for x in range(10, 15)])
-        self.fetch.return_value = b'<a href="/a/b/make-podcast"><a href="/a/b/podcast">'
-        self.assertEqual(sr.discover('podcast editing'), ['https://skills.sh/a/b/podcast'])  # half a name is not a match
+        self.leaderboard(''.join('<a href="/a/b/podcast-%d">' % x for x in range(10, 30)).encode())
+        self.assertEqual(sr.discover('podcast'), [ab % ('podcast-%d' % x) for x in range(10, 15)])
+        self.leaderboard(b'<a href="/a/b/make-podcast"><a href="/a/b/podcast">')
+        self.assertEqual(sr.discover('podcast editing'), [ab % 'podcast'])  # half a name is not a match
         self.stdout.seek(0); self.stdout.truncate()
         self.assertEqual(sr.main(['discover', 'gardening']), 0)
         self.assertIn('No new match', self.stdout.getvalue())
 
+    def test_a_copy_under_a_known_name_is_not_suggested(self):
+        """The skills.sh leaderboard in December 2026: copies of popular skills, from web pages and from projects made that day."""
+        today = dict(created_at=self.repo['pushed_at'])
+        page = ''.join('<a href="/%s">' % x for x in ('copy-site.surge.sh/podcast', 'site/copy.surge.sh/podcast', 'new1/podcast-kit/podcast', 'gone/podcast-kit/podcast', 'few/podcast-kit/podcast', 'a/b/podcast')).encode()
+        self.leaderboard(page, **{'new1__podcast-kit': dict(today, stargazers_count=5000), 'few__podcast-kit': dict(stargazers_count=119)})
+        self.assertEqual(sr.discover('podcast'), ['https://skills.sh/a/b/podcast  (a/b on GitHub, 900 stars, MIT)'])
+        self.leaderboard(''.join('<a href="/copy%d/podcast-kit/podcast">' % x for x in range(40)).encode() + b'<a href="/a/b/podcast">')
+        self.fetch.reset_mock()
+        self.assertEqual(sr.main(['discover', 'podcast']), 0)
+        self.assertIn('No new match', self.stdout.getvalue())
+        self.assertEqual(self.fetch.call_count, 11)  # a page full of copies does not use up the hour's requests
+        self.fetch.side_effect = lambda url, tok='': page if url == sr.LEADERBOARD else self.fail_like_github()
+        self.assertEqual(sr.main(['discover', 'podcast']), 1)  # not checked is not shown
+        self.assertNotIn('https://skills.sh/', self.stdout.getvalue())
+
+    def fail_like_github(self): raise RuntimeError('GitHub rate limit reached')
+
+    def test_live_shows_projects_that_add_should_take(self):
+        self.repo['created_at'] = self.repo['pushed_at']
+        self.assertEqual(sr.main(['live', 'x']), 0)
+        self.assertNotIn('org/tools', self.stdout.getvalue())
+
     def test_discover_before_the_first_refresh_knows_the_starter_list(self):
-        self.fetch.side_effect = None
-        self.fetch.return_value = b'<a href="/a/b/podcast-one"><a href="/a/b/podcast-two">'
+        self.leaderboard(b'<a href="/a/b/podcast-one"><a href="/a/b/podcast-two">')
         with patch.object(sr, 'starter', return_value=[{'name': 'podcast-one'}]):
-            self.assertEqual(sr.discover('podcast'), ['https://skills.sh/a/b/podcast-two'])
+            self.assertEqual([x.split()[0] for x in sr.discover('podcast')], ['https://skills.sh/a/b/podcast-two'])
         self.assertFalse(self.lib.exists())
 
     def test_discover_says_why_there_is_no_answer(self):

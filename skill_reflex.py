@@ -75,6 +75,7 @@ def token():
 
 
 LEADERBOARD = 'https://www.skills.sh/'
+NEWBORN = 14  # days before a project can be suggested; `add` takes it at any age
 
 
 def get(url, tok=''):
@@ -113,8 +114,9 @@ def usable(x, c, pinned=False):
     lic = (x.get('license') or {}).get('spdx_id')
     if lic not in LICENSES or not REPO.fullmatch(x.get('full_name', '')): return False
     if pinned: return True
-    age = time.time() - time.mktime(time.strptime(x['pushed_at'][:10], '%Y-%m-%d'))
-    return not x.get('archived') and x['stargazers_count'] >= c['min_stars'] and age < c['max_age_days'] * 86400 and x['full_name'] not in c['block']
+    days = lambda k: (time.time() - time.mktime(time.strptime(x[k][:10], '%Y-%m-%d'))) / 86400
+    # Copies of well-known skills had over 100 stars on their first day and were taken down within days (skills.sh, December 2026).
+    return not x.get('archived') and x['stargazers_count'] >= c['min_stars'] and days('created_at') >= NEWBORN and days('pushed_at') < c['max_age_days'] and x['full_name'] not in c['block']
 
 
 def repos(c, tok):
@@ -577,7 +579,8 @@ def find_tools(query, n=6):
 
 
 def discover(text, n=5):
-    """Links to guides outside the library, from the public skills.sh leaderboard. Always the same page: the words are compared here and never sent."""
+    """Links to guides outside the library, from the public skills.sh leaderboard. Always the same page: the words are compared here and never sent.
+    Anyone can get listed there under the name of a well-known guide, so GitHub is asked about each project, and it has to meet the terms of the library."""
     want = set(words(text))
     if not want: raise RuntimeError('give generic English keywords such as podcast editing')
     try: page = get(LEADERBOARD).decode('utf-8', 'replace')
@@ -586,15 +589,22 @@ def discover(text, n=5):
     links = [x for x in re.findall(r'href="/([^"/]{1,39}/[^"/]{1,100})/([^"/]+)"', page) if REPO.fullmatch(x[0]) and NAME.fullmatch(x[1])]
     if not links: raise RuntimeError('skills.sh answered without any skill links; the page may have changed')
     known = {r['name'] for r in load('index.json', None) or starter()} | set(load('quarantine.json', {}))
-    block = {r.lower() for r in cfg()['block']}
+    c = cfg(); block = {r.lower() for r in c['block']}
     found = []
     for repo, name in links:
         hit = len(set(words(name)) & want); size = len(re.split('[._-]+', name))
         if not hit or hit < min(2, size, len(want)): continue  # one shared word of several is mostly chance
         if name in known or name in block or repo.lower() in block or suspect(repo + '/' + name, ''): continue
-        known.add(name); found.append((-hit, size, 'https://skills.sh/%s/%s' % (repo, name)))
+        found.append((-hit, size, repo, name))
     found.sort(key=lambda x: x[:2])  # equal ones stay in the order of the leaderboard
-    return [x[2] for x in found if x[0] == found[0][0]][:n]
+    tok, projects, out = token() if found else '', {}, []
+    for hit, _, repo, name in found:
+        if hit != found[0][0] or len(out) == n: break
+        if name in known or repo not in projects and len(projects) == 2 * n: continue
+        if repo not in projects: projects[repo] = api('repos/' + repo, tok)
+        x = projects[repo]
+        if usable(x, c): known.add(name); out.append('https://skills.sh/%s/%s  (%s on GitHub, %d stars, %s)' % (repo, name, x['full_name'], x['stargazers_count'], x['license']['spdx_id']))
+    return out
 
 
 # Each agent has its own plugin format, so each one gets plugins from the shop of its own maker, through its own command. None of them gets a flag that skips a question, except Gemini after a yes.
@@ -1586,7 +1596,8 @@ def main(argv=None):
             print('%s Open one: %s show <name>. If none fits, just do the work.' % (OTHERS, me))
             if cfg()['tools']: print('A tool instead: %s tools <words>.%s %s' % (me, '' if plugin_mode() == 'off' else ' A plugin from the maker of this agent: %s plugins --app <%s> find <words>.' % (me, '|'.join(SHOPS)), NO_INSTALL))
         elif o.do == 'live':
-            for r in api('search/repositories?per_page=10&sort=stars&q=' + urllib.parse.quote(' '.join(o.words) + ' skill in:name,description,topics'), token()).get('items', []): print('%7d stars  %s  %s' % (r['stargazers_count'], r['full_name'], published(r.get('description') or '')[:100]))
+            for r in api('search/repositories?per_page=10&sort=stars&q=' + urllib.parse.quote(' '.join(o.words) + ' skill in:name,description,topics'), token()).get('items', []):
+                if usable(r, cfg()): print('%7d stars  %s  %s' % (r['stargazers_count'], r['full_name'], published(r.get('description') or '')[:100]))
             print('%s Add one: %s add owner/repo' % (OTHERS, invocation()))
         elif o.do == 'show':
             rows = {r['name']: r for r in library()}; print(GUIDE_RULE + '\n')
@@ -1601,7 +1612,8 @@ def main(argv=None):
             print(OTHERS, NO_INSTALL)
         elif o.do == 'discover':
             links = discover(' '.join(o.words))
-            print('\n'.join(links + ['Public links, not checked or installed. Verify the source, license and audit before suggesting a guide. Ask before installing.']) if links else 'No new match on the skills.sh leaderboard, which lists popular guides only.')
+            print('\n'.join(links + ['Only the project was looked up: open licence, stars, age, recent work. The guide itself was not checked or installed. Read it, say whose it is when you suggest it, and ask before installing.'])
+                  if links else 'No new match on the skills.sh leaderboard from a project that meets the terms of the library.')
         elif o.do == 'catalog':
             catalog()
             if token(): fresh_tools(token())

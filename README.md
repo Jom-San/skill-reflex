@@ -214,8 +214,9 @@ Not yet: Antigravity (its install needs a signed-in account and has not been tes
 - Guides are text written by strangers. The note to the agent says so, and says they grant no permission.
 - A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading or sending keys, switching checks off, hiding things from you, hidden characters). Several of these checks follow ideas from [AgentShield](https://github.com/affaan-m/agentshield) (MIT). It is a filter, not proof. Read a guide before you trust it with something important.
 - In Claude Code, `install` also allows three commands without asking: this tool's `show`, `find` and `tools`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
-- Only text files are downloaded. Nothing from those repositories is installed or run by this tool.
-- Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads (this tool's own word lists among them), plus the words given to `live` and `tools`. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
+- Only the text of a guide (`SKILL.md`) is downloaded, never the scripts beside it. Nothing from those repositories is installed or run by this tool.
+- When several projects offer a guide under one name, the library keeps the one with the most stars. `find` and `show` say whose it is.
+- Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads (this tool's own word lists among them), plus the words given to `live` and `tools` and the names of the projects `discover` asks about. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
 - No model is called to make the suggestion. It takes one to two tenths of a second.
 
 ## Finding a missing skill
@@ -224,7 +225,9 @@ Ask “Find a skill for video editing” or “ช่วยหาสกิลต
 
 The Claude Code plugin can suggest this lookup. Standard prompt hooks installed via `install` suggest local search only. The command remains available for an authorized manual lookup.
 
-The command fetches the same public page for every search and matches English keywords on your computer. The site sees a page request, including your IP address. It receives no keywords, chat, files or GitHub credentials from Skill Reflex. Suggestions are unverified links. Check the source, license and audit before deciding. Discovery never installs anything.
+The command fetches the same public page for every search and matches English keywords on your computer. The site sees a page request, including your IP address. It receives no keywords, chat, files or GitHub credentials from Skill Reflex.
+
+Anyone can get listed there under the name of a well-known skill, and [in December 2026 password-stealing copies were](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh). So GitHub is asked about each match, and it is shown, with its owner, only if the project meets the terms of the library: an open licence, 300 stars or more, at least 14 days old, recent work. GitHub learns which projects were looked up, not your words. The guide itself is not checked, and an audit result on that site is no proof: read the guide before deciding. Discovery never installs anything.
 
 ## Undo
 
@@ -254,7 +257,7 @@ No. Matching happens on your computer; see [Safety and privacy](#safety-and-priv
 
 ## Details
 
-A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it checks up to 45 repositories. With `gh auth login` or `GITHUB_TOKEN`, it checks up to three pages per topic. When the library fills up, it reserves up to 24 places (at most 5% of the limit) for projects created in the last 60 days, one guide per project. Pins come first. Eligible guides already in the bundled list have priority over other newcomers. The daily catalog build updates the website counts and checks the examples in all three languages before publishing.
+A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, at least 14 days old, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it checks up to 45 repositories. With `gh auth login` or `GITHUB_TOKEN`, it checks up to three pages per topic. When the library fills up, it reserves up to 24 places (at most 5% of the limit) for projects created in the last 60 days, one guide per project. Pins come first. Eligible guides already in the bundled list have priority over other newcomers. The daily catalog build updates the website counts and checks the examples in all three languages before publishing.
 
 Python 3.9 or newer, no packages. macOS, Linux and Windows.
 
