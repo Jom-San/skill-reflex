@@ -868,11 +868,17 @@ def _called_off(text):
 
 
 def _kept(text):
-    """Without the parts the user dropped: "skip the slides, check the totals" is about the totals. Quoted words drop nothing."""
+    """Without dropped or completed tasks: "skip the slides, check the totals" is about the totals. Quoted words drop nothing."""
     for _, raw in languages(text):
-        skip = json.loads(raw).get('_skip')
-        if skip:
-            for m in reversed(list(re.finditer(skip, re.sub(QUOTED, lambda q: '"' * len(q[0]), text), re.I))): text = text[:m.start()] + ' ' + text[m.end():]
+        d = json.loads(raw)
+        if not d.get('_skip'): continue
+        plain = re.sub(QUOTED, lambda q: '"' * len(q[0]), text)
+        # A finished task can still be the input to the next one.
+        if d.get('_closed') and d.get('_reuse'):
+            done = re.match(d['_closed'], plain, re.I)
+            if done and not re.search(d['_reuse'], text[done.end():], re.I):
+                text, plain = ' ' + text[done.end():], ' ' + plain[done.end():]
+        for m in reversed(list(re.finditer(d['_skip'], plain, re.I))): text = text[:m.start()] + ' ' + text[m.end():]
     return text
 
 
