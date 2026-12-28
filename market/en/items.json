@@ -68,6 +68,14 @@
    ]
   }
  ],
+ "made": [
+  {"id": "party", "name": "Birthday party page", "say": "My daughter Ana turns 7 on Saturday 16 January, 3pm to 6pm at our house, pink and purple unicorn theme. Can you make a page I can send the other parents with the time, what to bring (socks for the bouncy castle!), and where to park. Our number is 000 000 0000"},
+  {"id": "cupcake", "name": "Cupcake price helper", "say": "i bake from home n never know what to charge. make me a thing where i put flour eggs butter sugar cost + my hours (i want £10 an hour) and box £0.80, then it tells me the price for 12 cupcakes"},
+  {"id": "momos", "name": "Momo stall menu", "say": "Need a menu for my momos stall. Veg momo 80, chicken momo 120, jhol momo 140, masala tea 25, cold drink 40 (rupees). Red and yellow plz, name is Hill Side Momos, we open 4pm to 10pm"},
+  {"id": "barber", "name": "Barber shop sign", "say": "shop sign for my barber shop"},
+  {"id": "gym", "name": "One-page report", "say": "need a 1 page report for my boss with a chart, our gym new members: july 34, aug 41, sept 58, oct 52, nov 47, dec 29. say why dec is low (holidays) and keep it simple, blue pls"}
+ ],
+ "lost": "I can’t think what to ask for yet. Ask me what is sitting undone or wearing me out most lately. One short, easy question at a time, three at most. Then pick one thing you can help with today and do it for me.",
  "season": [
   ["01-01", "01-15", "A savings plan for this year, $200 a month"],
   ["02-01", "02-14", "Run a Valentine’s promo at my flower shop"],
@@ -206,7 +214,7 @@
      "id": "tidy",
      "name": "Tidy a messy list",
      "get": "a clean table to paste into Excel",
-     "say": "Put this in a table. I will use it to {do what|pack orders}\n{paste it|Sam 2 boxes London 24\nsam lee 2boxes london £24\nMs Mary  1 box Leeds 12.-\nmary 1 leeds 12\nVera 3 boxes Manchestr 36\nPRIYA 5 london 60}"
+     "say": "Put this in a table. I will use it to {do what|pack orders}\n{paste it|Sam 2 boxes London 24\nsam lee 2boxes london £24\nMs Mary 1 box Leeds 12.-\nmary 1 leeds 12\nVera 3 boxes Manchestr 36\nPRIYA 5 london 60}"
     },
     {
      "id": "numbers",

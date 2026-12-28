@@ -12,6 +12,16 @@ from pack import BLANK, DATA, HERE as SHELF, ITEMS, SETS, WORDS
 DOCS = HERE.parent / 'docs'
 SAMPLES = SHELF / 'samples'
 PAGE = 'market-en.html' if WORDS else 'market.html'
+# Copied and pasted, never put in a link, because links stay in the browser history: health, phone, ID and account numbers, e-mail.
+# shortcut: a word list, so some will slip through. The foot of the page says where the text goes.
+HUSH = [
+    'หมอ(?![นก])|แพทย์|พยาบาล|ป่วย|ไข้|โรค|อาการ|ปวด|เจ็บ|บวม|อักเสบ|ติดเชื้อ|เลือด(?!หมู)|ความดัน|เบาหวาน|มะเร็ง|ผ่าตัด|ผื่น|ภูมิแพ้|แพ้(?:ยา|ท้อง|อาหาร)|เวียนหัว|ไมเกรน|คลื่นไส้|อาเจียน|น้ำมูก|ใจสั่น|หายใจไม่|แน่นหน้าอก|ตัวร้อน|ตุ่ม(?:แดง|ใส)|เต้านม'
+    '|ท้อง(?:เสีย|ผูก|ได้| ?\\d)|ครรภ์|แท้ง|ประจำเดือน|เมนส์|เพศสัมพันธ์|ซึมเศร้า|แพนิค|นอนไม่หลับ|ฆ่าตัวตาย|อยากตาย|ไม่อยากอยู่|ทำร้ายตัวเอง|วัคซีน|เอดส์|(?:กิน|ทาน|ฉีด|เม็ด)ยา|ยา(?:แก้|คุม|นอนหลับ|พารา|ความดัน)',
+    r'\b(?:doctors?|hospital|symptoms?|pain(?:s|ful|killers?)?|(?:head|stomach|tooth|back|ear|belly) ?aches?|hurts?|sick(?:ness)?|illness|fever|cough\w*|rash|dizz\w*|nause\w*|vomit\w*|throwing up|diarrh\w*|bleed\w*|blood|migraines?|allerg\w*|asthma|pills?|meds|medicines?|medications?'
+    r'|antibiotics?|prescri\w*|vaccin\w*|surgery|injur\w*|pregnan\w*|miscarr\w*|abortion|my period|menopause|depress\w*|anxi\w*|insomnia|can.?t sleep|lump|panic attacks?|cancer|diabet\w*|hiv|therap\w*|diagnos\w*|diseases?|infect\w*|suicid\w*|kill myself|self-harm)\b',
+    r'(?!(?:0[ \u00a0()–-]{0,2}){9})[\d\u0e50-\u0e59](?:[ \u00a0()–-]{0,2}[\d\u0e50-\u0e59]){8,}|\d{3}\.\d{3}\.\d{4}',  # nine digits or more, but not the all-zero ones in our samples
+    r'\S@\S+\.\w',
+]
 
 
 def inline(s):
@@ -120,6 +130,11 @@ def card(i):
         i['id'], mini(sample(i['id'])), html.escape(i['name']), html.escape(i['get']))
 
 
+def piece(m):
+    """A finished piece in docs/made: its picture, and the order it was made from."""
+    return '<a class="good piece" href="#%s"><img src="made/%s.webp" width="390" height="520" alt="" loading="lazy"><div class="tag"><b>%s</b><span>“%s”</span></div></a>' % (m['id'], m['id'], html.escape(m['name']), html.escape(m['say']))
+
+
 def chat(i):
     """The real answers of a set, one per step."""
     return [x.strip() for x in sample('set-' + i).split('\n<!-- next -->\n') if x.strip()]
@@ -161,16 +176,15 @@ def render():
     shown, code = re.split('(?=<script)', (HERE / 'page.html').read_text('utf-8'), maxsplit=1)
     page = shown.replace(' ๆ', '\u00a0ๆ') + code  # never at the start of a line
     data = {i['id']: dict(name=i['name'], get=i['get'], say=say(i['say']), facts=i.get('facts'), sample=markdown(sample(i['id'])), stall=s['id']) for s in DATA['stalls'] for i in s['items']}
-    fan = ['caption', 'rent', 'price', 'quiz', 'trip']
     put = {
         'SETS': stall(dict(id='sets', name='เซ็ตเมนู'), [tray(s) for s in DATA['sets']], 'ทำต่อกันจนจบ', 'sets'),
         'STALLS': ''.join(stall(s, [card(i) for i in s['items']], '%d อย่าง' % len(s['items'])) for s in DATA['stalls']),
-        'JUMP': ''.join('<a href="#s-%s" data-c="%s"><i></i>%s</a>' % (i, i, html.escape(n)) for i, n in [('sets', 'เซ็ตเมนู')] + [(s['id'], s['name']) for s in DATA['stalls']]),
-        'FAN': ''.join(card(ITEMS[i]) for i in fan),
+        'JUMP': ''.join('<a href="#s-%s" data-c="%s"><i></i>%s</a>' % (i, i, html.escape(n)) for i, n in [(s['id'], s['name']) for s in DATA['stalls']] + [('sets', 'เซ็ตเมนู')]),
+        'MADE': stall(dict(id='made', name='ของจริง'), [piece(m) for m in DATA['made']], 'Claude ทำจากคำสั่งเดียว กดเปิดเล่นได้', 'made'),
         'ONCE': html.escape(DATA['once']),
         'VS': versus(),
         'WHY': '<div class="why">%s</div>' % ''.join('<div><p class="big">%s</p><p>%s</p></div>' % (html.escape(a), inline(b)) for a, b in DATA['why']) if DATA['why'] else '',
-        'DATA': json.dumps(dict(tail=DATA['tail'], steps=DATA['steps'], season=DATA['season'], items=data, sets={i: dict(name=s['name'], say=say(s['say']), steps=s['steps'], sample=[markdown(x) for x in chat(i)]) for i, s in SETS.items()}), ensure_ascii=False).replace('</', '<\\/'),
+        'DATA': json.dumps(dict(tail=DATA['tail'], steps=DATA['steps'], hush='|'.join(HUSH).encode('ascii', 'backslashreplace').decode(), season=DATA['season'], lost=DATA['lost'], made=DATA['made'], items=data, sets={i: dict(name=s['name'], say=say(s['say']), steps=s['steps'], sample=[markdown(x) for x in chat(i)]) for i, s in SETS.items()}), ensure_ascii=False).replace('</', '<\\/'),
     }
     page = re.sub(r'\{\{([A-Z]+)\}\}', lambda m: put[m[1]], page)
     if WORDS: page = page.replace('\u00a0ๆ', ' ๆ')

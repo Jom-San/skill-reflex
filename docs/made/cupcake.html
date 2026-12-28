@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cupcake price (box of 12)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background:#fff7f4; color:#2b1d1a; margin:0; padding:16px; }
+  main { max-width:420px; margin:0 auto; }
+  h1 { font-size:1.5rem; margin:8px 0 4px; }
+  p { margin:4px 0 12px; color:#6d5752; }
+  section { background:#fff; border-radius:14px; padding:14px; margin-bottom:12px; }
+  h2 { font-size:1.05rem; margin:0 0 8px; }
+  label { display:block; font-size:.85rem; color:#6d5752; }
+  input { display:block; width:100%; box-sizing:border-box; font-size:1.1rem; padding:9px; margin-top:3px; border:1px solid #d9c5bf; border-radius:8px; }
+  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; align-items:end; }
+  .two { grid-template-columns:1fr 1fr; }
+  .name { font-weight:600; margin-bottom:4px; }
+  #result { background:#8c2f4b; color:#fff; text-align:center; }
+  #result p { color:#fff; }
+  #price { font-size:2.6rem; font-weight:700; }
+  #breakdown { text-align:left; font-size:.95rem; }
+  #breakdown div { display:flex; justify-content:space-between; padding:3px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>What to charge for 12 cupcakes</h1>
+  <p>For each ingredient: what the pack cost, how big it is, and how much goes into your 12. Change the amounts to match your recipe.</p>
+
+  <section id="ingredients"></section>
+
+  <section>
+    <h2>Other costs for these 12</h2>
+    <label>Icing, cases, vanilla, baking powder, oven electricity (£)
+      <input id="other" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></label>
+  </section>
+
+  <section>
+    <h2>Your time (baking, icing, washing up)</h2>
+    <div class="row two">
+      <label>Hours<input id="hours" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></label>
+      <label>Minutes<input id="mins" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></label>
+    </div>
+    <div class="row two">
+      <label>Pay per hour (£)<input id="rate" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
+      <label>Box (£)<input id="box" type="number" inputmode="decimal" min="0" step="any" value="0.80"></label>
+    </div>
+  </section>
+
+  <section id="result" aria-live="polite">
+    <p>Charge</p>
+    <div id="price"></div>
+    <p id="note"></p>
+    <div id="breakdown"></div>
+  </section>
+</main>
+
+<script>
+// name, pack size, amount used in 12, unit
+const items = [
+  ["Flour", 1500, 150, "g"],
+  ["Butter", 250, 150, "g"],
+  ["Sugar", 1000, 150, "g"],
+  ["Eggs", 6, 3, "eggs"]
+];
+
+const $ = id => document.getElementById(id);
+
+$("ingredients").innerHTML = items.map(([name, pack, used, unit], i) => `
+  <div class="name">${name}</div>
+  <div class="row">
+    <label>Pack price £<input id="p${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></label>
+    <label>Pack size (${unit})<input id="s${i}" type="number" inputmode="decimal" min="0" step="any" value="${pack}"></label>
+    <label>You use (${unit})<input id="u${i}" type="number" inputmode="decimal" min="0" step="any" value="${used}"></label>
+  </div>`).join("");
+
+const inputs = [...document.querySelectorAll("input")];
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+const money = n => "£" + n.toFixed(2);
+
+function update() {
+  let ingredients = 0;
+  const missing = [];
+  items.forEach(([name], i) => {
+    if ($("p" + i).value === "" || num("s" + i) === 0 || $("u" + i).value === "") missing.push(name.toLowerCase());
+    else ingredients += num("p" + i) / num("s" + i) * num("u" + i);
+  });
+  const time = num("hours") + num("mins") / 60;
+  if (time === 0) missing.push("your time");
+
+  if (missing.length) {
+    $("price").textContent = "£ –";
+    $("note").textContent = "Still needed: " + missing.join(", ");
+    $("breakdown").innerHTML = "";
+    return;
+  }
+
+  const lines = [
+    ["Ingredients", ingredients],
+    ["Other costs", num("other")],
+    ["Your time", time * num("rate")],
+    ["Box", num("box")]
+  ];
+  const total = lines.reduce((sum, l) => sum + l[1], 0);
+  // round UP to the next 50p, so you never charge less than it costs
+  const price = Math.ceil(Math.round(total * 100) / 50) / 2;
+
+  $("price").textContent = money(price);
+  $("note").textContent = money(price / 12) + " per cupcake. Exact cost " + money(total) + ", rounded up to the next 50p.";
+  $("breakdown").innerHTML = lines.map(([n, v]) => `<div><span>${n}</span><span>${money(v)}</span></div>`).join("");
+}
+
+// remember what was typed, where the browser allows it
+inputs.forEach(el => {
+  try {
+    const saved = localStorage.getItem("cupcake-" + el.id);
+    if (saved !== null) el.value = saved;
+  } catch (e) {}
+  el.addEventListener("input", () => {
+    try { localStorage.setItem("cupcake-" + el.id, el.value); } catch (e) {}
+    update();
+  });
+});
+update();
+</script>
+</body>
+</html>

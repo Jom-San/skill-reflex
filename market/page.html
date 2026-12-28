@@ -25,7 +25,7 @@
 @font-face{font-family:Anuphan;src:url(fonts/Anuphan.ttf) format("truetype");font-weight:100 700;font-display:swap}
 @font-face{font-family:Kanit;src:url(fonts/Kanit-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
 /* light-dark() ที่ iPhone รุ่นเก่ากว่า iOS 17.5 อ่านได้: --L กับ --D มีตัวเดียวที่ว่าง อีกตัวใช้ค่าสำรองของมัน */
-:root{--L:initial;--D: ;color-scheme:light dark;--bg:var(--L,#fff) var(--D,#0b0f1d);--ink:var(--L,#151920) var(--D,#f2f4f9);--soft:var(--L,#4d5566) var(--D,#aab3c9);--line:var(--L,#d9dde6) var(--D,#2b3450);--wall:var(--L,#fff) var(--D,#0b0f1d);--card:var(--L,#fff) var(--D,#161c31);--act:var(--L,#0a56c9) var(--D,#8ab6ff);--on:var(--L,#fff) var(--D,#0b0f1d);--hero:var(--L,#275eee) var(--D,#111a3a);--bulb:var(--L,#0000) var(--D,#ffe7a0);--glow:var(--L,#0000) var(--D,#ffd25a55);--neon:#e6ff45;--c:#275eee;--paper:var(--L,#fffefa) var(--D,#f6f2e8)}
+:root{--L:initial;--D: ;color-scheme:light dark;--bg:var(--L,#fff) var(--D,#0b0f1d);--ink:var(--L,#151920) var(--D,#f2f4f9);--soft:var(--L,#4d5566) var(--D,#aab3c9);--line:var(--L,#d9dde6) var(--D,#2b3450);--wall:var(--L,#fff) var(--D,#0b0f1d);--card:var(--L,#fff) var(--D,#161c31);--act:var(--L,#0a56c9) var(--D,#8ab6ff);--on:var(--L,#fff) var(--D,#0b0f1d);--hero:var(--L,#275eee) var(--D,#111a3a);--bulb:var(--L,#0000) var(--D,#ffe7a0);--glow:var(--L,#0000) var(--D,#ffd25a55);--neon:#ffd34d;--c:#275eee;--paper:var(--L,#fffefa) var(--D,#f6f2e8)}
 @media(prefers-color-scheme:dark){:root{--L: ;--D:initial}}
 :root[data-theme=light]{--L:initial;--D: ;color-scheme:light}:root[data-theme=dark]{--L: ;--D:initial;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -36,7 +36,7 @@ h1{font-size:clamp(46px,7.4vw,86px);line-height:1.18}:lang(en) h1{line-height:1.
 a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(5vw,18px)}
-[data-c=sets]{--c:#0b8fb3}[data-c=sell]{--c:#e5383b}[data-c=office]{--c:#275eee}[data-c=money]{--c:#0f7f78}[data-c=learn]{--c:#ee9b00}[data-c=job]{--c:#7546d9}[data-c=think]{--c:#d6336c}[data-c=home]{--c:#2b9348}
+[data-c=made]{--c:#f0a800}[data-c=sets]{--c:#0b8fb3}[data-c=sell]{--c:#e5383b}[data-c=office]{--c:#275eee}[data-c=money]{--c:#0f7f78}[data-c=learn]{--c:#ee9b00}[data-c=job]{--c:#7546d9}[data-c=think]{--c:#d6336c}[data-c=home]{--c:#2b9348}
 
 /* ผ้าใบหน้าแผง */
 .awn{position:relative;height:46px;z-index:2;filter:drop-shadow(0 7px 5px #0003)}
@@ -49,11 +49,11 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .top a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:10px}.top a[lang]{margin-left:auto}
 .logo{font-weight:700;font-size:19px}.logo svg{width:28px;height:28px;background:#fff;border-radius:8px;padding:4px}
-.hin{display:grid;gap:26px;padding-block:14px 0}
-.hin>div:first-child{position:relative;z-index:3}
-.hin h1+p{text-wrap:balance;font-size:clamp(17px,1.6vw,20px);margin:10px 0 20px;max-width:33em;color:#eaf0ff}
-#ask{background:var(--L,#fff) var(--D,#1b2342);color:var(--ink);border-radius:22px;padding:14px 14px 14px 18px;box-shadow:0 18px 40px -16px #0008;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
-#ask label{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.hin{padding-block:14px 30px;max-width:calc(820px + 2*max(5vw,18px))}
+.hin p{font-size:clamp(17px,1.6vw,21px);margin:8px 0 20px;color:#eaf0ff}
+#ask img{position:absolute;right:18px;bottom:calc(100% - 10px);width:clamp(122px,20vw,216px);height:auto;pointer-events:none}
+#ask{position:relative;background:var(--L,#fff) var(--D,#1b2342);color:var(--ink);border-radius:22px;padding:14px 14px 14px 18px;box-shadow:0 18px 40px -16px #0008;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+#ask label{grid-column:1/-1;font-weight:650}
 #ask textarea{border:0;background:none;resize:none;font-size:19px;line-height:1.55;outline:0;width:100%;min-height:62px;padding:0;field-sizing:content;max-height:220px}
 #ask:focus-within{outline:3px solid var(--neon);outline-offset:3px}
 #ask ::placeholder{color:var(--L,#6d7587) var(--D,#97a2bd);opacity:1}
@@ -88,18 +88,8 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 .tray:hover .mini:nth-child(1){transform:translateX(-82px) rotate(-13deg)}.tray:hover .mini:nth-child(3){transform:translateX(82px) rotate(13deg)}.tray:hover .mini:nth-child(2){transform:translateY(-8px)}
 .tray>b{display:block;font-size:19px;font-weight:650;margin-top:12px;line-height:1.4}.tray>ol{list-style:none;padding:0;margin-top:4px;font-size:15.5px;color:var(--soft);line-height:1.7}
 .tray>ol>li{display:inline-block;margin-right:.3em}.tray>ol>li+li::before{content:"→ ";color:var(--c);font-weight:700}
-.fan{position:relative;height:250px;margin-top:6px}
-.fan .good{position:absolute;left:50%;top:0;width:190px;margin-left:-95px;transform-origin:50% 130%;transition:transform .35s cubic-bezier(.2,.8,.3,1.1)}
-.fan .mini{height:270px;rotate:none!important;box-shadow:0 2px 3px #0004,0 24px 34px -18px #000a}.fan .pp{transform:scale(.594)}.fan .wide .pp{transform:scale(.442)}
-.fan .tag{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.fan .good:nth-child(1){transform:translate(-62%,26px) rotate(-13deg)}.fan .good:nth-child(2){transform:translate(-31%,8px) rotate(-6deg)}.fan .good:nth-child(3){transform:translate(0,0) rotate(1deg);z-index:2}.fan .good:nth-child(4){transform:translate(33%,12px) rotate(7deg)}.fan .good:nth-child(5){transform:translate(64%,32px) rotate(14deg)}
-.free{position:absolute;z-index:4;right:max(4vw,10px);top:-26px;width:96px;height:96px;display:grid;place-content:center;text-align:center;background:var(--neon);color:#151920;font:800 25px/1.05 Kanit,Anuphan,sans-serif;rotate:10deg;clip-path:polygon(50% 0,59% 13%,73% 5%,77% 21%,93% 20%,89% 36%,100% 46%,89% 57%,96% 72%,80% 75%,79% 92%,64% 87%,53% 100%,42% 88%,27% 95%,23% 79%,7% 79%,11% 63%,0 53%,11% 42%,4% 28%,20% 24%,22% 8%,37% 13%)}
-.free small{display:block;font-size:.62em;line-height:1.2}
-
-/* 1 2 3 */
-.steps{border-bottom:1px solid var(--line)}
-.steps ol{list-style:none;display:grid;gap:4px 34px;padding-block:22px}
-.steps li{display:flex;gap:14px;align-items:center;font-size:17px}.steps .big{font-size:34px;color:var(--act);width:26px;flex:none;line-height:1.2}
+.piece{width:236px}.piece img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--paper);box-shadow:0 1px 2px #0003,0 18px 28px -18px #0009;transition:transform .25s cubic-bezier(.2,.8,.3,1.2)}
+.piece:hover img,.piece:focus-visible img{transform:translateY(-8px)}.piece .tag span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 
 .jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .jump div{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding-block:9px}.jump div::-webkit-scrollbar{display:none}
@@ -109,6 +99,7 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 .stall{background:var(--L,color-mix(in srgb,var(--c) 9%,#fff)) var(--D,color-mix(in srgb,var(--c) 15%,#0b0f1d));position:relative}
 .stall .wrap{padding-block:18px 34px}
 .stall header{display:flex;align-items:center;gap:14px;padding:12px 0 14px}.stall h2{white-space:nowrap}.stall header p{color:var(--soft);font-size:16px}
+@media(max-width:759px){.made header{flex-wrap:wrap}.made header p{order:3;flex-basis:100%;margin-top:-10px}}
 .arrows{margin-left:auto;display:flex;gap:8px}.arrows button{width:46px;height:46px;border-radius:50%;border:0;background:var(--card);font-size:24px;line-height:1;box-shadow:0 1px 3px #0002}
 .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;gap:22px 18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding:10px max(5vw,18px) 16px;scroll-padding-inline:max(5vw,18px);scrollbar-width:none}
 .shelf::-webkit-scrollbar{display:none}.shelf.two{grid-template-rows:auto auto}
@@ -142,28 +133,25 @@ dialog::backdrop{background:#0a0e1ab8}
 #own{width:100%;border:0;border-radius:14px;padding:14px 16px;background:var(--L,#e3ecff) var(--D,#223266);font-size:19px;line-height:1.6;min-height:110px;resize:vertical;field-sizing:content;max-height:50vh}
 .tools{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}.tools button{border:0;background:none;color:var(--act);min-height:44px;padding:0;font-weight:600;font-size:16px}
 .note{font-size:16px;color:var(--soft)}
-.add{font-size:16px;line-height:1.65;color:var(--soft);margin-top:4px}
 .facts{border-radius:14px;padding:14px 16px;background:var(--L,#f1f4fa) var(--D,#161d36);font-size:16px}.facts ul{padding-left:1.2em;margin:6px 0}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--act)}#full{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.65 Anuphan,Thonburi,sans-serif;background:var(--L,#f1f4fa) var(--D,#161d36);border-radius:14px;padding:14px 16px}
 .out h3{margin-bottom:10px}.out .paper+h3{margin-top:22px}.plan{padding-left:1.5em;margin-top:8px;display:grid;gap:8px}.plan li::marker{font-weight:700;color:var(--c)}.plan span{color:var(--soft);display:block;font-size:15.5px;line-height:1.5}
+.quick{height:fit-content;max-height:calc(100dvh - 22px);margin-top:auto}.sh>header img{width:58px;height:auto;margin:-2px 0 -11px;align-self:end}.quick header i,dialog:not(.quick) header img{display:none}
+#rf{flex:1;display:grid}#rf iframe{border:0;width:100%;height:100%;background:#fff}#rq{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .bar{border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
 .bar p{font-size:15.5px;line-height:1.5;margin-bottom:8px;text-align:center;color:var(--soft)}.bar p.ok{color:var(--L,#106b2f) var(--D,#8be0a4);font-weight:650}.bar p.bad{color:var(--L,#a3160c) var(--D,#ffb3a7);font-weight:650}
-.bar div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bar a{display:grid;place-items:center;min-height:52px;border-radius:14px;background:var(--act);color:var(--on);text-decoration:none;font-weight:650;font-size:17px}
-.bar button{grid-column:1/-1;min-height:46px;border:0;background:none;color:var(--act);font-weight:600}
+.bar div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bar a{display:grid;place-content:center;text-align:center;line-height:1.3;min-height:56px;border-radius:14px;background:var(--act);color:var(--on);text-decoration:none;font-weight:650;font-size:17px}
+.bar small{font-size:13px;font-weight:400}.bar .btn{grid-column:1/-1;margin:0;background:var(--act);color:var(--on)!important}.bar button:not(.btn){grid-column:1/-1;min-height:46px;border:0;background:none;color:var(--act);font-weight:600}
 @media(min-width:760px){
- .steps ol{grid-template-columns:repeat(3,auto);justify-content:space-between}
  .take .cols,.why,.vs{grid-template-columns:1fr 1fr}.take .cols{gap:48px}
  dialog{width:min(1080px,94vw);height:min(820px,92dvh);margin:auto;border-radius:24px}
- .in{grid-template-columns:1.05fr .95fr;gap:36px;padding:24px 30px}
- .bar{display:flex;align-items:center;gap:20px;padding:12px 24px}.bar p{margin:0;flex:1;text-align:left}.bar div{display:flex}.bar a{padding:0 22px}.bar button{padding:0 14px;grid-column:auto}
+ .in{grid-template-columns:1.05fr .95fr;gap:36px;padding:24px 30px}.quick{width:min(680px,94vw);height:fit-content;margin:auto}.quick .in{grid-template-columns:1fr}
+ dialog:not(.quick) .bar{display:flex;align-items:center;gap:20px;padding:12px 24px}dialog:not(.quick) .bar p{margin:0;flex:1;text-align:left}dialog:not(.quick) .bar div{display:flex}.bar a{padding:0 22px}.bar button:not(.btn){padding:0 14px}
 }
 @media(min-width:980px){
- .hin{grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;padding-block:34px 0}.hin>div:first-child{padding-bottom:64px}
- .fan{height:520px;margin:0}.fan .good{width:270px;margin-left:-135px;top:74px}.fan .mini{height:430px}.fan .pp{transform:scale(.844)}.fan .wide .pp{transform:scale(.628)}
- .free{width:132px;height:132px;font-size:35px;top:14px;right:4%}
  .sets .shelf{grid-auto-columns:auto;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));overflow:visible;gap:34px 26px}.tray{width:auto}.sets .arrows{display:none}
- .shelf,.shelf.two{grid-auto-flow:row;grid-template:none;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));overflow:visible;gap:30px 24px}.shelf.two{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}.good{width:auto}.good .mini{height:226px}.fan .good .mini{height:430px}.arrows{display:none}
- .fan .good{width:270px}
+ .shelf,.shelf.two{grid-auto-flow:row;grid-template:none;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));overflow:visible;gap:30px 24px}.shelf.two{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}.good{width:auto}.good .mini{height:226px}.arrows{display:none}
+ .made .shelf{grid-template-columns:repeat(5,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -171,24 +159,21 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body>
 <header class="hero" id="top">
  <div class="awn"><i></i><b></b></div>
- <nav class="wrap top"><a class="logo" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#275eee" d="m18 1 17 9-17 9L1 10z"/><path fill="#7546d9" d="m1 15 17 9 17-9v6l-17 9-17-9z"/><path fill="#117979" d="m1 24 17 9 17-9v3L18 36 1 27z"/></svg>ตลาดสกิล</a><a href="market-en.html" lang="en">English</a><a href="#once">ตั้งครั้งเดียว</a></nav>
+ <nav class="wrap top"><a class="logo" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#275eee" d="m18 1 17 9-17 9L1 10z"/><path fill="#7546d9" d="m1 15 17 9 17-9v6l-17 9-17-9z"/><path fill="#117979" d="m1 24 17 9 17-9v3L18 36 1 27z"/></svg>ตลาดสกิล</a><a href="market-en.html" lang="en">English</a></nav>
  <div class="wrap hin">
-  <div>
-   <h1>อยากได้อะไร<br>สั่งเลย</h1>
-   <p>พิมพ์เหมือนคุยกับเพื่อน ไม่ต้องรู้เรื่องนั้นมา⁠ก่อน ตลาดเติมส่วนที่ขาดให้ แล้วเอาไปวางใน ChatGPT, Claude หรือ Gemini ที่ใช้อยู่</p>
-   <form id="ask"><label for="q">งานของคุณ</label><textarea id="q" rows="2" placeholder="เช่น เขียนแคปชั่นขายเสื้อมือสอง ตัวละ 150 ลงไอจี" enterkeyhint="go"></textarea><button class="go1">จัดให้</button></form>
-   <div class="try"><button type="button">ลูกค้าโมโหว่าของส่งช้า ตอบยังไงดี</button><button type="button">ตั้งชื่อร้านกาแฟ แล้วทำไบโอไอจีด้วย</button></div>
-  </div>
-  <div class="fan"><span class="free">ฟรี<small>ทุกแผง</small></span>{{FAN}}</div>
+  <h1>อยากได้อะไร<br>สั่งเลย</h1>
+  <p>พิมพ์เหมือนคุยกับเพื่อน<br>ฟรี ไม่ต้องสมัคร</p>
+  <form id="ask"><img src="sati-peek.webp" width="315" height="281" alt="น้องสติ หมีน้อยเฝ้าตลาด"><label for="q">วันนี้ให้ช่วยอะไรดี</label><textarea id="q" rows="2" placeholder="เช่น เขียนแคปชั่นขายเสื้อมือสอง ตัวละ 150 ลงไอจี" enterkeyhint="go"></textarea><button class="go1">จัดให้</button></form>
+  <div class="try"><button type="button">ลูกค้าโมโหว่าของส่งช้า ตอบยังไงดี</button><button type="button" id="lost">ยังนึกไม่ออก</button></div>
  </div>
 </header>
 <main>
-<section class="steps"><ol class="wrap"><li><span class="big">1</span>พิมพ์งานของคุณ หรือหยิบจากแผง</li><li><span class="big">2</span>เติมคำของคุณ ไม่เติมก็ได้</li><li><span class="big">3</span>กดเปิดแอปที่ใช้ แล้ววาง</li></ol></section>
+{{MADE}}
 <nav class="jump" aria-label="แผงในตลาด"><div class="wrap">{{JUMP}}</div></nav>
-{{SETS}}
 {{STALLS}}
+{{SETS}}
 <section class="band" id="proof">{{VS}}<div class="wrap">
- <h2>ของทุกอย่างลองก่อนวางแผง</h2><p>กระดาษบนแผงคือคำตอบจริงที่ AI ทำจากข้อความเดียวกับที่คุณคัดลอก ไม่ได้แต่งขึ้น</p>
+ <h2>ของทุกอย่างลองก่อนวางแผง</h2><p>กระดาษบนแผงคือคำตอบจริงที่ AI ทำจากโจทย์ตัวอย่าง ไม่ได้แต่งขึ้น</p>
  {{WHY}}
 </div></section>
 <section class="band take" id="once"><div class="wrap">
@@ -203,31 +188,36 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </div></section>
 </main>
 <footer class="end"><div class="wrap">
- <p>ฟรีและเปิดโค้ดทั้งหมด ไม่เก็บสิ่งที่คุณพิมพ์ ข้อความอยู่ในเครื่องคุณจนกว่าจะกดคัดลอก</p>
+ <p>ฟรีและเปิดโค้ดทั้งหมด ไม่เก็บสิ่งที่คุณพิมพ์ ข้อความอยู่ในเครื่องคุณจนกว่าคุณจะกดเปิดแอป แล้วไปกับลิงก์ จึงอาจค้างในประวัติเว็บของเครื่องนั้น</p>
  <p><a href="https://github.com/Jom-San/skill-reflex">โค้ดบน GitHub</a> · <a href="https://github.com/Jom-San/skill-reflex/issues/new?title=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%A1%E0%B8%B5%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%83%E0%B8%99%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94">อยากให้มีงานไหนเพิ่ม บอกเรา</a></p>
  <p>ตลาดสกิลไม่ได้เป็นส่วนหนึ่งของ OpenAI, Anthropic หรือ Google</p>
 </div></footer>
 
 <dialog id="sheet" aria-labelledby="sn"><div class="sh">
- <header><i></i><h2 id="sn"></h2><button class="x" type="button" aria-label="ปิด">✕</button></header>
+ <header><i></i><img src="sati-happy.webp" width="323" height="438" alt=""><h2 id="sn"></h2><button class="x" type="button" aria-label="ปิด">✕</button></header>
  <div class="in">
   <div>
    <p class="note" id="hint"></p>
    <div class="say" id="say"></div><textarea id="own" aria-label="คำสั่งของคุณ" hidden></textarea>
-   <div class="tools"><button type="button" id="demo">ใส่ตัวอย่างให้ดู</button><button type="button" id="free">พิมพ์เองทั้งประโยค</button></div>
+   <div class="tools"><button type="button" id="demo">ใส่ตัวอย่างให้ดู</button></div>
    <div id="plan" hidden style="margin-top:16px"></div>
-   <h3 style="margin-top:16px">ตลาดเติมท้ายให้</h3><p class="add" id="add"></p>
    <div class="facts" id="facts" hidden style="margin-top:16px"></div>
-   <details style="margin-top:10px"><summary>ดูข้อความเต็มที่จะคัดลอก</summary><div id="full"></div></details>
+   <details style="margin-top:10px"><summary>ดูข้อความเต็มที่จะส่ง</summary><div id="full"></div></details>
   </div>
   <div class="out" id="out"></div>
  </div>
- <div class="bar"><p id="said" role="status"></p><div><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><button type="button" id="copy">คัดลอกอย่างเดียว</button></div></div>
+ <div class="bar"><p id="said" role="status"></p><div><a href="https://chatgpt.com/" data-q target="_blank" rel="noopener">ChatGPT<small></small></a><a href="https://claude.ai/new" data-q target="_blank" rel="noopener">Claude<small></small></a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini<small></small></a><button type="button" id="copy">คัดลอกอย่างเดียว</button></div></div>
+</div></dialog>
+
+<dialog id="real" aria-labelledby="rn" data-c="made"><div class="sh">
+ <header><i></i><h2 id="rn"></h2><button class="x" type="button" aria-label="ปิด">✕</button></header>
+ <div id="rf"></div>
+ <div class="bar"><p id="rq"></p><div><button class="btn" type="button" id="want">เอาแบบนี้บ้าง</button></div></div>
 </div></dialog>
 <script type="application/json" id="data">{{DATA}}</script>
 <script src="market-pick.js" async></script>
 <script>{
-const D=JSON.parse(document.getElementById('data').textContent),T=D.items,S=D.sets,$=i=>document.getElementById(i),all=(s,e=document)=>[...e.querySelectorAll(s)]
+const D=JSON.parse(document.getElementById('data').textContent),T=D.items,S=D.sets,R=D.made,$=i=>document.getElementById(i),all=(s,e=document)=>[...e.querySelectorAll(s)]
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 for(const i in S)S[i].id=i
 for(const i in T)T[i].id=i
@@ -261,78 +251,87 @@ let M=null;const taught=()=>M||(window.PICK&&(M={...PICK,w:Uint8Array.from(atob(
 /* ข้อความที่คัดลอก ต้องตรงกับ pack.py */
 const fact=f=>f.title+' ตรวจเมื่อ '+f.on+'\n'+f.lines.map(x=>'- '+x).join('\n')+'\nที่มา '+f.src.map(x=>x[1]).join(' ')
 const pack=(order,ids,steps)=>[order.trim(),...(steps?['ทำตามลำดับนี้\n'+ids.map((i,n)=>(n+1)+'. '+T[i].name).join('\n')+'\n'+D.steps]:[]),...ids.filter(i=>T[i].facts).map(i=>fact(T[i].facts)),D.tail].join('\n\n')
-let now=[],cur=null,mode='say',blanks=[]
+let now=[],cur=null,blanks=[],tip,typed,from
+const kept=new Map // คำที่เติมหรือแก้ไว้ ปิดแผ่นแล้วเปิดใหม่ยังอยู่
 const val=b=>(b.innerText||'').replace(/\u00a0/g,' ').trim()
 function text(){
  const steps=!!S[cur?.id]
- if(mode==='own')return pack($('own').value,now,steps)
+ if(!cur)return pack($('own').value.trim()||D.lost,now)
  if(!blanks.some(val))return pack('ฉันอยากสั่งว่า “'+cur.say.map(x=>x[0]==='t'?x[1]:' ['+x[1]+'] ').join('').replace(/\s+/g,' ').replace(/ (?=[.,?!:;])/g,'').trim()+'” แต่ยังไม่ได้เติมในวงเล็บ\nก่อนเริ่ม ถามฉันแค่เรื่องในวงเล็บ ข้อละบรรทัดสั้น ๆ ในข้อความเดียว ฉันตอบแค่บางข้อก็ได้ พอตอบแล้วเริ่มทำเลย',now,steps)
  return pack(filled(),now,steps)
 }
 /* ประโยคที่เติมแล้ว ช่องที่เว้นไว้บอก AI ตรง ๆ ว่ายังไม่ได้บอก */
-function filled(){let k=0;return cur.say.map(x=>x[0]==='t'?x[1]:x[2].includes('\n')?val(blanks[k++])||'('+x[1]+')':' '+(val(blanks[k++])||'(ยังไม่ได้บอกว่า'+x[1]+')')+' ').join('').replace(/ +(?=[ .,?!:;])/g,'').replace(/ \n/g,'\n').trim()}
+function filled(){let k=0;const v=[];return cur.say.map(x=>{if(x[0]==='t')return x[1];const a=val(blanks[k++]),long=x[2].includes('\n');v.push(a||(long?'('+x[1]+')':'(ยังไม่ได้บอกว่า'+x[1]+')'));return long?'\0':' \0 '}).join('').replace(/ +(?=[ .,?!:;])/g,'').replace(/ \n/g,'\n').trim().replace(/\0/g,()=>v.shift())}
 function tell(ok,bad){
- const n=mode==='own'?1:blanks.filter(val).length,s=$('said')
- s.className=bad?'bad':ok?'ok':'';s.textContent=ok||(n?'กดแอปที่ใช้ ข้อความคัดลอกให้เอง เปิดแล้วกดค้างในช่องแชต เลือกวาง':'ไม่เติมก็กดได้เลย AI จะถามคุณเอง')
- $('full').textContent=text()
+ const s=$('said')
+ s.className=bad?'bad':ok?'ok':'';s.textContent=ok||((cur?blanks.some(val):$('own').value.trim())?tip||'ยังไม่เคยใช้แอปไหน กด ChatGPT ได้เลย ไม่ต้องสมัคร':'ไม่เติมก็กดได้เลย AI จะถามคุณเอง')
+ aim($('full').textContent=text())
 }
+/* ข้อความไปกับลิงก์ เปิดแอปแล้วไม่ต้องวางเอง Gemini ไม่มีทางนี้ · shortcut: ลองจริงที่ลิงก์ยาว 2,000 ตัว เกิน 4,000 ให้วางเองจนกว่าจะได้ลอง
+   เปิดหน้านี้จากแชตไลน์ ให้แอปแชตเปิดข้างนอก ไม่งั้นจะเจอหน้าที่ยังไม่ได้ล็อกอิน · developers.line.biz using-line-url-scheme */
+const apps=all('#sheet .bar a'),line=/\bLine\//.test(navigator.userAgent)&&'openExternalBrowser=1';for(const a of apps)a.home=a.href
+const HUSH=new RegExp(D.hush,'i') // คำที่ไม่ใส่ในลิงก์ รายการอยู่ใน build.py
+function aim(s){let q='';try{q=encodeURIComponent(s)}catch{}for(const a of apps){a.full='q'in a.dataset&&!!q&&q.length<4000&&!HUSH.test(cur?$('say').textContent:$('own').value);const x=[a.full&&'q='+q,line].filter(Boolean).join('&');a.href=a.home+(x&&'?'+x);a.lastChild.textContent=a.full?'':'คัดลอกให้ ไปกดวาง'}}
+function attach(quick){const F=now.map(i=>T[i].facts).filter(Boolean);$('facts').hidden=!F.length;$('facts').innerHTML=F.map(f=>(quick?'<details><summary>แนบไปให้ด้วย ':'<b>')+esc(f.title.replace(/^[^:]*: /,''))+(quick?'</summary><ul>':'</b><ul>')+f.lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>ตรวจเมื่อ '+esc(f.on)+' จาก '+f.src.map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join(' และ ')+'</p>'+(quick?'</details>':'')).join('')}
 function draw(ids,order,why,set){
- now=ids;const t=ids.length===1?T[ids[0]]:null;cur=set||t;mode=order!=null?'own':'say'
- $('sheet').dataset.c=set?'sets':T[ids[0]]?.stall||'office';$('sn').textContent=cur?cur.name:ids.length?ids.map(i=>T[i].name).join(' → '):'งานของคุณ'
- $('hint').textContent=why||(set?ids.length+' ขั้นในแชตเดียว จบแต่ละขั้นพิมพ์ว่า ต่อ':t?'ได้'+t.get:'');blanks=[];$('say').textContent=''
+ const quick=order!=null;from=order;if(order!==$('q').value.trim()&&kept.get(from)){order=kept.get(from);ids=pick(order)}tip=why;now=ids;const t=ids.length===1?T[ids[0]]:null;cur=quick?null:set||t;typed=quick&&['',order].includes($('q').value.trim());$('sheet').classList.toggle('quick',quick)
+ $('sheet').dataset.c=set?'sets':T[ids[0]]?.stall||'office';$('sn').textContent=quick?'ได้เลย ให้ใครทำดี':cur.name
+ $('hint').textContent=quick?why?'แก้เป็นของคุณได้เลย':'':set?ids.length+' ขั้นในแชตเดียว จบแต่ละขั้นพิมพ์ว่า ต่อ':'ได้'+t.get;blanks=[];$('say').textContent=''
  if(cur)for(const x of cur.say){if(x[0]==='t'){$('say').append(x[1]);continue}
   const b=document.createElement('span');b.dataset.h=x[1];b.dataset.s=x[2];b.setAttribute('role','textbox');b.setAttribute('aria-label',x[1]);b.tabIndex=0;if(x[2].includes('\n')||x[2].length>110){b.className='long';b.setAttribute('aria-multiline','true')}
   try{b.contentEditable='plaintext-only'}catch{b.contentEditable='true'}
-  b.addEventListener('input',()=>{if(!val(b))b.textContent='';tell()})
+  b.textContent=kept.get(cur)?.[blanks.length]||'';b.addEventListener('input',()=>{if(!val(b))b.textContent='';kept.set(cur,blanks.map(val));tell()})
   b.addEventListener('keydown',e=>{if(e.key==='Enter'&&!b.classList.contains('long')){e.preventDefault();(blanks[blanks.indexOf(b)+1]||$('copy')).focus()}})
   b.addEventListener('paste',e=>{if(b.contentEditable!=='true')return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))})
   blanks.push(b);$('say').append(b)}
- $('own').value=order??'';swap()
+ $('own').value=order??'';$('say').hidden=quick;$('own').hidden=!quick;$('demo').hidden=quick
  $('plan').hidden=!set;$('plan').innerHTML=set?'<h3>ทำให้ตามลำดับนี้</h3><ol class="plan">'+ids.map(i=>'<li>'+esc(T[i].name)+'<span>'+esc(T[i].get)+'</span></li>').join('')+'</ol>':''
- $('add').textContent=D.tail
- const F=ids.map(i=>T[i].facts).filter(Boolean);$('facts').hidden=!F.length;$('facts').innerHTML=F.map(f=>'<b>'+esc(f.title.replace(/^[^:]*: /,''))+'</b><ul>'+f.lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>ตรวจเมื่อ '+esc(f.on)+' จาก '+f.src.map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join(' และ ')+'</p>').join('')
- const paper=(h,x)=>'<h3>'+h+'</h3><div class="paper">'+x+'</div>',o=set?set.sample.map((x,n)=>paper((n+1)+'. '+esc(T[ids[n]].name),x)).join(''):ids.map(i=>paper(cur&&mode==='say'?'คำตอบจริงจากตัวอย่างนี้':t?'ตัวอย่างคำตอบจริง':'ตัวอย่างคำตอบจริง '+esc(T[i].name),T[i].sample)).join('')
+ attach(quick)
+ const paper=(h,x)=>'<h3>'+h+'</h3><div class="paper">'+x+'</div>',o=quick?'':set?set.sample.map((x,n)=>paper((n+1)+'. '+esc(T[ids[n]].name),x)).join(''):paper('คำตอบจริงจากโจทย์ตัวอย่าง',t.sample)
  $('out').hidden=!o;$('out').innerHTML=o
- tell();if(!$('sheet').open)$('sheet').showModal();document.querySelector('.in').scrollTop=0
+ tell();if(!$('sheet').open)$('sheet').showModal();if(quick)location.hash='go';document.querySelector('.in').scrollTop=0
 }
-function swap(){const o=mode==='own';$('say').hidden=o;$('own').hidden=!o;$('demo').hidden=o||!cur;$('free').hidden=!cur;$('free').textContent=o?'เติมทีละช่อง':'พิมพ์เองทั้งประโยค'}
-$('free').onclick=()=>{if(mode==='say'){mode='own';if(!$('own').value&&blanks.some(val))$("own").value=filled();swap();$('own').focus()}else{mode='say';swap()}tell()}
-$('demo').onclick=()=>{for(const b of blanks)b.textContent=b.dataset.s;tell()}
-$('own').addEventListener('input',()=>tell())
+$('demo').onclick=()=>{for(const b of blanks)if(!val(b))b.textContent=b.dataset.s;tell()}
+$('own').addEventListener('input',()=>{const s=$('own').value;if(typed)$('q').value=s;else kept.set(from,s);now=pick(s);attach(true);tell()})
 /* คัดลอกแบบทันทีก่อน เพื่อให้เสร็จก่อนหน้าใหม่เปิด */
 function put(s){
  const f=document.activeElement,a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';($('sheet').open?$('sheet'):document.body).append(a);a.select();a.setSelectionRange(0,s.length)
  let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();if(f&&f.matches('a,button'))f.focus({preventScroll:true})
- return ok?Promise.resolve():navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()
+ return ok||(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject())
 }
-const fail=()=>{document.querySelector('.in details').open=true;tell('คัดลอกไม่ได้ กดค้างที่ข้อความเต็มด้านบนแล้วเลือกคัดลอก',true)}
-/* เปิดหน้านี้จากแชตไลน์ ให้แอปแชตเปิดข้างนอก ไม่งั้นจะเจอหน้าที่ยังไม่ได้ล็อกอิน · developers.line.biz using-line-url-scheme */
-if(/\bLine\//.test(navigator.userAgent))for(const a of all('.bar a'))a.search='openExternalBrowser=1'
-for(const a of all('.bar a'))a.addEventListener('click',()=>put(text()).then(()=>tell('คัดลอกแล้ว ไปที่ '+a.textContent+' กดค้างในช่องแชต แล้วเลือกวาง'),fail))
-$('copy').onclick=()=>put(text()).then(()=>tell('คัดลอกแล้ว ไปวางในแอป AI ที่ใช้ได้เลย'),fail)
-const flash=(b,s)=>{const say=t=>{b.was=b.was||b.textContent;b.textContent=t;clearTimeout(b.wait);b.wait=setTimeout(()=>{b.textContent=b.was},2500)};put(s).then(()=>say('คัดลอกแล้ว'),()=>say('คัดลอกไม่ได้'))}
+const hold=matchMedia('(pointer:fine)').matches?'คลิกขวา':'กดค้าง'
+const fail=()=>{$('full').parentElement.open=true;tell('คัดลอกไม่ได้ เลือกข้อความเต็มไว้ให้แล้ว '+hold+'แล้วเลือกคัดลอก',true);getSelection().selectAllChildren($('full'));$('full').scrollIntoView({block:'nearest'})}
+const after=async(s,ok,then)=>{try{await ok}catch{then=fail}if(text()===s)then()} // คัดลอกเสร็จช้า แต่เปลี่ยนงานไปแล้ว ไม่ต้องทำอะไรต่อ
+for(const a of apps)a.addEventListener('click',e=>{const app=a.firstChild.textContent,to=a.href,full=a.full,s=text(),ok=put(s),wait=ok!==true&&!full;if(wait)e.preventDefault();after(s,ok,()=>{if(wait)open(to,'_blank','noopener');tell(full?'เปิด '+app+' ให้แล้ว ถ้าช่องแชตยังว่าง '+hold+'แล้วเลือกวาง':'คัดลอกแล้ว ไปที่ช่องแชต '+app+' '+hold+'แล้วเลือกวาง')})})
+$('copy').onclick=()=>{const s=text();after(s,put(s),()=>tell('คัดลอกแล้ว ไปวางในแอป AI ที่ใช้ได้เลย'))}
+const flash=(b,s)=>{const say=t=>{b.was=b.was||b.textContent;b.textContent=t;clearTimeout(b.wait);b.wait=setTimeout(()=>{b.textContent=b.was},2500)};Promise.resolve(put(s)).then(()=>say('คัดลอกแล้ว'),()=>say('คัดลอกไม่ได้'))}
 for(const b of all('[data-copy]'))b.onclick=()=>flash(b,$(b.dataset.copy).textContent)
 
 /* ช่องสั่ง */
-async function order(q){
- q=q.trim();if(!q){$('q').focus();return}
- for(let i=0;i<40&&!taught();i++)await new Promise(r=>setTimeout(r,100))
- if(!M)return draw([],q,'งานไหนก็สั่งได้ ไม่ต้องมีบนแผง')
+function pick(q){
+ if(!q.trim()||!taught())return[] // ตัวหยิบยังโหลดไม่เสร็จ แค่ไม่มีข้อมูลแนบ
  const p=q.length>1200?q.slice(0,700)+' '+q.slice(-500):q,steps=parts(M,p),[id,sure]=guess(M,p)[0] // แปะมายาว คำสั่งอยู่หัวหรือท้าย
- if(steps.length>1)return draw(steps,q,'หยิบให้แล้ว '+steps.length+' อย่าง ทำต่อกันในแชตเดียว')
- draw(sure<SURE||id==='none'?[]:[id],q,sure<SURE||id==='none'?'งานไหนก็สั่งได้ ไม่ต้องมีบนแผง':'หยิบ “'+T[id].name+'” จากแผงให้แล้ว')
+ return steps.length>1?steps:sure<SURE||id==='none'?[]:[id]
 }
+function order(q){q=q.trim();if(q)draw(pick(q),q);else $('q').focus()}
 $('ask').addEventListener('submit',e=>{e.preventDefault();order($('q').value)})
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();order($('q').value)}})
 /* ตัวอย่างอันแรกเปลี่ยนตามช่วงของปี ดูจากวันที่ในเครื่องคนเปิด */
 const day=new Date,md=String(day.getMonth()+101).slice(1)+'-'+String(day.getDate()+100).slice(1),fair=D.season.find(x=>x[0]<=md&&md<=x[1]);if(fair)document.querySelector('.try button').textContent=fair[2]
-for(const b of all('.try button'))b.onclick=()=>{$('q').value=b.textContent;order(b.textContent)}
+for(const b of all('.try button'))b.onclick=()=>order(b.textContent)
+$('lost').onclick=()=>draw([],D.lost)
 
 /* เปิดปิดแผ่นงานด้วยลิงก์ ปุ่มย้อนกลับใช้ได้ */
-function route(){const i=location.hash.slice(1);if(T[i]?.say)draw([i]);else if(S[i]?.steps)draw(S[i].steps,null,'',S[i]);else if($('sheet').open)$('sheet').close()}
+function route(){
+ const i=location.hash.slice(1),r=R.find(x=>x.id===i)
+ if(r){let f=$('rf').children.namedItem(i);if(!f){f=document.createElement('iframe');f.name=i;f.title=r.name;f.setAttribute('sandbox','allow-scripts allow-modals allow-downloads');f.allow='clipboard-write';f.src='made/'+i+'.html';$('rf').append(f)}for(const x of $('rf').children)x.hidden=x!==f
+  $('rn').textContent=r.name;$('rq').textContent='“'+r.say+'”';$('want').onclick=()=>{$('real').close();draw([],r.say,'ชิ้นที่เห็น Claude ทำ แอปอื่นอาจได้ไม่เหมือนกัน')};if(!$('real').open)$('real').showModal()}
+ else if($('real').open)$('real').close()
+ if(T[i]?.say)draw([i]);else if(S[i]?.steps)draw(S[i].steps,null,'',S[i]);else if(i!=='go'&&$('sheet').open)$('sheet').close()}
 addEventListener('hashchange',route)
-$('sheet').addEventListener('close',()=>{const i=location.hash.slice(1);if(T[i]||S[i]){const y=scrollY;try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash='top'}scrollTo(0,y)}})
-document.querySelector('.x').onclick=()=>$('sheet').close();$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()})
+for(const d of all('dialog')){
+ d.addEventListener('close',()=>{const i=location.hash.slice(1);if((i==='go'||T[i]||S[i]||R.some(x=>x.id===i))&&!document.querySelector('dialog[open]')){const y=scrollY;try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash='top'}scrollTo(0,y)}})
+ d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 route()
 
 /* แผงเลื่อนข้าง และบอกว่าอยู่แผงไหน */

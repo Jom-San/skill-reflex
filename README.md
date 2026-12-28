@@ -20,7 +20,7 @@ Try the updated café demo in [English](https://jom-san.github.io/skill-reflex/e
 
 ## Install
 
-[简体中文 · 查看示例和使用方法](https://jom-san.github.io/skill-reflex/?lang=zh) · [ภาษาไทย · ลองใช้](https://jom-san.github.io/skill-reflex/?lang=th) · [ตลาดสกิล หยิบงานไปวางในแชตได้เลย](https://jom-san.github.io/skill-reflex/market.html)
+[简体中文 · 查看示例和使用方法](https://jom-san.github.io/skill-reflex/?lang=zh) · [ภาษาไทย · ลองใช้](https://jom-san.github.io/skill-reflex/?lang=th) · [ตลาดสกิล พิมพ์สั่งงานได้เลย](https://jom-san.github.io/skill-reflex/market.html)
 
 **Any AI agent.** Paste this into the one you use:
 
@@ -52,7 +52,7 @@ No Git or Python yet? Run `winget install Git.Git` and `winget install Python.Py
 2. Add your task after it.
 3. Send. The app must be able to open links.
 
-Not a coder? The [Skill Market](https://jom-san.github.io/skill-reflex/market-en.html) is easier. Type the job or take one off a shelf, then paste it into the app you use.
+Not a coder? The [Skill Market](https://jom-san.github.io/skill-reflex/market-en.html) is easier. Type the job or take one off a shelf, then open it in ChatGPT, Claude or Gemini.
 
 ### Updates and rollback
 
@@ -307,7 +307,7 @@ Each line is a pattern and the English words it stands for. `_ask` recognizes re
 
 ## Licence
 
-MIT. Guides are not included here: the list holds names, short descriptions and links, and every guide keeps the licence of its own repository.
+MIT. Guides are not included here: the list holds names, short descriptions and links, and every guide keeps the licence of its own repository. Sati, the bear on the Skill Market, is our own character and is not covered by the MIT licence.
 
 ## ภาษาไทย
 
@@ -341,7 +341,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 2. พิมพ์งานต่อท้าย
 3. กดส่ง (แอปต้องเปิดลิงก์ได้)
 
-ไม่ได้เขียนโค้ด ใช้ [ตลาดสกิล](https://jom-san.github.io/skill-reflex/market.html) ง่ายกว่า พิมพ์งานหรือหยิบจากแผง แล้ววางในแอปที่ใช้อยู่
+ไม่ได้เขียนโค้ด ใช้ [ตลาดสกิล](https://jom-san.github.io/skill-reflex/market.html) ง่ายกว่า พิมพ์งานหรือหยิบจากแผง แล้วกดเปิดใน ChatGPT, Claude หรือ Gemini
 
 เรื่องที่ควรรู้
 

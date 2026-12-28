@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Members Report, July to December 2026</title>
+<style>
+  @page { margin: 14mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #fff; color: #1c2733; font: 16px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 18px; }
+  header { border-bottom: 4px solid #1d4ed8; padding-bottom: 12px; }
+  h1 { margin: 0; font-size: 26px; line-height: 1.2; color: #12336b; }
+  header p { margin: 4px 0 0; color: #5a6777; }
+  h2 { font-size: 17px; color: #12336b; margin: 24px 0 8px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .stat { background: #eef4ff; border-radius: 8px; padding: 10px 6px; text-align: center; }
+  .stat b { display: block; font-size: 28px; line-height: 1.2; color: #1d4ed8; }
+  .stat span { font-size: 13px; color: #47566a; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: inherit; font-size: 13px; fill: #47566a; }
+  svg .v { font-weight: 700; fill: #12336b; font-size: 14px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .note { background: #eef4ff; border-left: 4px solid #1d4ed8; padding: 10px 14px; }
+  h2, .note, svg { break-inside: avoid; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Gym New Members Report</h1>
+    <p>July to December 2026</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>261</b><span>total new members</span></div>
+    <div class="stat"><b>44</b><span>average per month</span></div>
+    <div class="stat"><b>58</b><span>best month (Sept)</span></div>
+  </div>
+
+  <h2>New members by month</h2>
+  <svg viewBox="0 0 360 220" role="img" aria-label="New members: July 34, August 41, September 58, October 52, November 47, December 29">
+    <!-- baseline at y=195; 1 member = 2.8 units -->
+    <g fill="#1d4ed8">
+      <rect x="10"  y="99.8"  width="40" height="95.2"/>
+      <rect x="70"  y="80.2"  width="40" height="114.8"/>
+      <rect x="130" y="32.6"  width="40" height="162.4"/>
+      <rect x="190" y="49.4"  width="40" height="145.6"/>
+      <rect x="250" y="63.4"  width="40" height="131.6"/>
+      <rect x="310" y="113.8" width="40" height="81.2" fill="#93b4f5"/>
+    </g>
+    <line x1="0" y1="195" x2="360" y2="195" stroke="#8b98a8"/>
+    <g text-anchor="middle">
+      <text class="v" x="30"  y="93">34</text>
+      <text class="v" x="90"  y="73">41</text>
+      <text class="v" x="150" y="26">58</text>
+      <text class="v" x="210" y="43">52</text>
+      <text class="v" x="270" y="57">47</text>
+      <text class="v" x="330" y="107">29</text>
+      <text x="30"  y="213">Jul</text>
+      <text x="90"  y="213">Aug</text>
+      <text x="150" y="213">Sept</text>
+      <text x="210" y="213">Oct</text>
+      <text x="270" y="213">Nov</text>
+      <text x="330" y="213">Dec</text>
+    </g>
+  </svg>
+
+  <h2>What happened</h2>
+  <ul>
+    <li>Sign-ups grew from 34 in July to a high of 58 in September.</li>
+    <li>They eased to 52 in October and 47 in November.</li>
+    <li>December had 29, the lowest of the six months.</li>
+  </ul>
+
+  <h2>Why December is low</h2>
+  <p class="note">The holidays. December had 18 fewer new members than November.</p>
+</main>
+</body>
+</html>

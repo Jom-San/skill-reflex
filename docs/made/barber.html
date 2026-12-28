@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber shop sign</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9e6df;color:#1c1c1c;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1000px;margin:0 auto;padding:16px}
+  #sign{display:block;width:100%;height:auto;box-shadow:0 8px 24px #0004}
+  form{display:grid;gap:12px;margin-top:20px}
+  label{display:grid;gap:4px;font-weight:600;font-size:14px}
+  input,select,button{font:inherit;font-size:16px;padding:12px;border-radius:8px;border:1px solid #aaa;background:#fff;color:#1c1c1c;width:100%;min-width:0}
+  button{background:#1c1c1c;color:#fff;border:0;font-weight:600}
+  @media(min-width:700px){form{grid-template-columns:1fr 1fr}}
+  @page{size:landscape;margin:8mm}
+  @media print{
+    body{background:#fff}
+    main{max-width:none;padding:0}
+    form{display:none}
+    #sign{box-shadow:none;max-height:180mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<main>
+<svg id="sign" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" width="1800" height="600" role="img" aria-label="Barber shop sign">
+  <defs>
+    <clipPath id="tube"><rect x="0" y="0" width="90" height="340"/></clipPath>
+    <g id="pole">
+      <circle cx="45" cy="-62" r="34" fill="#c9a45c"/>
+      <rect x="-14" y="-34" width="118" height="34" rx="8" fill="#c9a45c"/>
+      <g clip-path="url(#tube)">
+        <rect width="90" height="340" fill="#f7f1e3"/>
+        <g transform="skewY(-32)">
+          <g fill="#b3262d"><rect y="10" width="90" height="34"/><rect y="146" width="90" height="34"/><rect y="282" width="90" height="34"/></g>
+          <g fill="#1f4e8c"><rect y="78" width="90" height="34"/><rect y="214" width="90" height="34"/><rect y="350" width="90" height="34"/></g>
+        </g>
+        <rect x="12" width="10" height="340" fill="#fff" opacity=".45"/>
+      </g>
+      <rect x="-14" y="340" width="118" height="34" rx="8" fill="#c9a45c"/>
+      <circle cx="45" cy="396" r="22" fill="#c9a45c"/>
+    </g>
+  </defs>
+
+  <rect id="bg" width="1800" height="600" fill="#14231f"/>
+  <rect x="22" y="22" width="1756" height="556" fill="none" stroke="#c9a45c" stroke-width="10"/>
+  <rect x="42" y="42" width="1716" height="516" fill="none" stroke="#c9a45c" stroke-width="3"/>
+  <use href="#pole" transform="translate(134 155) scale(.9)"/>
+  <use href="#pole" transform="translate(1585 155) scale(.9)"/>
+
+  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold">
+    <text id="tTop" x="900" y="124" font-size="44" letter-spacing="10" fill="#c9a45c"></text>
+    <text id="tName" x="900" y="315" font-size="200" letter-spacing="4" fill="#f7f1e3"></text>
+    <rect x="360" y="355" width="1080" height="108" fill="#b3262d"/>
+    <text x="900" y="435" font-size="76" letter-spacing="22" fill="#f7f1e3">BARBER SHOP</text>
+    <text id="tBottom" x="900" y="522" font-size="38" letter-spacing="6" fill="#f7f1e3"></text>
+  </g>
+</svg>
+
+<form onsubmit="return false">
+  <label>Shop name <input id="iName" value="YOUR NAME"></label>
+  <label>Top line <input id="iTop" value="★ WALK-INS WELCOME ★"></label>
+  <label>Bottom line <input id="iBottom" value="HAIRCUTS • SHAVES • BEARD TRIMS"></label>
+  <label>Background
+    <select id="iColor">
+      <option value="#14231f">Dark green</option>
+      <option value="#121c33">Navy</option>
+      <option value="#161616">Black</option>
+      <option value="#3d1418">Oxblood</option>
+    </select>
+  </label>
+  <button type="button" id="bPrint">Print / save as PDF</button>
+  <button type="button" id="bSave">Download file for sign maker (SVG)</button>
+</form>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function fit(el, text, size, max){
+  el.textContent = text.toUpperCase();
+  el.setAttribute('font-size', size);
+  const w = el.getComputedTextLength();
+  if (w > max) el.setAttribute('font-size', Math.floor(size * max / w * 0.97));
+}
+function draw(){
+  fit($('tName'), $('iName').value, 200, 1180);
+  fit($('tTop'), $('iTop').value, 44, 1180);
+  fit($('tBottom'), $('iBottom').value, 38, 1180);
+  $('bg').setAttribute('fill', $('iColor').value);
+}
+document.querySelector('form').addEventListener('input', draw);
+$('bPrint').onclick = () => window.print();
+$('bSave').onclick = () => {
+  const data = new XMLSerializer().serializeToString($('sign'));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], {type:'image/svg+xml'}));
+  a.download = 'barber-shop-sign.svg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+draw();
+</script>
+</body>
+</html>

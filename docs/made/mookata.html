@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1d18">
+<title>หารค่าหมูกระทะ</title>
+<style>
+:root{--bg:#fbf5ee;--card:#fff;--ink:#2b1d18;--mute:#7d6a61;--line:#eadfd4;--red:#c8401f;--soft:#fdeae3;--beer:#f2b632;--beersoft:#fff3d2;--green:#1d7a4c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Sukhumvit Set","Noto Sans Thai",sans-serif}
+header{background:var(--ink);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 16px 40px;text-align:center}
+h1{margin:0;font-size:26px}
+header p{margin:2px 0 0;color:#e7cfc2;font-size:14px}
+main{max-width:480px;margin:-24px auto 0;padding:0 12px calc(32px + env(safe-area-inset-bottom))}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+h2 b{background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px;flex:none}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input{font:inherit;color:var(--ink);width:100%;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+input:focus{outline:2px solid var(--red);border-color:transparent}
+input.money{font-size:24px;font-weight:700;text-align:right}
+button{font:inherit;color:var(--ink);border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
+button:active{transform:scale(.97)}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chips button{padding:6px 2px;font-size:14px}
+.chips button.on,.tabs button.on,.pick button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.person{display:grid;grid-template-columns:1fr 112px 40px;gap:6px;margin-bottom:6px}
+.person .beer{font-size:14px;padding:6px;color:var(--mute);white-space:nowrap}
+.person .beer.on{background:var(--beersoft);border-color:var(--beer);color:var(--ink);font-weight:700}
+.del{padding:0;color:var(--mute)}
+.wide{width:100%;border-style:dashed;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{flex:1 0 30%;max-width:100%;overflow-wrap:anywhere}
+.paid{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;margin-bottom:6px}
+.paid span,.row span,.tr div{overflow-wrap:anywhere;min-width:0}
+.paid input{text-align:right}
+#result{border:2px solid var(--red)}
+.msg{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:12px;margin-bottom:8px}
+.tr strong{font-size:24px;color:var(--red);white-space:nowrap}
+.tr small{display:block;color:var(--mute)}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0;font-size:15px}
+.row em{font-style:normal;white-space:nowrap;font-weight:700}
+.main{width:100%;background:var(--green);border-color:var(--green);color:#fff;font-weight:700;font-size:17px;margin-top:10px}
+#text{margin-top:8px;font:inherit;font-size:14px;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px}
+#reset{display:block;margin:0 auto;border:0;background:none;color:var(--mute);text-decoration:underline}
+#nojs{background:var(--beersoft);border:2px solid var(--beer);border-radius:14px;padding:12px;margin-bottom:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>🥓 หารค่าหมูกระทะ</h1><p>คนไม่กินเบียร์ ไม่ต้องจ่ายค่าเบียร์ 🍺</p></header>
+<main>
+<div id="nojs">ถ้าเห็นกล่องนี้ แปลว่า<b>ยังกดใช้ไม่ได้</b> ให้เปิดไฟล์นี้ด้วย Chrome หรือ Safari (หน้าพรีวิวในแชตมักใช้ไม่ได้)</div>
+
+<section>
+<h2><b>1</b>ยอดบิล</h2>
+<label for="total">ยอดที่จ่ายจริงทั้งหมด รวมเบียร์แล้ว (บาท)</label>
+<input id="total" class="money" inputmode="decimal" placeholder="0" autocomplete="off">
+<label for="beer">ในนั้นเป็นค่าเบียร์ (บาท)</label>
+<input id="beer" class="money" inputmode="decimal" placeholder="0" autocomplete="off">
+<label>ท้ายบิลมีบวกเพิ่มจากราคาเบียร์ไหม</label>
+<div class="chips" id="tax"></div>
+<p class="hint" id="taxhint"></p>
+</section>
+
+<section>
+<h2><b>2</b>ใครไปบ้าง ใครกินเบียร์</h2>
+<p class="hint" style="margin:0 0 8px">แก้ชื่อได้ แล้วกดปุ่ม 🍺 ให้คนที่กิน</p>
+<div id="people"></div>
+<button class="wide" id="add">+ เพิ่มคน</button>
+</section>
+
+<section>
+<h2><b>3</b>ใครออกเงินไปก่อน</h2>
+<div class="tabs"><button id="one">คนเดียว</button><button id="many">หลายคนช่วยกัน</button></div>
+<div class="pick" id="pick"></div>
+<div id="paid"></div>
+<label for="pp">พร้อมเพย์ / เลขบัญชีคนรับเงิน (ไม่ใส่ก็ได้)</label>
+<div id="pps"></div>
+</section>
+
+<section id="result" aria-live="polite">
+<h2><b>4</b>ใครโอนให้ใคร</h2>
+<div id="out"></div>
+</section>
+<button id="reset">ล้างข้อมูล เริ่มใหม่</button>
+</main>
+
+<script>
+const KEY='mookata-v1', TAX=[[0,'ไม่มี'],[7,'+7%'],[10,'+10%'],[17.7,'+17.7%']];
+const fresh=()=>({total:'',beer:'',tax:0,mode:'one',payer:1,next:8,
+  people:[1,2,3,4,5,6,7].map(i=>({id:i,name:'',beer:false,paid:'',pp:''}))});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.people&&v.people.length)S=v}catch(e){}
+
+const $=id=>document.getElementById(id);
+const el=(tag,props,...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const nameOf=p=>p.name.trim()||'คนที่ '+(S.people.indexOf(p)+1);
+const satang=v=>{const n=parseFloat(String(v).replace(/[,\s]/g,''));return n>0?Math.round(n*100):0};
+const baht=s=>(s/100).toLocaleString('th-TH',{maximumFractionDigits:2});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* คิดเป็นสตางค์ทั้งหมด ปัดส่วนของแต่ละคนเป็นบาท ผลรวมตรงกับบิลเสมอ */
+function calc(){
+  const total=satang(S.total), beer=Math.round(satang(S.beer)*(1+S.tax/100));
+  const P=S.people, drinkers=P.filter(p=>p.beer).length;
+  if(!total) return {err:'ใส่ยอดบิลในข้อ 1 ก่อน'};
+  if(beer>total) return {err:'ค่าเบียร์มากกว่ายอดบิล ลองเช็กตัวเลขอีกที'};
+  if(beer&&!drinkers) return {err:'กดปุ่ม 🍺 เลือกคนที่กินเบียร์ในข้อ 2'};
+  const paid=P.map(p=>S.mode==='one'?(p.id===S.payer?total:0):satang(p.paid));
+  const sum=paid.reduce((a,b)=>a+b,0);
+  if(sum!==total) return {err:sum<total?'เงินที่ออกไปก่อนยังขาด '+baht(total-sum)+' บาท':'เงินที่ออกไปก่อนเกินบิล '+baht(sum-total)+' บาท'};
+
+  const food=total-beer;
+  const raw=P.map(p=>(food/P.length+(p.beer&&drinkers?beer/drinkers:0))/100);
+  const share=raw.map(r=>Math.floor(r+1e-7));
+  let left=Math.floor(total/100)-share.reduce((a,b)=>a+b,0);
+  const frac=i=>Math.round((raw[i]-share[i])*1e5);
+  P.map((_,i)=>i).sort((a,b)=>frac(b)-frac(a)||paid[b]-paid[a]||a-b)
+   .forEach(i=>{if(left>0){share[i]++;left--}});
+  const sh=share.map(v=>v*100);
+  sh[paid.indexOf(Math.max(...paid))]+=total%100;
+
+  const bal=P.map((p,i)=>({p,v:paid[i]-sh[i]}));
+  const moves=[];
+  for(;;){
+    const to=bal.reduce((a,b)=>b.v>a.v?b:a), from=bal.reduce((a,b)=>b.v<a.v?b:a);
+    const amt=Math.min(to.v,-from.v);
+    if(amt<=0) break;
+    moves.push({from:from.p,to:to.p,amt});to.v-=amt;from.v+=amt;
+  }
+  return {total,beer,food,drinkers,paid,sh,moves};
+}
+
+function summary(r){
+  const L=['🥓 ค่าหมูกระทะ รวม '+baht(r.total)+' บาท'+(r.beer?' (เบียร์ '+baht(r.beer)+')':''),''];
+  r.moves.forEach(m=>L.push('👉 '+nameOf(m.from)+' โอนให้ '+nameOf(m.to)+' '+baht(m.amt)+' บาท'));
+  const acc=[...new Set(r.moves.map(m=>m.to))].filter(p=>p.pp.trim());
+  if(acc.length){L.push('');acc.forEach(p=>L.push('💳 '+nameOf(p)+': '+p.pp.trim()))}
+  L.push('','ส่วนของแต่ละคน');
+  S.people.forEach((p,i)=>L.push('• '+nameOf(p)+(p.beer&&r.beer?' 🍺':'')+' '+baht(r.sh[i])));
+  return L.join('\n');
+}
+
+function result(){
+  const r=calc(), out=$('out');out.textContent='';
+  $('taxhint').textContent=S.tax&&satang(S.beer)?'คิดค่าเบียร์เป็น '+baht(Math.round(satang(S.beer)*(1+S.tax/100)))+' บาท':'ถ้าราคาเบียร์ในบิลรวมทุกอย่างแล้ว เลือก "ไม่มี"';
+  if(r.err){out.append(el('div',{className:'msg',textContent:r.err}));return}
+  r.moves.forEach(m=>out.append(el('div',{className:'tr'},
+    el('div',{},el('b',{textContent:nameOf(m.from)}),el('small',{textContent:'โอนให้ '+nameOf(m.to)+(m.to.pp.trim()?' · '+m.to.pp.trim():'')})),
+    el('strong',{textContent:baht(m.amt)+' ฿'}))));
+  if(!r.moves.length) out.append(el('div',{className:'msg',textContent:'ไม่ต้องโอน ทุกคนจ่ายพอดีแล้ว 🎉'}));
+  out.append(el('label',{textContent:'ส่วนของแต่ละคน (ปัดเป็นบาท อาจต่างกัน 1 บาท)'}));
+  S.people.forEach((p,i)=>out.append(el('div',{className:'row'},
+    el('span',{textContent:nameOf(p)+(p.beer&&r.beer?' 🍺':'')}),el('em',{textContent:baht(r.sh[i])+' ฿'}))));
+  const btn=el('button',{className:'main',textContent:'คัดลอกไปส่งในกลุ่ม'});
+  btn.onclick=()=>{
+    const text=summary(r);
+    const manual=()=>{
+      let t=$('text');if(!t){t=el('textarea',{id:'text',rows:12,readOnly:true});out.append(t)}
+      t.value=text;t.select();
+      let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      if(ok){t.remove();btn.textContent='คัดลอกแล้ว ✓ ไปวางในแชตได้เลย'}
+      else btn.textContent='กดค้างที่ข้อความด้านล่างเพื่อคัดลอก';
+    };
+    if(navigator.clipboard) navigator.clipboard.writeText(text).then(()=>btn.textContent='คัดลอกแล้ว ✓ ไปวางในแชตได้เลย',manual);
+    else manual();
+  };
+  out.append(btn);
+}
+
+/* ชื่อที่แสดงในข้อ 3 ต้องอัปเดตตามที่พิมพ์ โดยไม่สร้างช่องที่กำลังพิมพ์ใหม่ */
+function payers(){
+  const one=S.mode==='one';
+  $('one').className=one?'on':'';$('many').className=one?'':'on';
+  $('pick').hidden=!one;$('paid').hidden=one;
+  $('pick').textContent='';$('paid').textContent='';
+  S.people.forEach(p=>{
+    const b=el('button',{textContent:nameOf(p),className:p.id===S.payer?'on':''});
+    b.onclick=()=>{S.payer=p.id;update();payers()};
+    $('pick').append(b);
+    const i=el('input',{value:p.paid,inputMode:'decimal',placeholder:'0',ariaLabel:nameOf(p)+' ออกไป'});
+    i.oninput=()=>{p.paid=i.value;accounts();update()};
+    $('paid').append(el('div',{className:'paid'},el('span',{textContent:nameOf(p)}),i));
+  });
+  accounts();
+}
+function accounts(){
+  const box=$('pps');box.textContent='';
+  const who=S.people.filter(p=>S.mode==='one'?p.id===S.payer:satang(p.paid));
+  if(!who.length) box.append(el('p',{className:'hint',textContent:'ใส่จำนวนเงินที่แต่ละคนออกก่อน'}));
+  who.forEach(p=>{
+    const i=el('input',{value:p.pp,placeholder:'ของ '+nameOf(p),ariaLabel:'พร้อมเพย์ของ '+nameOf(p)});
+    i.style.marginBottom='6px';
+    i.oninput=()=>{p.pp=i.value;update()};
+    box.append(i);
+  });
+}
+function people(){
+  const box=$('people');box.textContent='';
+  S.people.forEach((p,n)=>{
+    const name=el('input',{value:p.name,placeholder:'คนที่ '+(n+1),ariaLabel:'ชื่อคนที่ '+(n+1),maxLength:20});
+    name.oninput=()=>{p.name=name.value;payers();update()};
+    const b=el('button',{className:'beer'+(p.beer?' on':''),textContent:p.beer?'🍺 กิน':'ไม่กิน'});
+    b.setAttribute('aria-pressed',p.beer);
+    b.onclick=()=>{p.beer=!p.beer;people();update()};
+    const d=el('button',{className:'del',textContent:'✕',ariaLabel:'ลบ '+nameOf(p),disabled:S.people.length<=2});
+    d.style.opacity=d.disabled?.3:1;
+    d.onclick=()=>{
+      if((p.name||p.paid)&&!confirm('ลบ '+nameOf(p)+' ออกใช่ไหม'))return;
+      S.people=S.people.filter(x=>x!==p);
+      if(S.payer===p.id)S.payer=S.people[0].id;
+      draw();
+    };
+    box.append(el('div',{className:'person'},name,b,d));
+  });
+}
+function chips(){
+  $('tax').textContent='';
+  TAX.forEach(([v,t])=>{
+    const b=el('button',{textContent:t,className:S.tax===v?'on':''});
+    b.onclick=()=>{S.tax=v;chips();update()};
+    $('tax').append(b);
+  });
+}
+function update(){save();result()}
+function draw(){$('total').value=S.total;$('beer').value=S.beer;chips();people();payers();update()}
+
+['total','beer'].forEach(k=>$(k).oninput=e=>{S[k]=e.target.value;update()});
+$('one').onclick=()=>{S.mode='one';payers();update()};
+$('many').onclick=()=>{S.mode='many';payers();update()};
+$('add').onclick=()=>{S.people.push({id:S.next++,name:'',beer:false,paid:'',pp:''});draw()};
+$('reset').onclick=()=>{if(confirm('ล้างชื่อและตัวเลขทั้งหมดใช่ไหม')){S=fresh();draw()}};
+$('nojs').hidden=true;
+draw();
+</script>
+</body>
+</html>
