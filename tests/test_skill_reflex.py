@@ -701,6 +701,54 @@ class Reflex(unittest.TestCase):
         for q in (relay % '' + '\nPlease make slides.', '<div>Bees</div>\nPlease make slides about this page.'):
             with self.subTest(q=q): self.assertIn('pptx', self.names(q))
 
+    @patch.object(sr, 'EVERYDAY', frozenset())
+    @patch.object(sr, 'everyday', lambda text: 0)  # which guides are named is the point here, and an everyday job names none
+    def test_closed_task_before_a_separate_request(self):
+        self.library(pptx='Presentation slides', poster='Design a poster or infographic for print',
+                     email_drafter='Draft an email reply')
+        for q in ('The slides are done. Now draft an email to the club.',
+                  'The poster is approved! Moving on, could you write an email?',
+                  'We cancelled the poster. Now draft an email to the club.',
+                  'โปสเตอร์เสร็จแล้วคับ ช่วยร่างอีเมลถึงลูกค้า', 'สไลด์ผ่านแล้ววว ทีนี้ช่วยเขียนอีเมล'):
+            with self.subTest(q=q):
+                self.assertEqual(self.names(q), ['email-drafter'])
+                self.assertNotIn('drawing and layout', sr.hint(q))
+                self.assertNotIn('* slides:', sr.hint(q))
+        self.assertEqual(self.names('โปสเตอร์เสร็จแล้ว ช่วยเขียนอีเมลแล้วทำสไลด์'), ['email-drafter', 'pptx'])
+        for q in ('The poster is done. Make a matching one.', 'When the poster is done, write an email.',
+                  'The poster is done. Make a similar one.', 'โปสเตอร์เสร็จแล้ว ช่วยทำเป็นสไลด์',
+                  'Have the poster printed, then write an email.', 'The poster is done. Make the title bigger.',
+                  'โปสเตอร์เสร็จแล้ว ช่วยทำไฟล์ PDF ให้ที', 'โปสเตอร์เสร็จแล้ว ช่วยเขียนอีเมลแนบงานเดิม',
+                  'I need the poster done. Please draft an email too.', 'โปสเตอร์เสร็จแล้ว ช่วยเอาไปใส่ในสไลด์',
+                  'โปสเตอร์ยังไม่เสร็จ ช่วยเขียนอีเมลด้วย', 'ทำโปสเตอร์ให้เสร็จแล้วช่วยเขียนอีเมลด้วย'):
+            self.assertIn('poster', self.names(q), q)
+        self.assertFalse(sr.hint('The poster is done. Thanks!'))
+        self.fetch.assert_not_called()
+
+    def test_finished_work_is_not_offered_beside_the_one_line(self):
+        self.library(pptx='Presentation slides', email_drafter='Draft an email reply')
+        for q in ('The slides are done. Now draft an email to the club.', 'สไลด์ผ่านแล้ววว ทีนี้ช่วยเขียนอีเมล'):
+            self.assertIn(sr.who(q), sr.hint(q)); self.assertNotIn('pptx', sr.hint(q))
+
+    @patch.object(sr, 'everyday', lambda text: 0)  # which guides are named is the point here, and an everyday job names none
+    def test_closed_cut_keeps_live_work(self):
+        self.library(pptx='Presentation slides', poster='Design a poster or infographic for print',
+                     email_drafter='Draft an email reply', chart='Make a chart or graph', pdf='Create a PDF file')
+        for q, want in (('The slides are done. Now make the charts bigger.', 'pptx'),
+                        ('The slides are done. Now make a PDF for printing.', 'pptx'),
+                        ('สไลด์เสร็จแล้ว ช่วยทำกราฟให้ใหญ่ขึ้น', 'pptx'), ('สไลด์เสร็จแล้ว ช่วยทำ PDF ให้หน่อย', 'pptx'),
+                        ('Have the poster printed, then draft an email to the shop.', 'poster'),
+                        ('As soon as the poster is approved, draft an email to the shop.', 'poster'),
+                        ('The poster is nearly done. Now draft an email to the printer.', 'poster'),
+                        ('I finished the first draft of the slides. Now write an email to the club.', 'pptx'),
+                        ('We finished only half of the poster. Now draft an email to the club.', 'poster'),
+                        ('The poster is done. Now write an email saying "use the same layout"', 'poster'),
+                        ('หากโปสเตอร์ผ่านแล้ว ช่วยร่างอีเมลแจ้งลูกค้า', 'poster'),
+                        ('โปสเตอร์จะเสร็จแล้ว ช่วยเขียนอีเมลถึงโรงพิมพ์', 'poster'),
+                        ('โปสเตอร์เสร็จแล้ว ทำสไลด์จนเสร็จแล้วช่วยเขียนอีเมล', 'pptx')):
+            with self.subTest(q=q): self.assertIn(want, self.names(q))
+        self.fetch.assert_not_called()
+
     def test_the_dropped_part_brings_no_guide(self):
         self.library(pptx='Presentation slides', poster='Design a poster or infographic for print')
         for q in ('Drop the poster, please make slides', 'We no longer need the poster, please make slides', 'โปสเตอร์ไม่เอาแล้ว ช่วยทำสไลด์ให้หน่อย', 'ไม่ต้องทำโปสเตอร์ ช่วยทำสไลด์แทน', '取消海报，帮我做幻灯片'):
