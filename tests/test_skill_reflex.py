@@ -331,6 +331,13 @@ class Reflex(unittest.TestCase):
         for q in ('gracias', 'merci beaucoup', 'keep going', '这是什么'): self.assertEqual(sr.everyday(q), 0)  # not a language it was taught
         with patch.object(sr, 'HERE', Path('/nowhere')): self.assertEqual(sr.everyday('ประกาศรับสมัครพนักงานร้านหมูกระทะ'), 0)
 
+    def test_an_everyday_question_gets_the_one_line(self):
+        for q in ('เจ้าของหอไม่คืนเงินประกัน ย้ายออกมาเดือนนึงแล้ว ทำไงดี', 'แม่ผ่าเข่ามาอาทิตย์นึง ต้องระวังอะไรบ้างคะ', 'ลูกถามว่าทำไมเดือนกุมภามี 28 วัน ตอบไม่ถูกเลย',
+                  'my landlord kept the deposit and says it was for paint. is that allowed', 'the washing machine stops halfway and beeps. how long do these things normally last'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q))
+        for q in ('how are you today?', 'วันนี้เป็นไงบ้าง', 'น้ำเปล่าขวดนี้อร่อยดี ได้มาจากตลาดเมื่อเช้า', 'ตลาดไฟไหม้เมื่อคืน โชคดีไม่มีใครเจ็บ', 'วันนี้พอแค่นี้ก่อนนะ ไม่มีอะไรแล้ว', 'perfect, that is exactly what i needed'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '')
+
     def test_everyday_words_are_not_craft_words(self):
         bug, deck = 'systematic debugging error root cause bug', 'slides presentation deck pptx'
         for q in ('ช่วยเขียนแคปชั่นให้หน่อย ลงไอจีอาทิตย์ละสองครั้งพอ', 'ปั๊มน้ำพัง ช่วยเขียนข้อความบอกเจ้าของห้องให้หน่อย', 'ลูกค้ายังไม่จ่าย ค้าง 2 เดือนแล้ว ช่วยร่างข้อความทวงให้ที',

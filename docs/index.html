@@ -447,7 +447,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <div class="rows">
   <div class="row"><h3 data-t="n1">20 things to look at or print: 16 came out better, none worse.</h3><div class="dots" data-on="16" data-all="20" aria-hidden="true"></div></div>
   <div class="row"><h3 data-t="n2">132 everyday orders in Thai and English: 52 better, 20 worse.</h3><div class="dots" data-on="52" data-all="132" aria-hidden="true"></div></div>
-  <div class="row"><h3 data-t="n3">70 messages that needed nothing: 55 got silence.</h3><div class="dots silent" data-on="55" data-all="70" aria-hidden="true"></div></div>
+  <div class="row"><h3 data-t="n3">40 messages that asked for nothing: 32 got silence.</h3><div class="dots silent" data-on="32" data-all="40" aria-hidden="true"></div></div>
  </div>
  <p class="key soft" data-t="key">Filled dot: better with it, or rightly silent. Empty dot: no better, or a miss.</p>
 </section>
@@ -541,7 +541,7 @@ const th = {
  "effects": "<ol><li>ทรายเรียบเหมือนพลาสติก ลองเพิ่มเม็ดทรายเล็กใหญ่คละกัน <small lang=\"en\">(Procedural noise)</small></li><li>หินแบนเหมือนรูปวาด ให้แสงจับรอยนูนเล็ก ๆ โดยไม่เปลี่ยนขอบหิน <small lang=\"en\">(Normal mapping)</small></li><li>ถ้าทุกอย่างเงาเท่ากัน ให้สีรถสะท้อนแสงชัดกว่ายางเปื้อนฝุ่น <small lang=\"en\">(Roughness map)</small></li><li>ถ้าซุ้มล้อดูตื้น ให้มุมอับที่แสงเข้าไม่ถึงมืดลงนิดหนึ่ง <small lang=\"en\">(Ambient occlusion)</small></li><li>เมื่อล้อแตะพื้นแล้ว ให้เงาทอดตามแดด ชัดตรงใต้ยางและนุ่มลงเมื่อไกลออกไป <small lang=\"en\">(Soft directional shadows)</small></li><li>ถ้าธงบางดูหนาเป็นแผ่นไม้ ลองให้แสงจากด้านหลังลอดและกระจายในผ้า <small lang=\"en\">(Subsurface scattering)</small></li><li>ผิวน้ำนิ่งดูว่าง ให้เห็นเงาสะท้อนของวิวที่เปลี่ยนตามมุมกล้อง <small lang=\"en\">(Planar reflection)</small></li><li>ถ้าน้ำตื้นใสดูนิ่งทื่อ ให้แสงบนพื้นใต้น้ำไหวตามระลอกคลื่น <small lang=\"en\">(Water caustics)</small></li><li>ถ้าตัวรถกลืนกับฉาก ให้ขอบที่มองเฉียง ๆ สะท้อนแสงชัดขึ้น <small lang=\"en\">(Fresnel effect)</small></li><li>ถ้าผาไกลชัดเท่าถนนใกล้ ให้ฝุ่นบาง ๆ ในอากาศช่วยแยกระยะ <small lang=\"en\">(Volumetric fog)</small></li><li>ไฟดูเหมือนสีส้มแปะไว้ ให้ขอบเปลวไฟเรืองนิดเดียวจนยังเห็นรูปทรง <small lang=\"en\">(Emissive bloom)</small></li><li>แดดจ้าจนสีรถขาวโพลน ค่อย ๆ ลดความจ้าส่วนที่สว่างที่สุดให้เห็นรายละเอียด <small lang=\"en\">(ACES filmic tone mapping)</small></li></ol><p><a href=\"https://www.youtube.com/shorts/FGpDUv2Lark\">ดูคลิปต้นฉบับของ AugmentClaude</a></p>",
  else: 'บางงานใช้เครื่องมืออื่นดีกว่า ถ้าทีมต้องการสกิลชุดตายตัวที่ตรวจแล้ว ให้ใช้ <a href="https://github.com/midudev/autoskills">autoskills</a> ถ้ารู้อยู่แล้วว่าอยากได้สกิลไหน ให้ใช้ <a href="https://github.com/vercel-labs/skills">skills</a>',
  num: '<span class="k">มันพลาดบ้าง</span> <span class="k">และนี่คือตัวเลขจริง</span>', numt: 'หนึ่งจุดคือหนึ่งข้อความทดสอบ AI ของคุณตัดสินใจเองว่าคู่มือตรงกับงานไหม งานทั่วไปส่วนใหญ่ไม่ต้องใช้คู่มือ ตัวช่วยเติมคำสั่งทำหน้าที่แทน',
- n1: '<span class="k">ของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น</span> <span class="k">ดีขึ้น 16 ไม่แย่ลงเลย</span>', n2: '<span class="k">คำสั่งทั่วไป 132 ข้อ ไทยและอังกฤษ</span> <span class="k">ดีขึ้น 52 แย่ลง 20</span>', n3: '<span class="k">ข้อความที่ไม่ต้องช่วย 70 ข้อ</span> <span class="k">เงียบถูก 55</span>',
+ n1: '<span class="k">ของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น</span> <span class="k">ดีขึ้น 16 ไม่แย่ลงเลย</span>', n2: '<span class="k">คำสั่งทั่วไป 132 ข้อ ไทยและอังกฤษ</span> <span class="k">ดีขึ้น 52 แย่ลง 20</span>', n3: '<span class="k">ข้อความที่ไม่ได้ขออะไร 40 ข้อ</span> <span class="k">เงียบถูก 32</span>',
  key: 'จุดทึบคือดีขึ้น หรือเงียบถูก จุดโปร่งคือไม่ดีขึ้น หรือพลาด', big: '<b>98<i>–30</i></b><span class="k">คำสั่งใหม่ 224 ข้อ</span> <span class="k">มีกับไม่มีตัวช่วย</span>',
  pairs: 'เราให้ Claude Sonnet 5.6 ใน Claude Code ทำคำสั่งใหม่ 224 ข้อ แบบมีและไม่มี Skill Reflex แล้วให้โมเดลของอีกค่ายเทียบ โดยไม่บอกว่าอันไหนเป็นอันไหนและใครเป็นคนถาม มันชอบแบบมีตัวช่วย 98 ครั้ง ไม่มี 30 ครั้ง ไม่ต่างกัน 96 ครั้ง ส่วน Claude Opus 5.6 ที่ใหญ่กว่า ลอง 24 ข้อ ได้ 11 ต่อ 3 ไม่ต่างกัน 10 ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์',
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
@@ -622,7 +622,7 @@ const zh = {
  "numt": "每个圆点代表一条测试消息。由智能体自行判断某份指南是否适用。多数日常任务并不需要指南，单靠要点提示就能起效。",
  "n1": "20 件要看或要打印的东西：16 件更好，没有一件更差。",
  "n2": "132 条泰语和英语日常指令：52 条更好，20 条更差。",
- "n3": "70 条无需帮忙的消息：55 条保持安静。",
+ "n3": "40 条没有提出要求的消息：32 条保持安静。",
  "key": "实心点：更好，或该安静时安静。空心点：没有更好，或失手。",
  "ag": "可接入 8 款智能体，其中 4 款已实测运行。",
  "ta": "智能体",

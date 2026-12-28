@@ -570,6 +570,11 @@ def question(text):
     return False
 
 
+def asked(text):
+    """A question anywhere in the message, on any subject: "no overtime pay because i'm salaried. is that legal"."""
+    return any(re.search(d['_asked'], text, re.I) for d in (json.loads(x) for _, x in languages(text)) if '_asked' in d)
+
+
 def quiet(text):
     """A story, thanks, or "what does this sign say": it may name a craft, but asks for no work."""
     return any(re.search(d['_quiet'], text.strip(), re.I | re.S) for d in (json.loads(x) for _, x in languages(text)) if '_quiet' in d)
@@ -1130,6 +1135,10 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     got = [x[:2] for x in got]
     order = asks and covered and not question(whole)
     line = who(text) if cfg()['brief'] and not companion and not re.search(CODE, re.sub(r'https?://\S+', ' ', whole), re.A) else ''
+    wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
+    long = len(text.strip()) + 2 * wide >= 24
+    unknown = long and not covered
+    if line and covered and long and not got and not order and asked(text): return '[skill-reflex] ' + line  # an everyday question no word list knows: silence lost to this line
     plain = line and covered and {x.lower() for x in groups} <= EVERYDAY | LOOSE and everyday(text) >= (.6 if order else .9)
     # An everyday order for words alone gets one line and nothing else: with guides and tools beside it, the answers lost to that line.
     if line and (plain or order and groups and set(groups) <= EVERYDAY and not kits(_unquoted(text))) and not re.search(FILES, low) and not any(x[0]['name'] in named or named_collection(x[0]['repo'], raw) for x in got):
@@ -1138,8 +1147,6 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     else: line = (who(text, '_brief') or data('brief.txt').strip()) if (order or plain) and cfg()['brief'] else ''
     order = order or bool(plain)
     sequence = sequence and len(got) > 1
-    wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
-    unknown = not covered and len(text.strip()) + 2 * wide >= 24
     if not got and not order and not unknown: return ''
     if companion:
         # Companion integrations already handle simple tasks and their own library.

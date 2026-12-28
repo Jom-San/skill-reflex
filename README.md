@@ -144,7 +144,9 @@ On the larger Claude Opus 5.6 we ran 24 of the everyday orders against no helper
 
 **Why the note is short.** By 27 December it had grown to about 4,000 characters, and on 16 orders for a file it did worse than no helper at all: 4 better, 8 worse, 4 no different. So an everyday order for words alone now gets one short paragraph and nothing else. Other work gets a second one about making a file, and the names of the guides. The rules for guides, tools and plugins come when the agent opens one. The 27 to 4 that stood here before belongs to an older, longer brief.
 
-When does it speak? We tried 230 other messages, written by Claude and Gemini and not used to build this version. A note came with 133 of the 160 jobs, and stayed away from 55 of the 70 messages that needed none (small talk, "go ahead", timers and lights).
+**Everyday questions.** A question on a subject no word list knows, like "cooked rice sat out all night, can i still fry it", used to get nothing. Now a question of ordinary length gets that same short paragraph. We compared answers with and without it on 54 questions that Codex wrote after the rule was made, half of them from people asking about their own trade: 31 came out better, 7 worse and 16 no different. They took 15 seconds instead of 9 on average.
+
+When does it speak? We tried 112 other messages, written by Codex and not used to build this version. A note came with 68 of the 72 requests, and stayed away from 32 of the 40 messages that asked for nothing.
 
 ## Why this and not something else
 
@@ -303,7 +305,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 }
 ```
 
-Each line is a pattern and the English words it stands for. `_ask` recognizes requests. `_problem` catches implied requests for help, `_dismiss` filters cancellations and reported speech, and `_quiet` filters conversational messages before guide matching. `_question`, `_do` and `_go_on` are optional: a plain question, words that make it an order after all, and follow-ups such as "make it shorter". They keep the brief away. Tools for a kind of job are in `tools.json`; every day abandoned ones are dropped.
+Each line is a pattern and the English words it stands for. `_ask` recognizes requests. `_problem` catches implied requests for help, `_dismiss` filters cancellations and reported speech, and `_quiet` filters conversational messages before guide matching. `_question`, `_do` and `_go_on` are optional: a plain question, words that make it an order after all, and follow-ups such as "make it shorter". They keep the brief away. `_asked` is optional too: the words that show a question anywhere in a message, so that a question on any subject gets the short paragraph. Tools for a kind of job are in `tools.json`; every day abandoned ones are dropped.
 
 **Limits.** It matches words, it does not understand the message. A guide that is not in the library yet is fetched from GitHub when it is opened, so that needs a connection. Unusual wording gets no suggestion, and some suggestions will not fit; the agent is told to skip those.
 
