@@ -1,128 +1,207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cupcake price (box of 12)</title>
+<title>Cupcake price</title>
 <style>
-  body { font-family: -apple-system, system-ui, sans-serif; background:#fff7f4; color:#2b1d1a; margin:0; padding:16px; }
-  main { max-width:420px; margin:0 auto; }
-  h1 { font-size:1.5rem; margin:8px 0 4px; }
-  p { margin:4px 0 12px; color:#6d5752; }
-  section { background:#fff; border-radius:14px; padding:14px; margin-bottom:12px; }
-  h2 { font-size:1.05rem; margin:0 0 8px; }
-  label { display:block; font-size:.85rem; color:#6d5752; }
-  input { display:block; width:100%; box-sizing:border-box; font-size:1.1rem; padding:9px; margin-top:3px; border:1px solid #d9c5bf; border-radius:8px; }
-  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; align-items:end; }
-  .two { grid-template-columns:1fr 1fr; }
-  .name { font-weight:600; margin-bottom:4px; }
-  #result { background:#8c2f4b; color:#fff; text-align:center; }
-  #result p { color:#fff; }
-  #price { font-size:2.6rem; font-weight:700; }
-  #breakdown { text-align:left; font-size:.95rem; }
-  #breakdown div { display:flex; justify-content:space-between; padding:3px 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px 16px 190px; background: #fff7f4; color: #2b1d1a;
+         font: 17px/1.4 -apple-system, system-ui, Roboto, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 4px 0; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 4px 0 12px; }
+  .hint { font-size: 15px; color: #6d5853; }
+  section { background: #fff; border: 1px solid #f0d9d2; border-radius: 14px; padding: 14px; margin: 12px 0; }
+  .item { border-top: 1px solid #f0d9d2; padding: 12px 0 4px; }
+  .head { display: flex; justify-content: space-between; font-weight: 700; }
+  .row { display: flex; gap: 8px; margin-top: 6px; }
+  label { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; color: #6d5853; }
+  input { width: 100%; margin-top: 3px; padding: 10px 8px; font-size: 18px; color: #2b1d1a;
+          background: #fff; border: 1px solid #c9aaa2; border-radius: 9px; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #8e2f4a; color: #fff; text-align: center;
+         padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
+  #price { font-size: 40px; font-weight: 800; line-height: 1.15; }
+  #sub { font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 5px 0; border-bottom: 1px solid #f0d9d2; }
+  td + td { text-align: right; }
+  button { font-size: 16px; padding: 10px 14px; border-radius: 9px; border: 1px solid #c9aaa2; background: #fff; color: #2b1d1a; }
+  #nojs { background: #ffe08a; border: 2px solid #9a6b00; border-radius: 12px; padding: 12px; font-weight: 700; }
 </style>
 </head>
 <body>
 <main>
-  <h1>What to charge for 12 cupcakes</h1>
-  <p>For each ingredient: what the pack cost, how big it is, and how much goes into your 12. Change the amounts to match your recipe.</p>
-
-  <section id="ingredients"></section>
-
-  <section>
-    <h2>Other costs for these 12</h2>
-    <label>Icing, cases, vanilla, baking powder, oven electricity (£)
-      <input id="other" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></label>
-  </section>
+  <h1>🧁 Price for 12 cupcakes</h1>
+  <div id="nojs">The calculator isn't running. You're probably seeing a file preview, which can't do sums. Open this page in a web browser such as Chrome or Safari.</div>
+  <p class="hint">Type what you paid for each pack. The amounts are a typical iced batch of 12, so change them to match your recipe.</p>
 
   <section>
-    <h2>Your time (baking, icing, washing up)</h2>
-    <div class="row two">
-      <label>Hours<input id="hours" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></label>
-      <label>Minutes<input id="mins" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></label>
+    <h2>Ingredients</h2>
+
+    <div class="item">
+      <div class="head"><span>Flour</span><span id="c-flour"></span></div>
+      <div class="row">
+        <label>Pack price £<input id="flourPrice" inputmode="decimal"></label>
+        <label>Pack size (g)<input id="flourPack" inputmode="decimal" value="1500"></label>
+        <label>You use (g)<input id="flourUse" inputmode="decimal" value="150"></label>
+      </div>
     </div>
-    <div class="row two">
-      <label>Pay per hour (£)<input id="rate" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
-      <label>Box (£)<input id="box" type="number" inputmode="decimal" min="0" step="any" value="0.80"></label>
+
+    <div class="item">
+      <div class="head"><span>Eggs</span><span id="c-eggs"></span></div>
+      <div class="row">
+        <label>Box price £<input id="eggsPrice" inputmode="decimal"></label>
+        <label>Eggs in box<input id="eggsPack" inputmode="decimal" value="6"></label>
+        <label>You use<input id="eggsUse" inputmode="decimal" value="3"></label>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="head"><span>Butter (cake + icing)</span><span id="c-butter"></span></div>
+      <div class="row">
+        <label>Pack price £<input id="butterPrice" inputmode="decimal"></label>
+        <label>Pack size (g)<input id="butterPack" inputmode="decimal" value="250"></label>
+        <label>You use (g)<input id="butterUse" inputmode="decimal" value="300"></label>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="head"><span>Sugar</span><span id="c-sugar"></span></div>
+      <div class="row">
+        <label>Pack price £<input id="sugarPrice" inputmode="decimal"></label>
+        <label>Pack size (g)<input id="sugarPack" inputmode="decimal" value="1000"></label>
+        <label>You use (g)<input id="sugarUse" inputmode="decimal" value="150"></label>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="head"><span>Icing sugar</span><span id="c-icing"></span></div>
+      <div class="row">
+        <label>Pack price £<input id="icingPrice" inputmode="decimal"></label>
+        <label>Pack size (g)<input id="icingPack" inputmode="decimal" value="500"></label>
+        <label>You use (g)<input id="icingUse" inputmode="decimal" value="300"></label>
+      </div>
+      <p class="hint">No icing? Put 0 in "You use", and lower the butter.</p>
+    </div>
+
+    <div class="row">
+      <label>Everything else, total £ (cases, vanilla, sprinkles, baking powder, oven electricity)<input id="extras" inputmode="decimal" placeholder="0"></label>
     </div>
   </section>
 
-  <section id="result" aria-live="polite">
-    <p>Charge</p>
-    <div id="price"></div>
-    <p id="note"></p>
-    <div id="breakdown"></div>
+  <section>
+    <h2>Your time for this box</h2>
+    <p class="hint">Include shopping, baking, icing, boxing and washing up.</p>
+    <div class="row">
+      <label>Hours<input id="hours" inputmode="numeric" placeholder="0"></label>
+      <label>Minutes<input id="mins" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <div class="row">
+      <label>Pay per hour £<input id="rate" inputmode="decimal" value="10"></label>
+      <label>Box £<input id="box" inputmode="decimal" value="0.80"></label>
+    </div>
+    <div class="row">
+      <label>Extra profit on top, % (optional)<input id="profit" inputmode="decimal" placeholder="0"></label>
+    </div>
   </section>
+
+  <section>
+    <h2>Where the money goes</h2>
+    <table id="breakdown"></table>
+  </section>
+
+  <button type="button" id="reset">Start again</button>
 </main>
 
+<div id="bar" aria-live="polite">
+  <div>Charge for 12</div>
+  <div id="price">£–</div>
+  <div id="sub"></div>
+</div>
+
 <script>
-// name, pack size, amount used in 12, unit
-const items = [
-  ["Flour", 1500, 150, "g"],
-  ["Butter", 250, 150, "g"],
-  ["Sugar", 1000, 150, "g"],
-  ["Eggs", 6, 3, "eggs"]
-];
+(function () {
+  var items = [["flour", "flour"], ["eggs", "eggs"], ["butter", "butter"], ["sugar", "sugar"], ["icing", "icing sugar"]];
+  var inputs = document.querySelectorAll("input");
+  var KEY = "cupcakePrice";
+  function $(id) { return document.getElementById(id); }
 
-const $ = id => document.getElementById(id);
+  // Blank is 0. Anything that isn't a plain number is NaN, so it gets flagged.
+  function num(id) {
+    var t = $(id).value.replace(/[£\s]/g, "").replace(",", ".");
+    if (t === "") return 0;
+    return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+  }
+  function money(n) { return "£" + n.toFixed(2); }
 
-$("ingredients").innerHTML = items.map(([name, pack, used, unit], i) => `
-  <div class="name">${name}</div>
-  <div class="row">
-    <label>Pack price £<input id="p${i}" type="number" inputmode="decimal" min="0" step="any" placeholder="0.00"></label>
-    <label>Pack size (${unit})<input id="s${i}" type="number" inputmode="decimal" min="0" step="any" value="${pack}"></label>
-    <label>You use (${unit})<input id="u${i}" type="number" inputmode="decimal" min="0" step="any" value="${used}"></label>
-  </div>`).join("");
+  function update() {
+    var missing = [], ingredients = 0;
 
-const inputs = [...document.querySelectorAll("input")];
-const num = id => Math.max(0, parseFloat($(id).value) || 0);
-const money = n => "£" + n.toFixed(2);
+    items.forEach(function (item) {
+      var id = item[0];
+      var price = num(id + "Price"), pack = num(id + "Pack"), use = num(id + "Use");
+      var cost = use === 0 ? 0 : price / pack * use;
+      var ok = use === 0 || (price > 0 && pack > 0 && use > 0);
+      $("c-" + id).textContent = ok ? money(cost) : "";
+      if (ok) ingredients += cost; else missing.push(item[1]);
+    });
 
-function update() {
-  let ingredients = 0;
-  const missing = [];
-  items.forEach(([name], i) => {
-    if ($("p" + i).value === "" || num("s" + i) === 0 || $("u" + i).value === "") missing.push(name.toLowerCase());
-    else ingredients += num("p" + i) / num("s" + i) * num("u" + i);
-  });
-  const time = num("hours") + num("mins") / 60;
-  if (time === 0) missing.push("your time");
+    var time = num("hours") + num("mins") / 60;
+    var rate = num("rate"), box = num("box"), extras = num("extras"), profit = num("profit");
+    if (!(time > 0)) missing.push("your time");
+    if (isNaN(rate + box + extras + profit)) missing.push("a box with letters or symbols in it");
 
-  if (missing.length) {
-    $("price").textContent = "£ –";
-    $("note").textContent = "Still needed: " + missing.join(", ");
-    $("breakdown").innerHTML = "";
-    return;
+    if (missing.length) {
+      $("price").textContent = "£–";
+      $("sub").textContent = "Still needed: " + missing.join(", ");
+      $("breakdown").innerHTML = "<tr><td>Fill in the boxes above to see this.</td></tr>";
+      return;
+    }
+
+    var pay = time * rate;
+    var cost = ingredients + extras + box + pay;
+    var exact = cost * (1 + profit / 100);
+    // Round up to the next 50p. The tiny subtraction stops 20.000000001 becoming 20.50.
+    var price = Math.ceil(exact * 2 - 0.000001) / 2;
+
+    $("price").textContent = money(price);
+    $("sub").textContent = money(price / 12) + " per cupcake";
+
+    var rows = [["Ingredients", ingredients], ["Everything else", extras], ["Box", box], ["Your pay", pay],
+                ["Extra profit", exact - cost], ["Rounding up to 50p", price - exact], ["Price", price]];
+    $("breakdown").innerHTML = rows.map(function (r) {
+      return "<tr><td>" + r[0] + "</td><td>" + money(Math.abs(r[1])) + "</td></tr>";
+    }).join("");
   }
 
-  const lines = [
-    ["Ingredients", ingredients],
-    ["Other costs", num("other")],
-    ["Your time", time * num("rate")],
-    ["Box", num("box")]
-  ];
-  const total = lines.reduce((sum, l) => sum + l[1], 0);
-  // round UP to the next 50p, so you never charge less than it costs
-  const price = Math.ceil(Math.round(total * 100) / 50) / 2;
+  function save() {
+    var data = {};
+    inputs.forEach(function (i) { data[i.id] = i.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY)) || {};
+      inputs.forEach(function (i) { if (typeof data[i.id] === "string") i.value = data[i.id]; });
+    } catch (e) {}
+  }
 
-  $("price").textContent = money(price);
-  $("note").textContent = money(price / 12) + " per cupcake. Exact cost " + money(total) + ", rounded up to the next 50p.";
-  $("breakdown").innerHTML = lines.map(([n, v]) => `<div><span>${n}</span><span>${money(v)}</span></div>`).join("");
-}
-
-// remember what was typed, where the browser allows it
-inputs.forEach(el => {
-  try {
-    const saved = localStorage.getItem("cupcake-" + el.id);
-    if (saved !== null) el.value = saved;
-  } catch (e) {}
-  el.addEventListener("input", () => {
-    try { localStorage.setItem("cupcake-" + el.id, el.value); } catch (e) {}
+  inputs.forEach(function (i) {
+    i.addEventListener("input", function () { save(); update(); });
+  });
+  $("reset").addEventListener("click", function () {
+    if (!confirm("Clear everything you've typed?")) return;
+    inputs.forEach(function (i) { i.value = i.defaultValue; });
+    save();
     update();
   });
-});
-update();
+
+  $("nojs").remove();
+  load();
+  update();
+})();
 </script>
 </body>
 </html>

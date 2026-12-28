@@ -1,56 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hill Side Momos - Menu</title>
 <style>
-@page{size:A4;margin:0}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{background:#777;font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif}
-svg{display:block;width:100%;max-width:210mm;height:auto;margin:0 auto}
-@media print{body{background:none}svg{width:210mm;height:296mm}}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    background: #b3140f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #3a0a06;
+    padding: 12px;
+  }
+  .menu { max-width: 440px; margin: 0 auto; background: #ffd21f; border-radius: 22px; overflow: hidden; }
+  header { background: #8f0f0b; color: #ffd21f; text-align: center; padding: 14px 12px 16px; border-bottom: 6px solid #fff3c4; }
+  header svg { display: block; margin: 0 auto 4px; }
+  h1 { font-size: 30px; line-height: 1.05; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  h1 span { display: block; color: #fff; font-size: 44px; letter-spacing: 4px; }
+  section { padding: 2px 18px 4px; }
+  h2 { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: #a3110c; margin-top: 12px; padding-bottom: 4px; border-bottom: 3px solid #a3110c; }
+  ul { list-style: none; }
+  li { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px dashed #b9770a; }
+  li:last-child { border-bottom: 0; }
+  .mark { flex: 0 0 18px; width: 18px; height: 18px; margin-right: 10px; }
+  .name { flex: 1; font-size: 21px; font-weight: 700; }
+  .name small { display: block; font-size: 14px; font-weight: 500; color: #6b2a0a; }
+  .price { font-size: 25px; font-weight: 900; color: #a3110c; white-space: nowrap; margin-left: 8px; }
+  .key { display: flex; justify-content: center; font-size: 13px; font-weight: 600; padding: 2px 0 10px; }
+  .key div { display: flex; align-items: center; margin: 0 10px; }
+  .key .mark { flex-basis: 14px; width: 14px; height: 14px; margin-right: 6px; }
+  footer { background: #8f0f0b; color: #fff; text-align: center; padding: 12px; border-top: 6px solid #fff3c4; }
+  footer p { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #ffd21f; }
+  footer strong { display: block; font-size: 28px; font-weight: 900; }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 840 1188" xmlns="http://www.w3.org/2000/svg" font-family="Arial Rounded MT Bold, Trebuchet MS, Arial, sans-serif">
-  <rect width="840" height="1188" fill="#FFC81E"/>
-  <!-- header with hills -->
-  <rect width="840" height="340" fill="#C4161C"/>
-  <path d="M0 340 L0 285 L150 205 L270 290 L450 180 L620 295 L720 230 L840 300 L840 340 Z" fill="#8F0E13"/>
-  <text x="420" y="135" text-anchor="middle" font-size="88" font-weight="900" fill="#FFC81E">HILL SIDE</text>
-  <text x="420" y="248" text-anchor="middle" font-size="120" font-weight="900" fill="#FFFFFF">MOMOS</text>
+<main class="menu">
+  <header>
+    <svg width="84" height="54" viewBox="0 0 84 54" aria-hidden="true">
+      <path d="M30 14q-4-5 0-10M42 12q-4-5 0-10M54 14q-4-5 0-10" fill="none" stroke="#fff3c4" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M8 46C8 34 24 30 34 23q4-4 8-6 4 2 8 6c10 7 26 11 26 23q0 6-8 6H16q-8 0-8-6z" fill="#fff3c4"/>
+      <path d="M42 18v17M36 22q-4 8-12 14M48 22q4 8 12 14" fill="none" stroke="#c98a12" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <h1>Hill Side <span>Momos</span></h1>
+  </header>
 
-  <g font-weight="900" fill="#C4161C">
-    <text x="70" y="430" font-size="44">MOMOS</text>
-    <rect x="70" y="448" width="700" height="6"/>
-  </g>
-  <g font-size="46" font-weight="700" fill="#3A0A0A">
-    <text x="70" y="525">Veg Momo</text>
-    <text x="70" y="610">Chicken Momo</text>
-    <text x="70" y="695">Jhol Momo</text>
-    <g text-anchor="end" fill="#C4161C" font-weight="900">
-      <text x="770" y="525">₹80</text>
-      <text x="770" y="610">₹120</text>
-      <text x="770" y="695">₹140</text>
-    </g>
-  </g>
+  <section>
+    <h2>Momos</h2>
+    <ul>
+      <li>
+        <svg class="mark" viewBox="0 0 18 18" role="img" aria-label="Veg"><rect x="1" y="1" width="16" height="16" fill="#fff" stroke="#0a7a2f" stroke-width="2"/><circle cx="9" cy="9" r="4.5" fill="#0a7a2f"/></svg>
+        <span class="name">Veg Momo</span><span class="price">₹80</span>
+      </li>
+      <li>
+        <svg class="mark" viewBox="0 0 18 18" role="img" aria-label="Non-veg"><rect x="1" y="1" width="16" height="16" fill="#fff" stroke="#7a3b12" stroke-width="2"/><path d="M9 4l5 9H4z" fill="#7a3b12"/></svg>
+        <span class="name">Chicken Momo</span><span class="price">₹120</span>
+      </li>
+      <li>
+        <span class="mark"></span>
+        <span class="name">Jhol Momo<small>Momos in spicy soup</small></span><span class="price">₹140</span>
+      </li>
+    </ul>
 
-  <g font-weight="900" fill="#C4161C">
-    <text x="70" y="800" font-size="44">DRINKS</text>
-    <rect x="70" y="818" width="700" height="6"/>
-  </g>
-  <g font-size="46" font-weight="700" fill="#3A0A0A">
-    <text x="70" y="895">Masala Tea</text>
-    <text x="70" y="980">Cold Drink</text>
-    <g text-anchor="end" fill="#C4161C" font-weight="900">
-      <text x="770" y="895">₹25</text>
-      <text x="770" y="980">₹40</text>
-    </g>
-  </g>
+    <h2>Drinks</h2>
+    <ul>
+      <li><span class="mark"></span><span class="name">Masala Tea</span><span class="price">₹25</span></li>
+      <li><span class="mark"></span><span class="name">Cold Drink</span><span class="price">₹40</span></li>
+    </ul>
+  </section>
 
-  <rect y="1048" width="840" height="140" fill="#C4161C"/>
-  <text x="420" y="1134" text-anchor="middle" font-size="50" font-weight="900" fill="#FFFFFF">OPEN <tspan fill="#FFC81E">4 PM – 10 PM</tspan></text>
-</svg>
+  <div class="key">
+    <div><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" fill="#fff" stroke="#0a7a2f" stroke-width="2"/><circle cx="9" cy="9" r="4.5" fill="#0a7a2f"/></svg>Veg</div>
+    <div><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" fill="#fff" stroke="#7a3b12" stroke-width="2"/><path d="M9 4l5 9H4z" fill="#7a3b12"/></svg>Non-veg</div>
+  </div>
+
+  <footer>
+    <p>Open</p>
+    <strong>4 PM – 10 PM</strong>
+  </footer>
+</main>
 </body>
 </html>

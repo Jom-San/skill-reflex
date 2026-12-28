@@ -1,105 +1,290 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barber shop sign</title>
+<title>Barber Shop Sign</title>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#e9e6df;color:#1c1c1c;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  main{max-width:1000px;margin:0 auto;padding:16px}
-  #sign{display:block;width:100%;height:auto;box-shadow:0 8px 24px #0004}
-  form{display:grid;gap:12px;margin-top:20px}
-  label{display:grid;gap:4px;font-weight:600;font-size:14px}
-  input,select,button{font:inherit;font-size:16px;padding:12px;border-radius:8px;border:1px solid #aaa;background:#fff;color:#1c1c1c;width:100%;min-width:0}
-  button{background:#1c1c1c;color:#fff;border:0;font-weight:600}
-  @media(min-width:700px){form{grid-template-columns:1fr 1fr}}
-  @page{size:landscape;margin:8mm}
-  @media print{
-    body{background:#fff}
-    main{max-width:none;padding:0}
-    form{display:none}
-    #sign{box-shadow:none;max-height:180mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #e9e7e2; color: #1c1c1c; font: 17px/1.4 system-ui, -apple-system, Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; }
+  #stage svg { display: block; width: 100%; height: auto; max-height: 75vh; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  #stage.tall svg { max-width: 440px; margin: 0 auto; }
+  label { display: block; margin: 14px 0 4px; font-weight: 600; }
+  input { width: 100%; padding: 12px; font: inherit; border: 1px solid #999; border-radius: 8px; background: #fff; color: #1c1c1c; }
+  .row { display: flex; gap: 8px; margin-top: 6px; }
+  button { flex: 1; padding: 13px 6px; font: inherit; font-weight: 600; border: 2px solid #1c1c1c; border-radius: 8px; background: #fff; color: #1c1c1c; }
+  button[aria-pressed="true"], button.main { background: #1c1c1c; color: #fff; }
+  button.main { width: 100%; margin-top: 20px; }
+  #result img { width: 100%; margin-top: 12px; }
+  #notice { background: #fff3c4; border: 2px solid #b98900; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
 </style>
 </head>
 <body>
 <main>
-<svg id="sign" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" width="1800" height="600" role="img" aria-label="Barber shop sign">
-  <defs>
-    <clipPath id="tube"><rect x="0" y="0" width="90" height="340"/></clipPath>
-    <g id="pole">
-      <circle cx="45" cy="-62" r="34" fill="#c9a45c"/>
-      <rect x="-14" y="-34" width="118" height="34" rx="8" fill="#c9a45c"/>
-      <g clip-path="url(#tube)">
-        <rect width="90" height="340" fill="#f7f1e3"/>
-        <g transform="skewY(-32)">
-          <g fill="#b3262d"><rect y="10" width="90" height="34"/><rect y="146" width="90" height="34"/><rect y="282" width="90" height="34"/></g>
-          <g fill="#1f4e8c"><rect y="78" width="90" height="34"/><rect y="214" width="90" height="34"/><rect y="350" width="90" height="34"/></g>
-        </g>
-        <rect x="12" width="10" height="340" fill="#fff" opacity=".45"/>
+  <div id="notice"><b>This is only a preview.</b> Typing and buttons do not work here. Open this file in a web browser such as Chrome.</div>
+
+  <div id="stage">
+    <!-- Shown even where scripts are blocked -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" role="img" aria-label="Barber shop sign">
+      <rect width="1500" height="500" fill="#14233b"/>
+      <rect x="18" y="18" width="1464" height="464" fill="none" stroke="#d9a441" stroke-width="8"/>
+      <g fill="#f5ecd7" text-anchor="middle" font-family="'Avenir Next Condensed','Roboto Condensed',sans-serif-condensed,'Arial Narrow',sans-serif" font-weight="700">
+        <text x="750" y="140" font-size="50" fill="#d9a441" textLength="800" lengthAdjust="spacingAndGlyphs">HAIRCUTS • SHAVES • BEARDS</text>
+        <text x="750" y="315" font-size="180" textLength="980" lengthAdjust="spacingAndGlyphs">BARBER SHOP</text>
+        <text x="750" y="415" font-size="54" textLength="560" lengthAdjust="spacingAndGlyphs">WALK-INS WELCOME</text>
       </g>
-      <rect x="-14" y="340" width="118" height="34" rx="8" fill="#c9a45c"/>
-      <circle cx="45" cy="396" r="22" fill="#c9a45c"/>
-    </g>
-  </defs>
+      <g fill="#d9a441">
+        <circle cx="125" cy="100" r="30"/><rect x="80" y="125" width="90" height="35" rx="8"/>
+        <rect x="92" y="160" width="66" height="200" fill="#fff"/>
+        <path d="M92 200l66-40v40l-66 40zM92 320l66-40v40l-66 40z" fill="#c1272d"/>
+        <path d="M92 260l66-40v40l-66 40z" fill="#1f4e9c"/>
+        <rect x="80" y="360" width="90" height="35" rx="8"/>
+        <circle cx="1375" cy="100" r="30"/><rect x="1330" y="125" width="90" height="35" rx="8"/>
+        <rect x="1342" y="160" width="66" height="200" fill="#fff"/>
+        <path d="M1342 200l66-40v40l-66 40zM1342 320l66-40v40l-66 40z" fill="#c1272d"/>
+        <path d="M1342 260l66-40v40l-66 40z" fill="#1f4e9c"/>
+        <rect x="1330" y="360" width="90" height="35" rx="8"/>
+      </g>
+    </svg>
+  </div>
 
-  <rect id="bg" width="1800" height="600" fill="#14231f"/>
-  <rect x="22" y="22" width="1756" height="556" fill="none" stroke="#c9a45c" stroke-width="10"/>
-  <rect x="42" y="42" width="1716" height="516" fill="none" stroke="#c9a45c" stroke-width="3"/>
-  <use href="#pole" transform="translate(134 155) scale(.9)"/>
-  <use href="#pole" transform="translate(1585 155) scale(.9)"/>
+  <div id="controls" hidden>
+    <label for="name">Shop name (leave empty for just “Barber Shop”)</label>
+    <input id="name" maxlength="30" autocomplete="off" placeholder="Type your shop name">
+    <label for="services">Top line: what you offer</label>
+    <input id="services" maxlength="40" value="Haircuts • Shaves • Beards">
+    <label for="welcome">Bottom line</label>
+    <input id="welcome" maxlength="30" value="Walk-ins welcome">
+    <label for="phone">Phone number (optional)</label>
+    <input id="phone" type="tel" maxlength="22" autocomplete="off">
 
-  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold">
-    <text id="tTop" x="900" y="124" font-size="44" letter-spacing="10" fill="#c9a45c"></text>
-    <text id="tName" x="900" y="315" font-size="200" letter-spacing="4" fill="#f7f1e3"></text>
-    <rect x="360" y="355" width="1080" height="108" fill="#b3262d"/>
-    <text x="900" y="435" font-size="76" letter-spacing="22" fill="#f7f1e3">BARBER SHOP</text>
-    <text id="tBottom" x="900" y="522" font-size="38" letter-spacing="6" fill="#f7f1e3"></text>
-  </g>
-</svg>
+    <label>Shape</label>
+    <div class="row" id="shapes">
+      <button type="button" data-v="wide">Wide<br>above the door</button>
+      <button type="button" data-v="tall">Tall<br>window or stand</button>
+    </div>
+    <label>Colour</label>
+    <div class="row" id="colours">
+      <button type="button" data-v="navy">Navy</button>
+      <button type="button" data-v="black">Black &amp; gold</button>
+      <button type="button" data-v="cream">Cream</button>
+    </div>
 
-<form onsubmit="return false">
-  <label>Shop name <input id="iName" value="YOUR NAME"></label>
-  <label>Top line <input id="iTop" value="★ WALK-INS WELCOME ★"></label>
-  <label>Bottom line <input id="iBottom" value="HAIRCUTS • SHAVES • BEARD TRIMS"></label>
-  <label>Background
-    <select id="iColor">
-      <option value="#14231f">Dark green</option>
-      <option value="#121c33">Navy</option>
-      <option value="#161616">Black</option>
-      <option value="#3d1418">Oxblood</option>
-    </select>
-  </label>
-  <button type="button" id="bPrint">Print / save as PDF</button>
-  <button type="button" id="bSave">Download file for sign maker (SVG)</button>
-</form>
+    <button type="button" class="main" id="make">Make my sign picture</button>
+    <div id="result" aria-live="polite"></div>
+  </div>
 </main>
+
 <script>
-const $ = id => document.getElementById(id);
-function fit(el, text, size, max){
-  el.textContent = text.toUpperCase();
-  el.setAttribute('font-size', size);
-  const w = el.getComputedTextLength();
-  if (w > max) el.setAttribute('font-size', Math.floor(size * max / w * 0.97));
-}
-function draw(){
-  fit($('tName'), $('iName').value, 200, 1180);
-  fit($('tTop'), $('iTop').value, 44, 1180);
-  fit($('tBottom'), $('iBottom').value, 38, 1180);
-  $('bg').setAttribute('fill', $('iColor').value);
-}
-document.querySelector('form').addEventListener('input', draw);
-$('bPrint').onclick = () => window.print();
-$('bSave').onclick = () => {
-  const data = new XMLSerializer().serializeToString($('sign'));
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([data], {type:'image/svg+xml'}));
-  a.download = 'barber-shop-sign.svg';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
-draw();
+(function () {
+  var THEMES = {
+    navy:  { bg: '#14233b', ink: '#f5ecd7', accent: '#d9a441' },
+    black: { bg: '#121212', ink: '#f4efe4', accent: '#cfaa52' },
+    cream: { bg: '#f4ead2', ink: '#1d2a44', accent: '#a8262b' }
+  };
+  var FONT = "'Avenir Next Condensed','Roboto Condensed',sans-serif-condensed,'Arial Narrow',sans-serif";
+  var NS = 'http://www.w3.org/2000/svg';
+  var fields = ['name', 'services', 'welcome', 'phone'];
+  var state = { shape: 'wide', colour: 'navy' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  try {
+    var saved = JSON.parse(localStorage.getItem('barberSign') || '{}');
+    fields.forEach(function (f) { if (typeof saved[f] === 'string') $(f).value = saved[f]; });
+    if (saved.shape === 'tall') state.shape = 'tall';
+    if (THEMES[saved.colour]) state.colour = saved.colour;
+  } catch (e) {}
+
+  function el(parent, tag, attrs) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n);
+    return n;
+  }
+
+  function pole(svg, id, cx, top, w, h, metal) {
+    var capH = w * 0.38, ball = w * 0.34;
+    var y = top + ball * 2 + capH, gh = h - ball * 2 - capH * 2, gw = w * 0.72, x = cx - gw / 2;
+    var defs = el(svg, 'defs', {});
+    el(el(defs, 'clipPath', { id: id }), 'rect', { x: x, y: y, width: gw, height: gh });
+    var shade = el(defs, 'linearGradient', { id: id + 's' });
+    [[0, '#000', .45], [.3, '#fff', .35], [.55, '#fff', 0], [1, '#000', .5]].forEach(function (s) {
+      el(shade, 'stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] });
+    });
+    el(svg, 'rect', { x: x, y: y, width: gw, height: gh, fill: '#fff' });
+    var g = el(svg, 'g', { 'clip-path': 'url(#' + id + ')' });
+    var step = gw * 0.55, rise = gw * 0.7, i = 0;
+    for (var s = y - rise; s < y + gh + rise; s += step, i++) {
+      el(g, 'path', {
+        d: 'M' + x + ' ' + (s + rise) + 'L' + (x + gw) + ' ' + s + 'v' + step / 2 + 'L' + x + ' ' + (s + rise + step / 2) + 'z',
+        fill: i % 2 ? '#1f4e9c' : '#c1272d'
+      });
+    }
+    el(svg, 'rect', { x: x, y: y, width: gw, height: gh, fill: 'url(#' + id + 's)' });
+    el(svg, 'circle', { cx: cx, cy: top + ball, r: ball, fill: metal });
+    [y - capH, y + gh].forEach(function (cy) {
+      el(svg, 'rect', { x: cx - w / 2, y: cy, width: w, height: capH, rx: capH * 0.25, fill: metal });
+    });
+  }
+
+  // Break a long name into two lines of similar length (tall sign only)
+  function twoLines(t) {
+    var words = t.split(/\s+/), best = [t], score = Infinity;
+    for (var i = 1; i < words.length; i++) {
+      var a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+      var m = Math.max(a.length, b.length);
+      if (m < score) { score = m; best = [a, b]; }
+    }
+    return best;
+  }
+
+  function build() {
+    var t = THEMES[state.colour], tall = state.shape === 'tall';
+    var W = tall ? 1000 : 1500, H = tall ? 1500 : 500;
+    var val = function (f) { return $(f).value.trim(); };
+    var name = val('name').toUpperCase(), services = val('services').toUpperCase();
+    var welcome = val('welcome').toUpperCase(), phone = val('phone');
+
+    var stage = $('stage');
+    stage.className = state.shape;
+    stage.textContent = '';
+    var svg = el(stage, 'svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Barber shop sign' });
+    el(svg, 'rect', { width: W, height: H, fill: t.bg });
+    el(svg, 'rect', { x: 18, y: 18, width: W - 36, height: H - 36, fill: 'none', stroke: t.accent, 'stroke-width': 8 });
+    el(svg, 'rect', { x: 34, y: 34, width: W - 68, height: H - 68, fill: 'none', stroke: t.accent, 'stroke-width': 2 });
+
+    if (tall) {
+      pole(svg, 'p1', 500, 80, 170, 500, t.accent);
+    } else {
+      pole(svg, 'p1', 140, 75, 110, 350, t.accent);
+      pole(svg, 'p2', 1360, 75, 110, 350, t.accent);
+    }
+
+    // Each line: words, letter size, colour, space above
+    var lines = [];
+    var add = function (text, size, fill, gap) { if (text) lines.push({ text: text, size: size, fill: fill, gap: gap }); };
+    var big = tall ? twoLines(name || 'BARBER SHOP') : [name || 'BARBER SHOP'];
+    if (!tall) {
+      add(services, 50, t.accent, 0);
+      add(big[0], name ? 150 : 180, t.ink, 24);
+      if (name) add('BARBER SHOP', 66, t.ink, 18);
+      add([welcome, phone].filter(Boolean).join('   •   '), 54, t.accent, 34);
+    } else {
+      big.forEach(function (part, i) { add(part, big.length > 1 ? 210 : 180, t.ink, i ? 26 : 0); });
+      if (name) add('BARBER SHOP', 90, t.accent, 44);
+      add(services, 48, t.ink, 70);
+      add(welcome, 70, t.accent, 60);
+      add(phone, 90, t.ink, 45);
+    }
+
+    var maxW = tall ? 850 : 1040;
+    var nodes = lines.map(function (l) {
+      var n = el(svg, 'text', { x: W / 2, y: 0, 'text-anchor': 'middle', 'font-family': FONT, 'font-weight': 700, 'font-size': l.size, fill: l.fill });
+      n.textContent = l.text;
+      var width = n.getComputedTextLength();
+      if (width > maxW) { l.size *= maxW / width; n.setAttribute('font-size', l.size); }
+      return n;
+    });
+
+    // Centre the block of text in the space available (capitals are about 0.72 of the size)
+    var top = tall ? 620 : 45, room = tall ? 815 : 410;
+    var total = lines.reduce(function (sum, l) { return sum + l.size * 0.75 + l.gap; }, 0);
+    var k = Math.min(1, room / total);
+    var y = top + (room - total * k) / 2;
+    lines.forEach(function (l, i) {
+      y += (l.gap + l.size * 0.75) * k;
+      nodes[i].setAttribute('y', y);
+      nodes[i].setAttribute('font-size', l.size * k);
+    });
+
+    ['shapes', 'colours'].forEach(function (id) {
+      var current = id === 'shapes' ? state.shape : state.colour;
+      $(id).querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === current); });
+    });
+  }
+
+  function changed() {
+    build();
+    $('result').textContent = '';
+    try {
+      var keep = { shape: state.shape, colour: state.colour };
+      fields.forEach(function (f) { keep[f] = $(f).value; });
+      localStorage.setItem('barberSign', JSON.stringify(keep));
+    } catch (e) {}
+  }
+
+  function makePicture() {
+    var out = $('result');
+    out.textContent = 'Making your picture…';
+    var svg = $('stage').querySelector('svg').cloneNode(true);
+    var tall = state.shape === 'tall';
+    var w = tall ? 3000 : 6000, h = tall ? 4500 : 2000;
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+    var fail = function () { out.textContent = 'This phone could not make the picture. Take a screenshot of the sign instead, or open the file on a computer.'; };
+    var img = new Image();
+    img.onerror = fail;
+    img.onload = function () {
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      try {
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        c.toBlob(function (blob) { if (blob) show(blob); else fail(); }, 'image/png');
+      } catch (e) { fail(); }
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  }
+
+  function show(blob) {
+    var out = $('result');
+    var fileName = 'barber-sign-' + state.shape + '.png';
+    out.textContent = '';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'main';
+    button.textContent = 'Save or send the picture';
+    button.onclick = function () {
+      var file;
+      try { file = new File([blob], fileName, { type: 'image/png' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).catch(function (e) { if (e.name !== 'AbortError') download(); });
+      } else download();
+    };
+    function download() {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var preview = new Image();
+      preview.alt = 'Your finished sign';
+      preview.src = reader.result;
+      var tip = document.createElement('p');
+      tip.textContent = 'If the button does nothing, press and hold the picture below and choose to save it.';
+      out.appendChild(button);
+      out.appendChild(tip);
+      out.appendChild(preview);
+    };
+    reader.readAsDataURL(blob);
+  }
+
+  $('notice').hidden = true;
+  $('controls').hidden = false;
+  fields.forEach(function (f) { $(f).addEventListener('input', changed); });
+  [['shapes', 'shape'], ['colours', 'colour']].forEach(function (pair) {
+    $(pair[0]).addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { state[pair[1]] = b.dataset.v; changed(); }
+    });
+  });
+  $('make').addEventListener('click', makePicture);
+  build();
+})();
 </script>
 </body>
 </html>

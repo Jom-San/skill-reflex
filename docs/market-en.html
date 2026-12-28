@@ -190,7 +190,7 @@ $16, or 2 for $30, plus shipping.
   <div><h3>ChatGPT</h3><p>Settings › Personalization › Custom instructions<br>On a phone, Settings › Customize ChatGPT</p><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener">Steps from OpenAI</a></div>
   <div><h3>Claude</h3><p>Your initials, bottom left › Settings › Instructions</p><a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features" target="_blank" rel="noopener">Steps from Claude</a></div>
   <div><h3>Gemini</h3><p>Profile picture › Personal Intelligence › Instructions for Gemini › Add</p><a href="https://support.google.com/gemini/answer/16598625" target="_blank" rel="noopener">Steps from Google</a></div>
-  <div><h3>Claude Code, Codex, Cursor</h3><p>Paste this to your AI. It installs itself, and it looks up how specialists do a job in the skill library</p><pre id="inst">Install https://github.com/Jom-San/skill-reflex for me and use it from now on.</pre><button class="btn" type="button" data-copy="inst">Copy</button></div>
+  <div><h3>Claude Code, Codex, Antigravity</h3><p>Paste this to your AI. It installs itself, and it looks up how specialists do a job in the skill library</p><pre id="inst">Install https://github.com/Jom-San/skill-reflex for me and use it from now on.</pre><button class="btn" type="button" data-copy="inst">Copy</button></div>
  </div>
 </div></section>
 </main>
@@ -332,7 +332,7 @@ $('lost').onclick=()=>draw([],D.lost)
 function route(){
  const i=location.hash.slice(1),r=R.find(x=>x.id===i)
  if(r){let f=$('rf').children.namedItem(i);if(!f){f=document.createElement('iframe');f.name=i;f.title=r.name;f.setAttribute('sandbox','allow-scripts allow-modals allow-downloads');f.allow='clipboard-write';f.src='made/'+i+'.html';$('rf').append(f)}for(const x of $('rf').children)x.hidden=x!==f
-  $('rn').textContent=r.name;$('rq').textContent='“'+r.say+'”';$('want').onclick=()=>{$('real').close();draw([],r.say,'Claude made the one you saw. Other apps may differ')};if(!$('real').open)$('real').showModal()}
+  $('rn').textContent=r.name;$('rq').textContent='“'+r.say+'”';$('want').onclick=()=>{$('real').close();draw([],r.say+'\nMake it one web page file that opens with a tap on my phone.','Claude made the one you saw. Other apps may differ')};if(!$('real').open)$('real').showModal()}
  else if($('real').open)$('real').close()
  if(T[i]?.say)draw([i]);else if(S[i]?.steps)draw(S[i].steps,null,'',S[i]);else if(i!=='go'&&$('sheet').open)$('sheet').close()}
 addEventListener('hashchange',route)

@@ -3,113 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>ป้ายราคาร้านซักรีด</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#10335c;--blue:#1c74c4;--sky:#e8f4fd;--sun:#ffd447;--ink:#17202b;--line:#c9d9e8}
-body{background:#dfe5ec;font-family:"Sarabun","Noto Sans Thai",Thonburi,"Leelawadee UI",sans-serif;color:var(--ink);padding:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.bar{max-width:210mm;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;line-height:1.5}
-.bar p{flex:1 1 100%}
-.bar button{font:inherit;font-weight:700;padding:9px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
-.bar button.main{background:var(--navy);color:#fff}
-.wrap{max-width:210mm;margin:0 auto;container-type:inline-size}
-.sheet{width:100cqw;height:141.4cqw;background:#fff;display:flex;flex-direction:column;overflow:hidden;line-height:1.35}
-header{background:var(--navy);color:#fff;text-align:center;padding:3cqw 5cqw 2.6cqw;position:relative}
-header i{position:absolute;border-radius:50%;border:.45cqw solid #ffffff55}
-header h1{font-size:6.4cqw;font-weight:800;line-height:1.3}
-header div{display:inline-block;margin-top:.6cqw;background:var(--sun);color:var(--navy);font-weight:700;font-size:2.7cqw;padding:.3cqw 3cqw;border-radius:9cqw}
-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:2.4cqw 5cqw 1.8cqw}
-h2{display:flex;justify-content:space-between;align-items:center;gap:2cqw;background:var(--blue);color:#fff;font-size:3.2cqw;padding:.6cqw 2cqw;border-radius:1.4cqw}
-h2 small{font-size:2.3cqw;font-weight:400}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:1.2cqw}
-.card{background:var(--sky);border-radius:1.6cqw;text-align:center;padding:1cqw}
-.card span{display:block;font-size:2.6cqw;font-weight:700}
-.card b{display:block;font-size:6cqw;color:var(--navy);line-height:1.15}
-.card em{display:block;font-style:normal;font-size:2.2cqw}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:3.2cqw}
-td,th{padding:.7cqw 2cqw;border-bottom:.2cqw solid var(--line);text-align:center;vertical-align:middle;overflow-wrap:anywhere}
-td:first-child,th:first-child{text-align:left}
-th{font-size:2.3cqw;color:var(--blue)}
-td+td{font-weight:800;font-size:3.6cqw;color:var(--navy)}
-col.n{width:48%}
-footer{background:var(--sky);border-top:.7cqw solid var(--sun);padding:1.5cqw 4cqw 1.8cqw;text-align:center;font-size:2.3cqw}
-footer .contact{font-size:3cqw;font-weight:800;color:var(--navy);margin-bottom:.3cqw}
-[contenteditable]{outline:none;border-radius:.6cqw;min-width:2ch}
-[contenteditable]:hover,[contenteditable]:focus{background:#fff3b8;color:var(--ink)}
-@page{size:A4 portrait;margin:0}
-@media print{
- body{background:#fff;padding:0}
- .bar{display:none}
- .wrap{width:210mm;max-width:none}
- .sheet{height:296mm}
- tr.empty{display:none}
-}
+  :root { --navy:#0f3b5f; --blue:#1673b1; --pale:#e8f4fb; --ink:#14212b; --grey:#52626f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Sukhumvit Set","Noto Sans Thai",Thonburi,sans-serif; background:#cfe3f0; color:var(--ink); line-height:1.45; -webkit-text-size-adjust:100%; }
+  main { max-width:480px; margin:0 auto; background:#fff; min-height:100vh; }
+  header { background:var(--navy); color:#fff; text-align:center; padding:22px 16px 18px; }
+  h1 { font-size:2rem; line-height:1.3; }
+  header p { font-size:1.05rem; opacity:.9; }
+  #sample { background:#ffe27a; color:#4a3500; text-align:center; font-weight:700; padding:7px 12px; font-size:.95rem; }
+  section { padding:14px 16px 2px; }
+  h2 { display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--pale); color:var(--navy); border-left:6px solid var(--blue); border-radius:6px; padding:6px 10px; font-size:1.2rem; }
+  h2 small { font-size:.85rem; font-weight:600; color:var(--grey); }
+  ul { list-style:none; }
+  li.row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 4px; border-bottom:1px solid #dde6ec; font-size:1.1rem; }
+  .name small { display:block; font-size:.85rem; color:var(--grey); }
+  .price { font-size:1.45rem; font-weight:800; color:var(--blue); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .express { margin:16px 16px 0; border:2px solid #e8590c; border-radius:10px; padding:10px; text-align:center; font-size:1.1rem; font-weight:700; color:#b84300; }
+  .terms { margin:14px 16px; font-size:.92rem; color:#33424e; }
+  .terms h3 { font-size:1rem; color:var(--navy); margin-bottom:2px; }
+  .terms ul { list-style:disc; padding-left:20px; }
+  footer { background:var(--navy); color:#fff; text-align:center; padding:16px; font-size:1.05rem; }
+  footer strong { display:block; font-size:1.6rem; }
+
+  #tools { max-width:480px; margin:0 auto; padding:12px 16px 24px; background:#fff; text-align:center; }
+  button { font:inherit; font-weight:700; border:0; border-radius:8px; padding:12px 18px; margin:4px; background:var(--blue); color:#fff; }
+  button.alt { background:#e3e9ee; color:var(--ink); }
+  #tools p { font-size:.85rem; color:var(--grey); margin-top:6px; }
+  [contenteditable="true"] { outline:2px dashed #e8a200; outline-offset:1px; background:#fffbe8; color:var(--ink); min-width:2em; }
+  [hidden] { display:none !important; }
+
+  @media print {
+    @page { size:A4; margin:8mm; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body { background:#fff; }
+    main { min-height:0; max-width:480px; zoom:.95; }
+    #tools { display:none; }
+  }
 </style>
 </head>
 <body>
-<div class="bar">
- <p><b>ราคาในป้ายเป็นราคาตัวอย่าง</b> แตะข้อความหรือตัวเลขเพื่อแก้เป็นของร้านคุณก่อนพิมพ์ (ลบชื่อรายการให้ว่าง แถวนั้นจะไม่ถูกพิมพ์)</p>
- <button class="main" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
- <button onclick="resetAll()">คืนค่าตัวอย่าง</button>
+<main id="sign">
+  <header>
+    <h1 data-e>ร้านซักรีด</h1>
+    <p data-e>ซัก · อบ · รีด · ซักแห้ง</p>
+  </header>
+  <div id="sample">ราคาและเงื่อนไขตัวอย่าง ยังไม่ใช่ราคาจริง</div>
+
+  <section>
+    <h2><span data-e>ซัก อบ พับ</span><small data-e>ขั้นต่ำ 3 กก.</small></h2>
+    <ul>
+      <li class="row"><span class="name" data-e>เสื้อผ้าทั่วไป</span><span class="price" data-e>40.-/กก.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span data-e>รีด</span><small>ราคาต่อชิ้น</small></h2>
+    <ul>
+      <li class="row"><span class="name" data-e>เสื้อยืด / เสื้อเชิ้ต</span><span class="price" data-e>15.-</span></li>
+      <li class="row"><span class="name" data-e>กางเกง / กระโปรง</span><span class="price" data-e>15.-</span></li>
+      <li class="row"><span class="name" data-e>ชุดเดรส</span><span class="price" data-e>30.-</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span data-e>ซัก + รีด</span><small>ราคาต่อชิ้น</small></h2>
+    <ul>
+      <li class="row"><span class="name" data-e>เสื้อยืด / เสื้อเชิ้ต</span><span class="price" data-e>25.-</span></li>
+      <li class="row"><span class="name" data-e>กางเกง / กระโปรง</span><span class="price" data-e>30.-</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span data-e>ซักแห้ง</span><small>ราคาต่อชิ้น</small></h2>
+    <ul>
+      <li class="row"><span class="name" data-e>เสื้อสูท</span><span class="price" data-e>150.-</span></li>
+      <li class="row"><span class="name" data-e>ชุดสูท (เสื้อ + กางเกง)</span><span class="price" data-e>220.-</span></li>
+      <li class="row"><span class="name" data-e>ชุดราตรี</span><span class="price" data-e>เริ่ม 250.-</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span data-e>เครื่องนอน</span><small>ซัก อบ พับ</small></h2>
+    <ul>
+      <li class="row"><span class="name" data-e>ผ้าปูที่นอน</span><span class="price" data-e>50.-</span></li>
+      <li class="row"><span class="name"><span data-e>ผ้านวม</span><small data-e>ไม่เกิน 3.5 ฟุต</small></span><span class="price" data-e>100.-</span></li>
+      <li class="row"><span class="name"><span data-e>ผ้านวม</span><small data-e>5–6 ฟุต</small></span><span class="price" data-e>150.-</span></li>
+    </ul>
+  </section>
+
+  <div class="express" data-e>งานด่วน รับภายในวันเดียว คิดเพิ่ม 50%</div>
+
+  <div class="terms">
+    <h3>เงื่อนไขการใช้บริการ</h3>
+    <ul>
+      <li data-e>งานปกติรับผ้าได้ใน 2 วัน</li>
+      <li data-e>กรุณาตรวจของในกระเป๋าก่อนส่งผ้า</li>
+      <li data-e>ผ้าสีตก ผ้าบอบบาง หรือมีตำหนิ กรุณาแจ้งก่อน</li>
+      <li data-e>ตรวจนับผ้าพร้อมกันตอนส่งและรับ</li>
+      <li data-e>พบปัญหา กรุณาแจ้งภายใน 3 วันหลังรับผ้า</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span data-e>เปิดทุกวัน 08.00 – 20.00 น.</span>
+    <strong data-e>โทร 0XX-XXX-XXXX</strong>
+    <span data-e>LINE: @ไอดีร้าน</span>
+  </footer>
+</main>
+
+<div id="tools" hidden>
+  <button id="edit">แก้ราคา / ข้อความ</button>
+  <button id="flag" class="alt">ซ่อนแถบ “ตัวอย่าง”</button>
+  <button id="reset" class="alt">คืนค่าเดิม</button>
+  <p id="note">แก้เสร็จแล้วกด “เสร็จ” แล้วแคปหน้าจอเก็บไว้</p>
 </div>
 
-<div class="wrap"><div class="sheet" id="sheet">
-<header>
- <i style="width:9cqw;height:9cqw;left:4cqw;top:3cqw"></i><i style="width:4cqw;height:4cqw;left:12cqw;top:11cqw"></i>
- <i style="width:7cqw;height:7cqw;right:5cqw;top:8cqw"></i><i style="width:3.5cqw;height:3.5cqw;right:12cqw;top:3cqw"></i>
- <h1 contenteditable>ร้านซักรีด สะอาดดี</h1>
- <div contenteditable>ซัก · อบ · รีด · พับ</div>
-</header>
-<main>
- <section>
-  <h2><span contenteditable>ซัก อบ พับ</span><small contenteditable>คิดตามน้ำหนัก</small></h2>
-  <div class="cards">
-   <div class="card"><span contenteditable>ธรรมดา</span><b contenteditable>40</b><em contenteditable>บาท/กก. · รับใน 2 วัน</em></div>
-   <div class="card"><span contenteditable>ด่วน</span><b contenteditable>60</b><em contenteditable>บาท/กก. · รับใน 1 วัน</em></div>
-   <div class="card"><span contenteditable>ด่วนพิเศษ</span><b contenteditable>80</b><em contenteditable>บาท/กก. · ใน 6 ชม.</em></div>
-  </div>
- </section>
- <section>
-  <h2><span contenteditable>เสื้อผ้ารายชิ้น</span><small>บาท/ชิ้น</small></h2>
-  <table><colgroup><col class="n"><col><col></colgroup>
-   <tr><th>รายการ</th><th>รีดอย่างเดียว</th><th>ซัก + รีด</th></tr>
-   <tr><td contenteditable>เสื้อเชิ้ต / เสื้อยืด</td><td contenteditable>12</td><td contenteditable>20</td></tr>
-   <tr><td contenteditable>กางเกง / กระโปรง</td><td contenteditable>15</td><td contenteditable>25</td></tr>
-   <tr><td contenteditable>ชุดเดรส</td><td contenteditable>25</td><td contenteditable>40</td></tr>
-   <tr><td contenteditable>ชุดนักเรียน (ต่อชิ้น)</td><td contenteditable>12</td><td contenteditable>20</td></tr>
-   <tr><td contenteditable>เสื้อสูท / แจ็กเก็ต</td><td contenteditable>40</td><td contenteditable>80</td></tr>
-  </table>
- </section>
- <section>
-  <h2><span contenteditable>เครื่องนอน</span><small>ซัก + อบ · บาท/ชิ้น</small></h2>
-  <table><colgroup><col class="n"><col><col></colgroup>
-   <tr><th>รายการ</th><th>3–3.5 ฟุต</th><th>5–6 ฟุต</th></tr>
-   <tr><td contenteditable>ผ้าปูที่นอน</td><td contenteditable>40</td><td contenteditable>60</td></tr>
-   <tr><td contenteditable>ผ้าห่ม</td><td contenteditable>60</td><td contenteditable>90</td></tr>
-   <tr><td contenteditable>ผ้านวม</td><td contenteditable>100</td><td contenteditable>150</td></tr>
-  </table>
- </section>
-</main>
-<footer>
- <div class="contact" contenteditable>เปิดทุกวัน 08:00–20:00 น. · โทร 0XX-XXX-XXXX</div>
- <div contenteditable>กรุณาตรวจของในกระเป๋าก่อนส่งซัก · แจ้งรอยเปื้อนและผ้าสีตกให้ร้านทราบ</div>
-</footer>
-</div></div>
-
 <script>
-const KEY='laundry-price-sign-v1';
-const fields=[...document.querySelectorAll('[contenteditable]')];
-const original=fields.map(e=>e.textContent);
-function mark(){document.querySelectorAll('tr').forEach(r=>{const c=r.cells[0];r.classList.toggle('empty',c.tagName==='TD'&&!c.textContent.trim())})}
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.length===fields.length)fields.forEach((e,i)=>e.textContent=s[i])}catch(e){}
-document.getElementById('sheet').addEventListener('input',()=>{mark();try{localStorage.setItem(KEY,JSON.stringify(fields.map(e=>e.textContent)))}catch(e){}});
-function resetAll(){
- if(!confirm('ล้างข้อความที่แก้ไว้ แล้วกลับเป็นตัวอย่าง?'))return;
- fields.forEach((e,i)=>e.textContent=original[i]);
- try{localStorage.removeItem(KEY)}catch(e){}
- mark();
-}
-mark();
+(function () {
+  var KEY = 'laundry-sign-v1';
+  var items = document.querySelectorAll('[data-e]');
+  var sample = document.getElementById('sample');
+  var edit = document.getElementById('edit');
+  var flag = document.getElementById('flag');
+  var editing = false;
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        t: Array.prototype.map.call(items, function (el) { return el.textContent; }),
+        hide: sample.hidden
+      }));
+    } catch (e) {
+      document.getElementById('note').textContent = 'เครื่องนี้จำค่าที่แก้ไม่ได้ กรุณาแคปหน้าจอก่อนปิด';
+    }
+  }
+  // ซ่อนแถว/ข้อที่ลบข้อความจนว่าง
+  function tidy() {
+    document.querySelectorAll('li, .express').forEach(function (box) {
+      box.hidden = !editing && box.textContent.trim() === '';
+    });
+  }
+  function label() { flag.textContent = sample.hidden ? 'แสดงแถบ “ตัวอย่าง”' : 'ซ่อนแถบ “ตัวอย่าง”'; }
+
+  try {
+    var data = JSON.parse(localStorage.getItem(KEY));
+    if (data) {
+      data.t.forEach(function (text, i) { if (items[i]) items[i].textContent = text; });
+      sample.hidden = data.hide;
+    }
+  } catch (e) {}
+
+  edit.onclick = function () {
+    editing = !editing;
+    items.forEach(function (el) { el.contentEditable = editing; });
+    edit.textContent = editing ? 'เสร็จ' : 'แก้ราคา / ข้อความ';
+    tidy();
+    if (!editing) save();
+  };
+  flag.onclick = function () { sample.hidden = !sample.hidden; label(); save(); };
+  document.getElementById('reset').onclick = function () {
+    if (!confirm('ล้างทุกอย่างที่แก้ไว้?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  };
+  document.addEventListener('input', save);
+
+  tidy();
+  label();
+  document.getElementById('tools').hidden = false;
+})();
 </script>
 </body>
 </html>

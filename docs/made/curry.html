@@ -1,118 +1,152 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ครัวป้าแจ๋ว | ข้าวราดแกงหน้าตลาด</title>
-<meta name="description" content="ข้าวราดแกง 1 อย่าง 35 บาท 2 อย่าง 45 บาท เปิด 6 โมงเช้า ถึงบ่าย 2 หยุดวันจันทร์ รับทำข้าวกล่องงานบุญ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ครัวป้าแจ๋ว | ข้าวแกงหน้าตลาด เปิด 6 โมงเช้า</title>
+<meta name="description" content="ครัวป้าแจ๋ว ข้าวราดแกง 1 อย่าง 35 บาท 2 อย่าง 45 บาท รับทำข้าวกล่องงานบุญ เปิด 06.00-14.00 น. หยุดวันจันทร์">
+<meta property="og:title" content="ครัวป้าแจ๋ว ข้าวแกงหน้าตลาด">
+<meta property="og:description" content="1 อย่าง 35 บาท · 2 อย่าง 45 บาท · เปิด 06.00-14.00 น. หยุดวันจันทร์">
 <meta name="theme-color" content="#e8590c">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
-    background: #fff5e6; color: #46210a; line-height: 1.6; font-size: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+    background: #fff4e6; color: #43200b; line-height: 1.6;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
   }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 0 16px 110px; }
+  .wrap { max-width: 480px; margin: 0 auto; }
   header {
-    background: linear-gradient(160deg, #ff9a1f, #e8590c 70%, #c2410c);
-    color: #fff; text-align: center; padding: 32px 16px 56px;
-    border-radius: 0 0 50% 50% / 0 0 36px 36px;
+    background: linear-gradient(165deg, #ff8a1f, #e8590c 60%, #c2410c);
+    color: #fff; text-align: center; padding: 32px 20px 56px;
+    border-radius: 0 0 36px 36px;
   }
-  h1 { font-size: 44px; line-height: 1.3; text-shadow: 0 3px 0 rgba(120,40,0,.35); }
-  header p { font-size: 20px; }
-  .plate { display: block; width: 230px; max-width: 70%; margin: -40px auto 12px; }
-  .status {
-    display: table; margin: 0 auto 16px; padding: 6px 18px; border-radius: 99px;
-    font-weight: 700; background: #e7f6e3; color: #1f6b1f;
-  }
-  .status.closed { background: #fde3dc; color: #a32b0f; }
+  h1 { font-size: 2.6rem; line-height: 1.35; text-shadow: 0 3px 0 rgba(120,40,0,.35); }
+  .sub { font-size: 1.15rem; }
+  .plate { width: 100%; max-width: 300px; height: auto; display: block; margin: 16px auto 0; }
+  main { padding: 0 16px; }
   .card {
-    background: #fff; border-radius: 20px; padding: 20px; margin-bottom: 16px;
-    box-shadow: 0 4px 14px rgba(194,65,12,.12);
+    background: #fff; border-radius: 22px; padding: 22px 18px; margin-top: 16px;
+    box-shadow: 0 6px 18px rgba(170,70,0,.12); text-align: center;
   }
-  h2 { font-size: 23px; color: #c2410c; margin-bottom: 8px; }
+  .status-card { margin-top: -32px; position: relative; }
+  #status {
+    display: none; font-weight: 700; font-size: 1.05rem; padding: 6px 16px;
+    border-radius: 99px; margin-bottom: 10px;
+  }
+  #status.open { display: inline-block; background: #dcf5dd; color: #17602a; }
+  #status.closed { display: inline-block; background: #fde2e1; color: #9b1c1c; }
+  .hours { font-size: 2rem; font-weight: 800; color: #c2410c; line-height: 1.4; }
+  h2 { font-size: 1.4rem; color: #c2410c; margin-bottom: 12px; }
   .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .price { background: #fff0d6; border: 2px solid #ffc46b; border-radius: 16px; text-align: center; padding: 12px 4px; }
-  .price b { display: block; font-size: 52px; line-height: 1.15; color: #d9480f; }
-  .row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
-  .call {
-    display: block; text-align: center; text-decoration: none; font-weight: 700;
-    background: #c2410c; color: #fff; border-radius: 99px; padding: 14px; font-size: 21px;
-  }
-  .card .call { margin-top: 14px; }
-  .bar {
-    position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,245,230,.95);
+  .price { background: #fff1dc; border: 2px solid #ffb561; border-radius: 18px; padding: 12px 6px; }
+  .price b { display: block; font-size: 3.2rem; line-height: 1.15; color: #d9480f; }
+  .price span { font-weight: 700; }
+  .box-order { background: #7c2d12; color: #fff; }
+  .box-order h2 { color: #ffc078; }
+  .closed-day { margin-top: 4px; font-weight: 700; }
+  footer { text-align: center; padding: 24px 16px 0; font-size: .95rem; color: #8a4b22; }
+  .callbar {
+    position: fixed; left: 0; right: 0; bottom: 0;
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255,244,230,.95);
   }
-  .bar .call { max-width: 448px; margin: 0 auto; box-shadow: 0 4px 12px rgba(120,40,0,.3); }
+  .call {
+    display: block; max-width: 448px; margin: 0 auto; text-align: center; text-decoration: none;
+    background: #c2410c; color: #fff; font-size: 1.35rem; font-weight: 800;
+    padding: 14px; border-radius: 99px; box-shadow: 0 5px 14px rgba(150,50,0,.35);
+  }
+  .call:active { background: #9a3412; }
 </style>
 </head>
 <body>
 
-<header>
+<header class="wrap">
   <h1>ครัวป้าแจ๋ว</h1>
-  <p>ข้าวราดแกง หน้าตลาด</p>
+  <p class="sub">ข้าวแกงหน้าตลาด</p>
+
+  <svg class="plate" viewBox="0 0 300 210" role="img" aria-label="ภาพวาดข้าวราดแกง">
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7">
+      <path d="M112 48c-12-14 10-18 0-34"/>
+      <path d="M150 42c-12-14 10-18 0-34"/>
+      <path d="M188 48c-12-14 10-18 0-34"/>
+    </g>
+    <ellipse cx="150" cy="142" rx="142" ry="62" fill="#9a3412" opacity=".35"/>
+    <ellipse cx="150" cy="132" rx="142" ry="62" fill="#fff"/>
+    <ellipse cx="150" cy="130" rx="118" ry="48" fill="#ffe8cc"/>
+    <!-- ข้าวสวย -->
+    <path d="M45 138C45 105 70 72 108 72s62 30 62 66c-20 24-105 24-125 0z" fill="#fffdf5"/>
+    <g stroke="#e9dfc6" stroke-width="3" stroke-linecap="round">
+      <path d="M75 105l7-3M98 90l6 4M120 98l7-2M68 128l7 2M94 118l5-5M123 122l6 4M107 142l8-1M82 146l6-3M138 108l5 5"/>
+    </g>
+    <!-- แกง -->
+    <path d="M140 108c20-22 58-20 78-8 26 6 42 24 34 42-12 26-75 32-104 18-28-10-26-36-8-52z" fill="#e8590c"/>
+    <path d="M152 118c18-14 45-14 62-4 16 6 26 18 20 27-12 17-55 20-77 10-18-8-18-22-5-33z" fill="#f76707"/>
+    <g fill="#a8420f">
+      <rect x="158" y="115" width="28" height="22" rx="9" transform="rotate(-14 172 126)"/>
+      <rect x="200" y="125" width="30" height="21" rx="9" transform="rotate(16 215 135)"/>
+      <rect x="171" y="141" width="25" height="18" rx="8"/>
+    </g>
+    <g fill="#5c940d">
+      <path d="M192 112c8-12 22-10 24-6-6 10-16 12-24 6z"/>
+      <path d="M147 144c2-14 14-18 19-16 0 11-8 18-19 16z"/>
+    </g>
+    <g stroke="#c92a2a" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M197 152q10 4 19-3"/>
+      <path d="M229 117q8 3 10 11"/>
+    </g>
+  </svg>
 </header>
 
 <main class="wrap">
-
-  <!-- รูปวาดข้าวราดแกง -->
-  <svg class="plate" viewBox="0 0 240 170" role="img" aria-label="ภาพวาดจานข้าวราดแกง">
-    <ellipse cx="120" cy="112" rx="112" ry="52" fill="#d9c3a5"/>
-    <ellipse cx="120" cy="104" rx="112" ry="52" fill="#fff"/>
-    <ellipse cx="120" cy="104" rx="90" ry="39" fill="#f6efe4"/>
-    <path d="M38 112C40 74 62 54 90 56s46 26 46 58c-30 22-76 18-98-2Z" fill="#fffdf6" stroke="#eadfc8" stroke-width="2"/>
-    <g fill="#e6d9bd"><circle cx="66" cy="88" r="2.5"/><circle cx="85" cy="74" r="2.5"/><circle cx="96" cy="97" r="2.5"/><circle cx="75" cy="108" r="2.5"/><circle cx="108" cy="83" r="2.5"/></g>
-    <path d="M112 110c2-30 28-44 55-38s42 28 32 46-70 22-87-8Z" fill="#e8590c"/>
-    <g fill="#ffb02e"><circle cx="143" cy="98" r="12"/><circle cx="176" cy="111" r="10"/></g>
-    <g fill="#a9481a"><rect x="155" y="86" width="22" height="16" rx="7"/><rect x="132" y="112" width="24" height="15" rx="7"/></g>
-    <g fill="#3f8f2f"><ellipse cx="165" cy="80" rx="11" ry="5" transform="rotate(-25 165 80)"/><ellipse cx="128" cy="94" rx="10" ry="5" transform="rotate(35 128 94)"/><ellipse cx="189" cy="104" rx="9" ry="4" transform="rotate(20 189 104)"/></g>
-    <g stroke="#d6260f" stroke-width="5" stroke-linecap="round" fill="none"><path d="M148 83q8 4 14 0"/><path d="M162 122q9 1 13-6"/></g>
-    <g stroke="#f0a35a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M80 44q-10-12 0-22t0-18"/><path d="M120 46q-10-12 0-22t0-18"/><path d="M160 48q-10-12 0-22t0-18"/></g>
-  </svg>
-
-  <p class="status" id="status" hidden></p>
+  <section class="card status-card">
+    <div id="status" aria-live="polite"></div>
+    <p class="hours">06.00 – 14.00 น.</p>
+    <p>6 โมงเช้า ถึง บ่าย 2 โมง</p>
+    <p class="closed-day">เปิดวันอังคาร – อาทิตย์ · หยุดวันจันทร์</p>
+  </section>
 
   <section class="card">
     <h2>ข้าวราดแกง</h2>
     <div class="prices">
-      <div class="price">1 อย่าง<b>35</b>บาท</div>
-      <div class="price">2 อย่าง<b>45</b>บาท</div>
+      <div class="price"><span>กับข้าว 1 อย่าง</span><b>35</b>บาท</div>
+      <div class="price"><span>กับข้าว 2 อย่าง</span><b>45</b>บาท</div>
     </div>
   </section>
 
-  <section class="card">
-    <h2>เวลาเปิดร้าน</h2>
-    <div class="row"><span>อังคาร – อาทิตย์</span><strong>06:00 – 14:00 น.</strong></div>
-    <div class="row"><span>วันจันทร์</span><strong style="color:#a32b0f">หยุด</strong></div>
-  </section>
-
-  <section class="card">
+  <section class="card box-order">
     <h2>รับทำข้าวกล่องงานบุญ</h2>
-    <p>งานบุญ งานทำบุญบ้าน งานบวช สั่งข้าวกล่องได้ โทรมาคุยเรื่องเมนู จำนวน และวันรับของได้เลย</p>
-    <a class="call" href="tel:0000000000">โทรสั่งข้าวกล่อง</a>
+    <p>สนใจสั่งข้าวกล่อง โทรสอบถามได้เลย</p>
   </section>
-
 </main>
 
-<div class="bar">
+<footer class="wrap">ครัวป้าแจ๋ว · ร้านข้าวแกงหน้าตลาด</footer>
+
+<nav class="callbar">
+  <!-- เปลี่ยนเบอร์โทร: แก้ทั้งหลัง tel: และตัวเลขที่แสดง -->
   <a class="call" href="tel:0000000000">📞 โทร 000-000-0000</a>
-</div>
+</nav>
 
 <script>
-  // บอกว่าตอนนี้ร้านเปิดหรือปิด ตามเวลาประเทศไทย (ไม่รู้วันหยุดพิเศษ)
-  (function () {
-    var now = new Date(Date.now() + 7 * 3600 * 1000);
-    var day = now.getUTCDay(), hour = now.getUTCHours();
-    var open = day !== 1 && hour >= 6 && hour < 14;
+  // ป้ายเปิด/ปิด คิดตามเวลาไทย จากเวลาปกติของร้าน (ไม่รู้วันหยุดพิเศษ)
+  function updateStatus() {
+    var now = new Date(Date.now() + 7 * 60 * 60 * 1000);
+    var day = now.getUTCDay();   // 0 = อาทิตย์, 1 = จันทร์
+    var hour = now.getUTCHours();
     var el = document.getElementById('status');
-    el.textContent = open ? '🟢 ตอนนี้อยู่ในเวลาเปิดร้าน'
-      : day === 1 ? '🔴 วันจันทร์ร้านหยุด'
-      : '🔴 ตอนนี้ปิดร้านแล้ว';
-    if (!open && day !== 1 && hour < 6) el.textContent = '🔴 ยังไม่เปิด ร้านเปิด 6 โมงเช้า';
-    if (!open) el.className += ' closed';
-    el.hidden = false;
-  })();
+    var open = day !== 1 && hour >= 6 && hour < 14;
+    var text;
+    if (open) text = '🟢 ตอนนี้ร้านเปิด ถึงบ่าย 2';
+    else if (day === 1) text = 'วันนี้ร้านหยุด พรุ่งนี้เปิด 6 โมงเช้า';
+    else if (hour < 6) text = 'ยังไม่เปิด วันนี้เปิด 6 โมงเช้า';
+    else if (day === 0) text = 'ร้านปิดแล้ว เปิดอีกทีวันอังคาร';
+    else text = 'ร้านปิดแล้ว พรุ่งนี้เปิด 6 โมงเช้า';
+    el.textContent = text;
+    el.className = open ? 'open' : 'closed';
+  }
+  updateStatus();
+  setInterval(updateStatus, 30000);
+  document.addEventListener('visibilitychange', updateStatus);
 </script>
 </body>
 </html>

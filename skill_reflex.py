@@ -75,7 +75,7 @@ def token():
 
 
 LEADERBOARD = 'https://www.skills.sh/'
-NEWBORN = 14  # days before a project can be suggested; `add` takes it at any age
+NEWBORN = 14  # days before a project outside the library is shown; `add` takes it at any age
 
 
 def get(url, tok=''):
@@ -114,9 +114,19 @@ def usable(x, c, pinned=False):
     lic = (x.get('license') or {}).get('spdx_id')
     if lic not in LICENSES or not REPO.fullmatch(x.get('full_name', '')): return False
     if pinned: return True
-    days = lambda k: (time.time() - time.mktime(time.strptime(x[k][:10], '%Y-%m-%d'))) / 86400
+    age = time.time() - time.mktime(time.strptime(x['pushed_at'][:10], '%Y-%m-%d'))
+    return not x.get('archived') and x['stargazers_count'] >= c['min_stars'] and age < c['max_age_days'] * 86400 and x['full_name'] not in c['block']
+
+
+def ago(days):
+    """That moment as GitHub writes it, so that two of them compare as text."""
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - days * 86400))
+
+
+def settled(x, c):
+    """Whether a project outside the library may be shown: it meets the library's terms and is not days old."""
     # Copies of well-known skills had over 100 stars on their first day and were taken down within days (skills.sh, December 2026).
-    return not x.get('archived') and x['stargazers_count'] >= c['min_stars'] and days('created_at') >= NEWBORN and days('pushed_at') < c['max_age_days'] and x['full_name'] not in c['block']
+    return bool(x.get('created_at') and x.get('pushed_at')) and not x.get('private') and x['created_at'] <= ago(NEWBORN) and usable(x, c)
 
 
 def repos(c, tok):
@@ -567,9 +577,9 @@ def quiet(text):
 
 def find_tools(query, n=6):
     """Free tools for any job, from GitHub now: used by many, still maintained, open licence. Only the words given here are sent."""
-    ws = re.findall(r'[A-Za-z0-9+#.-]+', query)[:5]; ago = lambda days: time.strftime('%Y-%m-%d', time.gmtime(time.time() - days * 86400)); got = {}
+    ws = re.findall(r'[A-Za-z0-9+#.-]+', query)[:5]; got = {}
     while ws and len(got) < 3:  # too many words find nothing: drop the last one and look again
-        q = '%s in:name,description,topics stars:>%d created:<%s pushed:>%s archived:false' % (' '.join(ws), cfg()['min_stars'], ago(NEWBORN), ago(cfg()['max_age_days']))
+        q = '%s in:name,description,topics stars:>%d created:<%s pushed:>%s archived:false' % (' '.join(ws), cfg()['min_stars'], ago(NEWBORN)[:10], ago(cfg()['max_age_days'])[:10])
         for d in api('search/repositories?per_page=20&sort=stars&q=' + urllib.parse.quote(q), token()).get('items', []):
             lic = (d.get('license') or {}).get('spdx_id') or 'NOASSERTION'
             if REPO.fullmatch(d['full_name']) and not re.search(r'(?i)awesome|tutorial|course|interview|roadmap|cheat', d['full_name'] + ' ' + (d.get('description') or '')[:60]):
@@ -603,7 +613,7 @@ def discover(text, n=5):
         if name in known or repo not in projects and len(projects) == 2 * n: continue
         if repo not in projects: projects[repo] = api('repos/' + repo, tok)
         x = projects[repo]
-        if usable(x, c): known.add(name); out.append('https://skills.sh/%s/%s  (%s on GitHub, %d stars, %s)' % (repo, name, x['full_name'], x['stargazers_count'], x['license']['spdx_id']))
+        if settled(x, c): known.add(name); out.append('https://skills.sh/%s/%s  (%s on GitHub, %d stars, %s)' % (repo, name, x['full_name'], x['stargazers_count'], x['license']['spdx_id']))
     return out
 
 
@@ -1597,7 +1607,7 @@ def main(argv=None):
             if cfg()['tools']: print('A tool instead: %s tools <words>.%s %s' % (me, '' if plugin_mode() == 'off' else ' A plugin from the maker of this agent: %s plugins --app <%s> find <words>.' % (me, '|'.join(SHOPS)), NO_INSTALL))
         elif o.do == 'live':
             for r in api('search/repositories?per_page=10&sort=stars&q=' + urllib.parse.quote(' '.join(o.words) + ' skill in:name,description,topics'), token()).get('items', []):
-                if usable(r, cfg()): print('%7d stars  %s  %s' % (r['stargazers_count'], r['full_name'], published(r.get('description') or '')[:100]))
+                if settled(r, cfg()): print('%7d stars  %s  %s' % (r['stargazers_count'], r['full_name'], published(r.get('description') or '')[:100]))
             print('%s Add one: %s add owner/repo' % (OTHERS, invocation()))
         elif o.do == 'show':
             rows = {r['name']: r for r in library()}; print(GUIDE_RULE + '\n')

@@ -4,181 +4,274 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>เกมคำศัพท์ของใบเตย</title>
+<title>เกมทายคำของใบเตย</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: "Sarabun", "Noto Sans Thai", -apple-system, sans-serif;
-    background: linear-gradient(160deg, #ffe3ef, #ffc4dd);
-    color: #8a1c55; min-height: 100vh; min-height: 100dvh;
-    display: flex; justify-content: center; align-items: center;
-    padding: 16px; text-align: center; touch-action: manipulation;
-    -webkit-user-select: none; user-select: none;
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Noto Sans Thai",Roboto,sans-serif;
+    background:linear-gradient(160deg,#ffe3f1,#ffc4e1);
+    color:#7a1b4f;min-height:100vh;text-align:center;
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:16px;touch-action:manipulation;
+    -webkit-user-select:none;user-select:none;
   }
-  main { width: 100%; max-width: 620px; background: #fff; border-radius: 32px; padding: 24px; box-shadow: 0 10px 30px rgba(214,51,132,.25); }
-  h1 { font-size: clamp(26px, 6vw, 38px); margin-bottom: 8px; }
-  p { font-size: 20px; margin: 8px 0; }
-  button { font: inherit; border: 0; cursor: pointer; color: inherit; }
-  .btn { display: block; width: 100%; margin-top: 14px; padding: 18px; border-radius: 22px; font-size: 26px; font-weight: bold; background: #ff5fa2; color: #fff; box-shadow: 0 5px 0 #c92f74; }
-  .btn.light { background: #ffe3ef; color: #8a1c55; box-shadow: 0 5px 0 #f4a9cb; }
-  .btn:active { transform: translateY(3px); box-shadow: none; }
-  .top { display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: bold; }
-  .small { background: #ffe3ef; border-radius: 16px; padding: 10px 16px; font-size: 20px; }
-  .bar { height: 14px; background: #ffe3ef; border-radius: 9px; margin: 12px 0; overflow: hidden; }
-  .bar div { height: 100%; background: #ff5fa2; transition: width .3s; }
-  .pic { font-size: clamp(100px, 24vh, 190px); line-height: 1.25; }
-  .choice { display: block; width: 100%; margin-top: 12px; padding: 16px; font-size: 34px; font-weight: bold; border-radius: 20px; background: #fff0f7; border: 4px solid #ff9cc7; }
-  .choice.right { background: #c9f7d5; border-color: #2fb463; color: #12622f; }
-  .choice.wrong { background: #eee; border-color: #ccc; color: #999; animation: shake .35s; }
-  .msg { font-size: 24px; font-weight: bold; min-height: 74px; margin-top: 12px; }
-  .stars { font-size: 30px; line-height: 1.5; margin: 10px 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
-  .card { background: #fff0f7; border: 3px solid #ff9cc7; border-radius: 18px; padding: 10px 4px; font-size: 18px; }
-  .card span { display: block; font-size: 54px; }
-  .card b { display: block; font-size: 22px; }
-  .pop { position: fixed; left: 50%; top: 40%; font-size: 140px; pointer-events: none; animation: pop .9s forwards; }
-  @keyframes pop { 0% { transform: translate(-50%,-50%) scale(.2); } 60% { transform: translate(-50%,-50%) scale(1.3); } 100% { transform: translate(-50%,-90%) scale(1); opacity: 0; } }
-  @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .screen{display:none;width:100%;max-width:640px;margin:auto}
+  .screen.on{display:block}
+  h1{font-size:clamp(28px,7vw,44px);color:#d6307f;line-height:1.35}
+  .sub{font-size:20px;margin:6px 0 18px}
+  .hero{font-size:80px;line-height:1.2}
+  button{
+    font:inherit;font-weight:700;color:inherit;cursor:pointer;
+    border:3px solid #ff8cc4;background:#fff;border-radius:22px;
+    box-shadow:0 5px 0 #f06eae;min-height:64px;padding:10px 16px;
+  }
+  button:active{transform:translateY(3px);box-shadow:0 2px 0 #f06eae}
+  .menu{display:grid;gap:16px}
+  .menu button{font-size:24px}
+  .menu .main{background:#e8438f;border-color:#e8438f;color:#fff;box-shadow:0 5px 0 #b82a6c}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .top button{min-height:48px;font-size:18px;box-shadow:0 3px 0 #f06eae}
+  .pill{background:#fff;border-radius:30px;padding:8px 16px;font-size:20px;font-weight:700}
+  .bar{height:14px;background:#fff;border-radius:10px;margin:14px 0;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#ff5fab;transition:width .3s}
+  .card{background:#fff;border-radius:30px;padding:14px;border:5px solid #ff8cc4}
+  .pic{font-size:clamp(100px,26vh,190px);line-height:1.2}
+  .msg{font-size:22px;font-weight:700;min-height:66px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .choices button{font-size:clamp(22px,5.5vw,32px);min-height:80px;padding:8px 4px}
+  .choices button.right{background:#c9f7d5;border-color:#2fae5b;color:#14602f}
+  .choices button.wrong{background:#eee;border-color:#ccc;color:#999;box-shadow:none;animation:shake .35s}
+  .choices button:disabled{cursor:default}
+  .next{margin-top:18px;width:100%;font-size:24px;background:#e8438f;border-color:#e8438f;color:#fff;visibility:hidden}
+
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .fly{position:fixed;left:50%;top:40%;font-size:120px;pointer-events:none;animation:fly 1s ease-out forwards}
+  @keyframes fly{
+    0%{transform:translate(-50%,-50%) scale(.2);opacity:0}
+    40%{transform:translate(-50%,-50%) scale(1.3);opacity:1}
+    100%{transform:translate(-50%,-160%) scale(.6) rotate(40deg);opacity:0}
+  }
+
+  .stars{font-size:28px;line-height:1.5;margin:14px 0;word-break:break-all}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}
+  .list button{font-size:22px;line-height:1.4}
+  .list span{display:block;font-size:52px}
+  .list small{display:block;font-size:17px;font-weight:400}
+
+  /* แท็บเล็ต/มือถือแนวนอน: รูปอยู่ซ้าย คำตอบอยู่ขวา */
+  @media (orientation:landscape) and (max-height:850px){
+    #game{max-width:960px}
+    .play{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+    .pic{font-size:clamp(90px,34vh,200px)}
+    .bar{margin:10px 0}
+  }
 </style>
 </head>
 <body>
-<main id="app"></main>
-<script>
-// แก้คำศัพท์ได้ตรงนี้: ["รูป", "คำอังกฤษ", "คำแปล"]
-const ANIMALS = [
-  ["🐱","cat","แมว"], ["🐶","dog","หมา"], ["🐘","elephant","ช้าง"], ["🐵","monkey","ลิง"], ["🐰","rabbit","กระต่าย"],
-  ["🐯","tiger","เสือ"], ["🦁","lion","สิงโต"], ["🐦","bird","นก"], ["🐟","fish","ปลา"], ["🦆","duck","เป็ด"]
-];
-const FRUITS = [
-  ["🍎","apple","แอปเปิล"], ["🍌","banana","กล้วย"], ["🍊","orange","ส้ม"], ["🍇","grapes","องุ่น"], ["🍉","watermelon","แตงโม"],
-  ["🍓","strawberry","สตรอว์เบอร์รี"], ["🍍","pineapple","สับปะรด"], ["🥭","mango","มะม่วง"], ["🥥","coconut","มะพร้าว"], ["🍒","cherry","เชอร์รี"]
-];
-const ALL = ANIMALS.concat(FRUITS);
-const app = document.getElementById("app");
-let queue, index, stars, missed, tried, done;
 
-const shuffle = a => {
-  a = a.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
+<noscript>
+  <div style="font-size:22px;background:#fff;padding:20px;border-radius:20px">
+    เกมยังเล่นไม่ได้ในหน้าจอพรีวิวนี้ค่ะ 🙏<br>กรุณาเปิดไฟล์ด้วยเบราว์เซอร์ เช่น Chrome
+  </div>
+</noscript>
+
+<div class="screen" id="home">
+  <div class="hero">🐰🍓</div>
+  <h1>เกมทายคำ<br>ของใบเตย 💖</h1>
+  <p class="sub">ดูรูป แล้วแตะคำให้ถูกนะคะ</p>
+  <div class="menu">
+    <button class="main" data-play="all">⭐ เล่นทั้งหมด 20 คำ</button>
+    <button data-play="animal">🐶 สัตว์ 10 คำ</button>
+    <button data-play="fruit">🍎 ผลไม้ 10 คำ</button>
+    <button id="toList">📖 ดูคำศัพท์ก่อน</button>
+  </div>
+</div>
+
+<div class="screen" id="game">
+  <div class="top">
+    <button data-home>🏠 หน้าแรก</button>
+    <div class="pill" id="count"></div>
+    <div class="pill">⭐ <span id="score">0</span></div>
+  </div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="play">
+    <div class="card">
+      <div class="pic" id="pic"></div>
+    </div>
+    <div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <div class="choices" id="choices"></div>
+      <button class="next" id="next">ข้อต่อไป ➡️</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="end">
+  <div class="hero">🏆</div>
+  <h1>เก่งมากเลย<br>ใบเตย! 🎉</h1>
+  <div class="stars" id="stars"></div>
+  <p class="sub" id="summary"></p>
+  <div class="menu">
+    <button class="main" id="again">🔁 เล่นอีกครั้ง</button>
+    <button data-home>🏠 หน้าแรก</button>
+  </div>
+</div>
+
+<div class="screen" id="list">
+  <div class="top"><button data-home>🏠 หน้าแรก</button><div class="pill">แตะรูปเพื่อฟังเสียง 🔊</div></div>
+  <div class="list" id="words"></div>
+</div>
+
+<script>
+/* แก้คำศัพท์ได้ตรงนี้: [รูป, คำอังกฤษ, คำแปล] — แต่ละหมวดต้องมีอย่างน้อย 4 คำ */
+var WORDS = {
+  animal: [
+    ["🐱","cat","แมว"], ["🐶","dog","หมา"], ["🐰","rabbit","กระต่าย"], ["🐘","elephant","ช้าง"],
+    ["🐵","monkey","ลิง"], ["🦁","lion","สิงโต"], ["🐯","tiger","เสือ"], ["🐦","bird","นก"],
+    ["🐟","fish","ปลา"], ["🐷","pig","หมู"]
+  ],
+  fruit: [
+    ["🍎","apple","แอปเปิล"], ["🍌","banana","กล้วย"], ["🍊","orange","ส้ม"], ["🍇","grapes","องุ่น"],
+    ["🍉","watermelon","แตงโม"], ["🍓","strawberry","สตรอว์เบอร์รี"], ["🍍","pineapple","สับปะรด"],
+    ["🥭","mango","มะม่วง"], ["🥥","coconut","มะพร้าว"], ["🍐","pear","ลูกแพร์"]
+  ]
 };
 
-function say(text) {
-  if (!("speechSynthesis" in window)) return;
+function $(id){ return document.getElementById(id); }
+function shuffle(a){
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function show(id){
+  [].forEach.call(document.querySelectorAll(".screen"), function(s){ s.classList.toggle("on", s.id === id); });
+  window.scrollTo(0, 0);
+}
+
+/* เสียงอ่านคำ (ใช้เสียงในเครื่อง) */
+function say(text){
+  if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  var u = new SpeechSynthesisUtterance(text);
   u.lang = "en-US"; u.rate = 0.8;
   speechSynthesis.speak(u);
 }
 
-function el(tag, cls, text, onclick) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text) e.textContent = text;
-  if (onclick) e.onclick = onclick;
-  return e;
-}
-
-function show(...nodes) { app.replaceChildren(...nodes); window.scrollTo(0, 0); }
-
-function home() {
-  show(
-    el("div", "pic", "🎀"),
-    el("h1", "", "เกมคำศัพท์ของใบเตย"),
-    el("p", "", "ดูรูป แล้วเลือกคำให้ถูกนะคะ ⭐"),
-    el("button", "btn", "🐶 สัตว์ 10 คำ", () => start(ANIMALS)),
-    el("button", "btn", "🍓 ผลไม้ 10 คำ", () => start(FRUITS)),
-    el("button", "btn", "🌈 รวม 20 คำ", () => start(ALL)),
-    el("button", "btn light", "📖 ฝึกอ่านคำศัพท์ก่อน", words)
-  );
-}
-
-function words() {
-  const grid = el("div", "grid");
-  ALL.forEach(([pic, en, th]) => {
-    const card = el("button", "card", "", () => say(en));
-    card.append(el("span", "", pic), el("b", "", en), th);
-    grid.append(card);
+/* เสียงติ๊งตอนตอบถูก */
+var audio;
+function ding(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  audio = audio || new AC();
+  if (audio.state === "suspended") audio.resume();
+  [660, 880, 1320].forEach(function(f, i){
+    var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.09;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+    o.connect(g); g.connect(audio.destination);
+    o.start(t); o.stop(t + 0.2);
   });
-  show(el("h1", "", "คำศัพท์ 20 คำ"), el("p", "", "แตะการ์ดเพื่อฟังเสียง 🔊"), grid, el("button", "btn", "🏠 กลับหน้าแรก", home));
 }
 
-function start(list) {
-  queue = shuffle(list); index = 0; stars = 0; missed = [];
-  question();
+var mode = "all", queue = [], total = 0, score = 0, firstTry = 0, missed = false, retried = [];
+
+function start(m){
+  mode = m;
+  var list = m === "all" ? WORDS.animal.concat(WORDS.fruit) : WORDS[m];
+  queue = shuffle(list);
+  total = queue.length; score = 0; firstTry = 0; retried = [];
+  show("game");
+  ask();
 }
 
-function question() {
-  const word = queue[index];
-  const [pic, en] = word;
-  tried = false; done = false;
-
-  // ตัวหลอกมาจากหมวดเดียวกัน
-  const group = ANIMALS.includes(word) ? ANIMALS : FRUITS;
-  const choices = shuffle([word, ...shuffle(group.filter(w => w !== word)).slice(0, 2)]);
-
-  const top = el("div", "top");
-  top.append(el("button", "small", "🏠", home), el("div", "", `ข้อ ${index + 1}/${queue.length}`), el("div", "", `⭐ ${stars}`));
-  const bar = el("div", "bar");
-  const fill = el("div");
-  fill.style.width = (index / queue.length * 100) + "%";
-  bar.append(fill);
-  const msg = el("div", "msg");
-  const next = el("div");
-
-  const buttons = choices.map(c => {
-    const b = el("button", "choice", c[1], () => {
-      if (done || b.classList.contains("wrong")) return;
-      if (c === word) {
-        done = true;
-        b.classList.add("right");
-        say(en);
-        const reward = tried ? "💗" : "⭐";
-        if (!tried) stars++;
-        top.lastChild.textContent = `⭐ ${stars}`;
-        msg.textContent = `${tried ? "ถูกแล้ว เก่งมาก" : "เก่งมากใบเตย"} ${reward} ${en} = ${word[2]}`;
-        const pop = el("div", "pop", reward);
-        document.body.append(pop);
-        setTimeout(() => pop.remove(), 900);
-        next.append(el("button", "btn", index + 1 < queue.length ? "ข้อต่อไป ➜" : "ดูดาวของหนู 🎉", () => {
-          index++;
-          index < queue.length ? question() : result();
-        }));
-      } else {
-        if (!tried) missed.push(word);
-        tried = true;
-        b.classList.add("wrong");
-        msg.textContent = "ยังไม่ใช่ ลองอีกทีนะใบเตย 💕";
-      }
-    });
-    return b;
+function ask(){
+  if (!queue.length) return finish();
+  var w = queue[0];
+  missed = false;
+  var group = WORDS.animal.indexOf(w) >= 0 ? WORDS.animal : WORDS.fruit;
+  var others = shuffle(group.filter(function(x){ return x !== w; })).slice(0, 3);
+  $("pic").textContent = w[0];
+  $("msg").textContent = retried.indexOf(w) >= 0 ? "ลองคำนี้อีกทีนะ 💪" : "นี่คืออะไรเอ่ย?";
+  $("count").textContent = "ได้แล้ว " + score + "/" + total;
+  $("score").textContent = score;
+  $("fill").style.width = (score / total * 100) + "%";
+  $("next").style.visibility = "hidden";
+  $("choices").innerHTML = "";
+  shuffle(others.concat([w])).forEach(function(c){
+    var b = document.createElement("button");
+    b.textContent = c[1];
+    b.onclick = function(){ pick(b, c, w); };
+    $("choices").appendChild(b);
   });
-
-  show(top, bar, el("div", "pic", pic), el("button", "small", "🔊 ฟังคำใบ้", () => say(en)), ...buttons, msg, next);
 }
 
-function result() {
-  const nodes = [
-    el("div", "pic", "🏆"),
-    el("h1", "", missed.length ? "ใบเตยเก่งมาก!" : "เต็มเลย! สุดยอดไปเลยใบเตย!"),
-    el("p", "", `ได้ ${stars} ดาว จาก ${queue.length} ข้อ`),
-    el("div", "stars", "⭐".repeat(stars))
-  ];
-  if (missed.length) {
-    const again = missed.slice();
-    nodes.push(
-      el("p", "", "คำที่ควรฝึกอีก: " + again.map(w => `${w[0]} ${w[1]}`).join(", ")),
-      el("button", "btn", "💪 ฝึกคำที่พลาด", () => start(again))
-    );
+function pick(btn, chosen, w){
+  if (chosen !== w) {
+    missed = true;
+    btn.className = "wrong";
+    btn.disabled = true;
+    $("msg").textContent = "เกือบแล้ว ลองใหม่นะ 😊";
+    return;
   }
-  nodes.push(el("button", "btn light", "🏠 เล่นใหม่", home));
-  show(...nodes);
+  [].forEach.call($("choices").children, function(b){ b.disabled = true; });
+  btn.className = "right";
+  queue.shift();
+  ding();
+  say(w[1]); /* ต้องเรียกตอนแตะทันที ไม่งั้นบางเครื่อง (iPad) จะไม่ยอมออกเสียง */
+
+  if (!missed) {
+    score++;
+    if (retried.indexOf(w) < 0) firstTry++;
+    var s = document.createElement("div");
+    s.className = "fly"; s.textContent = "⭐";
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 1000);
+    $("msg").textContent = "ถูกต้อง! ได้ดาว ⭐ " + w[1] + " = " + w[2];
+  } else {
+    /* คำที่เคยตอบผิด จะวนกลับมาถามอีกจนตอบถูกในครั้งเดียว */
+    queue.push(w);
+    if (retried.indexOf(w) < 0) retried.push(w);
+    $("msg").textContent = "ใช่แล้ว " + w[1] + " = " + w[2] + " เดี๋ยวมาเก็บดาวกันนะ";
+  }
+  $("count").textContent = "ได้แล้ว " + score + "/" + total;
+  $("score").textContent = score;
+  $("fill").style.width = (score / total * 100) + "%";
+  $("next").textContent = queue.length ? "ข้อต่อไป ➡️" : "ดูรางวัล 🏆";
+  $("next").style.visibility = "visible";
 }
 
-home();
+function finish(){
+  $("stars").textContent = new Array(score + 1).join("⭐");
+  var text = "ได้ " + score + " ดาว · ตอบถูกตั้งแต่ครั้งแรก " + firstTry + " จาก " + total + " คำ";
+  if (retried.length) {
+    text += " · คำที่ควรทบทวน: " + retried.map(function(w){ return w[0] + " " + w[1]; }).join(", ");
+  }
+  $("summary").textContent = text;
+  show("end");
+}
+
+[].forEach.call(document.querySelectorAll("[data-play]"), function(b){
+  b.onclick = function(){ start(b.getAttribute("data-play")); };
+});
+[].forEach.call(document.querySelectorAll("[data-home]"), function(b){
+  b.onclick = function(){ show("home"); };
+});
+$("next").onclick = ask;
+$("again").onclick = function(){ start(mode); };
+$("toList").onclick = function(){ show("list"); };
+
+WORDS.animal.concat(WORDS.fruit).forEach(function(w){
+  var b = document.createElement("button");
+  b.innerHTML = "<span>" + w[0] + "</span>" + w[1] + "<small>" + w[2] + "</small>";
+  b.onclick = function(){ say(w[1]); };
+  $("words").appendChild(b);
+});
+
+show("home");
 </script>
 </body>
 </html>

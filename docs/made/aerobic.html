@@ -1,106 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>โปสเตอร์เต้นแอโรบิคหมู่บ้าน</title>
+<title>เต้นแอโรบิคหมู่บ้าน จันทร์ พุธ ศุกร์ 17.30 น.</title>
 <style>
-  @page { size: A4 portrait; margin: 0; }
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  body { background:#2b2140; font-family:"Sukhumvit Set","Noto Sans Thai","Leelawadee UI",Thonburi,Tahoma,sans-serif; }
-  .wrap { width:min(100vw, 800px); margin:0 auto; container-type:inline-size; }
-  .poster {
-    width:100cqw; height:141.4cqw; overflow:hidden;
-    background:#ffd60a; color:#1d1135; text-align:center;
-    display:flex; flex-direction:column; font-weight:700; line-height:1.3;
+  /* --u = 1% ของความกว้างโปสเตอร์ ทุกอย่างจึงย่อขยายตามจอ */
+  :root { --u: min(1vw, 5.4px); --ink: #2a0a3d; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #2a0a3d; color: var(--ink);
+    font-family: "Sukhumvit Set", "Noto Sans Thai", "Thonburi", "Leelawadee UI", sans-serif;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
-  .top { background:#d6005c; color:#fff; padding:2cqw 0 3cqw; border-radius:0 0 50% 50% / 0 0 6cqw 6cqw; }
-  .kicker { font-size:6cqw; }
-  h1 { font-size:15.5cqw; line-height:1.35; white-space:nowrap; font-weight:800; }
-  .dancers { display:block; width:56cqw; height:11cqw; margin:0 auto; }
-  .main { flex:1; display:flex; flex-direction:column; justify-content:space-evenly; padding:0 4cqw; }
-  .every { font-size:5.6cqw; }
-  .days { display:flex; gap:2cqw; margin-top:.5cqw; }
-  .days div { flex:1; border-radius:3cqw; border:.8cqw solid #1d1135; font-size:8.4cqw; padding:1cqw 0; font-weight:800; background:#fff; }
-  .days .mon { background:#fff27a; }
-  .days .wed { background:#7ee05a; }
-  .days .fri { background:#7fd4ff; }
-  .time { background:#1d1135; color:#fff; border-radius:4cqw; padding:.5cqw 0; }
-  .time b { display:block; font-size:11.5cqw; line-height:1.25; white-space:nowrap; font-weight:800; }
-  .time span { font-size:6.4cqw; display:block; padding-bottom:1cqw; color:#ffd60a; }
-  .row { display:flex; gap:2.5cqw; }
-  .box { border-radius:4cqw; color:#fff; padding:1cqw 0; display:flex; flex-direction:column; justify-content:center; }
-  .price { flex:0 0 36cqw; background:#006d5b; }
-  .start { flex:1; background:#c43100; }
-  .box small { font-size:5.4cqw; }
-  .box strong { font-size:8.8cqw; line-height:1.25; white-space:nowrap; font-weight:800; }
-  .bring { background:#fff; border:1cqw dashed #d6005c; border-radius:4cqw; margin:0 4cqw 3.5cqw; padding:1cqw 0 1.5cqw; }
-  .bring p { font-size:5.6cqw; color:#d6005c; }
-  .bring strong { display:block; font-size:7.2cqw; white-space:nowrap; font-weight:800; }
-  @media print {
-    body { background:none; }
-    .wrap { width:210mm; }
-    .poster { height:296.5mm; }
+  main { width: calc(var(--u) * 100); margin: 0 auto; background: #ffd60a; text-align: center; overflow: hidden; }
+  h1, h2, p { font-weight: 800; }
+  .nw { white-space: nowrap; }
+
+  header { background: #c4006a; color: #fff; padding: calc(var(--u)*4) calc(var(--u)*3) calc(var(--u)*2); }
+  header .invite { font-size: calc(var(--u)*7); line-height: 1.4; color: #ffe45c; }
+  h1 { font-size: calc(var(--u)*15.5); line-height: 1.3; }
+  header .sub { font-size: calc(var(--u)*8); line-height: 1.4; }
+  .dancers { display: block; width: 86%; margin: calc(var(--u)*2) auto 0; }
+
+  section { padding: calc(var(--u)*3.5) calc(var(--u)*4); }
+  .label { font-size: calc(var(--u)*6.5); line-height: 1.5; }
+
+  .days { display: flex; justify-content: center; gap: calc(var(--u)*3); margin-top: calc(var(--u)*1.5); }
+  .day {
+    width: calc(var(--u)*28); height: calc(var(--u)*22); border: calc(var(--u)*1.2) solid var(--ink);
+    border-radius: calc(var(--u)*5); display: flex; align-items: center; justify-content: center;
+    font-size: calc(var(--u)*9.5); font-weight: 800;
   }
+  /* สีประจำวัน */
+  .mon { background: #fff176; } .wed { background: #6ee07a; } .fri { background: #74d4ff; }
+
+  .time { background: var(--ink); color: #fff; }
+  .time .label { color: #7ff0ff; }
+  .time .big { font-size: calc(var(--u)*12); line-height: 1.3; white-space: nowrap; }
+  .time .say { font-size: calc(var(--u)*6.6); line-height: 1.5; color: #ffe45c; }
+
+  .place { background: #fff; }
+  .place .big { font-size: calc(var(--u)*11); line-height: 1.35; color: #a80059; }
+
+  .pair { display: flex; gap: calc(var(--u)*3); padding: calc(var(--u)*3.5) calc(var(--u)*3); }
+  .box {
+    flex: 1; background: #fff; border: calc(var(--u)*1.2) solid var(--ink); border-radius: calc(var(--u)*5);
+    padding: calc(var(--u)*2) calc(var(--u)*1);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .box .label { font-size: calc(var(--u)*6); }
+  .price .num { font-size: calc(var(--u)*22); line-height: 1.1; font-weight: 800; color: #c4006a; }
+  .start .num { font-size: calc(var(--u)*22); line-height: 1.1; font-weight: 800; color: #00579c; }
+  .box .unit { font-size: calc(var(--u)*7.5); line-height: 1.4; font-weight: 800; }
+
+  .bring { background: #00579c; color: #fff; }
+  .bring .label { color: #ffe45c; font-size: calc(var(--u)*7.5); }
+  .items { display: flex; justify-content: center; gap: calc(var(--u)*4); margin-top: calc(var(--u)*2); }
+  .item { flex: 1; font-size: calc(var(--u)*7); line-height: 1.4; font-weight: 800; }
+  .item svg { display: block; width: calc(var(--u)*20); height: calc(var(--u)*20); margin: 0 auto calc(var(--u)*1); }
+
+  footer { background: #c4006a; color: #fff; padding: calc(var(--u)*3.5) calc(var(--u)*3) calc(var(--u)*5); }
+  footer p { font-size: calc(var(--u)*7.6); line-height: 1.5; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="poster">
-
-  <div class="top">
-    <div class="kicker">ชวนพี่ป้าน้าอา มาขยับร่างกาย!</div>
+<main>
+  <header>
+    <p class="invite">ชวนกันมาขยับร่างกาย</p>
     <h1>เต้นแอโรบิค</h1>
-    <svg class="dancers" viewBox="0 0 300 65" aria-hidden="true">
-      <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <g stroke="#ffd60a"><path d="M25 8 L45 26 L68 22 M45 26 L45 40 L30 60 M45 40 L62 50 L66 62"/></g>
-        <g stroke="#7ee05a"><path d="M125 6 L150 27 L175 6 M150 27 L150 40 L132 61 M150 40 L168 61"/></g>
-        <g stroke="#7fd4ff"><path d="M232 22 L255 26 L275 8 M255 26 L255 40 L238 50 L234 62 M255 40 L270 60"/></g>
+    <p class="sub">สนุก แข็งแรง ไปด้วยกัน</p>
+
+    <svg class="dancers" viewBox="0 0 320 112" aria-hidden="true">
+      <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#ffe45c">
+          <path d="M58 40V70M58 70L42 104M58 70L76 104M58 47L34 30L30 10M58 47L82 30L86 10"/>
+          <circle cx="58" cy="21" r="11" fill="#ffe45c" stroke="none"/>
+        </g>
+        <g stroke="#7ff0ff">
+          <path d="M160 40L156 70M156 70L134 86L136 106M156 70L184 104M159 46L132 54L118 38M159 46L188 36L204 14"/>
+          <circle cx="163" cy="21" r="11" fill="#7ff0ff" stroke="none"/>
+        </g>
+        <g stroke="#9dff8a">
+          <path d="M262 40V70M262 70L246 104M262 70L284 90L280 108M262 47L236 40L226 18M262 47L288 58L304 42"/>
+          <circle cx="262" cy="21" r="11" fill="#9dff8a" stroke="none"/>
+        </g>
       </g>
-      <g><circle cx="45" cy="13" r="8" fill="#ffd60a"/><circle cx="150" cy="13" r="8" fill="#7ee05a"/><circle cx="255" cy="13" r="8" fill="#7fd4ff"/></g>
+      <g fill="#fff">
+        <path d="M108 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM214 62l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM12 52l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+      </g>
     </svg>
+  </header>
+
+  <section>
+    <h2 class="label">ทุกเย็นวัน</h2>
+    <div class="days">
+      <div class="day mon">จันทร์</div>
+      <div class="day wed">พุธ</div>
+      <div class="day fri">ศุกร์</div>
+    </div>
+  </section>
+
+  <section class="time">
+    <h2 class="label">เวลา</h2>
+    <p class="big">17.30–18.30 น.</p>
+    <p class="say"><span class="nw">(ห้าโมงครึ่ง</span> <span class="nw">ถึง หกโมงครึ่งเย็น)</span></p>
+  </section>
+
+  <section class="place">
+    <h2 class="label">ที่</h2>
+    <p class="big">ลานหน้าศาลา</p>
+  </section>
+
+  <div class="pair">
+    <div class="box price">
+      <p class="label">ค่าเต้น คนละ</p>
+      <p class="num">20</p>
+      <p class="unit">บาท</p>
+    </div>
+    <div class="box start">
+      <p class="label">เริ่มวันจันทร์ที่</p>
+      <p class="num">11</p>
+      <p class="unit">มกราคม<br>2570</p>
+    </div>
   </div>
 
-  <div class="main">
-    <div>
-      <div class="every">ทุกเย็นวัน</div>
-      <div class="days">
-        <div class="mon">จันทร์</div>
-        <div class="wed">พุธ</div>
-        <div class="fri">ศุกร์</div>
+  <section class="bring">
+    <h2 class="label">อย่าลืมเอามาเอง</h2>
+    <div class="items">
+      <div class="item">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="40" fill="#fff"/>
+          <rect x="33" y="9" width="14" height="9" rx="2" fill="#c4006a"/>
+          <path d="M33 18h14l8 12v37q0 5-5 5H30q-5 0-5-5V30z" fill="#74d4ff" stroke="#2a0a3d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M26 42h28v15H26z" fill="#fff"/>
+        </svg>
+        น้ำดื่ม
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="40" fill="#fff"/>
+          <rect x="21" y="16" width="38" height="50" rx="4" fill="#ff8a1f" stroke="#2a0a3d" stroke-width="3"/>
+          <path d="M22 51h36M22 58h36" stroke="#fff" stroke-width="4"/>
+          <path d="M26 66v7M33 66v7M40 66v7M47 66v7M54 66v7" stroke="#2a0a3d" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        ผ้าเช็ดเหงื่อ
       </div>
     </div>
+  </section>
 
-    <div class="time">
-      <b>17.30–18.30 น.</b>
-      <span>ณ ลานหน้าศาลา</span>
-    </div>
-
-    <div class="row">
-      <div class="box price"><small>คนละ</small><strong>20 บาท</strong></div>
-      <div class="box start"><small>เริ่มวันจันทร์ที่</small><strong>11 ม.ค. 70</strong></div>
-    </div>
-  </div>
-
-  <div class="bring">
-    <p>อย่าลืมเอามาเองนะจ๊ะ</p>
-    <strong>น้ำดื่ม + ผ้าเช็ดเหงื่อ</strong>
-  </div>
-
-</div>
-</div>
-<script>
-  // ถ้าฟอนต์ของเครื่องกว้างกว่าปกติ ให้ย่อบรรทัดใหญ่ลงจนไม่ล้นกรอบ
-  function fit() {
-    document.querySelectorAll('h1, .time b, .box strong, .bring strong').forEach(function (el) {
-      el.style.fontSize = '';
-      var size = parseFloat(getComputedStyle(el).fontSize);
-      while (el.scrollWidth > el.clientWidth && size > 8) el.style.fontSize = (--size) + 'px';
-    });
-  }
-  addEventListener('load', fit);
-  addEventListener('resize', fit);
-  addEventListener('beforeprint', fit);
-</script>
+  <footer>
+    <p><span class="nw">มาได้ทุกวัย</span> <span class="nw">แล้วเจอกันนะจ๊ะ!</span></p>
+  </footer>
+</main>
 </body>
 </html>

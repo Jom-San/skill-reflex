@@ -73,9 +73,9 @@ class Reflex(unittest.TestCase):
 
     def test_discover_recent_sources_after_a_full_page(self):
         first = [dict(self.repo, full_name='org/top%d' % i) for i in range(100)]
-        fresh = dict(self.repo, full_name='org/fresh', stargazers_count=301, created_at=time.strftime('%Y-%m-%d', time.gmtime(time.time() - 20 * 86400)))
+        fresh = dict(self.repo, full_name='org/fresh', stargazers_count=301, created_at=self.repo['pushed_at'])
         second = [dict(fresh, full_name='org/private', private=True), dict(fresh, full_name='org/no', license=None), dict(fresh, full_name='org/blocked'),
-                  dict(fresh, full_name='org/newborn', created_at=self.repo['pushed_at']), dict(fresh, full_name='org/old', created_at='2001-01-01'), fresh]
+                  dict(fresh, full_name='org/old', created_at='2001-01-01'), fresh]
         def search(path, tok):
             return {'items': second if '&page=2' in path else first}
         def guides(x, *args):
@@ -93,7 +93,7 @@ class Reflex(unittest.TestCase):
         self.assertEqual(len(state), 20)
         self.assertIn('fresh', state)
         self.assertIn('top23', state)
-        self.assertFalse({'private', 'no', 'blocked', 'newborn', 'old'} & state.keys())
+        self.assertFalse({'private', 'no', 'blocked', 'old'} & state.keys())
         self.assertEqual(state['extra']['repo'], 'org/top0')
 
     def test_program_check_only_on_full_refresh(self):
@@ -1587,6 +1587,8 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('org/tools', self.stdout.getvalue())
         with patch.object(sr, 'token', return_value=''), patch.object(sr, 'api', return_value={'items': []}) as asked: sr.find_tools('receipt printer')
         self.assertIn('created:<' + time.strftime('%Y-%m-%d', time.gmtime(time.time() - sr.NEWBORN * 86400)), urllib.parse.unquote(asked.call_args[0][0]))
+        for about, shown in ((dict(created_at=sr.ago(sr.NEWBORN + .01)), True), (dict(created_at=sr.ago(sr.NEWBORN - .01)), False), (dict(created_at=None), False), (dict(created_at='2024-01-01', pushed_at=None), False), (dict(created_at='2024-01-01', private=True), False)):
+            with self.subTest(**about): self.assertEqual(sr.settled(dict(self.repo, **about), sr.cfg()), shown)  # whatever the time zone of this computer
 
     def test_discover_before_the_first_refresh_knows_the_starter_list(self):
         self.leaderboard(b'<a href="/a/b/podcast-one"><a href="/a/b/podcast-two">')
