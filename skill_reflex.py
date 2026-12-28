@@ -882,7 +882,7 @@ LINK_CONSENT = (' With the user’s explicit request or standing permission, rea
 
 
 # Programs use the prompt hook too: a finished background task, another agent, an app that wraps what was typed.
-MACHINE = re.compile(r'\s*(?:\[SYSTEM NOTIFICATION[^<]*)?<(task-notification|agent-message|project_claude_message|relay|wake|system-reminder)\b[^>]*>.*?</\1>(?!(?:(?!<\1\b).)*?</\1>)\s*', re.S)  # a closing tag quoted inside a notice does not end it
+MACHINE = re.compile(r'\s*(?:\[SYSTEM NOTIFICATION[^<]*)?<(task-notification|agent-message|project_claude_message|relay|wake|system-reminder)\b[^>]*>.*?</\1\b[^>]*>(?!(?:(?!<\1\b).)*?</\1\b)\s*', re.S)  # a closing tag quoted inside a notice does not end it
 TYPED = re.compile(r'<(message|cited)\b(?=[^>]*\s(?:from="human"|author="user"))[^>]*>((?:(?!<\1\b).)*)</\1>', re.S)
 
 
