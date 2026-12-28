@@ -68,6 +68,14 @@
    ]
   }
  ],
+ "season": [
+  ["01-01", "01-15", "A savings plan for this year, $200 a month"],
+  ["02-01", "02-14", "Run a Valentine’s promo at my flower shop"],
+  ["08-15", "09-15", "Study plan for the new school term"],
+  ["11-10", "11-30", "Black Friday deal that won’t lose me money"],
+  ["12-01", "12-25", "Christmas gift for my mum under $30"],
+  ["12-26", "12-31", "A savings plan for next year, $200 a month"]
+ ],
  "stalls": [
   {
    "id": "sell",

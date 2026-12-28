@@ -170,7 +170,7 @@ def render():
         'ONCE': html.escape(DATA['once']),
         'VS': versus(),
         'WHY': '<div class="why">%s</div>' % ''.join('<div><p class="big">%s</p><p>%s</p></div>' % (html.escape(a), inline(b)) for a, b in DATA['why']) if DATA['why'] else '',
-        'DATA': json.dumps(dict(tail=DATA['tail'], steps=DATA['steps'], items=data, sets={i: dict(name=s['name'], say=say(s['say']), steps=s['steps'], sample=[markdown(x) for x in chat(i)]) for i, s in SETS.items()}), ensure_ascii=False).replace('</', '<\\/'),
+        'DATA': json.dumps(dict(tail=DATA['tail'], steps=DATA['steps'], season=DATA['season'], items=data, sets={i: dict(name=s['name'], say=say(s['say']), steps=s['steps'], sample=[markdown(x) for x in chat(i)]) for i, s in SETS.items()}), ensure_ascii=False).replace('</', '<\\/'),
     }
     page = re.sub(r'\{\{([A-Z]+)\}\}', lambda m: put[m[1]], page)
     if WORDS: page = page.replace('\u00a0ๆ', ' ๆ')

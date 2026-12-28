@@ -128,6 +128,7 @@
  "\\b(event|workshop|webinar|conference)\\b": "event planning",
  "\\b(support queue|angry customers?|unhappy customers?|support (macros?|sla))\\b": "customer support ops ticket",
  "\\b(inventory|stock (levels?|list|count)|warehouse (stock|inventory|count|list|sheet|spreadsheet|tracker))\\b": "inventory spreadsheet",
+ "\\breverse[- ]?engineer(?:s|ed|ing)?\\b": "reverse engineer browser javascript application",
  "\\b(user research|usability|user testing)\\b": "user research usability",
  "\\b(ux|user experience|user flow|onboarding (flow|screens?))\\b": "onboarding ux interface",
  "\\b(state machine|data model|erd|schema design|class diagram)\\b": "architecture diagram schema",

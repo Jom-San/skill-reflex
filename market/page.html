@@ -324,6 +324,8 @@ async function order(q){
 }
 $('ask').addEventListener('submit',e=>{e.preventDefault();order($('q').value)})
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();order($('q').value)}})
+/* ตัวอย่างอันแรกเปลี่ยนตามช่วงของปี ดูจากวันที่ในเครื่องคนเปิด */
+const day=new Date,md=String(day.getMonth()+101).slice(1)+'-'+String(day.getDate()+100).slice(1),fair=D.season.find(x=>x[0]<=md&&md<=x[1]);if(fair)document.querySelector('.try button').textContent=fair[2]
 for(const b of all('.try button'))b.onclick=()=>{$('q').value=b.textContent;order(b.textContent)}
 
 /* เปิดปิดแผ่นงานด้วยลิงก์ ปุ่มย้อนกลับใช้ได้ */

@@ -19,6 +19,11 @@ class Market(unittest.TestCase):
             self.assertEqual(len(build.chat(s['id'])), len(s['steps']), s['id'])
             for n, i in enumerate(s['steps'], 1): self.assertIn('\n%d. %s' % (n, pack.ITEMS[i]['name']), text, s['id'])
 
+    def test_seasons_come_one_at_a_time(self):
+        rows = pack.DATA['season']
+        for a, b, order in rows: self.assertRegex(a + b, r'^([01]\d-[0-3]\d){2}$'); self.assertLessEqual(a, b); self.assertTrue(order)
+        for x, y in zip(rows, rows[1:]): self.assertLess(x[1], y[0])
+
     def test_the_published_page_matches_its_source(self):
         self.assertEqual((ROOT / 'docs' / build.PAGE).read_text('utf-8'), build.render())
 

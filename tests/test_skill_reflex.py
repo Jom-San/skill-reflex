@@ -534,6 +534,12 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('FFmpeg', sr.hint('ลูกค้าบอกว่า "ช่วยตัดต่อคลิปให้หน่อย"'))
         self.assertFalse(sr.hint('อัปเดตสถานะงานคลิป ยังไม่ต้องทำอะไรเพิ่มครับ'))
 
+    def test_an_order_to_take_something_apart_gets_its_guide(self):
+        with patch.object(sr, 'starter', STARTER):
+            for q in ('ช่วย reverse engineer เว็บนี้ให้หน่อย ว่าทำไมใช้ง่าย', 'reverse engineer this website and tell me why it is so easy to use',
+                      'ลองใช้ reverse engineering ดูเว็บนี้ แล้วทำของเราให้ดีขึ้น'):
+                with self.subTest(q=q): self.assertIn('reverse-engineer-anything', self.names(q))
+
     def test_disk_order_finds_the_safe_move_guide(self):
         folder = self.home / '.claude/skills/shared-safe-move'
         folder.mkdir(parents=True)
