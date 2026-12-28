@@ -106,7 +106,7 @@ class Reflex(unittest.TestCase):
 
     def test_a_refresh_clears_writes_that_a_sandbox_left_behind(self):
         self.lib.mkdir()
-        old, fresh, *own = (self.lib / n for n in ('tmpab12_xyz', 'tmpcd34_xyz', 'tmp-notes.txt', 'tmpdata.csv', 'tmpfile.txt', 'tmpHolidays'))
+        old, fresh, *own = (self.lib / n for n in ('.sr-tmp-ab12_xyz', '.sr-tmp-cd34_xyz', 'tmp-notes.txt', 'tmpdata.csv', 'tmpbudget01', 'tmpHolidays'))
         for f in (old, fresh, *own): f.write_text('{}')
         for f in (old, *own): os.utime(f, (time.time() - 7200,) * 2)
         sr.sync()
@@ -333,9 +333,10 @@ class Reflex(unittest.TestCase):
 
     def test_an_everyday_question_gets_the_one_line(self):
         for q in ('เจ้าของหอไม่คืนเงินประกัน ย้ายออกมาเดือนนึงแล้ว ทำไงดี', 'แม่ผ่าเข่ามาอาทิตย์นึง ต้องระวังอะไรบ้างคะ', 'ลูกถามว่าทำไมเดือนกุมภามี 28 วัน ตอบไม่ถูกเลย',
-                  'my landlord kept the deposit and says it was for paint. is that allowed', 'the washing machine stops halfway and beeps. how long do these things normally last'):
+                  'my landlord kept the deposit and says it was for paint. is that allowed', 'the washing machine stops halfway and beeps. how long do these things normally last',
+                  'can i wash a wool blanket in the machine'):  # the example in the README
             with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q))
-        for q in ('how are you today?', 'วันนี้เป็นไงบ้าง', 'น้ำเปล่าขวดนี้อร่อยดี ได้มาจากตลาดเมื่อเช้า', 'ตลาดไฟไหม้เมื่อคืน โชคดีไม่มีใครเจ็บ', 'วันนี้พอแค่นี้ก่อนนะ ไม่มีอะไรแล้ว', 'perfect, that is exactly what i needed'):
+        for q in ('ชื่อเพลง “เธออยู่ที่ไหน”', 'how are you today?', 'วันนี้เป็นไงบ้าง', 'น้ำเปล่าขวดนี้อร่อยดี ได้มาจากตลาดเมื่อเช้า', 'ตลาดไฟไหม้เมื่อคืน โชคดีไม่มีใครเจ็บ', 'วันนี้พอแค่นี้ก่อนนะ ไม่มีอะไรแล้ว', 'perfect, that is exactly what i needed'):
             with self.subTest(q=q): self.assertEqual(sr.hint(q), '')
 
     def test_everyday_words_are_not_craft_words(self):

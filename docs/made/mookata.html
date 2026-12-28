@@ -86,11 +86,12 @@ function calculate(people, pays) {
   if (beer && !drinkers) return {error:"มีค่าเบียร์ แต่ยังไม่ได้เลือกว่าใครกินเบียร์"};
 
   var exact = people.map(function(p){return food / n + (p.beer && drinkers ? beer / drinkers : 0)});
-  /* ปัดเป็นบาทเต็ม ให้รวมแล้วเท่าบิลพอดี คนที่ออกเงินรับเศษก่อน */
+  /* ปัดเป็นบาทเต็ม ให้รวมแล้วเท่าบิลพอดี เศษตกเฉพาะคนที่หารไม่ลงตัว คนที่ออกเงินรับก่อน */
   var share = exact.map(function(x){return Math.floor(x / 100 + 1e-9) * 100});
   var left = total - share.reduce(function(a,c){return a + c}, 0);
+  var odd = exact.map(function(x,i){return x - share[i] > 1e-6 ? 1 : 0});
   var order = people.map(function(_,i){return i}).sort(function(a,b){
-    return paid[b] - paid[a] || (exact[b] - share[b]) - (exact[a] - share[a]) || a - b;
+    return odd[b] - odd[a] || paid[b] - paid[a] || (exact[b] - share[b]) - (exact[a] - share[a]) || a - b;
   });
   for (var k = 0; left >= 100; k++, left -= 100) share[order[k % n]] += 100;
   share[order[0]] += left;
@@ -110,7 +111,7 @@ function calculate(people, pays) {
 /* ---------- หน้าจอ ---------- */
 (function(){
 if (typeof document === "undefined") return;
-var KEY = "mookata-v1", $ = function(id){return document.getElementById(id)};
+var KEY = "mookata-v2", $ = function(id){return document.getElementById(id)};
 function blankPay(){return {who:0, total:"", beer:"", extra:"1", account:""}}
 function fresh(names){
   return {people:(names || [1,2,3,4,5,6,7].map(function(i){return "เพื่อน " + i})).map(function(n){return {name:n, beer:false}}), pays:[blankPay()]};
@@ -118,7 +119,8 @@ function fresh(names){
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
 if (!S || !S.people || !S.pays) S = fresh();
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+/* เลขบัญชีไม่ถูกจำไว้ในเครื่อง เผื่อใช้เครื่องร่วมกัน */
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S, function(k, v){ return k === "account" ? "" : v; })); } catch(e) {} }
 
 function el(tag, attrs, kids){
   var e = document.createElement(tag);

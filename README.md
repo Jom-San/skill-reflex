@@ -144,9 +144,9 @@ On the larger Claude Opus 5.6 we ran 24 of the everyday orders against no helper
 
 **Why the note is short.** By 27 December it had grown to about 4,000 characters, and on 16 orders for a file it did worse than no helper at all: 4 better, 8 worse, 4 no different. So an everyday order for words alone now gets one short paragraph and nothing else. Other work gets a second one about making a file, and the names of the guides. The rules for guides, tools and plugins come when the agent opens one. The 27 to 4 that stood here before belongs to an older, longer brief.
 
-**Everyday questions.** A question on a subject no word list knows, like "cooked rice sat out all night, can i still fry it", used to get nothing. Now a question of ordinary length gets that same short paragraph. We compared answers with and without it on 54 questions that Codex wrote after the rule was made, half of them from people asking about their own trade: 31 came out better, 7 worse and 16 no different. They took 15 seconds instead of 9 on average.
+**Everyday questions.** A question on a subject no word list knows, like "can i wash a wool blanket in the machine", used to get nothing. Now one of ordinary length gets that same short paragraph, if its wording shows that it is a question. Some are still missed, such as a question at the end of a story about what somebody else said. Codex made up 54 questions after the rule was written, 27 on everyday matters and 27 from people asking about their own trade, and we compared the answers with and without the paragraph: 31 came out better, 7 worse and 16 no different. They took 15 seconds instead of 9 on average.
 
-When does it speak? We tried 112 other messages, written by Codex and not used to build this version. A note came with 68 of the 72 requests, and stayed away from 32 of the 40 messages that asked for nothing.
+When does it speak? We tried 112 messages that Codex made up and that were not used to build this version, the 27 everyday questions above among them. A note came with 68 of the 72 requests, and stayed away from 32 of the 40 messages that asked for nothing.
 
 ## Why this and not something else
 
@@ -213,11 +213,11 @@ Not yet: Antigravity (its install needs a signed-in account and has not been tes
 
 ## Safety and privacy
 
-- Guides are text written by strangers. The note to the agent says so, and says they grant no permission.
+- Guides are text written by strangers. `show` tells the agent so before it prints one, and says that a guide grants no permission.
 - A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading or sending keys, switching checks off, hiding things from you, hidden characters). Several of these checks follow ideas from [AgentShield](https://github.com/affaan-m/agentshield) (MIT). It is a filter, not proof. Read a guide before you trust it with something important.
 - In Claude Code, `install` also allows three commands without asking: this tool's `show`, `find` and `tools`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
 - Only the text of a guide (`SKILL.md`) is downloaded, never the scripts beside it. Nothing from those repositories is installed or run by this tool.
-- Your messages never leave your computer through this tool. GitHub sees only fixed search queries and file downloads (this tool's own word lists among them), plus the words given to `live` and `tools` and the names of the projects `discover` asks about. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
+- Your messages never leave your computer through this tool. GitHub sees only fixed search queries, the names of the projects whose file lists and guides are fetched (for the library, by `add`, or for this tool's own words and updates), the words given to `live` and `tools`, and the names of up to ten projects each time `discover` looks for a skill. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
 - No model is called to make the suggestion. It takes one to two tenths of a second.
 
 ## Finding a missing skill
@@ -228,7 +228,7 @@ The Claude Code plugin can suggest this lookup. Standard prompt hooks installed 
 
 The command fetches the same public page for every search and matches English keywords on your computer. The site sees a page request, including your IP address. It receives no keywords, chat, files or GitHub credentials from Skill Reflex.
 
-Anyone can get listed there under the name of a well-known skill, and [in December 2026 password-stealing copies were](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh). So GitHub is asked about the best matches, ten projects at most, and each is shown, with its owner, only if its project has an open licence, is at least 14 days old and, unless you change the settings, has 300 stars or more and work in the last 400 days. GitHub learns which projects were looked up, not your words. The guide itself is not checked, and an audit result on that site is no proof: read the guide before deciding. Discovery never installs anything.
+Anyone can get listed there under the name of a well-known skill, and [in December 2026 password-stealing copies were](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh). So GitHub is asked about the best matches, ten projects at most, and each is shown, with its owner, only if its project has an open licence, is at least 14 days old and, unless you change the settings, has 300 stars or more and work in about the last 400 days. GitHub learns which projects were looked up, not your words. The guide itself is not checked, and an audit result on that site is no proof: read the guide before deciding. Discovery never installs anything.
 
 ## Undo
 
@@ -258,7 +258,7 @@ No. Matching happens on your computer; see [Safety and privacy](#safety-and-priv
 
 ## Details
 
-A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (repositories with an open licence, 300 stars or more, active in the last 400 days) and refreshes it every hour while you work. Without a GitHub sign-in it checks up to 45 repositories. With `gh auth login` or `GITHUB_TOKEN`, it checks up to three pages per topic. When the library fills up, it reserves up to 24 places (at most 5% of the limit) for projects created in the last 60 days, one guide per project. Pins come first. Eligible guides already in the bundled list have priority over other newcomers. The daily catalog build updates the website counts and checks the examples in all three languages before publishing.
+A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (by default, repositories with an open licence, 300 stars or more and work in about the last 400 days; projects you pin and the list that came with the tool are not held to the stars and the days) and refreshes it every hour while you work. Without a GitHub sign-in it checks up to 45 repositories. With `gh auth login` or `GITHUB_TOKEN`, it checks up to three pages per topic. When the library fills up, it reserves up to 24 places (at most 5% of the limit) for projects created in the last 60 days, one guide per project. Pins come first. Eligible guides already in the bundled list have priority over other newcomers. The daily catalog build updates the website counts and checks the examples in all three languages before publishing.
 
 Python 3.9 or newer, no packages. macOS, Linux and Windows.
 
@@ -305,7 +305,7 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 }
 ```
 
-Each line is a pattern and the English words it stands for. `_ask` recognizes requests. `_problem` catches implied requests for help, `_dismiss` filters cancellations and reported speech, and `_quiet` filters conversational messages before guide matching. `_question`, `_do` and `_go_on` are optional: a plain question, words that make it an order after all, and follow-ups such as "make it shorter". They keep the brief away. `_asked` is optional too: the words that show a question anywhere in a message, so that a question on any subject gets the short paragraph. Tools for a kind of job are in `tools.json`; every day abandoned ones are dropped.
+Each line is a pattern and the English words it stands for. `_ask` recognizes requests. `_problem` catches implied requests for help, `_dismiss` filters cancellations and reported speech, and `_quiet` filters conversational messages before guide matching. `_question`, `_do` and `_go_on` are optional: a plain question, words that make it an order after all, and follow-ups such as "make it shorter". They keep the brief away. `_asked` is optional too: the words that show a question anywhere in a message, so that a question of ordinary length gets the short paragraph when no guide fits and none of the filters above held it back. Tools for a kind of job are in `tools.json`; every day abandoned ones are dropped.
 
 **Limits.** It matches words, it does not understand the message. A guide that is not in the library yet is fetched from GitHub when it is opened, so that needs a connection. Unusual wording gets no suggestion, and some suggestions will not fit; the agent is told to skip those.
 
@@ -353,7 +353,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 - เทียบแบบปิดชื่อกับคำสั่งใหม่ 224 ข้อใน Claude Code (Claude Sonnet 5.6) ดีกว่าไม่มีตัวช่วย 98 ข้อ แย่กว่า 30 ไม่ต่างกัน 96 เห็นชัดสุดคือของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น ดีกว่า 16 ไม่แย่กว่าเลย ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์
 - งานที่ต้องใช้เครื่องมือ เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ AI เปิดดูรายการเครื่องมือฟรีที่เตรียมไว้ได้ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
 - เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำขอบคุณ ส่วนใหญ่จะไม่มีอะไรเพิ่มเข้าไป
-- ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด
+- ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด GitHub เห็นแค่คำค้นชุดตายตัว ชื่อโครงการของคู่มือที่ไปหยิบหรือไปตรวจ และคำค้นสั้น ๆ ที่ AI เลือกเองตอนหาเครื่องมือ
 - คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองช่วยคัด แต่ไม่ได้รับประกันว่าปลอดภัยทุกอัน เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ
 - ติดตั้งครั้งเดียวไม่ต้องลงใหม่ ข้อมูลคลังรีเฟรชเองระหว่างใช้งาน ส่วนการอัปเดตตัวโปรแกรมปิดไว้เป็นค่าเริ่มต้น (เฉพาะการติดตั้งผ่าน Git ใน `~/.skill-reflex/app` บน `main`) ผู้ใช้เดิมรัน `python3 ~/.skill-reflex/app/skill_reflex.py update` ครั้งเดียว แล้วใช้ `auto-update on` / `auto-update off` / `status` / `rollback` (Windows PowerShell ใช้ `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ...`) หรือบอก AI ในเครื่องให้รันแทนได้ เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว `status` จะแสดงรุ่นที่เก็บไว้ คำสั่ง `rollback` จะย้อนกลับไปรุ่นนั้น ปิดอัปเดตอัตโนมัติ และคงคลังกับการตั้งค่าไว้เหมือนเดิม
 - เลิกใช้: `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วลบโฟลเดอร์ `~/.skill-reflex`

@@ -42,7 +42,7 @@ def load(name, default):
 def atomic_write(path, data, mode_from=None):
     import tempfile
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    tmp = tempfile.NamedTemporaryFile(prefix='.sr-tmp-', dir=path.parent, delete=False)
     try:
         with tmp: tmp.write(data)
         if mode_from: shutil.copymode(mode_from, tmp.name)
@@ -213,9 +213,9 @@ def _sync(only, quiet, seconds):
         if not try_lock(lock):
             if quiet: return
             raise RuntimeError('another refresh is running')
-        for f in HOME.glob('tmp????????'):  # some sandboxes let atomic_write make its file but not rename or remove it
+        for f in HOME.glob('.sr-tmp-*'):  # some sandboxes let atomic_write make its file but not rename or remove it
             try:
-                if re.fullmatch('tmp[a-z0-9_]{8}', f.name) and time.time() - f.lstat().st_mtime > 3600: f.unlink()
+                if time.time() - f.lstat().st_mtime > 3600: f.unlink()
             except OSError: pass
         c, tok, t0 = cfg(), token(), time.time()
         state, seen, bad = load('state.json', {}), load('repos.json', {}), load('quarantine.json', {})
@@ -1138,7 +1138,7 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     wide = len(re.findall('[\u3040-\u9fff\uac00-\ud7af]', text))  # one such character says about as much as three letters
     long = len(text.strip()) + 2 * wide >= 24
     unknown = long and not covered
-    if line and covered and long and not got and not order and asked(text): return '[skill-reflex] ' + line  # an everyday question no word list knows: silence lost to this line
+    if line and covered and long and not got and not order and asked(_unquoted(text)): return '[skill-reflex] ' + line  # an everyday question no word list knows: silence lost to this line
     plain = line and covered and {x.lower() for x in groups} <= EVERYDAY | LOOSE and everyday(text) >= (.6 if order else .9)
     # An everyday order for words alone gets one line and nothing else: with guides and tools beside it, the answers lost to that line.
     if line and (plain or order and groups and set(groups) <= EVERYDAY and not kits(_unquoted(text))) and not re.search(FILES, low) and not any(x[0]['name'] in named or named_collection(x[0]['repo'], raw) for x in got):
