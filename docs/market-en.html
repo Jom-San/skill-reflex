@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skill Market</title>
 <meta name="claude:search" content="A market of ready orders for ChatGPT, Claude and Gemini, set out on stalls by real work: selling, office work, money and contracts. Type what you want or take a job off a shelf, add your own words, then copy it into an AI app. It looks like a street market with striped awnings, and the goods are real AI answers">
-<meta name="description" content="Say what you want. Take a job off a shelf, add your words and paste it into ChatGPT, Claude or Gemini. All free, no sign-up">
+<meta name="description" content="Say what you want. Take a job off a shelf, add your words and paste it into ChatGPT, Claude or Gemini. The whole market is free">
 <meta name="theme-color" content="#275eee">
 <link rel="canonical" href="https://jom-san.github.io/skill-reflex/market-en.html">
 <link rel="alternate" hreflang="th" href="https://jom-san.github.io/skill-reflex/market.html">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://jom-san.github.io/skill-reflex/market-en.html">
 <meta property="og:title" content="Skill Market. Say what you want">
-<meta property="og:description" content="Take a job off a shelf, add your words and paste it into ChatGPT, Claude or Gemini. All free, no sign-up">
+<meta property="og:description" content="Take a job off a shelf, add your words and paste it into ChatGPT, Claude or Gemini. The whole market is free">
 <meta property="og:image" content="https://jom-san.github.io/skill-reflex/market-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -57,7 +57,7 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 #ask textarea{border:0;background:none;resize:none;font-size:19px;line-height:1.55;outline:0;width:100%;min-height:62px;padding:0;field-sizing:content;max-height:220px}
 #ask:focus-within{outline:3px solid var(--neon);outline-offset:3px}
 #ask ::placeholder{color:var(--L,#6d7587) var(--D,#97a2bd);opacity:1}
-.go1{background:#151920;color:#fff;border:0;border-radius:14px;font-weight:650;padding:0 24px;height:52px;font-size:18px}
+.go1{background:#151920;color:#fff;border:0;border-radius:14px;font-weight:650;padding:0 18px;height:52px;font-size:18px}
 :root .hero .go1{background:var(--neon);color:#151920}
 .try{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:16px;align-items:center}
 .try button{background:#0000002b;border:0;color:#fff;border-radius:22px;padding:6px 16px;min-height:44px;text-align:left}
@@ -92,7 +92,7 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 .piece:hover img,.piece:focus-visible img{transform:translateY(-8px)}.piece .tag span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 
 .jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.jump div{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding-block:9px}.jump div::-webkit-scrollbar{display:none}
+.jump div{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding-block:9px;padding-right:72px;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(90deg,#000 calc(100% - 72px),#0000 calc(100% - 12px))}.jump div:has(:focus-visible){--m:none}.jump div::-webkit-scrollbar{display:none}
 .jump a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
 .jump a:hover,.jump a.on{background:var(--L,#edf1f8) var(--D,#1d2541)}.jump i{width:11px;height:11px;border-radius:50%;background:var(--c)}
 
@@ -139,9 +139,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .quick{height:fit-content;max-height:calc(100dvh - 22px);margin-top:auto}.sh>header img{width:58px;height:auto;margin:-2px 0 -11px;align-self:end}.quick header i,dialog:not(.quick) header img{display:none}
 #rf{flex:1;display:grid}#rf iframe{border:0;width:100%;height:100%;background:#fff}#rq{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .bar{border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
-.bar p{font-size:15.5px;line-height:1.5;margin-bottom:8px;text-align:center;color:var(--soft)}.bar p.ok{color:var(--L,#106b2f) var(--D,#8be0a4);font-weight:650}.bar p.bad{color:var(--L,#a3160c) var(--D,#ffb3a7);font-weight:650}
+.bar p{font-size:15.5px;line-height:1.5;text-wrap:balance;margin-bottom:8px;text-align:center;color:var(--soft)}.bar p.ok{color:var(--L,#106b2f) var(--D,#8be0a4);font-weight:650}.bar p.bad{color:var(--L,#a3160c) var(--D,#ffb3a7);font-weight:650}
 .bar div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bar a{display:grid;place-content:center;text-align:center;line-height:1.3;min-height:56px;border-radius:14px;background:var(--act);color:var(--on);text-decoration:none;font-weight:650;font-size:17px}
-.bar small{font-size:13px;font-weight:400}.bar .btn{grid-column:1/-1;margin:0;background:var(--act);color:var(--on)!important}.bar button:not(.btn){grid-column:1/-1;min-height:46px;border:0;background:none;color:var(--act);font-weight:600}
+.bar small{display:block;font-size:13px;font-weight:400}.bar .btn{grid-column:1/-1;margin:0;background:var(--act);color:var(--on)!important}.bar button:not(.btn){grid-column:1/-1;min-height:46px;border:0;background:none;color:var(--act);font-weight:600}
 @media(min-width:760px){
  .take .cols,.why,.vs{grid-template-columns:1fr 1fr}.take .cols{gap:48px}
  dialog{width:min(1080px,94vw);height:min(820px,92dvh);margin:auto;border-radius:24px}
@@ -162,8 +162,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
  <nav class="wrap top"><a class="logo" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#275eee" d="m18 1 17 9-17 9L1 10z"/><path fill="#7546d9" d="m1 15 17 9 17-9v6l-17 9-17-9z"/><path fill="#117979" d="m1 24 17 9 17-9v3L18 36 1 27z"/></svg>Skill Market</a><a href="market.html" lang="th">ไทย</a></nav>
  <div class="wrap hin">
   <h1>Say what<br>you want</h1>
-  <p>Just like texting a friend<br>Free, no sign-up</p>
-  <form id="ask"><img src="sati-peek.webp" width="315" height="281" alt="Sati, the little bear who minds the market"><label for="q">What can I help with today?</label><textarea id="q" rows="2" placeholder="For example: Instagram caption for second-hand shirts, $8 each" enterkeyhint="go"></textarea><button class="go1">Go</button></form>
+  <p>Just like texting a friend<br>Pick an AI to do it, free</p>
+  <form id="ask"><img src="sati-peek.webp" width="315" height="281" alt="Sati, the little bear who minds the market"><label for="q">What can I help with today?</label><textarea id="q" rows="2" placeholder="For example: Instagram caption for second-hand shirts, $8 each" enterkeyhint="go"></textarea><button class="go1">Pick an AI</button></form>
   <div class="try"><button type="button">Customer is angry about a late parcel. What do I say?</button><button type="button" id="lost">I can’t think of anything</button></div>
  </div>
 </header>
@@ -213,7 +213,7 @@ $16, or 2 for $30, plus shipping.
   </div>
   <div class="out" id="out"></div>
  </div>
- <div class="bar"><p id="said" role="status"></p><div><a href="https://chatgpt.com/" data-q target="_blank" rel="noopener">ChatGPT<small></small></a><a href="https://claude.ai/new" data-q target="_blank" rel="noopener">Claude<small></small></a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini<small></small></a><button type="button" id="copy">Just copy</button></div></div>
+ <div class="bar"><p id="said" role="status"></p><div><a href="https://chatgpt.com/" data-q target="_blank" rel="noopener">ChatGPT<small></small></a><a href="https://claude.ai/new" data-q target="_blank" rel="noopener">Claude<small></small></a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini<small></small></a><button type="button" id="copy">Just copy<small></small></button></div></div>
 </div></dialog>
 
 <dialog id="real" aria-labelledby="rn" data-c="made"><div class="sh">
@@ -271,14 +271,14 @@ function text(){
 function filled(){let k=0;const v=[];return cur.say.map(x=>{if(x[0]==='t')return x[1];const a=val(blanks[k++]),long=x[2].includes('\n');v.push(a||(long?'('+x[1]+')':'(not told yet: '+x[1]+')'));return long?'\0':' \0 '}).join('').replace(/ +(?=[ .,?!:;])/g,'').replace(/ \n/g,'\n').trim().replace(/\0/g,()=>v.shift())}
 function tell(ok,bad){
  const s=$('said')
- s.className=bad?'bad':ok?'ok':'';s.textContent=ok||((cur?blanks.some(val):$('own').value.trim())?tip||'New to this? Press ChatGPT, no sign-up':'No need to fill it in. The AI will ask you')
+ s.className=bad?'bad':ok?'ok':'';s.textContent=ok||((cur?blanks.some(val):$('own').value.trim())?tip||'No account yet? Try ChatGPT first, it may not ask for one':'No need to fill it in. The AI will ask you')
  aim($('full').textContent=text())
 }
 /* ข้อความไปกับลิงก์ เปิดแอปแล้วไม่ต้องวางเอง Gemini ไม่มีทางนี้ · shortcut: ลองจริงที่ลิงก์ยาว 2,000 ตัว เกิน 4,000 ให้วางเองจนกว่าจะได้ลอง
    เปิดหน้านี้จากแชตไลน์ ให้แอปแชตเปิดข้างนอก ไม่งั้นจะเจอหน้าที่ยังไม่ได้ล็อกอิน · developers.line.biz using-line-url-scheme */
 const apps=all('#sheet .bar a'),line=/\bLine\//.test(navigator.userAgent)&&'openExternalBrowser=1';for(const a of apps)a.home=a.href
 const HUSH=new RegExp(D.hush,'i') // คำที่ไม่ใส่ในลิงก์ รายการอยู่ใน build.py
-function aim(s){let q='';try{q=encodeURIComponent(s)}catch{}for(const a of apps){a.full='q'in a.dataset&&!!q&&q.length<4000&&!HUSH.test(cur?$('say').textContent:$('own').value);const x=[a.full&&'q='+q,line].filter(Boolean).join('&');a.href=a.home+(x&&'?'+x);a.lastChild.textContent=a.full?'':'you paste it'}}
+function aim(s){let q='';try{q=encodeURIComponent(s)}catch{}for(const a of apps){a.full='q'in a.dataset&&!!q&&q.length<4000&&!HUSH.test(cur?$('say').textContent:$('own').value);const x=[a.full&&'q='+q,line].filter(Boolean).join('&');a.href=a.home+(x&&'?'+x);a.lastChild.textContent=a.full?'with your text':'you paste it'}$('copy').lastChild.textContent=apps[0].full?'keeps your text out of the link and browser history':''}
 function attach(quick){const F=now.map(i=>T[i].facts).filter(Boolean);$('facts').hidden=!F.length;$('facts').innerHTML=F.map(f=>(quick?'<details><summary>Also sends: ':'<b>')+esc(f.title.replace(/^[^:]*: /,''))+(quick?'</summary><ul>':'</b><ul>')+f.lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>Checked '+esc(f.on)+' from '+f.src.map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join(' and ')+'</p>'+(quick?'</details>':'')).join('')}
 function draw(ids,order,why,set){
  const quick=order!=null;from=order;if(order!==$('q').value.trim()&&kept.get(from)){order=kept.get(from);ids=pick(order)}tip=why;now=ids;const t=ids.length===1?T[ids[0]]:null;cur=quick?null:set||t;typed=quick&&['',order].includes($('q').value.trim());$('sheet').classList.toggle('quick',quick)
