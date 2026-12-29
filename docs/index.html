@@ -325,9 +325,9 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
     <path d="M300 0 C300 43 500 6 500 60" stroke="#158f91"/>
    </svg>
    <ol id="stages">
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M3 12h26M12 12v15M8 8.5h.1m4 0h.1"/></svg><strong>Design the page</strong><code>taste-skill</code></li>
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20M6 16h20M6 24h20"/><g stroke-width="4.7"><path d="M11 7v2m10 6v2m-8 6v2"/></g></svg><strong>Check accessibility</strong><code>accessibility-engineering</code></li>
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m10 16 4 4 8-9"/></svg><strong>Test in a browser</strong><code>e2e-testing</code></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M3 12h26M12 12v15M8 8.5h.1m4 0h.1"/></svg><strong>Design the page</strong><code>landing-page-design</code></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20M6 16h20M6 24h20"/><g stroke-width="4.7"><path d="M11 7v2m10 6v2m-8 6v2"/></g></svg><strong>Check accessibility</strong><code>wcag-audit-patterns</code></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m10 16 4 4 8-9"/></svg><strong>Test in a browser</strong><code>browser-testing-with-devtools</code></li>
    </ol>
    <p id="accept">Can someone use the main button by keyboard and on a small screen?</p>
   </div>
@@ -659,14 +659,14 @@ const zh = {
  "pick": "选一条消息"
 }
 const locales = {en,th,zh}
-const librarySize = [1714, 122]
+const librarySize = [1408, 88]
 const [guides, sources] = librarySize.map(n => n.toLocaleString('en-US'))
 en.note = `Tested against ${guides} public guides from ${sources} repositories. Your own guides can change the matches.`
 th.note = `ทดสอบกับคู่มือสาธารณะ ${guides} เล่มจาก ${sources} แหล่ง ถ้าคุณมีคู่มือในเครื่อง ผลที่ได้อาจต่างออกไป`
 zh.note = `使用来自 ${sources} 个代码库的 ${guides} 份公开指南实测。添加自己的指南后，匹配结果可能有所不同。`
-const workflowGuides = {"en": [["taste-skill", "accessibility-engineering", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]], "th": [["frontend-ui-engineering", "better-accessibility", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]], "zh": [["frontend-ui-engineering", "better-accessibility", "e2e-testing"], ["minimax-xlsx", "pptx-generator", "make-pdf"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]]}
-const runs = {"en": [["Make an Excel sheet to track my stock.", [["minimax-xlsx", "spreadsheet xlsx excel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["Make a landing page for my bakery.", [["taste-skill", "frontend design website taste"]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]], "th": [["ทำตาราง Excel คุมสต็อกให้หน่อย", [["minimax-xlsx", "spreadsheet xlsx excel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-skill", "frontend design website taste"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]}
-runs.zh = [["帮我看看这份租房合同，哪些条款需要留意？", [["general-counsel-advisor", "legal contract review counsel"]]], ["把这份会议记录做成六页幻灯片", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["帮面包店做一个网站", [["taste-skill", "frontend design website taste"]]], ["帮我写登录功能的测试", [["tdd", "tdd test testing"], ["security-review", "security review auth"]]]]
+const workflowGuides = {"en": [["landing-page-design", "wcag-audit-patterns", "browser-testing-with-devtools"], ["minimax-xlsx", "pptx-generator", "pdf-en"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]], "th": [["taste-design", "wcag-audit-patterns", "browser-testing-with-devtools"], ["minimax-xlsx", "pptx-generator", "pdf-en"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]], "zh": [["taste-design", "wcag-audit-patterns", "browser-testing-with-devtools"], ["minimax-xlsx", "pptx-generator", "pdf-zh"], ["debugging-and-error-recovery", "tdd", "code-review-and-quality"]]}
+const runs = {"en": [["Make an Excel sheet to track my stock.", [["minimax-xlsx", "spreadsheet xlsx excel"]]], ["Turn these meeting notes into a 6 slide deck for the quarterly review.", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["Make a landing page for my bakery.", [["taste-design", "frontend design website taste"]]], ["Write unit tests for the login function in auth.py.", [["tdd", "tdd test testing"]]]], "th": [["ทำตาราง Excel คุมสต็อกให้หน่อย", [["minimax-xlsx", "spreadsheet xlsx excel"]]], ["ทำสไลด์ 6 หน้าจากบันทึกการประชุมนี้", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["ทำหน้าเว็บร้านเบเกอรี่ให้หน่อย", [["taste-design", "frontend design website taste"]]], ["ช่วยเขียนเทสต์ให้ฟังก์ชันล็อกอินใน auth.py", [["tdd", "tdd test testing"]]]]}
+runs.zh = [["帮我看看这份租房合同，哪些条款需要留意？", [["general-counsel-advisor", "legal contract review counsel"]]], ["把这份会议记录做成六页幻灯片", [["summarize-meeting", "meeting transcript minutes summarize"], ["pptx-generator", "slides presentation deck pptx"]]], ["帮面包店做一个网站", [["taste-design", "frontend design website taste"]]], ["帮我写登录功能的测试", [["tdd", "tdd test testing"]]]]
 const bye = { zh: '谢谢你', en: 'thanks, keep going', th: 'ขอบคุณ ทำต่อเลย' }
 const still = matchMedia('(prefers-reduced-motion: reduce)'), sleep = ms => new Promise(r => setTimeout(r, ms))
 let lang = 'en', now = 0, turn = 0, seen = false
