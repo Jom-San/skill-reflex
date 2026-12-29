@@ -819,11 +819,12 @@ class Reflex(unittest.TestCase):
         """The rule "a report alone does not authorize changes" made agents name the cause and change nothing, from the note and from the page alike."""
         page = (sr.HERE / 'skills/skill-reflex/SKILL.md').read_text(encoding='utf-8')
         for text in (sr.PROBLEM, page):
-            for act in ('fix it', 'say not to change it yet, explain and stop'): self.assertIn(act, text)
+            self.assertIn('fix it', text)
             for old in ('does not authorize', 'until they say so', 'grants no permission to change'): self.assertNotIn(old, text)
             ask = ' '.join(re.findall(r'Ask before [^.]*\.', text))
             for act in ('delet', 'send', 'install', 'pay', r'publish|post', 'chang(?:e|ing) real records'): self.assertRegex(ask, act)
-            self.assertIn('If they only want the cause or say not to change it yet, explain and stop.', text)
+        self.assertIn('If they only want the cause or say not to change it yet, explain and stop.', sr.PROBLEM)
+        for text in (page, sr.data('brief.txt'), json.loads(sr.data('lang/en.json'))['_told']): self.assertIn('If they say to leave it for now, or that they are only telling you, change nothing', text)
         self.library()
         for q in ('The export button does nothing', 'เครื่องเต็มอีกแล้ว'): 
             self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.PROBLEM)  # the two examples in README.md
