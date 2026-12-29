@@ -20,13 +20,13 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SKILL_REFLEX_HOME: ${{ runner.temp }}/library
         run: |
+          python skill_reflex.py sync
           python skill_reflex.py catalog
-          python .github/examples.py
           python -m unittest discover -s tests
       - name: Commit if changed
         run: |
-          git diff --quiet -- catalog.md starter.json projects.json tools.json docs/index.html && exit 0
+          git diff --quiet -- catalog.md starter.json tools.json docs/index.html && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Rebuild the catalogue' -- catalog.md starter.json projects.json tools.json docs/index.html
+          git commit -m 'Rebuild the catalogue' -- catalog.md starter.json tools.json docs/index.html
           git push
