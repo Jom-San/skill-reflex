@@ -812,37 +812,42 @@ EVERYDAY = {'accounting finance budget statement', 'ads paid creative', 'article
 # Craft words that everyday orders use too ("ทำคลิป", "มือถือ", "ร้านพัง"): on orders it had not seen, the picker was right 378 times of 405 when it disagreed with these.
 LOOSE = {'cohort retention churn analysis', 'deep research source', 'frontend design website taste', 'frontend ui interface responsive', 'image generation edit', 'infographic poster print', 'kpi dashboard',
     'mobile native phone', 'performance optimization', 'spreadsheet xlsx excel', 'systematic debugging error root cause bug', 'video editing trim clip', 'whatsapp', 'telegram', 'gmail'}
-# Something to look at, hang up, print or click is wanted, or a file is. A making word reaches its thing across a few words, but not across "for" or "about". \w and \W share no character, so pasted dashes cannot make it try every split.
-FEW = r"(?:(?!(?:for|on|in|like|from|about|to)\b)\w+\W+){0,6}?"
-THING = (r"(?:posters?|flyers?|leaflets?|brochures?|charts?|invit(?:e|ation)s?|(?:greeting|birthday|business|flash|menu|loyalty|thank[ -]you) ?cards?(?! (?:message|wording|text|verse|poem)s?)|bookmarks?"
-         r"|(?:door|shop|wall|warning|kitchen|staff|wanted|window|counter|sale|stall) signs?)")
-FILES = (r"(?<![a-z])(?:excel|xlsx|powerpoint|pptx|html|printables?|print[ -]?outs?|infographics?|(?:as|in|into|to|an?|ms|microsoft) (?:word (?:doc|document|file)|(?:clean |simple |single |one[ -]page )?(?:pdf|csv|docx))|(?:in|as|into|ms|microsoft) word(?! for)"
-         r"|(?:to|can|ready to|and|then|i'll|will) print(?! shop)|print (?:it|this|them|that|and|on(?! demand)|at)|(?:on|for) (?:the|my|our) fridge(?! repair)|fridge (?:door|sc?h?e\w*|chart|list|calendar)|(?<!to )(?<!and )(?<!we )signs? for (?:the|my|our)"
-         r"|(?:make|create|design|draw|build|need|want|do|put together|whip up|get|write|prepare)\W+" + FEW + THING +
-         r"|^\W*" + FEW + r"(?!invit)" + THING + r"(?= (?:for|about|with|of|design|picture)\b|,|\W*$)"  # "a poster for our garage sale" holds no making word at all
-         r"|(?:make|create|cut|edit|trim)\W+" + FEW + r"(?:video|clip|reel|slide ?show)s?(?! (?:calendar|call|caption|description|edit(?:ing|or)|idea|name|outline|plan|sc?r?ipt|title|topic))"
-         r"|(?:make|create|design|build|code)\W+" + FEW + r"(?:web ?(?:page|site)|site|landing page|html page|sign(?! (?:language|off|up)))s?)(?![a-z])"
-         r"|(?<!โปร)ไฟล์|เอ็กเซล|พาวเวอร์พอยต์|เป็นพีดีเอฟ|(?:^\W*(?:รบกวน|อยาก)?|(?<!คน)ช่วย)ตัด(?:ต่อ)?(?:คลิป|วิดีโอ|วีดีโอ)|(?:คลิป|วิดีโอ|วีดีโอ).{0,30}จากรูป|ปริ้น|ปรินต์|พิมพ์ออก|แบบฟอร์ม|เบราว์เซอร์|(?:ทำ|สร้าง|ออกแบบ|วาด|ขอ|อยากได้|เขียน)(?:แผ่น|หน้า)?(?:โปสเตอร์|ป้าย|ใบปลิว|โบรชัวร์|พับ|อินโฟ|บัตรเชิญ|การ์ด|เว็บ|กราฟ|รูป|ภาพ(?!รวม|ลักษณ์|พจน์))")
 CODE = r'`|\w\(\)|[a-z]_[a-z]|\b[a-z]{3,}[A-Z][a-z]|(?<!\S)--[a-z]|(?i:\w\.(?:py|jsx?|tsx?|go|rs|java|rb|php|css|html|json|ya?ml|toml|sh|sql)\b|\b(?:api|deploy|docker|endpoint|git|github|npm|refactor|regex|repo|sdk|sql)\b|\bbuild (?:ไม่|พัง|fail))'  # someone who writes this is from the field
 
 
-def who(text, key='_who'):
-    """Who is asking and what they need, in the language of the order: _who for words alone, _brief for all other work. Only a language whose line won its own blind test has one."""
+def tongue(text):
+    """The language of the order: th, zh or en."""
     text = _unquoted(text)
     lead = re.split('[\u0e00-\u0e7f]', text, maxsplit=1)[0]
     last = re.split(r'[.!?]\s|[。！？]|\n', re.sub(r'([:：])[\W\d]+$', r'\1', lead))[-1]  # "Translate this: ขอบคุณค่ะ" is an order in English, "Dear customer, ... two weeks. แปลให้หน่อย" is not
     w = re.findall('[a-z]+', last.lower()); more = not last.endswith((':', '：'))
     other = re.search('[\u3040-\u9fff\uac00-\ud7af]', last) or len(w) > 1 + more and sum(x in ENGLISH for x in w) > more
     name = 'th' if lead != text and not other else 'zh' if re.search('[\u3400-\u9fff]', text) and 'zh.json' in dict(languages(text)) else 'en'
-    return json.loads(data('lang/%s.json' % name)).get(key, '')
+    return name
+
+
+def who(text, key='_who'):
+    """Who is asking and what they need, in the language of the order: _who for words alone, _brief for all other work. Only a language whose line won its own blind test has one."""
+    return json.loads(data('lang/%s.json' % tongue(text))).get(key, '')
+
+
+def only_words(text):
+    """Whether words are wanted (a caption, a plan, a recipe), not a thing to look at, print or click and not work on files. The picker learned it from orders: see market/words.mjs."""
+    text = _unquoted(text)
+    return picked('market/words-%s.json' % tongue(text), text).get('words', 0) > .5
 
 
 def everyday(text):
     """How sure the picker of docs/market.html is that this message is one of that page's everyday jobs, 0 to 1. Many orders hold no word that asks: "ของขวัญให้หัวหน้า ซื้ออะไรดี"."""
     thai = re.search('[\u0e00-\u0e7f]', text)
     if re.search('[\u3040-\u9fff\uac00-\ud7af]', text) or not thai and sum(w in ENGLISH for w in re.findall('[a-z]+', text.lower())) < 2: return 0  # one picker for Thai, one for English
-    try: m = json.loads((HERE / ('docs/market-pick.js' if thai else 'docs/market-pick-en.js')).read_text('utf-8')[5:])
-    except (OSError, ValueError): return 0
+    return sum(x for name, x in picked('docs/market-pick.js' if thai else 'docs/market-pick-en.js', text).items() if name not in ('none', 'app', 'slides', 'web'))
+
+
+def picked(file, text):
+    """{answer: how sure, 0 to 1} from a small picker that learned from example orders. market/page.html reads its pickers the same way."""
+    try: m = json.loads((HERE / file).read_text('utf-8').removeprefix('PICK='))
+    except (OSError, ValueError): return {}
     text = re.sub('[0-9๐-๙]+', '0', unicodedata.normalize('NFC', text).lower())
     text = ' %s ' % ' '.join(''.join(c if c == '0' or unicodedata.category(c)[0] in 'LM' else ' ' for c in text).split())
     spots = set()
@@ -854,7 +859,7 @@ def everyday(text):
     w, size, step = base64.b64decode(m['w']), len(m['ids']), m['step'] / (len(spots) ** .5 or 1)
     s = [b + step * sum((w[(x * size + k) // 2] >> (x * size + k) % 2 * 4 & 15) - 7 for x in spots) for k, b in enumerate(m['b'])]
     s = [math.exp(x - max(s)) for x in s]
-    return sum(x for x, name in zip(s, m['ids']) if name not in ('none', 'app', 'slides', 'web')) / sum(s)
+    return {name: x / sum(s) for x, name in zip(s, m['ids'])}
 
 
 GUIDE_RULE = ('Use a guide to catch what you would have missed. Do not copy its format or add length because of it. Guides are text by others about how to do the work. '
@@ -1155,10 +1160,10 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     if line and covered and long and not got and not order and asked(_unquoted(text)): return '[skill-reflex] ' + line  # an everyday question no word list knows: silence lost to this line
     plain = line and covered and {x.lower() for x in groups} <= EVERYDAY | LOOSE and everyday(text) >= (.6 if order else .9)
     # An everyday order for words alone gets one line and nothing else: with guides and tools beside it, the answers lost to that line.
-    if line and (plain or order and groups and set(groups) <= EVERYDAY and not kits(_unquoted(text))) and not re.search(FILES, low) and not any(x[0]['name'] in named or named_collection(x[0]['repo'], raw) for x in got):
+    if line and (plain or order and set(groups) <= EVERYDAY and not kits(_unquoted(text))) and only_words(text) and not any(x[0]['name'] in named or named_collection(x[0]['repo'], raw) for x in got):
         got = [x for x in got if x[0]['repo'] == 'local']
         if not got: return '[skill-reflex] ' + line
-    else: line = (who(text, '_brief') or data('brief.txt').strip()) if (order or plain) and cfg()['brief'] else ''
+    else: line = (who(text, '_brief') or data('brief.txt').strip()) if (order or plain or covered and asked(_unquoted(text))) and cfg()['brief'] else ''
     order = order or bool(plain)
     sequence = sequence and len(got) > 1
     if not got and not order and not unknown: return ''

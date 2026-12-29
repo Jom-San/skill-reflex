@@ -4,9 +4,9 @@
 import fs from 'node:fs'
 const HERE = new URL('.', import.meta.url).pathname, page = fs.readFileSync(HERE + 'page.html', 'utf8')
 export const { bits, guess, parts, SURE } = new Function(page.split('/*<pick>*/')[1].split('/*</pick>*/')[0] + ';return{bits,guess,parts,SURE}')()
-const SIZE = 8192, ROUNDS = 30, LANG = process.env.MARKET || ''
+const ROUNDS = 30, LANG = process.env.MARKET || ''
 
-export function learn(rows) {
+export function learn(rows, SIZE = 8192) {
   const ids = [...new Set(rows.map(r => r[0]))].sort(), K = ids.length, X = rows.map(r => bits(r[1], SIZE)), Y = rows.map(r => ids.indexOf(r[0]))
   const W = new Float32Array(SIZE * K), G = new Float32Array(SIZE * K).fill(1e-3), b = new Array(K).fill(0), p = new Float64Array(K), order = rows.map((_, i) => i)
   let seed = 7; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647

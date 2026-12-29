@@ -286,6 +286,20 @@ class Reflex(unittest.TestCase):
         for q in ('ขอประโยคสั้น ๆ ติดป้ายร้านด้วย', 'แปลป้ายหน้าร้านเป็นภาษาอังกฤษให้หน่อย'):  # only the words are wanted
             with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q))
 
+    def test_a_question_with_guides_gets_the_note_too(self):
+        """The list alone lost to the list with the note."""
+        self.library(excel='Spreadsheet xlsx excel workbooks')
+        for q in ('ทำไมช่องวันที่ใน Excel ขึ้นเป็นเครื่องหมายสี่เหลี่ยมเต็มไปหมด', 'why does excel turn my phone numbers into weird short codes'):
+            with self.subTest(q=q): self.second(q); self.assertEqual(self.names(q), ['excel'])
+
+    def test_only_words_or_a_thing_was_learned_from_orders(self):
+        for q in ('คิดแคปชั่นใต้รูปเค้กให้หน่อย', 'คำอวยพรวันเกิดหัวหน้า เอาไปเขียนลงการ์ด', 'write a caption for my cake photo', 'what should the sign on my shop door say'):
+            with self.subTest(q=q): self.assertTrue(sr.only_words(q))
+        for q in ('ทำสติกเกอร์แปะกล่องเค้กให้หน่อย', 'อยากได้ที่กดหารค่าข้าวกับเพื่อน', 'make a sticker for my cake box', 'need a scoreboard i can tap at the court',
+                  'make a sign up form for our club', 'ทำเมนูร้านก๋วยเตี๋ยวให้หน่อย', 'resize all the photos in my folder', 'แก้สูตรในไฟล์ Excel ที่ขึ้น error ให้หน่อย'):  # a file to change is work too
+            with self.subTest(q=q): self.assertFalse(sr.only_words(q))
+        with patch.object(sr, 'HERE', Path('/nowhere')): self.assertFalse(sr.picked('market/words-en.json', 'write a caption'))
+
     def test_something_to_print_or_click_gets_the_second_line(self):
         for q in ('ขอตารางอ่านหนังสืออาทิตย์นึง ปริ้นแปะฝาห้องหน่อยคับ', 'ช่วยทำบัตรเชิญงานทำบุญขึ้นบ้านใหม่ให้หน่อยค่ะ', 'ช่วยเขียนหน้าเว็บคิดต้นทุนขนมปังปิ้งขายหน่อยคับ',
                   'can you put together a mon to sun fridge schedule for my twin boys', 'make a flyer for our weekend garage sale please', 'I need a price list I can print for the shop',
@@ -339,6 +353,9 @@ class Reflex(unittest.TestCase):
         for q in ('ชื่อเพลง “เธออยู่ที่ไหน”', 'how are you today?', 'วันนี้เป็นไงบ้าง', 'น้ำเปล่าขวดนี้อร่อยดี ได้มาจากตลาดเมื่อเช้า', 'ตลาดไฟไหม้เมื่อคืน โชคดีไม่มีใครเจ็บ', 'วันนี้พอแค่นี้ก่อนนะ ไม่มีอะไรแล้ว', 'perfect, that is exactly what i needed'):
             with self.subTest(q=q): self.assertEqual(sr.hint(q), '')
 
+        # Two everyday things, one either-or question each: "or" asks in Thai, and so does an "is the ..." after a comma in English.
+        for q in ('มือถือถอดสายชาร์จสิบนาทีแบตลดไปสิบเปอร์เซ็นต์ แบบนี้แบตเสื่อมหรือปกติ', 'the coffee machine at our cafe keeps tripping the breaker at noon, is the outlet overloaded'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q))
         for q in ('ช่วยสรุปยอดขายรายเดือนเป็นตารางเอ็กเซลให้ที', 'ทำพาวเวอร์พอยต์แนะนำร้านให้หน่อย', 'ทำประกาศหาแมวหายเป็นพีดีเอฟให้หน่อย'):  # a file asked for by name is a job, not a question
             with self.subTest(q=q): self.assertNotIn(sr.hint(q), ('', '[skill-reflex] ' + sr.who(q)))
 
@@ -864,10 +881,10 @@ class Reflex(unittest.TestCase):
         h = sr.hint('ช่วยใช้ปลั๊กอิน Google Docs สรุปแผนงานวิดีโอคอร์สให้หน่อย')
         self.assertIn('requested app', h)
         self.assertNotIn('FFmpeg', h)
-        for q in ('ต่อเลย', 'นึกไม่ออกเลย', 'help me decide'):
+        for q in ('ต่อเลย', 'นึกไม่ออกเลย', 'help me decide', 'Help me decide on a name for my new cafe'):  # up to 40 characters
             self.assertIn('first unfinished step', sr.hint(q))
         # An order that also says "I can't think of any" is still an order: the note must not tell the agent to ask first.
-        for q in ('คิดชื่อร้านกาแฟให้หน่อย ขายขนมปังด้วย นึกไม่ออกเลย', 'help me decide which phone to buy for my mum, she mostly calls and looks at photos'):
+        for q in ('คิดชื่อร้านกาแฟให้หน่อย ขายขนมปังด้วย นึกไม่ออกเลย', 'Help me decide on a name for my new cafe.', 'help me decide which phone to buy for my mum, she mostly calls and looks at photos'):
             self.assertNotIn('first unfinished step', sr.hint(q)); self.assertTrue(sr.hint(q), q)
         for q in ('เหลือคุยได้อีกเท่าไหร่', 'check my usage'):
             self.assertIn('Never guess', sr.hint(q))
