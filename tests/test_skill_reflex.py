@@ -300,6 +300,14 @@ class Reflex(unittest.TestCase):
             with self.subTest(q=q): self.assertFalse(sr.only_words(q))
         with patch.object(sr, 'HERE', Path('/nowhere')): self.assertFalse(sr.picked('market/words-en.json', 'write a caption'))
 
+    def test_a_damaged_picker_file_never_silences_the_hook(self):
+        file, q = self.home / 'words.json', 'write a caption for my cake photo'
+        real = json.loads((sr.HERE / 'market/words-en.json').read_text('utf-8'))
+        file.write_text(json.dumps(real)); self.assertGreater(sr.picked(file, q)['words'], .5)
+        for raw in ('', '{', '{}', '[]', 'null', *(json.dumps({**real, **x}) for x in ({'size': 0}, {'w': 'AA=='}, {'w': '?'}, {'b': []}, {'b': [1]}, {'step': None}))):
+            with self.subTest(raw=raw[:40]): file.write_text(raw); self.assertEqual(sr.picked(file, q), {})
+        with patch.object(sr, 'picked', return_value={}): self.second(q)
+
     def test_something_to_print_or_click_gets_the_second_line(self):
         for q in ('ขอตารางอ่านหนังสืออาทิตย์นึง ปริ้นแปะฝาห้องหน่อยคับ', 'ช่วยทำบัตรเชิญงานทำบุญขึ้นบ้านใหม่ให้หน่อยค่ะ', 'ช่วยเขียนหน้าเว็บคิดต้นทุนขนมปังปิ้งขายหน่อยคับ',
                   'can you put together a mon to sun fridge schedule for my twin boys', 'make a flyer for our weekend garage sale please', 'I need a price list I can print for the shop',

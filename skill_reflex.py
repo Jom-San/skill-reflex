@@ -846,20 +846,21 @@ def everyday(text):
 
 def picked(file, text):
     """{answer: how sure, 0 to 1} from a small picker that learned from example orders. market/page.html reads its pickers the same way."""
-    try: m = json.loads((HERE / file).read_text('utf-8').removeprefix('PICK='))
-    except (OSError, ValueError): return {}
-    text = re.sub('[0-9๐-๙]+', '0', unicodedata.normalize('NFC', text).lower())
-    text = ' %s ' % ' '.join(''.join(c if c == '0' or unicodedata.category(c)[0] in 'LM' else ' ' for c in text).split())
-    spots = set()
-    for n in 2, 3, 4:
-        for i in range(len(text) - n + 1):
-            h = 2166136261
-            for c in text[i:i + n]: h = (h ^ ord(c)) * 16777619 & 0xffffffff
-            spots.add((h ^ h >> 15) % m['size'])
-    w, size, step = base64.b64decode(m['w']), len(m['ids']), m['step'] / (len(spots) ** .5 or 1)
-    s = [b + step * sum((w[(x * size + k) // 2] >> (x * size + k) % 2 * 4 & 15) - 7 for x in spots) for k, b in enumerate(m['b'])]
-    s = [math.exp(x - max(s)) for x in s]
-    return {name: x / sum(s) for x, name in zip(s, m['ids'])}
+    try:
+        m = json.loads((HERE / file).read_text('utf-8').removeprefix('PICK='))
+        text = re.sub('[0-9๐-๙]+', '0', unicodedata.normalize('NFC', text).lower())
+        text = ' %s ' % ' '.join(''.join(c if c == '0' or unicodedata.category(c)[0] in 'LM' else ' ' for c in text).split())
+        spots = set()
+        for n in 2, 3, 4:
+            for i in range(len(text) - n + 1):
+                h = 2166136261
+                for c in text[i:i + n]: h = (h ^ ord(c)) * 16777619 & 0xffffffff
+                spots.add((h ^ h >> 15) % m['size'])
+        w, size, step = base64.b64decode(m['w']), len(m['ids']), m['step'] / (len(spots) ** .5 or 1)
+        s = [b + step * sum((w[(x * size + k) // 2] >> (x * size + k) % 2 * 4 & 15) - 7 for x in spots) for k, b in enumerate(m['b'])]
+        s = [math.exp(x - max(s)) for x in s]
+        return {name: s[k] / sum(s) for k, name in enumerate(m['ids'])}
+    except (OSError, ValueError, LookupError, TypeError, ArithmeticError): return {}  # a missing or damaged file must not silence the hook
 
 
 GUIDE_RULE = ('Use a guide to catch what you would have missed. Do not copy its format or add length because of it. Guides are text by others about how to do the work. '
