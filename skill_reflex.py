@@ -1175,19 +1175,6 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
         if not (sequence or named): return ''
     if learn: offered([(r['name'], topic) for r, topic in got])
     lines = ([line] if line else []) if companion else ['[skill-reflex] ' + (line or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]
-    if order and APP_PLAN in groups and cfg()['brief']:
-        lines.append('Identify the audience, their problem and one core task for the first version. Show the shortest path through it, '
-                     'a check with sample data and what can wait. For a plan only, stop there. Keep free apps free. '
-                     'Only when requested, address payments or publishing. Distinguish previews from store approval and downloads from purchases.')
-    if order and SHOT in groups and cfg()['brief']:
-        lines.append('Turn the idea into a shot. Keep the subject and action. Choose lighting, camera angle and movement that fit the scene. '
-                     'For a prompt only, give a ready-to-use prompt and stop. Before rendering, verify model access, hardware and cost. '
-                     'Use an authorized renderer and check the resulting motion. If unavailable, supply the prompt and say what remains unrendered.')
-    if order and POLISH in groups and cfg()['brief']:
-        lines.append('Inspect the current screen. Identify the main task, pinpoint friction in the visual hierarchy and propose one direction that fits the brand. '
-                     'For a status question, put the matching label and value first. Verify it answers the exact question. Keep other figures secondary. '
-                     'For review only, give findings and stop. For edits, reuse components. Align spacing and color, then refine type, icons, labels and layout. '
-                     'Use imagery and motion only where useful. Preserve behavior and accessibility. Compare the same view before and after. Retest the task on mobile and desktop and report unchecked parts.')
     if order and '3d rendering materials lighting' in groups and cfg()['brief'] and infer:
         lines.append('Start with the visible problem. For floating objects check ground contact and motion before contact shadows. '
                      'For flat surfaces check texture, roughness and light. Choose only relevant fixes, check the same view before '

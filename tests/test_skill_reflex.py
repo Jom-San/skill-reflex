@@ -963,17 +963,12 @@ class Reflex(unittest.TestCase):
                   '请帮我规划一个免费的饮食记录应用'):
             with self.subTest(q=q):
                 self.assertEqual(self.names(q)[:1], ['create-prd'])
-                self.assertIn('one core task', sr.hint(q))
-                self.assertIn('purchases', sr.hint(q))
         for q in ('ไม่ต้องวางแผนทำแอป', 'ช่วยแปล “วางแผนทำแอป”', 'ช่วยคิดชื่อแอป',
                   'ช่วยวางแผนทำแอปเปิลอบ', 'Plan an app launch', 'Plan a trip with this app',
                   'Plan a demo of my app', 'Write a plan for my app launch', '帮我找一款能规划预算的应用',
                   '推荐几款好用的日程规划应用？', '有没有可以规划预算的应用？',
                   'What is an MVP?', 'Do not make an MVP plan for my app', '不用规划一个手机应用', '请帮我规划应用的图标'):
             self.assertNotIn('create-prd', self.names(q), q)
-            self.assertNotIn('one core task', sr.hint(q), q)
-        sr.save('config.json', {'brief': False})
-        self.assertNotIn('one core task', sr.hint('Plan a free meal tracker app'))
         self.fetch.assert_not_called()
 
     def test_direct_a_new_shot(self):
@@ -983,13 +978,8 @@ class Reflex(unittest.TestCase):
                   'Make a short clip of a kite flying', 'Write a video prompt for Wan',
                   '请生成一段小狗冲浪的视频', '帮我写视频提示词'):
             with self.subTest(q=q):
-                h = sr.hint(q)
-                self.assertIn('camera angle', h)
-                self.assertIn('prompt only', h)
-                self.assertIn('hardware', h)
-                self.assertNotIn('FFmpeg', h)
-                self.assertNotIn('- editing-videos', h)
                 self.assertIn('prompt-engineering', self.names(q))
+                self.assertNotIn('editing-videos', self.names(q))
         for q in ('ช่วยตัดคลิปหมาเล่นเซิร์ฟ', 'ทำคลิปจากวิดีโอที่แนบ', 'ไม่ต้องทำคลิปแมววิ่ง',
                   'ช่วยแปล “ทำคลิปแมววิ่ง”', 'ทำคลิปนี้ให้สั้นลง', 'ทำคลิปสรุปข่าว', 'ช่วยทำคลิปสั้นสรุปข่าว',
                   'ทำคลิปสั้นจากไฟล์เดิม', 'ช่วยทำคลิปด้วย ffmpeg', 'ช่วยทำคลิปหน่อย', 'ทำคลิปใส่ซับภาษาไทย',
@@ -999,14 +989,10 @@ class Reflex(unittest.TestCase):
                   'Create a video of this footage', 'Do not create a video of a train',
                   'Trim this video', '请剪辑视频', '不要生成一段小狗冲浪的视频'):
             with self.subTest(q=q):
-                self.assertNotIn('camera angle', sr.hint(q))
+                self.assertNotIn('prompt-engineering', self.names(q))
         for q in ('ตัดคลิปให้หน่อย', 'ทำคลิปแมวจากวิดีโอที่แนบ', 'Create a video of the footage I uploaded'):
             self.assertIn('editing-videos', self.names(q))
-        multi = sr.hint('ทำคลิปแมววิ่งแล้วใส่ซับ')
-        self.assertIn('camera angle', multi)
-        self.assertIn('editing-videos', multi)
-        sr.save('config.json', {'brief': False})
-        self.assertNotIn('camera angle', sr.hint('Create a video of a train'))
+        self.assertEqual(set(self.names('ทำคลิปแมววิ่งแล้วใส่ซับ')), {'prompt-engineering', 'editing-videos'})
         self.fetch.assert_not_called()
 
     def test_text_for_agents_without_a_hook(self):
@@ -1063,18 +1049,14 @@ class Reflex(unittest.TestCase):
                   'Redesign our dashboard', 'Make this website look less like AI', 'Audit this website for AI slop',
                   '帮我把这个界面改得不像 AI 做的', '优化网站的视觉设计', '这个网站太像AI生成的，帮我改一下'):
             with self.subTest(q=q):
-                h = sr.hint(q)
-                self.assertIn('visual hierarchy', h)
-                self.assertIn('matching label and value', h)
                 self.assertEqual(self.names(q)[0], 'frontend-design')
-                self.assertNotIn('- humanizer', h)
+                self.assertNotIn('humanizer', self.names(q))
         for q in ('ช่วยตรวจว่าหน้าเว็บดูรกตรงไหน ยังไม่ต้องแก้', 'Review this site for a visual refresh. Do not edit.',
-                  '请检查这个网站的视觉设计，先别修改'):
-            self.assertIn('review only', sr.hint(q))
-        self.assertIn('visual hierarchy', sr.hint('Polish this site https://example.com'))
+                  '请检查这个网站的视觉设计，先别修改', 'Polish this site https://example.com'):
+            self.assertEqual(self.names(q)[0], 'frontend-design', q)
         for q in ('ช่วยเกลาข้อความบนเว็บหน่อย', 'ช่วยเกลาข้อความบนเว็บให้ดูโปร', 'ช่วยเกลาเว็บนี้หน่อย แต่แค่ภาษา'):
             self.assertIn('humanizer', self.names(q))
-            self.assertNotIn('visual hierarchy', sr.hint(q))
+            self.assertNotIn('frontend-design', self.names(q))
         self.assertEqual(self.names('เกลาหน้าเว็บแล้วทำสไลด์'), ['frontend-design', 'slides'])
         self.assertEqual(self.names('ทำสไลด์แล้วเกลาหน้าเว็บ'), ['slides', 'frontend-design'])
         self.assertIn('humanizer', self.names('ช่วยเกลาเว็บและเกลาข้อความด้วย'))
@@ -1089,9 +1071,7 @@ class Reflex(unittest.TestCase):
                   '把网站文案写得更专业', '美化网站的文案', '我想把这个方法应用到简历上，显得更专业',
                   'Do not redesign this website', 'Redesign my database', '不要美化这个网站', '请润色网站文案'):
             with self.subTest(q=q):
-                self.assertNotIn('visual hierarchy', sr.hint(q))
-        sr.save('config.json', {'brief': False})
-        self.assertNotIn('visual hierarchy', sr.hint('Polish this app'))
+                self.assertNotIn(sr.POLISH, sr.topics(sr._unquoted(q))[0])
 
     def test_plain_visual_problem(self):
         self.library()
