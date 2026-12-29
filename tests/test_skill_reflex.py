@@ -1074,18 +1074,16 @@ class Reflex(unittest.TestCase):
                 self.assertNotIn(sr.POLISH, sr.topics(sr._unquoted(q))[0])
 
     def test_plain_visual_problem(self):
-        self.library()
+        look = '3d rendering materials lighting'
         for q in ('รถดูลอย ช่วยให้เหมือนวิ่งบนทรายจริง ๆ', 'ทำเกมแข่งรถให้ดูสมจริง',
                   'Make my game look realistic', 'Make this game realistic', 'Fix the floating wheels in my 3D scene', '让赛车游戏更真实', '让3D 场景更真实'):
             with self.subTest(q=q):
-                self.assertIn('ground contact', sr.hint(q))
+                self.assertIn(look, sr.topics(q)[0])
         for q in ('My game has floating point errors', 'Make the game budget realistic', 'Is our game plan realistic?',
                   'ช่วยดูหน่อย ขับเร็วแล้วรถลอยไม่ติดพื้น', 'ไม่ต้องทำเกมให้สมจริง', 'Write a realistic game budget', 'Make my sales projections realistic',
                   'Explain “make the game look realistic”', '不要让游戏更真实', 'I feel like I am floating'):
             with self.subTest(q=q):
-                self.assertNotIn('ground contact', sr.hint(q))
-        sr.save('config.json', {'brief': False})
-        self.assertNotIn('ground contact', sr.hint('Make the game look realistic'))
+                self.assertNotIn(look, sr.topics(sr._unquoted(q))[0])
 
     def test_video_link_route_preserves_start_and_drops_blanket_ask(self):
         self.library()
@@ -1542,7 +1540,8 @@ class Reflex(unittest.TestCase):
         self.assertEqual(len(examples), 3)
         for q in examples:
             with self.subTest(q=q):
-                self.assertIn('ground contact', sr.hint(q))
+                self.assertIn('3d rendering materials lighting', sr.topics(q)[0])
+                self.assertTrue(sr.hint(q))
         self.assertIn('const librarySize = [%d, %d]' % (len(rows), len({r['repo'] for r in rows})), page)
         steps = json.loads(page.split('const workflowGuides = ')[1].splitlines()[0])
         prompts = re.findall(r"^  \['[^']*','([^']+)', \[", page, re.M)

@@ -1175,10 +1175,6 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
         if not (sequence or named): return ''
     if learn: offered([(r['name'], topic) for r, topic in got])
     lines = ([line] if line else []) if companion else ['[skill-reflex] ' + (line or ('If this message asks for work, a guide may help.' if unknown else 'A guide may help with this message.'))]
-    if order and '3d rendering materials lighting' in groups and cfg()['brief'] and infer:
-        lines.append('Start with the visible problem. For floating objects check ground contact and motion before contact shadows. '
-                     'For flat surfaces check texture, roughness and light. Choose only relevant fixes, check the same view before '
-                     'and after, and explain the visible difference in everyday language. No need to ask for effect names.')
     if order and project and cfg()['brief']:
         lines.extend(PROJECT[t] for t in sorted(project, key=stages.get) if stages[t] in specific)
     if got:
