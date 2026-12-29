@@ -268,7 +268,7 @@ def _sync(only, quiet, seconds):
                 for row in found: want.setdefault(row['name'], row)
         else:
             want = listed(c)
-        todo = []
+        todo, saved = [], set()
         for n, row in want.items():
             old = state.get(n, {})
             have = (HOME / 'skills' / n / 'SKILL.md').is_file()
@@ -276,7 +276,9 @@ def _sync(only, quiet, seconds):
             if not only and repo in c['pin']: continue
             if have and repo == row['repo'].casefold() and old.get('path') == row['path'] and old.get('branch') == row['branch']:
                 old['stars'] = row['stars']
-                if n not in bad: continue
+                if n not in bad:
+                    saved.add(row['repo'])
+                    continue
             todo.append(row)
 
         from http.client import HTTPException
@@ -292,7 +294,7 @@ def _sync(only, quiet, seconds):
         tried = [x for x in downloads if x is not None]
         if sum(map(bool, tried)) * 2 < len(tried) or todo and not tried: raise RuntimeError('most downloads failed; keeping the library as it is')
         if (HOME / 'stop').exists() or not (HOME / 'sync.lock').exists(): raise RuntimeError('uninstalled while refreshing')
-        new, saved = 0, set()
+        new = 0
         for row, data in zip(todo, downloads):
             if not data: continue
             n, text = row['name'], data.decode('utf-8', 'replace')
@@ -445,11 +447,11 @@ def catalog(shrink=False):
     seen = json.loads(memory.read_text('utf-8')) if memory.exists() else {}
     by_repo = collections.defaultdict(dict)
     for r in previous:
-        seen.setdefault(r['repo'], cutoff)
+        seen.setdefault(r['repo'].casefold(), cutoff)
         by_repo[r['repo'].casefold()][r['path']] = r
     projects, want = repos(c, tok), {}
-    for x in projects: seen.setdefault(x['full_name'], today)
-    projects = [x for x in projects if seen[x['full_name']] <= cutoff]
+    for x in projects: seen.setdefault(x['full_name'].casefold(), today)
+    projects = [x for x in projects if seen[x['full_name'].casefold()] <= cutoff]
     with ThreadPoolExecutor(8) as ex:
         batches = (projects[i:i + 24] for i in range(0, len(projects), 24))  # GitHub Actions gives 1,000 API requests an hour
         for x, found in (pair for some in batches for pair in zip(some, ex.map(lambda x: skills_of(x, c, tok), some))):
@@ -459,14 +461,11 @@ def catalog(shrink=False):
             old = [prior[r['path']] for r in todo if r['path'] in prior and valid_id(prior[r['path']]['branch'])]
             keep = {r['path']: r for r in ex.map(checked, old)}
             changed = [r for r in todo if keep.get(r['path'], {}).get('sha') != r['sha']]
-            ready = [] if not changed else mature(changed, tok) if API_CALLS['made'] - start < 850 else None  # the rest waits for tomorrow
             if found is None: keep = prior
-            elif ready is None:
-                for r in prior.values(): keep.setdefault(r['path'], r)
-            else:
-                for r in ex.map(checked, ready): keep[r['path']] = r
+            elif changed and API_CALLS['made'] - start < 850:  # the rest waits for tomorrow
+                for r in ex.map(checked, mature(changed, tok) or []): keep[r['path']] = r
             for r in keep.values():
-                if r['about']: want.setdefault(r['name'], r)
+                if r['about'] and valid_id(r['branch']): want.setdefault(r['name'], r)
             if len(want) >= c['max_skills']: break
     known = {(r['name'], r['repo'].casefold()) for r in previous}
     items = sorted(want.values(), key=lambda r: (r['name'], r['repo'].casefold()) not in known)[:c['max_skills']]

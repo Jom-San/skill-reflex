@@ -202,6 +202,8 @@ class Reflex(unittest.TestCase):
         with patch.object(sr.time, 'time', return_value=time.time() + 14 * 86400):
             self.assertEqual([r['branch'] for r in self.rebuild(root)], [self.head])
         self.assertEqual(list(json.loads(memory.read_text())), ['org/tools', 'z/gone'])
+        memory.write_text('{"org/tools":"2024-01-01"}')
+        self.assertTrue(self.rebuild(root, [dict(self.repo, full_name='Org/Tools')]))  # a new spelling is not a new project
 
     def test_the_daily_job_stays_under_the_request_limit(self):
         root, real, blob = self.pinned(), sr.skills_of, self.tree[0]['sha']
@@ -212,7 +214,10 @@ class Reflex(unittest.TestCase):
         with patch.object(sr, 'skills_of', busy):
             self.assertEqual([r['branch'] for r in self.rebuild(root)], ['a' * 40])
         self.assertFalse(any('/commits/' in url for url in self.requests))
-        self.tree[0]['sha'] = blob
+        self.tree[0]['path'] = 'moved/SKILL.md'
+        with patch.object(sr, 'skills_of', busy):
+            self.assertEqual(self.rebuild(root), [])  # its old place is gone, the new one waits
+        self.tree[0].update(sha=blob, path='slides/SKILL.md')
         names = ['org/p%d' % i for i in range(60)]
         (root / 'projects.json').write_text(json.dumps(dict.fromkeys(names, '2024-01-01')))
         self.requests.clear()
@@ -523,6 +528,9 @@ class Reflex(unittest.TestCase):
         sr.save('config.json', {'suggest': 2})
         for _ in range(2):
             self.assertEqual(sr.main(['add', 'org/tools']), 0)
+        self.assertEqual(sr.load('config.json', {}), {'suggest': 2, 'pin': ['org/tools']})
+        sr.save('config.json', {'suggest': 2})
+        self.assertEqual(sr.main(['add', 'org/tools']), 0)  # its guides are here already, from the list
         self.assertEqual(sr.load('config.json', {}), {'suggest': 2, 'pin': ['org/tools']})
         self.update('2', 'Updated pin')
         self.assertEqual(sr.load('state.json', {})['slides']['branch'], '1' * 40)
