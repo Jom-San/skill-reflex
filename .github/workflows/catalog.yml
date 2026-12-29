@@ -20,7 +20,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SKILL_REFLEX_HOME: ${{ runner.temp }}/library
         run: |
-          python skill_reflex.py sync
           python skill_reflex.py catalog
           python -m unittest discover -s tests
       - name: Commit if changed

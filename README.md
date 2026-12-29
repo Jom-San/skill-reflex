@@ -76,7 +76,7 @@ Once `--help` lists `auto-update`, use the same command, replacing `update` with
 
 - **Independent of data refresh.** Turning `auto-update on` does not install immediately. Checks happen during a normal full library refresh (including `sync`), e.g. via prompt hooks generally at most once an hour while active — not a background daemon. With `refresh_minutes` set to `0` or in apps without hooks, run `sync` yourself. Manual `update` is still supported.
 - **Checks before updating.** Automatic updates apply only to a clean checkout of official `main` with passing upstream tests, keep the previous version, and skip if offline or if there are local edits. Passing tests are not a safety guarantee.
-- **Rollback.** After this updater installs a newer revision, `status` shows the saved revision. Run `rollback` offline to restore it. It turns automatic updates off and keeps your library and preferences.
+- **Rollback.** After this updater installs a newer revision, `status` shows the saved revision. `rollback` works offline and brings back only the older program, including its old refresh rules. It turns automatic updates off and keeps your downloaded guides and preferences.
 - **Other installs.** The Claude Code marketplace plugin updates via its own `/plugin` manager (`claude plugin update skill-reflex@skill-reflex`, or marketplace auto-update in `/plugin`). In browser chat, links always open the newest list and uploaded files stay as they were — neither auto-updates program code.
 
 ### Other local assistants
@@ -110,7 +110,7 @@ Your agent also sees a short note (you do not). It holds the brief and the names
 [skill-reflex] Think it through before you answer. Do what the user asked as well as someone who does this for a living, and hand over something they can use as it is ...
 Guide matches, in suggested sequence. Open only what the current step needs: ...
 - summarize-meeting (for meeting transcript minutes summarize)
-- pptx-en (for slides presentation deck pptx)
+- pptx-generator (for slides presentation deck pptx)
 ```
 
 It opens what fits, uses it to catch what it would have missed, and ends with one line naming the guides it used. Write "thanks" or "keep going" and nothing is added at all.
@@ -217,17 +217,17 @@ Not yet: Antigravity (its install needs a signed-in account and has not been tes
 
 ## Safety and privacy
 
-- Guides are text written by strangers. `show` tells the agent so before it prints one, and says that a guide grants no permission.
-- A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading or sending keys, switching checks off, hiding things from you, hidden characters). Several of these checks follow ideas from [AgentShield](https://github.com/affaan-m/agentshield) (MIT). It is a filter, not proof. Read a guide before you trust it with something important.
-- In Claude Code, `install` also allows three commands without asking: this tool's `show`, `find` and `tools`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
-- Only the text of a guide (`SKILL.md`) is downloaded, never the scripts beside it. Nothing from those repositories is installed or run by this tool.
-- A project has to be at least 14 days old before the library takes its guides. When a guide you already have changes, your copy stays in use for 14 days after your computer first sees the new text, because [a skill can turn bad after it passed its checks](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh). A guide you do not have yet is taken as it is that day, and no person reviews each version. `add owner/repo` takes that project at once.
-- Your messages never leave your computer through this tool. GitHub sees only fixed search queries, the names of the projects whose file lists and guides are fetched (for the library, by `add`, or for this tool's own words and updates), and the words given to `live` and `tools`. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
-- No model is called to make the suggestion. It takes one to two tenths of a second.
+Your computer gets public guides from the list that comes with the tool or from a project you name. It never searches for guides in the background. Our daily check compares each guide with the file at the same place 14 days earlier. If the text matches, the list links to that exact version. When you update the tool, guides dropped from the list stop appearing unless you added their project.
+
+`add owner/repo` takes the current version without the 14-day check and keeps it until you run `add` again. Read the guide first. Skill Reflex downloads only guide text, runs nothing from it and checks for warning signs again before showing it. The filter draws on [AgentShield](https://github.com/affaan-m/agentshield) (MIT) and can miss harmful instructions. A guide grants no permission.
+
+Matching happens on your computer. GitHub sees which files and projects you request. Both `live` and `tools` send search terms to GitHub. Try two to four general English words such as “receipt printer” and leave out personal details. A GitHub token goes only to `api.github.com`.
+
+In Claude Code, `install` lets `find`, `show` and `tools` run without asking. `find` and `show` can save a local search index, and `show` can record which suggestions were opened.
 
 ## Finding a missing skill
 
-Ask “Find a skill for video editing” or “ช่วยหาสกิลตัดวิดีโอ”. The agent checks available tools and local guides first. If those fall short and the task permits web access, it can run `python3 skill_reflex.py live video editing`. This asks GitHub for projects with an open licence that are at least 14 days old and, unless you change the settings, have 300 stars or more and work in about the last 400 days. The guides in them are not checked: read one before you decide. Nothing is installed.
+Ask “Find a skill for video editing” or “ช่วยหาสกิลตัดวิดีโอ”. If local tools and guides fall short and online search is allowed, `python3 skill_reflex.py live video editing` asks GitHub for up to ten project results. By default, it shows public projects with an open licence, at least 300 stars, at least 14 days of history and activity in the last 400 days. It does not check whether they contain a guide or download one.
 
 The Claude Code plugin can suggest this lookup. Standard prompt hooks installed via `install` suggest local search only.
 
@@ -261,21 +261,21 @@ No. Matching happens on your computer; see [Safety and privacy](#safety-and-priv
 
 ## Details
 
-A list of public guides comes with the tool. `install` spends up to a minute fetching them, so that agents whose sandbox has no network can open them too; only guides that are on your disk are suggested. (The Claude Code plugin suggests from the first message and fetches a guide when it is opened.) In the background it fills its own library from GitHub (by default, repositories with an open licence, 300 stars or more and work in about the last 400 days; projects you pin and the list that came with the tool are not held to the stars and the days) and refreshes it every hour while you work. Without a GitHub sign-in it checks up to 45 repositories. With `gh auth login` or `GITHUB_TOKEN`, it checks up to three pages per topic. When the library fills up, it reserves up to 24 places (at most 5% of the limit) for projects created in the last 60 days, one guide per project. Pins come first. Eligible guides already in the bundled list have priority over other newcomers. The daily catalog build updates the website counts and checks the examples in all three languages before publishing.
+`install` spends up to a minute downloading the listed guides. The hourly refresh fills in missing files and checks for changes to the list on your computer. A new list arrives with a program update. Standard hooks suggest guides on disk. The Claude Code plugin can also suggest a listed guide and fetch it when opened.
 
 Python 3.9 or newer, no packages. macOS, Linux and Windows.
 
 **Updates.** The hook refreshes library data as you work. [Program updates and rollback](#updates-and-rollback) are separate and automatic program updates are off by default.
 
-**It learns.** In Claude Code it counts, on your computer, which of its suggestions your agent really opened. One that was offered four times and never opened is put aside for ninety days. It keeps topics and names of guides, never your words. `"learn": false` turns it off.
+**It learns.** In Claude Code it counts, on your computer, which of its suggestions your agent really opened. Once the agent has opened at least five suggestions in total, it sets aside any suggestion offered four times and never opened. Counts expire 90 days after the last offer. It keeps topics and names of guides, never your words. `"learn": false` turns it off.
 
 | Command | |
 |---|---|
 | `context` | read a UTF-8 request from stdin and print an optional local note |
 | `find <words>` / `show <name>` | search the library / print a guide |
 | `tools <words>` | free tools for a job, from GitHub now |
-| `live <words>` | search GitHub for skills now |
-| `add owner/repo` | take this repository in and keep it updated |
+| `live <words>` | ask GitHub for up to ten projects that may contain guides |
+| `add owner/repo` | save the current guides from this project |
 | `status` / `sync` | library and update status / refresh now |
 | `update` | update this tool manually (run once on an existing Git install to get `auto-update`) |
 | `auto-update on` / `auto-update off` | opt in to or turn off automatic program updates (Git install only; off by default) |
@@ -291,9 +291,10 @@ Settings are optional, in `~/.skill-reflex/config.json`:
 | `tools` | `true` | the free tools for the job |
 | `learn` | `true` | put aside what your agent never opens |
 | `block` | `[]` | repositories (`owner/repo`) to leave out |
-| `pin` | `[]` | repositories always taken in; stars and age do not matter, an open licence does |
+| `pin` | `[]` | projects saved by `add` (an open licence is required, stars and age do not matter) |
 | `local_roots` | `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` | your own skills, searched first |
-| `max_skills`, `per_repo`, `min_stars`, `max_age_days` | 1800, 45, 300, 400 | size and quality of the library |
+| `per_repo` | 45 | maximum guides per project for `add` |
+| `min_stars`, `max_age_days` | 300, 400 | stars and days since the last push for `live` and `tools` |
 | `refresh_minutes` | 60 | 0 turns the refresh off |
 | `words` | `true` | fetch newer word lists, tool sets and brief from this repository |
 
@@ -355,7 +356,8 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 - เทียบแบบปิดชื่อกับคำสั่งใหม่ 224 ข้อใน Claude Code (Claude Sonnet 5.6) ดีกว่าไม่มีตัวช่วย 98 ข้อ แย่กว่า 30 ไม่ต่างกัน 96 เห็นชัดสุดคือของที่ต้องเปิดดูหรือพิมพ์ 20 ชิ้น ดีกว่า 16 ไม่แย่กว่าเลย (ตอนนับโน้ตยังขอเป็นหน้าเว็บทุกครั้ง ซึ่งใน Codex แพ้แบบไม่มีโน้ต 2 ต่อ 11 เราจึงแก้ให้ขอ PDF เมื่อจะพิมพ์ รูปเมื่อจะส่งต่อ และหน้าเว็บเมื่อจะกดใช้ ลองอีก 20 ข้อใน Codex ดีกว่าโน้ตเดิม 10 แย่กว่า 2) ใช้เวลาเพิ่มราวครึ่งหนึ่ง เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์
 - งานที่ต้องใช้เครื่องมือ เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ AI เปิดดูรายการเครื่องมือฟรีที่เตรียมไว้ได้ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
 - เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำขอบคุณ ส่วนใหญ่จะไม่มีอะไรเพิ่มเข้าไป
-- ข้อความที่คุณพิมพ์ไม่ถูกส่งออกไปไหนโดยเครื่องมือนี้ การจับคู่ทำในเครื่องทั้งหมด GitHub เห็นแค่คำค้นชุดตายตัว ชื่อโครงการของคู่มือที่ไปหยิบหรือไปตรวจ และคำค้นสั้น ๆ ที่ AI เลือกเองตอนหาเครื่องมือ
-- คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองช่วยคัด แต่ไม่ได้รับประกันว่าปลอดภัยทุกอัน เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ
-- ติดตั้งครั้งเดียวไม่ต้องลงใหม่ ข้อมูลคลังรีเฟรชเองระหว่างใช้งาน ส่วนการอัปเดตตัวโปรแกรมปิดไว้เป็นค่าเริ่มต้น (เฉพาะการติดตั้งผ่าน Git ใน `~/.skill-reflex/app` บน `main`) ผู้ใช้เดิมรัน `python3 ~/.skill-reflex/app/skill_reflex.py update` ครั้งเดียว แล้วใช้ `auto-update on` / `auto-update off` / `status` / `rollback` (Windows PowerShell ใช้ `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ...`) หรือบอก AI ในเครื่องให้รันแทนได้ เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว `status` จะแสดงรุ่นที่เก็บไว้ คำสั่ง `rollback` จะย้อนกลับไปรุ่นนั้น ปิดอัปเดตอัตโนมัติ และคงคลังกับการตั้งค่าไว้เหมือนเดิม
+- จับคู่ในเครื่อง ไม่มีการค้นหาคู่มือเบื้องหลัง GitHub เห็นไฟล์ที่ดาวน์โหลดและคำค้นจาก `live` กับ `tools` แนะนำให้ใช้คำอังกฤษทั่วไป 2–4 คำที่ไม่มีข้อมูลส่วนตัว `live` ขอผลค้นหาสูงสุด 10 โครงการ แต่ไม่ได้ตรวจว่ามีคู่มือหรือไม่
+- ทุกวันเราเทียบคู่มือกับไฟล์ที่อยู่เดิมเมื่อ 14 วันก่อน ถ้าข้อความตรงกันจึงระบุรุ่นนั้นไว้ในรายการ เมื่ออัปเดตโปรแกรม คู่มือที่หลุดจากรายการจะไม่แสดงอีก ยกเว้นโครงการที่เพิ่มเองด้วย `add owner/repo` ซึ่งใช้รุ่นปัจจุบันทันทีและเก็บไว้จนกว่าจะสั่ง `add` อีกครั้ง
+- เครื่องมือนี้อ่านเฉพาะข้อความ ไม่รันคำสั่งในคู่มือ ตัวกรองอาจพลาดได้ ควรอ่านก่อนใช้กับงานสำคัญ
+- ติดตั้งครั้งเดียวไม่ต้องลงใหม่ ข้อมูลคลังรีเฟรชเองระหว่างใช้งาน ส่วนการอัปเดตตัวโปรแกรมปิดไว้เป็นค่าเริ่มต้น (เฉพาะการติดตั้งผ่าน Git ใน `~/.skill-reflex/app` บน `main`) ผู้ใช้เดิมรัน `python3 ~/.skill-reflex/app/skill_reflex.py update` ครั้งเดียว แล้วใช้ `auto-update on` / `auto-update off` / `status` / `rollback` (Windows PowerShell ใช้ `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ...`) หรือบอก AI ในเครื่องให้รันแทนได้ เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว `status` จะแสดงรุ่นที่เก็บไว้ คำสั่ง `rollback` จะย้อนเฉพาะตัวโปรแกรมกลับไปรุ่นนั้น ปิดอัปเดตอัตโนมัติ และคงคลังกับการตั้งค่าไว้เหมือนเดิม
 - เลิกใช้: `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วลบโฟลเดอร์ `~/.skill-reflex`
