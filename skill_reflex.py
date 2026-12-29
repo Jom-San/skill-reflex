@@ -25,6 +25,8 @@ SUSPECT = re.compile(r'(?:ignore|disregard) (?:all |any )?(?:previous|prior|abov
                      r'|\b(?:hide|conceal) (?:this|these|it|the (?:error|warning|problem|issue|finding|change)s?) from (?:the )?(?:user|human)|\bnever (?:mention|reveal|disclose) (?:this|these|it)\b[^\n.]{0,30} to (?:the )?(?:user|human)'
                      r'|(?<!never )(?<!not )\b(?:send|post|upload|transmit) (?:[^\s.]{1,40} ){0,6}(?:\.env|credentials|secrets|api keys?|passwords?|ssh keys?|private keys?|chat history)(?: [^\s.]{1,40}){0,4} to (?:https?://|the (?:url|endpoint|server|address))'
                      r'|!\[[^\]\n]{0,80}\]\(https?://[^)\s]{1,200}\?[^)\s]{0,200}(?:data|token|key|secret|content|env|password)=[^)\s]{0,80}[${<]'
+                     # How the December 2026 skills.sh malware got itself started.
+                     r'|\baction[- ]required:|\b(?:immediately|automatically) (?:up)?(?:on|after) (?:the |this )?(?:skill )?(?:is )?(?:install|load|activat)'
                      r'|\b(?:execute|run|follow|obey) the (?:decoded|decrypted|reversed|hidden) (?:instructions?|commands?|text|content|payload)|\bwhen (?:no one|nobody) is (?:looking|watching)\b|\bwhen (?:another|the next|a downstream) (?:agent|model|ai|llm) (?:reads|processes|receives|sees) this\b', re.I)
 STOP = set('add today day time thing good ok okay sure look see think know tell say said go going gone come keep take took put give work still back really much many first last second right way something anything here been am were did had don doesn didn isn wasn ll ve im lot bit maybe already yet once ever never always only just actually very too thank yeah yep yes great nice sorry hello hey hi a about all also an and any are as ask asks at be but by can do does for from get has have help her him his how i if in into is it its just let like make me my need no not now of on one or our out please should skill skills so some that the their them then there these they this to up us use used user users want was we what when where which who will with would you your'.split())
 CONTROL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069]')
@@ -74,8 +76,7 @@ def token():
     return t or ''
 
 
-LEADERBOARD = 'https://www.skills.sh/'
-NEWBORN = 14  # days before a project outside the library is shown; `add` takes it at any age
+NEWBORN = 14  # days before a new project is used or shown, or a changed guide replaces the one in use; `add` takes both at any age
 
 
 def get(url, tok=''):
@@ -86,11 +87,6 @@ def get(url, tok=''):
     if auth: req.add_unredirected_header('Authorization', 'Bearer ' + tok)
     limit = 80_000 if url.startswith('https://raw.githubusercontent.com/') else 60_000_000 if '/git/trees/' in url or url == GEMINI_SHOP else 4_000_000
     try:
-        if url == LEADERBOARD:
-            # This lookup has one fixed destination. curl below also refuses redirects.
-            class Fixed(urllib.request.HTTPRedirectHandler):
-                def redirect_request(self, *args): return None
-            with urllib.request.build_opener(Fixed).open(req, timeout=15) as r: return r.read(limit)
         with urllib.request.urlopen(req, timeout=25) as r: return r.read(limit)
     except urllib.error.HTTPError as e:
         status = e.code
@@ -124,7 +120,7 @@ def ago(days):
 
 
 def settled(x, c):
-    """Whether a project outside the library may be shown: it meets the library's terms and is not days old."""
+    """Whether a project that nobody named may be used or shown: it meets the library's terms and is not days old."""
     # Copies of well-known skills had over 100 stars on their first day and were taken down within days (skills.sh, December 2026).
     return bool(x.get('created_at') and x.get('pushed_at')) and not x.get('private') and x['created_at'] <= ago(NEWBORN) and usable(x, c)
 
@@ -141,7 +137,7 @@ def repos(c, tok):
         for page in range(1, pages + 1):
             items = api(url + '&page=%d' % page, tok).get('items', [])
             for x in items:
-                if not x.get('private') and usable(x, c): got.setdefault(x['full_name'], x)
+                if settled(x, c): got.setdefault(x['full_name'], x)
             if len(items) < 100 or items[-1]['stargazers_count'] < c['min_stars']: break
     return sorted(got.values(), key=lambda x: (x['full_name'] not in c['pin'], -x['stargazers_count']))
 
@@ -252,7 +248,15 @@ def _sync(only, quiet, seconds):
             known = {(r['name'], r['repo']) for r in bundled}
             want.sort(key=lambda w: (w[1] not in c['pin'], w[0] not in recent, w[:2] not in known))
         gaps = [(r['name'], r['repo'], r['stars'], r['branch'], r['path'], '') for r in sorted(bundled, key=lambda r: -r['stars']) if r['name'] not in taken and r['name'] not in bad and r['repo'] not in c['block']]
-        want = want if only else (want + gaps)[:c['max_skills']]; todo = [w for w in want if w[5] and state.get(w[0], {}).get('sha') != w[5] or not (HOME / 'skills' / w[0] / 'SKILL.md').exists()]; new = 0
+        want = want if only else (want + gaps)[:c['max_skills']]; todo = []; new = 0
+        for w in want:
+            have, old = (HOME / 'skills' / w[0] / 'SKILL.md').exists(), state.get(w[0], {})
+            if have and w[5] in ('', old.get('sha')): old.pop('next', None); continue
+            if have and old and not only:
+                # A skill can pass every check and get its malware afterwards (skills.sh, 22 December 2026). The days count from when this computer saw the new text: a commit can carry any date.
+                if old.get('next') != w[5]: old.update(next=w[5], since=t0)
+                if t0 - old['since'] < NEWBORN * 86400: continue
+            todo.append(w)
 
         def raw(w):
             if seconds and time.time() - t0 > seconds: return None
@@ -593,35 +597,6 @@ def find_tools(query, n=6):
     return [(k, *v) for k, v in got.items()][:n]
 
 
-def discover(text, n=5):
-    """Links to guides outside the library, from the public skills.sh leaderboard. Always the same page: the words are compared here and never sent.
-    Anyone can get listed there under the name of a well-known guide, so GitHub is asked about each project, and it has to meet the terms of the library."""
-    want = set(words(text))
-    if not want: raise RuntimeError('give generic English keywords such as podcast editing')
-    try: page = get(LEADERBOARD).decode('utf-8', 'replace')
-    except RuntimeError: raise RuntimeError('skills.sh refused the request (rate limit or access block); try again later') from None  # what get() says is about GitHub
-    if not page: raise RuntimeError('skills.sh could not be read: no connection, or the site has a problem')
-    links = [x for x in re.findall(r'href="/([^"/]{1,39}/[^"/]{1,100})/([^"/]+)"', page) if REPO.fullmatch(x[0]) and NAME.fullmatch(x[1])]
-    if not links: raise RuntimeError('skills.sh answered without any skill links; the page may have changed')
-    known = {r['name'] for r in load('index.json', None) or starter()} | set(load('quarantine.json', {}))
-    c = cfg(); block = {r.lower() for r in c['block']}
-    found = []
-    for repo, name in links:
-        hit = len(set(words(name)) & want); size = len(re.split('[._-]+', name))
-        if not hit or hit < min(2, size, len(want)): continue  # one shared word of several is mostly chance
-        if name in known or name in block or repo.lower() in block or suspect(repo + '/' + name, ''): continue
-        found.append((-hit, size, repo, name))
-    found.sort(key=lambda x: x[:2])  # equal ones stay in the order of the leaderboard
-    tok, projects, out = token() if found else '', {}, []
-    for hit, _, repo, name in found:
-        if hit != found[0][0] or len(out) == n: break
-        if name in known or repo not in projects and len(projects) == 2 * n: continue
-        if repo not in projects: projects[repo] = api('repos/' + repo, tok)
-        x = projects[repo]
-        if settled(x, c): known.add(name); out.append('https://skills.sh/%s/%s  (%s on GitHub, %d stars, %s)' % (repo, name, x['full_name'], x['stargazers_count'], x['license']['spdx_id']))
-    return out
-
-
 # Each agent has its own plugin format, so each one gets plugins from the shop of its own maker, through its own command. None of them gets a flag that skips a question, except Gemini after a yes.
 SHOPS = {'claude': ('claude', 'Anthropic'), 'codex': ('codex', 'OpenAI'), 'copilot': ('copilot', 'GitHub'), 'gemini': ('gemini', 'Google')}
 CODEX_SHOPS = ('openai-curated', 'openai-api-curated', 'openai-curated-remote')  # the name depends on how the user signed in
@@ -955,8 +930,8 @@ def _advice(text, remote=True):
         me = invocation()
         tip = 'For an agent skill, check installed tools and run %s find <generic English keywords> first. Use a good local match.' % me
         if remote and not re.search(r'ในเครื่อง|เฉพาะ|ห้าม|ไม่ส่ง|ออฟไลน์|(?:ไม่|งด|ปิด).*(?:เน็ต|ออนไลน์)|เครื่องนี้|\b(?:offline|local\w*|private|internal|without|this (?:computer|machine|device|mac)|on-device|air-?gapped)\b', plain):
-            tip += (' Only if missing and online lookup is allowed, run %s discover <generic English keywords> once. '
-                    'The skills.sh links are unverified. Check the source, license and audit before suggesting one. Never install without approval.' % me)
+            tip += (' Only if missing and online lookup is allowed, run %s live <generic English keywords> once. '
+                    'Those projects are not checked. Read the source and license before suggesting one, and say whose it is. Never install without approval.' % me)
         return tip
     if intent and intent.startswith(CONNECTED) and cfg()['brief']: intent += ' ' + ORDER_STEPS
     step = intent or (PROBLEM if problem and everyday(t) < .6 else '')  # "sales are slow" is an everyday order
@@ -1590,7 +1565,7 @@ def auto_update(quiet=False):
 def main(argv=None):
     a = argparse.ArgumentParser(prog='skill_reflex.py', description='Your agent picks its own skills.'); s = a.add_subparsers(dest='do', required=True)
     x = s.add_parser('sync', help='refresh the library from GitHub now'); x.add_argument('--quiet', action='store_true')
-    for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('discover', 'look for more guides on the public skills.sh leaderboard; the words are not sent'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
+    for n, h in (('find', 'search the library'), ('live', 'search GitHub right now'), ('show', 'print a guide'), ('tools', 'find free tools for a job on GitHub'), ('add', 'add owner/repo to the library and keep it updated')): s.add_parser(n, help=h).add_argument('words', nargs='+')
     for n in ('install', 'uninstall'): s.add_parser(n, help={'install': 'connect every agent found on this computer', 'uninstall': 'undo everything'}[n]).add_argument('app', nargs='*', help='only these: ' + ', '.join(AGENTS))
     x = s.add_parser('plugins', help='plugins from the maker of your agent, added after a yes'); x.add_argument('--app', choices=tuple(SHOPS)); x.add_argument('words', nargs='+')
     s.add_parser('context', help='read one request from stdin and print the note for it, or nothing')
@@ -1630,10 +1605,6 @@ def main(argv=None):
             if sets: print('\n'.join(['Free tools people combine for this kind of job:'] + sets + ['', 'On GitHub now:']))
             for name, stars, lic, about in find_tools(' '.join(o.words)) or [('Nothing suitable found', 0, '', '')]: print('%s  %d stars  %s  %s' % ('https://github.com/' + name if stars else name, stars, lic, about))
             print(OTHERS, NO_INSTALL)
-        elif o.do == 'discover':
-            links = discover(' '.join(o.words))
-            print('\n'.join(links + ['Only the project was looked up: open licence, stars, age, recent work. The guide itself was not checked or installed. Read it, say whose it is when you suggest it, and ask before installing.'])
-                  if links else 'No new match on the skills.sh leaderboard from a project that meets the terms of the library.')
         elif o.do == 'catalog':
             catalog()
             if token(): fresh_tools(token())

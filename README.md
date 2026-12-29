@@ -221,18 +221,17 @@ Not yet: Antigravity (its install needs a signed-in account and has not been tes
 - A filter holds back files with known bad signs (prompt injection phrases, piping a download into a shell, reading or sending keys, switching checks off, hiding things from you, hidden characters). Several of these checks follow ideas from [AgentShield](https://github.com/affaan-m/agentshield) (MIT). It is a filter, not proof. Read a guide before you trust it with something important.
 - In Claude Code, `install` also allows three commands without asking: this tool's `show`, `find` and `tools`, which only read. With the plugin, Claude Code asks you the first time; choose "don't ask again".
 - Only the text of a guide (`SKILL.md`) is downloaded, never the scripts beside it. Nothing from those repositories is installed or run by this tool.
-- Your messages never leave your computer through this tool. GitHub sees only fixed search queries, the names of the projects whose file lists and guides are fetched (for the library, by `add`, or for this tool's own words and updates), the words given to `live` and `tools`, and the names of up to ten projects each time `discover` looks for a skill. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
+- A project has to be at least 14 days old before the library takes its guides. When a guide you already have changes, your copy stays in use for 14 days after your computer first sees the new text, because [a skill can turn bad after it passed its checks](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh). A guide you do not have yet is taken as it is that day, and no person reviews each version. `add owner/repo` takes that project at once.
+- Your messages never leave your computer through this tool. GitHub sees only fixed search queries, the names of the projects whose file lists and guides are fetched (for the library, by `add`, or for this tool's own words and updates), and the words given to `live` and `tools`. Your agent picks those words itself when a job needs a tool, two to four English words such as "receipt printer". A GitHub token, if you have one, goes only to `api.github.com`.
 - No model is called to make the suggestion. It takes one to two tenths of a second.
 
 ## Finding a missing skill
 
-Ask “Find a skill for video editing” or “ช่วยหาสกิลตัดวิดีโอ”. The agent should check available tools and local guides first. If those fall short and the task permits web access, it can run `python3 skill_reflex.py discover video`. This follows the leaderboard step of [Vercel Find Skills](https://skills.sh/vercel-labs/skills/find-skills). It searches the popular entries visible on that page. It can miss less common guides.
+Ask “Find a skill for video editing” or “ช่วยหาสกิลตัดวิดีโอ”. The agent checks available tools and local guides first. If those fall short and the task permits web access, it can run `python3 skill_reflex.py live video editing`. This asks GitHub for projects with an open licence that are at least 14 days old and, unless you change the settings, have 300 stars or more and work in about the last 400 days. The guides in them are not checked: read one before you decide. Nothing is installed.
 
-The Claude Code plugin can suggest this lookup. Standard prompt hooks installed via `install` suggest local search only. The command remains available for an authorized manual lookup.
+The Claude Code plugin can suggest this lookup. Standard prompt hooks installed via `install` suggest local search only.
 
-The command fetches the same public page for every search and matches English keywords on your computer. The site sees a page request, including your IP address. It receives no keywords, chat, files or GitHub credentials from Skill Reflex.
-
-Anyone can get listed there under the name of a well-known skill, and [in December 2026 password-stealing copies were](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh). So GitHub is asked about the best matches, ten projects at most, and each is shown, with its owner, only if its project has an open licence, is at least 14 days old and, unless you change the settings, has 300 stars or more and work in about the last 400 days. GitHub learns which projects were looked up, not your words. The guide itself is not checked, and an audit result on that site is no proof: read the guide before deciding. Discovery never installs anything.
+An earlier version also looked at the public skills.sh ranking. That was removed: in December 2026 [password-stealing copies of well-known skills climbed it](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh).
 
 ## Undo
 
@@ -275,7 +274,6 @@ Python 3.9 or newer, no packages. macOS, Linux and Windows.
 | `context` | read a UTF-8 request from stdin and print an optional local note |
 | `find <words>` / `show <name>` | search the library / print a guide |
 | `tools <words>` | free tools for a job, from GitHub now |
-| `discover <words>` | match names on the public [skills.sh leaderboard](https://skills.sh/) when a local search falls short |
 | `live <words>` | search GitHub for skills now |
 | `add owner/repo` | take this repository in and keep it updated |
 | `status` / `sync` | library and update status / refresh now |
