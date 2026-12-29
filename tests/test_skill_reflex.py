@@ -968,8 +968,17 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('FFmpeg', sr.hint('ลูกค้าบอกว่า "ช่วยตัดต่อคลิปให้หน่อย"'))
         self.assertFalse(sr.hint('อัปเดตสถานะงานคลิป ยังไม่ต้องทำอะไรเพิ่มครับ'))
 
+    def test_of_two_equal_guides_the_one_in_a_readable_language_wins(self):
+        row = lambda name, about: {'name': name, 'about': about, 'file': 'https://example.org/' + name, 'stars': 9, 'repo': 'a/b', 'branch': self.head, 'path': name + '/SKILL.md'}
+        sr.save('index.json', [row('garden-%d' % n, 'Plan garden bed number %d and water it' % n) for n in range(60)] + [row('pdf-zh', '当用户需要对 PDF 文件进行任何操作时使用：读取、合并、拆分、旋转、水印、填写 PDF 表单'), row('pdf-en', 'Use for anything with PDF files: read, merge, split, rotate, watermark, fill in PDF forms')])
+        with patch.object(sr, 'starter', return_value=[]):
+            self.assertEqual(self.names('Merge these PDF files into one'), ['pdf-en'])
+            self.assertEqual(self.names('รวมไฟล์ PDF พวกนี้เป็นไฟล์เดียว'), ['pdf-en'])
+            self.assertEqual(self.names('把这些 PDF 文件合并成一个'), ['pdf-zh'])
+
     def test_an_order_to_take_something_apart_gets_its_guide(self):
-        rows = [dict(r, branch=self.head, file=sr.raw_url(r['repo'], self.head, r['path'])) for r in STARTER()]
+        guide = dict(name='reverse-engineer-anything', about='Reverse engineer a browser, JavaScript or native application and explain how it works.', repo='a/b', path='x/SKILL.md', stars=900)  # the daily list may lack it
+        rows = [dict(r, branch=self.head, file=sr.raw_url(r['repo'], self.head, r['path'])) for r in [guide] + [r for r in STARTER() if r['name'] != guide['name']]]
         with patch.object(sr, 'starter', return_value=rows):
             for q in ('ช่วย reverse engineer เว็บนี้ให้หน่อย ว่าทำไมใช้ง่าย', 'reverse engineer this website and tell me why it is so easy to use',
                       'ลองใช้ reverse engineering ดูเว็บนี้ แล้วทำของเราให้ดีขึ้น'):
@@ -1770,7 +1779,7 @@ class Reflex(unittest.TestCase):
             self.assertFalse(any('pdf' in n for n in names))
         for text in ('Make a landing page everyone can use.', 'ทำหน้าเว็บที่ทุกคนใช้ได้ให้หน่อย',
                      '帮我做个人人都能用的网页。'):
-            self.assertIn('accessibility', self.names(text)[1])
+            self.assertRegex(self.names(text)[1], 'accessib|wcag')
         for text in ('Fix this crash and make sure it stays fixed.',
                      'แก้บั๊กนี้ให้หน่อย อย่าให้กลับมาเป็นอีก', '修好这个闪退问题，别让它再出现。'):
             names = self.names(text)
@@ -1930,7 +1939,7 @@ class Reflex(unittest.TestCase):
                      '设计网页，然后检查无障碍访问，最后用 Playwright 测试网页'):
             names = self.names(text)
             self.assertTrue(any(x in names[0] for x in ('frontend', 'taste', 'design')), names)
-            self.assertIn('accessibility', names[1])
+            self.assertRegex(names[1], 'accessib|wcag')
             self.assertTrue(any(x in names[2] for x in ('e2e', 'browser', 'playwright')), names)
         self.assertNotIn('accessibility wcag', sr.topics('ตรวจการเข้าถึงบัญชีของฉัน')[0])
         self.assertIn('debug', self.names('先调试错误，再写单元测试，最后审查代码')[0])

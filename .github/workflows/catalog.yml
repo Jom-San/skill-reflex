@@ -21,6 +21,7 @@ jobs:
           SKILL_REFLEX_HOME: ${{ runner.temp }}/library
         run: |
           python skill_reflex.py catalog
+          python .github/examples.py
           python -m unittest discover -s tests
       - name: Commit if changed
         run: |

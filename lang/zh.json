@@ -63,6 +63,7 @@
  "弹窗": "popup modal",
  "无障碍|看不清|字.{0,3}太小": "accessibility wcag",
  "手机(?:端|版|上|应用)|安卓|小程序": "mobile native phone",
+ "设计.{0,4}(网页|网站|页面|界面|应用)|(网页|网站|页面|界面|应用)设计|更好看|好看一点|原型图?": "design taste website prototype",
  "网站|官网|落地页": "frontend design website taste",
  "视频|剪辑|字幕": "video editing trim clip",
  "(?:视频|短片).{0,4}脚本|分镜|口播稿": "video script storyboard content",

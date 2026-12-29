@@ -514,6 +514,10 @@ def foreign(text):
     return bool(re.search('[\u00c0-\u024f\u1e00-\u1eff\u00bf\u00a1]', text)) or sum(x in FOREIGN for x in w) > max(1, sum(x in ENGLISH for x in w))
 
 
+def chinese(text):
+    return len(re.findall('[\u3400-\u9fff]', text)) * 5 > len(text)
+
+
 def languages(text):
     """(name, content) of every word list in lang/. zh.json sits out for kana and Traditional characters: they share its characters, not its words."""
     return [(f.name, data('lang/' + f.name)) for f in sorted((HERE / 'lang').glob('*.json')) if f.name != 'zh.json' or not re.search('[\u3041-\u30fa這個們為說請幫寫]', text)]
@@ -1214,7 +1218,8 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
             floor = 0
         wanted = [x for x in ranked if x[1]['name'] in named and (not topic or x[0] >= floor)]
         ranked = [x for x in ranked if x[2] >= need]
-        near = [x for x in ranked if x[0] >= max(floor, ranked[0][0] * .8)][:2 if topic else None]
+        near = [x for x in ranked if x[0] >= max(floor, ranked[0][0] * .8)]
+        near = sorted(near, key=lambda x: chinese(x[1]['about']) > chinese(text))[:2 if topic else None]  # two that fit equally: not the Chinese one for someone who does not write Chinese
         if topic:  # one member of every collection the user named
             sets = {x[1]['repo']: x for x in reversed(ranked) if x[0] >= floor and x[2] and named_collection(x[1]['repo'], raw)}
             near += [x for x in sets.values() if x not in near]
