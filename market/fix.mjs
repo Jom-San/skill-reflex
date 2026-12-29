@@ -1,5 +1,5 @@
 // Teaches the tool to hear a complaint that asks for nothing ("the order button does nothing"): something of theirs to put right, or only talk.
-// Run: node market/fix.mjs   (writes market/fix-en.json and fix-th.json, read by to_fix() in skill_reflex.py)
+// Run: node market/fix.mjs   (writes market/fix-en.json and fix-th.json, read by told() in skill_reflex.py)
 // Examples: fix.tsv, pairs by the same person about the same thing that differ only in whether anything is left to put right.
 import fs from 'node:fs'
 import { learn } from './learn.mjs'

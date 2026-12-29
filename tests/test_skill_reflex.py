@@ -975,6 +975,7 @@ class Reflex(unittest.TestCase):
             self.assertEqual(self.names('Merge these PDF files into one'), ['pdf-en'])
             self.assertEqual(self.names('รวมไฟล์ PDF พวกนี้เป็นไฟล์เดียว'), ['pdf-en'])
             self.assertEqual(self.names('把这些 PDF 文件合并成一个'), ['pdf-zh'])
+        self.assertFalse(sr.chinese('PDF資料を結合して一つにする'))  # Japanese
 
     def test_an_order_to_take_something_apart_gets_its_guide(self):
         guide = dict(name='reverse-engineer-anything', about='Reverse engineer a browser, JavaScript or native application and explain how it works.', repo='a/b', path='x/SKILL.md', stars=900)  # the daily list may lack it

@@ -515,7 +515,7 @@ def foreign(text):
 
 
 def chinese(text):
-    return len(re.findall('[\u3400-\u9fff]', text)) * 5 > len(text)
+    return not re.search('[\u3041-\u30fa]', text) and len(re.findall('[\u3400-\u9fff]', text)) * 5 > len(text)  # kana: Japanese
 
 
 def languages(text):
@@ -1281,7 +1281,7 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     else: line = (who(text, '_brief') or data('brief.txt').strip()) if (order or plain or covered and asked(_unquoted(text))) and cfg()['brief'] else ''
     order = order or bool(plain)
     sequence = sequence and len(got) > 1
-    if not companion and not line and not asks and told(text): return '[skill-reflex] ' + told(text)
+    if not companion and not line and not asks and (trouble := told(text)): return '[skill-reflex] ' + trouble
     if not got and not order and not unknown: return ''
     if companion:
         # Companion integrations already handle simple tasks and their own library.
