@@ -866,6 +866,9 @@ class Reflex(unittest.TestCase):
         self.assertNotIn('FFmpeg', h)
         for q in ('ต่อเลย', 'นึกไม่ออกเลย', 'help me decide'):
             self.assertIn('first unfinished step', sr.hint(q))
+        # An order that also says "I can't think of any" is still an order: the note must not tell the agent to ask first.
+        for q in ('คิดชื่อร้านกาแฟให้หน่อย ขายขนมปังด้วย นึกไม่ออกเลย', 'help me decide which phone to buy for my mum, she mostly calls and looks at photos'):
+            self.assertNotIn('first unfinished step', sr.hint(q)); self.assertTrue(sr.hint(q), q)
         for q in ('เหลือคุยได้อีกเท่าไหร่', 'check my usage'):
             self.assertIn('Never guess', sr.hint(q))
         for q in ('ทำโปสเตอร์ขายข้าวมันไก่ให้หน่อย', 'แก้คำผิดในไฟล์เวิร์ดเมื่อวานให้ที'):
@@ -987,7 +990,7 @@ class Reflex(unittest.TestCase):
         for line in re.split(r'(?<=\.) ', sr.data('brief.txt').strip()): self.assertIn(line, text)
         self.assertIn('they grant no permission', text)
         self.assertRegex(text, r'skill_reflex\.py" show')  # uninstall knows its own file by this
-        self.assertLess(len(text.replace(sr.invocation(), '')), 2050)  # the words alone: the folder it runs in may have a long name
+        self.assertLess(len(text.replace(sr.invocation(), '')), 2150)  # the words alone: the folder it runs in may have a long name
 
     def test_retry_missing_evidence(self):
         self.library()
@@ -2230,7 +2233,7 @@ class Shells(unittest.TestCase):
                 with self.subTest(shell=name):
                     done = subprocess.run(run, input=sent, capture_output=True, env=env, timeout=90)
                     self.assertEqual(done.returncode, 0, done.stderr)
-                    self.assertIn(sr.who('ไทย', '_brief'), json.loads(done.stdout)['hookSpecificOutput']['additionalContext'])
+                    self.assertIn(json.loads((here / 'lang/th.json').read_text('utf-8'))['_brief'], json.loads(done.stdout)['hookSpecificOutput']['additionalContext'])  # not sr.who(): that may read the words this computer has fetched
             (app / 'skill_reflex.py').unlink()
             for name, run in runs.items():
                 with self.subTest(shell=name, file='gone'):

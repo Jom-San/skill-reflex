@@ -998,7 +998,7 @@ def _intent(t):
     # "Carry on" is a short message made only of carry-on words, in any order. "ต่อใบขับขี่" holds other words.
     go_on = r'[\s,.!?]|โอเค|ok(?:ay)?|งั้น|เอา|ทำ|ไป|ต่อ|จาก|ที่|ค้าง|ไว้|เมื่อกี[้๊]?|เดิม|ล่าสุด|ได้|เลย|นะ|ครับ|ค่ะ|คะ|จ้[ะา]|ด้วย|continue|resume|please|from|where|we|you|left|off|stopped|the|last|previous|task|work'
     if len(t) <= 80 and re.search(r'ต่อ|ค้าง|continue|resume', t) and re.fullmatch('(?:%s)+' % go_on, t): return CLARIFY
-    if len(t) < 160 and re.search(r'(?:คิด|นึก)(?:อะไร)?ไม่ออก|(?:ไอเดีย|คิด)ตัน|ไม่รู้จะเริ่ม|ช่วยถามนำ|no idea where to start|help me decide', t): return CLARIFY
+    if len(t) <= 40 and re.search(r'(?:คิด|นึก)(?:อะไร)?ไม่ออก|(?:ไอเดีย|คิด)ตัน|ไม่รู้จะเริ่ม|ช่วยถามนำ|no idea where to start|help me decide', t): return CLARIFY
     # The person's own AI quota: the word is followed by nothing, a possessive, a time or a measure. "โควตาวันลา" is a quota of something else.
     own = r'\s*(?:ของ\s*(?:ฉัน|ผม|เรา|หนู)|ฉัน|ผม|เรา|หนู|ที่(?:ใช้|เหลือ)|วันนี้|เดือนนี้|สัปดาห์นี้|อาทิตย์นี้|ตอนนี้|เหลือ|ใช้|ไป|รีเซ็ต|คงเหลือ|เต็ม|หมด|ยัง|อีก|กี่|เท่า|หน่อย|ให้|ai\b|claude|codex|gemini|chatgpt|gpt|แช[ตท]|$|[?.!,])'
     th = any(re.match(own, t[m.end():]) for m in re.finditer('โควต้?า', t)) and re.search(r'(?:เช็[กค]|ดู)โควต้?า|เหลือ|ใช้ไป|รีเซ็ต|คงเหลือ|เต็ม|หมด|เปอร์เซ็นต์|%|เท่าไ|กี่', t)
