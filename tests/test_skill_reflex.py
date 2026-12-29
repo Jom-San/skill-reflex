@@ -824,7 +824,9 @@ class Reflex(unittest.TestCase):
             ask = ' '.join(re.findall(r'Ask before [^.]*\.', text))
             for act in ('delet', 'send', 'install', 'pay', r'publish|post', 'chang(?:e|ing) real records'): self.assertRegex(ask, act)
         self.assertIn('If they only want the cause or say not to change it yet, explain and stop.', sr.PROBLEM)
-        for text in (page, sr.data('brief.txt'), json.loads(sr.data('lang/en.json'))['_told']): self.assertIn('If they say to leave it for now, or that they are only telling you, change nothing', text)
+        en, th = (json.loads(sr.data('lang/%s.json' % n)) for n in ('en', 'th'))
+        for text in (page, sr.data('brief.txt'), en['_who'], en['_told']): self.assertIn('If they say to leave it for now, or that they are only telling you, change nothing: answer, and offer to do it.', text)
+        for k in ('_brief', '_who', '_told'): self.assertIn('ถ้าเขาบอกว่าแค่เล่าให้ฟังหรือให้ปล่อยไว้ก่อน อย่าเพิ่งแก้อะไร ให้คุยตอบแล้วเสนอว่าจะทำให้', th[k])
         self.library()
         for q in ('The export button does nothing', 'เครื่องเต็มอีกแล้ว'): 
             self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.PROBLEM)  # the two examples in README.md
