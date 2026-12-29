@@ -1278,7 +1278,9 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     if line and (plain or order and set(groups) <= EVERYDAY and not kits(_unquoted(text))) and only_words(text) and not any(x[0]['name'] in named or named_collection(x[0]['repo'], raw) for x in got):
         got = [x for x in got if x[0]['repo'] == 'local']
         if not got: return '[skill-reflex] ' + line
-    else: line = (who(text, '_brief') or data('brief.txt').strip()) if (order or plain or covered and asked(_unquoted(text))) and cfg()['brief'] else ''
+    else:
+        line = (who(text, '_brief') or data('brief.txt').strip()) if (order or plain or covered and asked(_unquoted(text))) and cfg()['brief'] else ''
+        if line and app in ('antigravity', 'gemini'): line += ' ' + (who(text, '_given') or who('', '_given'))  # Gemini alone: it made things up. Codex did not, and its work got worse with this
     order = order or bool(plain)
     sequence = sequence and len(got) > 1
     if not companion and not line and not asks and (trouble := told(text)): return '[skill-reflex] ' + trouble

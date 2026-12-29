@@ -815,6 +815,16 @@ class Reflex(unittest.TestCase):
         for q in ('ไทย', 'English'):
             for note in (sr.who(q), sr.who(q, '_brief') or BRIEF): self.assertRegex(note, 'change only what they mean|แก้เฉพาะจุดที่เขาหมายถึง')
 
+    def test_only_gemini_is_told_to_make_nothing_up(self):
+        """Gemini put hours, prices or promises nobody gave on 18 of 20 things, and on 2 of 10 with this line. Codex did so on 1 of 10, and its work got worse with the line."""
+        self.library()
+        for q in ('ช่วยทำใบปลิวร้านซ่อมรองเท้าลุงปักให้หน่อย', 'make me a flyer for my dog walking business', '帮我做一张洗车店的价目表，可以打印出来贴在店里'):
+            line = sr.who(q, '_given') or sr.who('', '_given'); self.assertGreater(len(line), 100)  # Chinese hears the English note, and this in English too
+            for app in ('antigravity', 'gemini'): self.assertIn(line, sr.hint(q, app=app))
+            for app in ('codex', 'claude', None): self.assertNotIn(line, sr.hint(q, app=app))
+        q = 'how do I get coffee out of a white shirt'
+        self.assertTrue(sr.hint(q, app='gemini')); self.assertNotIn(sr.who(q, '_given'), sr.hint(q, app='gemini'))  # words alone
+
     def test_a_described_problem_may_be_fixed(self):
         """The rule "a report alone does not authorize changes" made agents name the cause and change nothing, from the note and from the page alike."""
         page = (sr.HERE / 'skills/skill-reflex/SKILL.md').read_text(encoding='utf-8')
