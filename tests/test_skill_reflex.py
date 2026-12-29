@@ -810,6 +810,11 @@ class Reflex(unittest.TestCase):
         self.assertEqual(self.names('ช่วยทำสไลด์ 5 หน้าให้หน่อย'), ['pptx'])
         self.assertEqual(self.names('The button gets cut off, please fix the plan'), [])
 
+    def test_only_the_part_they_mean_is_changed(self):
+        """Told only how a thing feels, an agent with the older note redid the whole page: 7 of 8 new cases, and none of 8 with this sentence."""
+        for q in ('ไทย', 'English'):
+            for note in (sr.who(q), sr.who(q, '_brief') or BRIEF): self.assertRegex(note, 'change only what they mean|แก้เฉพาะจุดที่เขาหมายถึง')
+
     def test_a_described_problem_may_be_fixed(self):
         """The rule "a report alone does not authorize changes" made agents name the cause and change nothing, from the note and from the page alike."""
         page = (sr.HERE / 'skills/skill-reflex/SKILL.md').read_text(encoding='utf-8')
