@@ -57,6 +57,13 @@ class Updates(unittest.TestCase):
     def head(self):
         return self.git(self.app, 'rev-parse', 'HEAD')
 
+    def test_update_makes_the_next_message_refresh(self):
+        sr.save('last.json', {'at': sr.time.time(), 'changed': 0})
+        sr.program('update')
+        with patch('subprocess.Popen') as start:
+            sr.refresh_if_old()
+            start.assert_called_once()
+
     def test_explicit_choice_and_offline_rollback(self):
         sr.auto_update()
         self.api.assert_not_called()
