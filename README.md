@@ -217,7 +217,7 @@ Not yet: Antigravity (its install needs a signed-in account and has not been tes
 
 ## Safety and privacy
 
-Your computer gets public guides from the list that comes with the tool or from a project you name. It never searches for guides in the background. We list a project 14 days after our daily check first sees it in public. When a guide changes, the list keeps the earlier version until the new text is 14 days old. When you update the tool, guides dropped from the list stop appearing unless you added their project.
+Your computer gets public guides from the list that comes with the tool or from a project you name. It never searches for guides in the background. We list a project 14 days after our daily check first sees it in public. The 122 projects already listed on 29 December 2026 did not wait, but each of their guides had to match the same file 14 days earlier. When a guide changes, the list keeps the earlier version until the new text is 14 days old. When you update the tool, guides dropped from the list stop appearing unless you added their project.
 
 `add owner/repo` takes the current version without the 14-day check and keeps it until you run `add` again. Read the guide first. Skill Reflex downloads only guide text, runs nothing from it and checks for warning signs again before showing it. The filter draws on [AgentShield](https://github.com/affaan-m/agentshield) (MIT) and can miss harmful instructions. A guide grants no permission.
 
@@ -357,7 +357,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 - งานที่ต้องใช้เครื่องมือ เช่น งาน 3 มิติ ตัดคลิป ทำเว็บ AI เปิดดูรายการเครื่องมือฟรีที่เตรียมไว้ได้ และไม่ติดตั้งอะไรเองถ้าคุณไม่ตกลง
 - เสนอสกิลครั้งละไม่เกินสามอัน คำทักทายหรือคำขอบคุณ ส่วนใหญ่จะไม่มีอะไรเพิ่มเข้าไป
 - จับคู่ในเครื่อง ไม่มีการค้นหาคู่มือเบื้องหลัง GitHub เห็นไฟล์ที่ดาวน์โหลดและคำค้นจาก `live` กับ `tools` แนะนำให้ใช้คำอังกฤษทั่วไป 2–4 คำที่ไม่มีข้อมูลส่วนตัว `live` ขอผลค้นหาสูงสุด 10 โครงการ แต่ไม่ได้ตรวจว่ามีคู่มือหรือไม่
-- เมื่อระบบตรวจรายวันพบโครงการสาธารณะครั้งแรก เราจะรอ 14 วันก่อนรับคู่มือ ถ้าคู่มือเปลี่ยน เราจะเก็บรุ่นเดิมไว้ในรายการจนกว่าข้อความใหม่จะมีอายุครบ 14 วัน เมื่ออัปเดตโปรแกรม คู่มือที่หลุดจากรายการจะไม่แสดงอีก ยกเว้นโครงการที่เพิ่มเองด้วย `add owner/repo` ซึ่งใช้รุ่นปัจจุบันทันทีและเก็บไว้จนกว่าจะสั่ง `add` อีกครั้ง
+- เมื่อระบบตรวจรายวันพบโครงการสาธารณะครั้งแรก เราจะรอ 14 วันก่อนรับคู่มือ โครงการ 122 แห่งที่อยู่ในรายการแล้วเมื่อ 29 ธ.ค. 2026 ไม่ต้องรอ แต่คู่มือทุกเล่มต้องตรงกับไฟล์เดิมเมื่อ 14 วันก่อน ถ้าคู่มือเปลี่ยน เราจะเก็บรุ่นเดิมไว้ในรายการจนกว่าข้อความใหม่จะมีอายุครบ 14 วัน เมื่ออัปเดตโปรแกรม คู่มือที่หลุดจากรายการจะไม่แสดงอีก ยกเว้นโครงการที่เพิ่มเองด้วย `add owner/repo` ซึ่งใช้รุ่นปัจจุบันทันทีและเก็บไว้จนกว่าจะสั่ง `add` อีกครั้ง
 - เครื่องมือนี้อ่านเฉพาะข้อความ ไม่รันคำสั่งในคู่มือ ตัวกรองอาจพลาดได้ ควรอ่านก่อนใช้กับงานสำคัญ
 - ติดตั้งครั้งเดียวไม่ต้องลงใหม่ ข้อมูลคลังรีเฟรชเองระหว่างใช้งาน ส่วนการอัปเดตตัวโปรแกรมปิดไว้เป็นค่าเริ่มต้น (เฉพาะการติดตั้งผ่าน Git ใน `~/.skill-reflex/app` บน `main`) ผู้ใช้เดิมรัน `python3 ~/.skill-reflex/app/skill_reflex.py update` ครั้งเดียว แล้วใช้ `auto-update on` / `auto-update off` / `status` / `rollback` (Windows PowerShell ใช้ `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ...`) หรือบอก AI ในเครื่องให้รันแทนได้ เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว `status` จะแสดงรุ่นที่เก็บไว้ คำสั่ง `rollback` จะย้อนเฉพาะตัวโปรแกรมกลับไปรุ่นนั้น ปิดอัปเดตอัตโนมัติ และคงคลังกับการตั้งค่าไว้เหมือนเดิม
 - เลิกใช้: `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วลบโฟลเดอร์ `~/.skill-reflex`
