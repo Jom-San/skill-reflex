@@ -58,6 +58,14 @@ def atomic_write(path, data, mode_from=None):
         Path(tmp.name).unlink(missing_ok=True)
 
 
+def remove(path):
+    for wait in (.05, .1, .2, .4, .8, 0):  # Windows refuses while another process, such as a virus scanner, reads the file
+        try: return path.unlink(missing_ok=True)
+        except PermissionError:
+            if not wait: raise
+            time.sleep(wait)
+
+
 def save(name, value):
     atomic_write(HOME / name, json.dumps(value, ensure_ascii=False, indent=1).encode())
 
@@ -234,15 +242,8 @@ def try_lock(lock):
 
 
 def sync(only=(), quiet=False, seconds=0):
-    try: _sync(only, quiet, seconds)
-    finally:
-        if (HOME / 'stop').exists():  # uninstalled meanwhile: now the lock is closed, leave nothing behind
-            for n in ('stop', 'sync.lock'): (HOME / n).unlink(missing_ok=True)
-            if not any(HOME.iterdir()): HOME.rmdir()
-
-
-def _sync(only, quiet, seconds):
     """With `seconds`, only the guides of the list that came with the tool, for that long; the next refresh does the rest."""
+    if quiet and not (HOME / 'last.json').exists(): return  # uninstalled before this refresh in the background got going
     HOME.mkdir(parents=True, exist_ok=True)
     # Keep the same inode. Closing the descriptor releases the lock even after a crash.
     with (HOME / 'sync.lock').open('a+b') as lock:
@@ -283,7 +284,7 @@ def _sync(only, quiet, seconds):
 
         from http.client import HTTPException
         def raw(row):
-            if seconds and time.time() - t0 > seconds: return None
+            if (HOME / 'stop').exists() or seconds and time.time() - t0 > seconds: return None
             try: return download(row)
             except (RuntimeError, OSError, HTTPException):
                 if only: raise
@@ -293,7 +294,8 @@ def _sync(only, quiet, seconds):
             downloads = list(ex.map(raw, todo))  # Finish all requests before replacing any clean copy.
         tried = [x for x in downloads if x is not None]
         if sum(map(bool, tried)) * 2 < len(tried) or todo and not tried: raise RuntimeError('most downloads failed; keeping the library as it is')
-        if (HOME / 'stop').exists() or not (HOME / 'sync.lock').exists(): raise RuntimeError('uninstalled while refreshing')
+        if not only and not seconds: own_words()  # the last thing that waits for the network
+        if (HOME / 'stop').exists(): raise RuntimeError('uninstalled while refreshing')
         new = 0
         for row, data in zip(todo, downloads):
             if not data: continue
@@ -310,7 +312,6 @@ def _sync(only, quiet, seconds):
             state[n] = dict(repo=row['repo'], branch=row['branch'], path=row['path'], sha=blob_id(data), stars=row['stars'], updated=time.strftime('%Y-%m-%d'))
             saved.add(row['repo'])
             new += 1
-        if not only and not seconds: own_words()
         save('state.json', state); save('quarantine.json', bad)
         if only and saved:
             settings = load('config.json', {})
@@ -382,6 +383,7 @@ def _index():
             n = f.parent.name.lower()
             if n != 'skill-reflex': items.append(dict(name=n, about=CONTROL.sub(' ', meta(text)[1])[:600], file=str(f), stars=None, repo='local'))
     for f in sorted((HOME / 'skills').glob('*/SKILL.md')):
+        if (HOME / 'stop').exists(): raise RuntimeError('uninstalled while refreshing')
         n = f.parent.name
         r = state.get(n, {})
         if n in bad or n == 'skill-reflex' or not allowed(n, r, c, bundled): continue
@@ -684,6 +686,7 @@ def own_words():
     """The word lists, tool sets and brief of this tool, from its own repository, so an installed copy keeps getting better. Text only. Program updates are separate."""
     if not cfg()['words']: return
     for name in ['brief.txt', 'tools.json'] + ['lang/' + f.name for f in (HERE / 'lang').glob('*.json')]:
+        if (HOME / 'stop').exists(): return
         try: raw = get(raw_url('Jom-San/skill-reflex', 'main', name))
         except RuntimeError: continue
         if raw and words_ok(name, raw): atomic_write(HOME / 'words' / name, raw)
@@ -1413,18 +1416,22 @@ def present(app):
 
 def clear():
     """Removes what this tool made in its folder, and nothing else."""
-    try: (HOME / 'sync.lock').unlink(missing_ok=True)  # a running refresh sees this and stops
-    except PermissionError: (HOME / 'stop').touch()  # Windows keeps an open file: the refresh looks for this one too
-    for n in load('state.json', {}):
-        d = HOME / 'skills' / n
-        if NAME.fullmatch(n) and (d / 'SKILL.md').exists():
-            (d / 'SKILL.md').unlink()
-            if not any(d.iterdir()): d.rmdir()
-    for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer', 'updates'): (HOME / (n + '.json')).unlink(missing_ok=True)
-    for f in (HOME / 'words').rglob('*'):
-        if f.is_file(): f.unlink()
-    for d in (HOME / 'words/lang', HOME / 'words', HOME / 'skills', HOME):
-        if d.is_dir() and not any(d.iterdir()): d.rmdir()
+    if not HOME.is_dir(): return
+    (HOME / 'stop').touch()  # a running refresh sees this and lets go
+    with (HOME / 'sync.lock').open('a+b') as lock:
+        for wait in [.1] * 300 + [0]:
+            if try_lock(lock): break
+            if not wait: remove(HOME / 'stop'); raise RuntimeError('a refresh of the guides is still running: try again in a minute')
+            time.sleep(wait)
+        guides = [HOME / 'skills' / n for n in load('state.json', {}) if NAME.fullmatch(n)]
+        for d in guides: remove(d / 'SKILL.md')
+        for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer', 'updates'): remove(HOME / (n + '.json'))
+        for f in (HOME / 'words').rglob('*'):
+            if f.is_file(): remove(f)
+    for n in ('stop', 'sync.lock'): remove(HOME / n)
+    for d in (*guides, HOME / 'words/lang', HOME / 'words', HOME / 'skills', HOME):
+        try: d.rmdir()  # only an empty one goes
+        except OSError: pass
 
 
 def shared_text(): return (HERE / 'skills/skill-reflex/SKILL.md').read_text('utf-8').replace('python3 <folder of skill-reflex>/skill_reflex.py', invocation())

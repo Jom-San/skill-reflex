@@ -441,6 +441,7 @@ class Reflex(unittest.TestCase):
             sr.sync(seconds=1)
             sr.sync(['org/tools'])
             check.assert_not_called()
+            sr.save('last.json', {'at': 0})  # the hook writes it before it starts a refresh in the background
             sr.sync(quiet=True)
             check.assert_called_once_with(True)
 
@@ -2237,16 +2238,54 @@ class Reflex(unittest.TestCase):
         self.assertEqual(file.read_text('utf-8'), 'someone else')
 
     def test_uninstall_stops_a_running_refresh(self):
+        import threading
+        undo = threading.Thread(target=sr.clear)
         def get(url, tok=''):
-            if 'raw.' in url: sr.clear()
+            if 'raw.' in url and not undo.ident:
+                undo.start()
+                while not (self.lib / 'stop').exists(): time.sleep(.01)
             return self.get(url, tok)
-
         self.fetch.side_effect = get
-        with self.assertRaisesRegex(RuntimeError, 'uninstalled'):
-            sr.sync()
-        self.assertFalse((self.lib / 'skills').exists())
-        self.assertFalse((self.lib / 'state.json').exists())
-        self.assertFalse(any(self.lib.glob('s*')))  # no lock and no stop sign either
+        with self.assertRaisesRegex(RuntimeError, 'uninstalled'): sr.sync()
+        undo.join()
+        self.assertFalse(self.lib.exists() and any(self.lib.iterdir()))
+
+    def test_uninstall_gives_up_when_a_refresh_does_not_let_go(self):
+        sr.sync(); before = sorted(self.lib.rglob('*'))
+        with (self.lib / 'sync.lock').open('a+b') as lock:
+            self.assertTrue(sr.try_lock(lock))
+            with patch.object(sr.time, 'sleep'), self.assertRaisesRegex(RuntimeError, 'try again'): sr.clear()
+        self.assertEqual(sorted(self.lib.rglob('*')), before)
+
+    def test_uninstall_waits_until_a_refresh_has_let_go(self):
+        """With nothing to download, a refresh spends its time reading the guides. An undo in that moment stopped halfway on Windows, and elsewhere the refresh wrote its lists again."""
+        import threading
+        sr.sync(); reading, read = threading.Event(), sr.Path.read_text
+        def slow(path, *a, **k):
+            if path.name == 'SKILL.md': reading.set(); time.sleep(.05)
+            return read(path, *a, **k)
+        def refresh():
+            try: sr.sync()
+            except RuntimeError: pass
+        t = threading.Thread(target=refresh)
+        with patch.object(sr.Path, 'read_text', slow): t.start(); self.assertTrue(reading.wait(10)); sr.clear(); t.join()
+        self.assertFalse(self.lib.exists() and any(self.lib.iterdir()))
+
+    def test_uninstall_waits_for_a_guide_that_is_being_read(self):
+        sr.sync(); real, busy = sr.Path.unlink, []
+        def unlink(path, missing_ok=False):
+            if path.name == 'SKILL.md' and len(busy) < 2: busy.append(path); raise PermissionError(13, 'used by another process')
+            return real(path, missing_ok=missing_ok)
+        with patch.object(sr.Path, 'unlink', unlink): sr.clear()
+        self.assertEqual(len(busy), 2)
+        self.assertFalse(self.lib.exists() and any(self.lib.iterdir()))
+        with patch.object(sr.Path, 'unlink', side_effect=PermissionError(13, 'not yours')), patch.object(sr.time, 'sleep'), self.assertRaises(PermissionError): sr.remove(self.lib / 'x')  # it does not wait for ever
+
+    def test_a_refresh_that_starts_after_the_undo_does_nothing(self):
+        sr.sync(); sr.clear(); self.requests.clear()
+        sr.sync(quiet=True)
+        self.assertEqual(self.requests, [])
+        self.assertFalse(self.lib.exists() and any(self.lib.iterdir()))
 
     def test_plugin_is_silent_beside_the_settings_hook(self):
         self.library(pptx='Create slides and presentation decks')
