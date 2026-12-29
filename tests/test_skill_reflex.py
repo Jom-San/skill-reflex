@@ -867,9 +867,22 @@ class Reflex(unittest.TestCase):
 
     def test_hint_silent_when_nothing_is_asked(self):
         self.library(pptx='Create slides and presentation decks', summarize_meeting='Turn a meeting transcript into minutes', slide_deck='Slide deck images')
-        for text in ('the slides were the best deck so far', 'my boss loved the slides yesterday', 'keep going', 'yes, the second one', 'ประชุมวันนี้ยาวมาก เหนื่อยเลย', 'วันนี้เป็นไงบ้าง'):
+        for text in ('my boss loved the slides yesterday', 'keep going', 'yes, the second one', 'ประชุมวันนี้ยาวมาก เหนื่อยเลย', 'วันนี้เป็นไงบ้าง'):
             with self.subTest(text=text):
                 self.assertEqual(sr.hint(text), '')
+
+    def test_a_complaint_that_asks_for_nothing(self):
+        self.library(pptx='Create slides and presentation decks')
+        for q in ('รูปในสมุดภาพของหลานกลับหัวไปครึ่งเล่มเลย', 'the prices on my menu page all jump around when I scroll down', 'the names on my guest list are all squashed together'):
+            with self.subTest(q=q):
+                self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q, '_told'))  # the line alone, no list of guides
+                self.assertEqual(sr.hint(q, companion=True), '')
+                with patch.dict(sr.CFG, brief=False): self.assertEqual(sr.hint(q), '')
+        # Reports and praise look much the same. There the line may come too: it tells the agent to just talk back.
+        for q in ('the slides were the best deck so far', 'ค้นเว็บแล้วไม่ต้องทำสไลด์', 'ค้นเว็บแล้วทำสไลด์ส่งหัวหน้าไปเมื่อวาน'):
+            self.assertIn(sr.hint(q), ('', '[skill-reflex] ' + sr.who(q, '_told')))
+        for q in ('thanks 😊', 'ok, that one is fine', 'ขอบคุณมากนะ', 'ได้ค่ะ', 'Mi reloj se para cuando bloqueo el teléfono'):
+            with self.subTest(q=q): self.assertNotIn(sr.who(q, '_told'), sr.hint(q))
 
     def test_other_languages_get_the_search_line_only(self):
         self.library(error_pages='Design error pages for a site', post='Write a post', pdf='Read and write PDF files')
@@ -1654,8 +1667,7 @@ class Reflex(unittest.TestCase):
         for q in ('ค้นข้อมูลจากเว็บแล้ว', 'ค้นเว็บแล้วทำสไลด์เสร็จแล้ว', 'ค้นเว็บแล้วทำสไลด์ไปแล้ว',
                   'ค้นเว็บแล้วทำสไลด์แล้วครับ', 'ค้นเว็บแล้วทำสไลด์เสร็จละ', 'ค้นเว็บแล้วทำสไลด์เสร็จแล้ว ขอบคุณ',
                   'ค้นเว็บแล้วทำสไลด์เสร็จแล้วครับ ขอบคุณครับ', 'ค้นข้อมูลแล้วทำสไลด์เสร็จแล้วนะคะ',
-                  'ไม่ต้องค้นเว็บแล้วทำสไลด์', 'ค้นเว็บแล้วไม่ต้องทำสไลด์',
-                  'ขอบคุณที่ช่วยค้นเว็บแล้วทำสไลด์ ครับ', 'ค้นเว็บแล้วทำสไลด์ส่งหัวหน้าไปเมื่อวาน',
+                  'ไม่ต้องค้นเว็บแล้วทำสไลด์', 'ขอบคุณที่ช่วยค้นเว็บแล้วทำสไลด์ ครับ',
                   '“ค้นเว็บแล้วทำสไลด์”', 'ค้นข้อมูลเสร็จแล้ว', 'ขอบคุณที่ช่วยค้นข้อมูลแล้วทำสไลด์'):
             self.assertEqual(sr.hint(q), '', q)
         for q in ('ขอบคุณที่ช่วยค้นข้อมูล ช่วยทำสไลด์ด้วย', 'ไม่ต้องค้นเว็บ ช่วยทำสไลด์',

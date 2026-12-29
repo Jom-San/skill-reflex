@@ -939,6 +939,13 @@ def only_words(text):
     return picked('market/words-%s.json' % tongue(text), text).get('words', 0) > .5
 
 
+def told(text):
+    """The line for a message that asks for nothing, in case it tells of trouble with a thing of the person's: "ปุ่มสั่งซื้อกดแล้วเงียบ". The agent decides; the picker only leaves out plain talk. See market/fix.mjs."""
+    text = _unquoted(text).strip()
+    if not cfg()['brief'] or foreign(text) or (len(text) < 16 if tongue(text) == 'th' else len(text.split()) < 5): return ''  # too short to tell of trouble
+    return who(text, '_told') if picked('market/fix-%s.json' % tongue(text), text).get('fix', 0) > .08 else ''
+
+
 def everyday(text):
     """How sure the picker of docs/market.html is that this message is one of that page's everyday jobs, 0 to 1. Many orders hold no word that asks: "ของขวัญให้หัวหน้า ซื้ออะไรดี"."""
     thai = re.search('[\u0e00-\u0e7f]', text)
@@ -1269,6 +1276,7 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
     else: line = (who(text, '_brief') or data('brief.txt').strip()) if (order or plain or covered and asked(_unquoted(text))) and cfg()['brief'] else ''
     order = order or bool(plain)
     sequence = sequence and len(got) > 1
+    if not companion and not line and not asks and told(text): return '[skill-reflex] ' + told(text)
     if not got and not order and not unknown: return ''
     if companion:
         # Companion integrations already handle simple tasks and their own library.
