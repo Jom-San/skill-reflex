@@ -1911,6 +1911,17 @@ class Reflex(unittest.TestCase):
         sr.save('use.json', {topic + '|' + best: [4, 0, day], 'other|thing': [9, 5, day]})
         self.assertEqual(self.names(ask), [({'pptx', 'slide-deck'} - {best}).pop()])
 
+    def test_no_two_texts_on_the_site_share_a_key(self):
+        page = (Path(__file__).resolve().parents[1] / 'docs/index.html').read_text('utf-8')
+        texts = {}
+        for key, text in re.findall(r'data-t="(\w+)"[^>]*>([^<]*)', page): texts.setdefault(key, set()).add(text)
+        self.assertGreater(len(texts), 50)
+        self.assertEqual({k: v for k, v in texts.items() if len(v) > 1}, {})
+        for name, pair in (('th', r"(\w+)\s*:\s*'(?:[^'\\]|\\.)*'"), ('zh', r'"(\w+)"\s*:\s*"(?:[^"\\]|\\.)*"')):
+            keys = re.findall(pair, page.split('const %s = {' % name)[1].split('\n}')[0])
+            self.assertGreater(len(keys), 50, name)
+            self.assertEqual(sorted({k for k in keys if keys.count(k) > 1}), [], name)
+
     def test_site_examples_match_the_bundled_catalog(self):
         rows = STARTER()
         sr.save('index.json', rows)
