@@ -158,6 +158,11 @@ dialog .soft { font-size:.9rem }
 .film { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: center; padding-block: clamp(4rem, 12vh, 8rem) }
 .film p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 30em; margin-top: 1.5rem }
 .film a { display: inline-block; padding-block: .6rem; font-weight: 600 }
+.fixed { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr) }
+.film .said { background: var(--guide); border-radius: 1.6rem 1.6rem 1.6rem .4rem; padding: 1rem 1.4rem; width: fit-content }
+.film .soft { font-size: 1rem; margin-top: 1rem }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem }
+.pair img { display: block; width: 100%; height: auto; margin-top: .35rem; border: 1px solid var(--line); border-radius: 1.3rem }
 .film video { width: min(100%, 23rem); height: auto; aspect-ratio: 9/16; justify-self: center; border-radius: 2rem; background: var(--guide) }
 .demo { background: var(--mist); padding-block: clamp(4rem, 11vh, 7.5rem) }
 .demo .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 7vw, 6.5rem); align-items: start; grid-template-rows: auto 1fr }
@@ -212,11 +217,6 @@ tbody th { font-size: 1.25rem; font-weight: 650; width: 42% }
 details { border-top: 1px solid var(--line) }
 details:last-of-type { border-bottom: 1px solid var(--line) }
 .faq { margin-top: clamp(2rem, 6vh, 4rem); max-width: 56rem }
-.orders { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 1rem; margin-block: 1.25rem }
-.orders figure { padding: 1.25rem; background: var(--mist); border-radius: 1rem }
-.orders figcaption { color: var(--soft); font-weight: 650; margin-bottom: .6rem }
-.orders figure + figure { background: var(--guide) }
-.orders strong { display: block; font: 700 1.8rem/1.35 var(--shout) }
 summary { min-height: 44px; padding: 1.2rem 3rem 1.2rem 0; font-size: 1.375rem; line-height: 1.5; font-weight: 650; cursor: pointer; list-style: none; position: relative }
 summary::-webkit-details-marker { display: none }
 summary::after { content: ""; position: absolute; right: .6rem; top: 50%; width: .65rem; height: .65rem; margin-top: -.5rem; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
@@ -257,6 +257,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  header { gap: .1rem } header a, header select { padding-inline: .7rem }
 }
 @media (max-width: 560px) {
+ .pair { grid-template-columns: minmax(0, 1fr) }
  .hero { padding-top:1.6rem }
  h1 { font-size:clamp(2rem,8.4vw,3.4rem) }
  :lang(th) h1 { font-size:clamp(2rem,8.8vw,3.6rem) }
@@ -385,6 +386,19 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <video id="film" muted playsinline controls preload="none" width="720" height="1280" aria-label="Silent café walkthrough"></video>
 </div>
 
+<div class="film fixed wrap" id="fix">
+ <div>
+  <h2 data-t="fix">One complaint. One line fixed.</h2>
+  <p class="said" data-t="fixq">“Whenever I add a delivery fee the total goes crazy. $30 of cookies plus $4 delivery came out as $304.”</p>
+  <p data-t="fixt">That was the whole message. No request, no technical words. Gemini in Antigravity, with Skill Reflex, found the cause and left the rest of the app alone.</p>
+  <p class="soft" data-t="fixs">The shop and its orders are made up, with one deliberate error.</p>
+ </div>
+ <div class="pair">
+  <a id="fix-before" href="example/orders-en-before.html"><span data-t="fixb">Before. Try it ↗</span><img src="example/orders-en-before.webp" width="780" height="696" loading="lazy" alt="A $30 order with $4 delivery shows $304"></a>
+  <a id="fix-after" href="example/orders-en-after.html"><span data-t="fixc">After. Try it ↗</span><img src="example/orders-en-after.webp" width="780" height="696" loading="lazy" alt="The same order shows $34"></a>
+ </div>
+</div>
+
 <section class="score"><div class="wrap">
  <h2 data-t="big"><b>98<i>–30</i></b>224 new orders, with and without it.</h2>
   <p data-t="pairs">We gave Claude Sonnet 5.6 in Claude Code 224 new orders, with and without Skill Reflex. A model from another company compared the answers, not told which was which or who was asking. It preferred the ones with Skill Reflex 98 times, the ones without it 30 times, and saw no difference 96 times. On the larger Claude Opus 5.6, 24 orders gave 11 to 3, with 10 ties. Answers take about half again as long. After this count we changed the note: it asks for a PDF for things to print, a picture for things to send on and a web page for things to click. Small tests, not proof.</p>
@@ -429,15 +443,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <p data-t="shotWhy">Start with one idea. Your assistant can choose the light and camera movement. For a prompt only, say “Write a video prompt for Wan.”</p>
   <details><summary data-t="shotLabel">Read the five-second shot plan</summary><div data-t="shotBody"><p>Follow a kitten at paw height as it runs across damp sand. Track alongside at its pace. Warm morning light falls from the side. End as it stops to watch a wave wash away its tracks.</p><p>This is a shot plan. Rendering needs a connected video tool. Check the model and hardware first. The <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2">ComfyUI guide</a> gives an 8 GB example for Wan 2.2 5B with memory offloading.</p></div></details>
  </div>
- <div class="faq" id="polish">
-  <h3 data-t="polish">“Polish this dashboard. How many orders do I still need to make?”</h3>
-  <p data-t="polishWhy">Start with the question the barista needs answered. Keep all three numbers, but put the work left to do first.</p>
-  <div class="orders">
-   <figure><figcaption data-t="beforeOrders">Before</figcaption><p data-t="allOrders">24 total · 18 ready · 6 to make</p></figure>
-   <figure><figcaption data-t="afterOrders">After</figcaption><p data-t="nextOrders"><strong>6 to make</strong> 18 ready · 24 total</p></figure>
-  </div>
-  <details><summary data-t="polishSteps">How can I try this on my own site?</summary><div data-t="polishBody"><p>Share a screen and say “Polish this site.” For feedback alone, say “Review this site for a visual refresh. Do not edit.”</p><p>Have a video example? Send the link with “Use this clip to improve my skill.” Skill Reflex guides the assistant to check both picture and sound. If only captions come through, it suggests another allowed way to listen. The assistant should reproduce the problem, retest the fix with a fresh example and tell you what it verified.</p><p>Inspired by <a href="https://www.youtube.com/shorts/rxA-F-UTak0">Felix Reed’s short</a> about <a href="https://github.com/heydamir/unslop">Unslop by Damir Sokolovsky</a>.</p></div></details>
- </div>
  <p class="else" data-t="else">Sometimes another tool is the better choice. For fixed, reviewed skills in a team project, use <a href="https://github.com/midudev/autoskills">autoskills</a>. If you already know which skill you want, use <a href="https://github.com/vercel-labs/skills">skills</a>.</p>
 </section>
 
@@ -470,7 +475,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <section class="wrap">
  <h2 data-t="q">Questions</h2>
  <div class="faq">
-  <details><summary data-t="q1">What is a skill?</summary><div data-t="q1t"><p>A short how-to guide written for an AI, in a file called <code>SKILL.md</code>. People share them on GitHub. Your agent opens one only when it fits the message. For example, turning an existing budget spreadsheet into slides calls for spreadsheet and presentation guides. Budget planning is a separate task.</p><p>Try “Research solar energy then make slides.” Skill Reflex suggests a research guide first, then a presentation guide.</p><p>Try “Check the totals in Excel, then make slides and export a PDF.” Skill Reflex looks for a guide for each step before suggesting alternatives. Your AI still checks its tools and verifies the totals. For software work, a request to brainstorm with Superpowers can select <code>brainstorming</code>, then <code>writing-plans</code> when you ask for an implementation plan.</p></div></details>
+  <details><summary data-t="q1">What is a skill, and how is it different from MCP?</summary><div data-t="q1t"><p>A short how-to guide written for an AI, in a file called <code>SKILL.md</code>. People share them on GitHub. Skill Reflex suggests the ones that fit your message. For example, turning an existing budget spreadsheet into slides calls for spreadsheet and presentation guides. Budget planning is a separate task.</p><p>MCP is something else: a plug that connects an AI to other tools and data, such as your calendar or your files. A skill tells it how to do the job well.</p><p>Try “Research solar energy then make slides.” Skill Reflex suggests a research guide first, then a presentation guide.</p><p>Try “Check the totals in Excel, then make slides and export a PDF.” Skill Reflex looks for a guide for each step before suggesting alternatives. Your AI still needs to check its tools and verify the totals.</p></div></details>
   <details id="app-plan"><summary data-t="appPlan">How do I turn an idea into a first app?</summary><div data-t="appPlanBody"><p>Try “Plan a free meal tracker app”. Start with one question people have at lunch. Did I already log this meal?</p><p>Open the “Today” screen, add “rice soup” and save. Reopen the app and check that the meal appears exactly once. Charts can wait. This test needs no payment or store listing.</p></div></details>
   <details><summary data-t="q9">Can I just send a link?</summary><div data-t="q9t"><p>Tell your assistant once, “When I send a link, read it and summarize what matters.” While that instruction is available, you can send a public link on its own. Skill Reflex suggests how to check the source. Your assistant opens it if it has access.</p></div></details>
   <details><summary data-t="q2">Is it safe?</summary><div data-t="q2t"><p>The guides are text written by strangers. A filter holds back files with known bad signs, such as hidden instructions or attempts to read keys. It is a filter, not proof, so read a guide before you trust it with something important.</p><p>This tool installs and runs nothing from those guides, and it tells your agent that they grant no permission. A Thai request to move a cache to an external drive can now surface a safe-move guide when one is available. The guide cannot move or delete files by itself.</p></div></details>
@@ -515,6 +520,7 @@ const th = {
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
  optin: 'ให้โปรแกรมอัปเดตเองเมื่อติดตั้งผ่าน Git',
  needs: 'ไม่ต้องมี API key ใช้ได้บน macOS, Windows และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น', updlink: 'การอัปเดตและย้อนกลับ',
+ fix: 'บ่นประโยคเดียว แก้บรรทัดเดียว', fixq: '“ใส่ค่าส่งทีไร ยอดเงินเพี้ยนทุกที ขนม 300 ค่าส่ง 40 มันขึ้นมาตั้งสามหมื่นกว่า”', fixt: 'พิมพ์ไปแค่นี้ ไม่มีศัพท์เทคนิค ไม่ได้สั่งด้วยซ้ำ Gemini ใน Antigravity ที่มี Skill Reflex หาสาเหตุเอง ไม่แตะส่วนอื่นของแอป แค่เตือนว่าถ้ารีเฟรช ออเดอร์ใหม่จะหาย แล้วรอให้บอกก่อนค่อยแก้', fixs: 'ร้านและออเดอร์สมมติขึ้น เราตั้งใจใส่จุดผิดไว้หนึ่งจุด', fixb: 'ก่อนแก้ ลองกดดู ↗', fixc: 'หลังแก้ ลองกดดู ↗',
  film: 'จากคำสั่งสั้น ๆ สู่เว็บที่ลองเล่นได้', filmt: '“ทำเว็บร้านกาแฟให้หน่อย” ลองดูตัวอย่างที่เราพัฒนาต่อ เลือกเครื่องดื่ม ดูส่วนผสมแต่ละชั้น แล้วเพิ่มช็อตเพื่อดูราคาก่อนคัดลอกคำสั่ง ร้านและราคาเป็นข้อมูลสมมติ', filma: '<a href="example/th.html">ลองจัดแก้วของคุณ ↗</a>',
  demo: '<span class="k">คุณพิมพ์</span> <span class="k">มันหาคู่มือให้</span>', p0: 'ตารางสต็อก', p1: 'สไลด์ประชุม', p2: 'เว็บร้านเบเกอรี่', p3: 'เทสต์ล็อกอิน',
  note: 'ตัวอย่างนี้ทดสอบกับคลังที่มากับโปรแกรม ถ้าคุณมีคู่มือในเครื่อง ผลที่ได้อาจต่างออกไป',
@@ -527,14 +533,6 @@ const th = {
  "shotWhy": "บอกแค่ภาพที่อยากเห็น ให้ AI ช่วยเลือกแสง มุมกล้อง และวิธีตามตัวละคร ถ้าต้องการแค่ข้อความสำหรับนำไปใช้ ให้พิมพ์ว่า “ช่วยเขียนพรอมต์วิดีโอให้ Wan”",
  "shotLabel": "ดูตัวอย่างคำสั่งสำหรับฉาก 5 วินาที",
  "shotBody": "<p>ลูกแมววิ่งบนทรายเปียก แสงเช้าสีทองส่องจากด้านข้าง กล้องอยู่ต่ำระดับอุ้งเท้า เคลื่อนขนานไปกับลูกแมวด้วยความเร็วเท่ากัน จบตอนลูกแมวหยุดมองคลื่นซัดรอยเท้าหายไป</p><p>นี่เป็นคำสั่งสำหรับสร้างฉาก ก่อนสร้างวิดีโอจริงต้องเช็กเครื่องมือที่เชื่อมอยู่ รุ่นโมเดล และเครื่องที่ใช้ ตัวอย่างการ์ดจอ 8 GB ใน<a href=\"https://docs.comfy.org/tutorials/video/wan/wan2_2\">คู่มือ ComfyUI</a> ใช้ Wan 2.2 รุ่น 5B พร้อมย้ายข้อมูลบางส่วนออกจากหน่วยความจำการ์ดจอ</p>",
- "polish": "“ช่วยเกลาเว็บนี้หน่อย อยากเห็นทันทีว่าเหลือกี่ออเดอร์ที่ต้องทำ”",
- "polishWhy": "คนชงกาแฟต้องรู้ก่อนว่ายังเหลืองานเท่าไร เลยย้ายตัวเลขนั้นขึ้นมาให้เห็นชัด ส่วนยอดอื่นยังอยู่ครบ",
- "beforeOrders": "ก่อนปรับ",
- "allOrders": "ทั้งหมด 24 · พร้อมรับ 18 · รอทำ 6",
- "afterOrders": "หลังปรับ",
- "nextOrders": "<strong>รอทำ 6 ออเดอร์</strong> พร้อมรับ 18 · ทั้งหมด 24",
- "polishSteps": "อยากลองกับเว็บตัวเอง ต้องบอก AI ยังไง",
- "polishBody": "<p>ส่งหน้าเว็บแล้วบอกว่า “ช่วยเกลาเว็บนี้หน่อย” ถ้าอยากได้แค่ความเห็น ให้บอกว่า “ช่วยตรวจว่าหน้าเว็บดูรกตรงไหน ยังไม่ต้องแก้”</p><p>ถ้าเจอตัวอย่างในคลิป ส่งลิงก์พร้อมบอกว่า “เอาคลิปนี้ไปพัฒนาสกิลเรา” สกิลจะแนะให้ AI ตรวจทั้งภาพและเสียง ถ้าได้แค่คำบรรยายก็ลองฟังผ่านวิธีอื่นที่ได้รับอนุญาต จากนั้นลองทำให้เจอปัญหา แก้แล้วทดสอบทั้งกรณีเดิมและตัวอย่างใหม่ พร้อมบอกว่าตรวจอะไรได้จริง</p><p>ได้แนวคิดจาก <a href=\"https://www.youtube.com/shorts/rxA-F-UTak0\">คลิปของ Felix Reed</a> ที่แนะนำ <a href=\"https://github.com/heydamir/unslop\">Unslop ของ Damir Sokolovsky</a></p>",
  "simple": "“รถในเกมดูลอย ช่วยให้ล้อติดพื้นทรายหน่อย”",
  "solve": "ดูตรงที่ยางแตะทรายก่อน ถ้ามีช่องว่างให้ปรับตำแหน่งล้อ ถ้ายางแตะพื้นอยู่แล้วให้เช็กเงาใต้ล้อ จากนั้นลองเลี้ยวโค้งเดิมอีกครั้งเพื่อดูว่าล้อยังลอยไหม",
  "tips": "ดู 12 วิธีแก้ภาพจากคลิปเดียว แบบเข้าใจง่าย",
@@ -547,7 +545,7 @@ const th = {
  ag: '<span class="k">ต่อกับ AI ได้แปดตัว</span> <span class="k">ตอนนี้ลองใช้จริงแล้วสี่ตัว</span>', ta: 'AI', tb: 'ตรวจแล้วแค่ไหน', a1: 'ลองใช้จริงแล้ว',
  a3: 'ทำตามเอกสารของเขา ยังไม่ได้ลองรันจริง', a4h: 'แอปแชตบนเว็บ', a4: 'ใช้ผ่านลิงก์รายการคู่มือ ยังไม่ได้ลองครบทุกแอป', win: 'Windows: ทดสอบการต่อบนเครื่องจริงทุกครั้งแล้ว แต่ยังไม่ได้ลองใช้กับ AI ตั้งแต่ต้นจนจบ',
  q: 'คำถามที่พบบ่อย',
- q1: 'สกิลคืออะไร', q1t: '<p>คู่มือสั้น ๆ ที่เขียนให้ AI อ่าน อยู่ในไฟล์ชื่อ <code>SKILL.md</code> มีคนแบ่งปันไว้บน GitHub และ AI จะเปิดอ่านเฉพาะเล่มที่ตรงกับงาน เช่น ถ้าจะเอา Excel ไปทำสไลด์ประชุม สกิลจะช่วยหาวิธีอ่านตารางและทำสไลด์ ส่วนการสรุปบันทึกประชุมเป็นอีกงานหนึ่ง</p><p>ลองพิมพ์ว่า “ค้นเว็บเรื่องพลังงานแสงอาทิตย์แล้วทำสไลด์” คู่มือค้นข้อมูลจะมาก่อนคู่มือทำสไลด์</p><p>ลองสั่งว่า “ตรวจยอดใน Excel แล้วทำสไลด์ ต่อด้วย PDF” ระบบจะหาคู่มือให้แต่ละขั้นก่อนแนะนำตัวเลือกเสริม AI จะได้รู้ว่าควรใช้เครื่องมือไหน และตรวจยอดก่อนนำไปทำสไลด์</p><p>ลองงานเขียนโปรแกรมด้วยคำว่า “ใช้ Superpowers ช่วยระดมความคิดแล้วเขียนแผน” ระบบจะช่วยเลือก <code>brainstorming</code> แล้วต่อด้วย <code>writing-plans</code> เมื่อมีคู่มือเหล่านี้ในคลัง</p>',
+ q1: 'สกิลคืออะไร ต่างจาก MCP ยังไง', q1t: '<p>คู่มือสั้น ๆ ที่เขียนให้ AI อ่าน อยู่ในไฟล์ชื่อ <code>SKILL.md</code> มีคนแบ่งปันไว้บน GitHub และ Skill Reflex จะแนะนำเล่มที่ตรงกับงาน เช่น ถ้าจะเอา Excel ไปทำสไลด์ประชุม สกิลจะช่วยหาวิธีอ่านตารางและทำสไลด์ ส่วนการสรุปบันทึกประชุมเป็นอีกงานหนึ่ง</p><p>MCP เป็นคนละอย่าง มันคือช่องต่อให้ AI ใช้เครื่องมือหรือข้อมูลอื่นได้ เช่น ปฏิทินหรือไฟล์ของคุณ ส่วนสกิลคือคู่มือที่บอกว่างานนั้นทำให้ดีต้องทำยังไง</p><p>ลองพิมพ์ว่า “ค้นเว็บเรื่องพลังงานแสงอาทิตย์แล้วทำสไลด์” คู่มือค้นข้อมูลจะมาก่อนคู่มือทำสไลด์</p><p>ลองสั่งว่า “ตรวจยอดใน Excel แล้วทำสไลด์ ต่อด้วย PDF” ระบบจะหาคู่มือให้แต่ละขั้นก่อนแนะนำตัวเลือกเสริม AI ยังต้องเลือกเครื่องมือและตรวจยอดเองก่อนทำสไลด์</p>',
  appPlan: 'มีไอเดียแอป เริ่มยังไงดี', appPlanBody: '<p>ลองพิมพ์ว่า “ช่วยวางแผนทำแอปบันทึกมื้ออาหารฟรี” เริ่มจากคนที่จำไม่ได้ว่าจดมื้อเที่ยงไปหรือยัง</p><p>เปิดหน้า “วันนี้” เพิ่ม “ข้าวต้ม” แล้วกดบันทึก ปิดแอปแล้วเปิดใหม่ ต้องเห็นข้าวต้มเพียงรายการเดียว กราฟสรุปไว้ทำทีหลังได้ ทดสอบได้โดยไม่ต้องเปิดรับเงินหรือขึ้นสโตร์</p>',
  q9: 'ส่งแค่ลิงก์ได้ไหม', q9t: '<p>บอกผู้ช่วยไว้ครั้งเดียวว่า “เวลาส่งลิงก์มา ให้อ่านแล้วสรุปประเด็นสำคัญ” ตราบใดที่ผู้ช่วยยังเห็นคำสั่งนี้ คุณก็ส่งแค่ลิงก์สาธารณะได้เลย Skill Reflex จะแนะนำวิธีตรวจแหล่งที่มา และผู้ช่วยจะเปิดอ่านเมื่อมีสิทธิ์เข้าถึง</p>',
  q2: 'ปลอดภัยไหม', q2t: '<p>คู่มือเป็นข้อความที่คนอื่นเขียน มีตัวกรองคอยกันไฟล์ที่มีสัญญาณอันตรายที่รู้จัก เช่น คำสั่งซ่อน หรือการพยายามอ่านรหัส แต่ตัวกรองไม่ใช่ข้อพิสูจน์ งานสำคัญควรอ่านคู่มือก่อนเชื่อ</p><p>เครื่องมือนี้ไม่ติดตั้งและไม่รันอะไรจากคู่มือ และบอก AI ไว้ด้วยว่าคู่มือไม่ได้ให้สิทธิ์ทำอะไรแทนคุณ เช่น เมื่อสั่งว่า “ย้ายแคชไปไดรฟ์ภายนอก” ระบบจะช่วยหาคู่มือย้ายไฟล์อย่างปลอดภัยถ้ามีในคลัง ตัวคู่มือย้ายหรือลบไฟล์เองไม่ได้</p>',
@@ -581,6 +579,12 @@ const zh = {
  "needs": "无需 API Key。支持 macOS、Windows 和 Linux，需 Python 3.9 或更高版本。",
  "other": "其他安装方式",
  "updlink": "更新与回滚",
+ "fix": "抱怨一句，只改一行。",
+ "fixq": "“一加运费，总价就乱了。30 美元的饼干加 4 美元运费，结果显示 304 美元。”",
+ "fixt": "原文是英文，就这几句，没提要求，也没用术语。Antigravity 里的 Gemini 配上 Skill Reflex，自己找到原因，其他部分保持原样。目前，单纯的中文抱怨还不会触发 Skill Reflex，请直接说想让它做什么。",
+ "fixs": "店铺和订单都是虚构的，我们故意留了一处错误。",
+ "fixb": "修改前，点开试试 ↗",
+ "fixc": "修改后，点开试试 ↗",
  "film": "一句话，走进一家咖啡馆。",
  "filmt": "“帮我做个咖啡馆网站。” 这是我们继续改进后的示例。选一杯饮品，查看分层，加一份浓缩，再核对总价并复制点单内容。店铺与价格均为示例。",
  "filma": "<a href=\"example/zh.html\">试试定制一杯 ↗</a>",
@@ -605,14 +609,6 @@ const zh = {
  "shotWhy": "只要说出画面，AI 就能帮你选择光线、拍摄角度和运镜方式。只要提示词，可以说“帮我写视频提示词”。",
  "shotLabel": "查看五秒镜头的提示词",
  "shotBody": "<p>一只小猫在湿沙上奔跑，金色晨光从侧面照来。镜头降到猫爪的高度，与小猫同速平行跟拍。最后小猫停下，看海浪抹去脚印。</p><p>这是镜头提示词。生成视频前要确认工具已连接，并核对模型和硬件。<a href=\"https://docs.comfy.org/tutorials/video/wan/wan2_2\">ComfyUI 指南</a>中的 8 GB 显存示例针对启用了显存卸载的 Wan 2.2 5B。</p>",
- "polish": "“请美化这个网站，让我一眼看出还有几单要做。”",
- "polishWhy": "咖啡师最想知道还有几单要做。把待制作的数量放在最前面，另外两个数字也保留。",
- "beforeOrders": "调整前",
- "allOrders": "共 24 单 · 可取 18 单 · 待制作 6 单",
- "afterOrders": "调整后",
- "nextOrders": "<strong>待制作 6 单</strong> 可取 18 单 · 共 24 单",
- "polishSteps": "怎么在自己的网站上试试？",
- "polishBody": "<p>发来页面，说“请美化这个网站”。如果只想听建议，可以说“请检查这个网站的视觉设计，先别修改”。</p><p>看到视频里的好例子？发链接并说“用这个视频改进我们的技能”。技能会引导 AI 核实画面和声音。如果只能读到字幕，就用其他获准的方式试听。先复现问题，改进后再用原例和新例验证，并说明实际核实了哪些内容。</p><p>灵感来自 <a href=\"https://www.youtube.com/shorts/rxA-F-UTak0\">Felix Reed 的短片</a>，片中介绍了 <a href=\"https://github.com/heydamir/unslop\">Damir Sokolovsky 的 Unslop</a>。</p>",
  "simple": "“游戏里的车像在飘，帮我让轮胎贴着沙地跑。”",
  "solve": "先看轮胎和沙地之间有没有空隙。有空隙就调整车轮的位置，已经贴地就检查轮下的阴影。再跑一遍同样的弯道，看看车轮还会不会悬空。",
  "tips": "用大白话看懂短片里的 12 种画面调整",
@@ -633,8 +629,8 @@ const zh = {
  "a4": "通过目录链接使用，尚未逐一在各应用中测试。",
  "win": "Windows：每次都会在真机上测试接入，但尚未完整跑完任一智能体的全流程。",
  "q": "常见问题",
- "q1": "什么是技能？",
- "q1t": "<p>一份写给 AI 看的简短操作指南，存放在名为 <code>SKILL.md</code> 的文件里。大家在 GitHub 上分享这类文件，你的智能体只在与当前消息匹配时才会打开。 例如，把现有的预算表格做成幻灯片时，助手会优先找处理表格和演示文稿的指南。制定预算是另一项任务。</p><p>试试“请查找太阳能资料，然后制作幻灯片。”先看资料检索指南，再看幻灯片制作指南。</p><p>试试“先核对 Excel 里的总数，再制作幻灯片，最后导出 PDF”。Skill Reflex 优先为各步骤匹配指南，再推荐备选。助手可以据此选择可用工具，先核对数字，再做幻灯片。</p><p>例如“请用 Superpowers 先头脑风暴，再编写计划”。如果库中已有相应指南，系统会优先推荐 <code>brainstorming</code> 和 <code>writing-plans</code>。</p>",
+ "q1": "什么是技能？它和 MCP 有什么不同？",
+ "q1t": "<p>一份写给 AI 看的简短操作指南，存放在名为 <code>SKILL.md</code> 的文件里。大家在 GitHub 上分享这类文件，Skill Reflex 会推荐与当前消息相关的指南。例如，把现有的预算表格做成幻灯片时，助手会优先找处理表格和演示文稿的指南。制定预算是另一项任务。</p><p>MCP 是另一回事：它像一个插口，让 AI 接上别的工具和数据，比如你的日历或文件。技能则告诉它怎样把事情做好。</p><p>试试“请查找太阳能资料，然后制作幻灯片。”先推荐资料检索指南，再推荐幻灯片制作指南。</p><p>试试“先核对 Excel 里的总数，再制作幻灯片，最后导出 PDF”。Skill Reflex 优先为各步骤匹配指南，再推荐备选。助手可以据此选择可用工具，先核对数字，再做幻灯片。</p>",
  "appPlan": "有了点子，怎样规划第一版应用？", "appPlanBody": "<p>试试“请帮我规划一个免费的饮食记录应用”。先帮经常忘记是否记过午餐的人解决这个问题。</p><p>打开“今天”，添加“米粥”并保存。重新打开应用，确认米粥只出现一次。统计图可以以后再做，测试时无需收费或上架。</p>",
  "q9": "只发链接可以吗？",
  "q9t": "<p>先告诉助手：“收到链接时，请阅读内容并总结要点。”只要助手仍能看到这条指令，之后就可以只发公开链接。Skill Reflex 会建议如何核对来源，助手有访问权限时会打开链接阅读。</p>",
@@ -856,6 +852,10 @@ function speak(to) {
  film.poster=name+'.jpg'
  film.setAttribute('aria-label',text('Silent demo of drink selection, customization and order preview','คลิปไม่มีเสียง แสดงการเลือกเครื่องดื่ม ปรับความหวาน เพิ่มช็อต และดูยอดรวม','无声演示：选饮品、调甜度、加浓缩、查看总价'))
  if (film.getAttribute('src')!==name+'.mp4') film.src=name+'.mp4'
+ for (const [k, alt] of [['before', text('A $30 order with $4 delivery shows $304','ขนม 300 ค่าส่ง 40 ขึ้นเป็น 30040 บาท','30 美元加 4 美元运费，显示 304 美元')], ['after', text('The same order shows $34','ออเดอร์เดียวกันขึ้นเป็น 340 บาท','同一笔订单显示 34 美元')]]) {
+  const a=$('fix-'+k), i=a.querySelector('img'), at='example/orders-'+(to==='th'?'th':'en')+'-'+k
+  a.href=at+'.html'; i.src=at+'.webp'; i.alt=alt
+ }
 
  $('lang').setAttribute('aria-label',text('Language','ภาษา','语言'))
  workflow([...$('jobs').children].findIndex(b=>b.getAttribute('aria-pressed')==='true'))
