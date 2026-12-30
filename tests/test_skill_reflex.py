@@ -829,10 +829,10 @@ class Reflex(unittest.TestCase):
             for note in (sr.who(q), sr.who(q, '_brief') or BRIEF): self.assertRegex(note, '(?s)change what they mean in it and whatever has to agree.*leave the rest as it was|แก้จุดที่เขาหมายถึง กับจุดที่ต้องตรงกัน.*ส่วนอื่นให้อยู่เหมือนเดิม')
 
     def test_spoken_orders_get_what_was_asked(self):
-        """Orders said out loud: with the older note 77 sentences of advice nobody asked for and 13 of 24 took small talk for a job; with these words 29 and 3."""
+        """Orders for words, Gemini: the older note drew 240 sentences of advice nobody asked for over 48 of them, and plain Gemini was liked better 40 to 8. With these words 55, and 23 to 18 against plain Gemini."""
         for q in ('ไทย', 'English'):
             for note in (sr.who(q), sr.who(q, '_brief') or BRIEF):
-                for words in ('When they ramble|ถ้าเขาพูดวน', 'a message they can send back as it is|ข้อความที่เขาส่งกลับมาได้เลย', 'Add no other advice|ไม่ต้องแถมคำแนะนำอื่น'): self.assertRegex(note, words)
+                for words in ('When they ramble|ถ้าเขาพูดวน', 'a message they can send back as it is|ข้อความที่เขาส่งกลับมาได้เลย', 'say that first, before the work|บอกก่อนเป็นอย่างแรก', 'Add no other advice|ไม่ต้องแถมคำแนะนำอื่น'): self.assertRegex(note, words)
 
     def test_only_gemini_is_told_to_make_nothing_up(self):
         """Gemini put hours, prices or promises nobody gave on 18 of 20 things, and on 2 of 10 with this line. Codex did so on 1 of 10, and its work got worse with the line."""
