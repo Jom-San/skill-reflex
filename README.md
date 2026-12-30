@@ -6,7 +6,7 @@ We built skill-reflex as a free, open-source project for everyone to use and sha
 - **A short brief.** It asks the agent to do the job as well as someone who does it for a living, to hand over something you can use as it is, and to say briefly at the end what you may not know but should. For something to look at, print or click it asks for one file that opens with one tap: a PDF to print, a picture to send on, a web page to click.
 - **Tools for the job.** The agent checks available plugins, tools and chat commands first. Try “Summarize this clip” or “How much quota do I have left?” Video inspection and live usage depend on what the host can access. Skill Reflex supplies guidance and leaves permissions unchanged. If a tool is missing, the agent can look for a free option and ask before installation.
 
-You can also just say what is wrong, in Thai or English, like “The export button does nothing” or “เครื่องเต็มอีกแล้ว”. The helper asks your agent to find the cause, fix it and check it the way you use it. It also tells the agent to ask you before it sends, publishes, installs, pays or changes real records, and to set things aside in a folder instead of deleting them, unless you name what should go. Say “don’t change it yet” and the agent is asked to explain and stop. Write “resume where we left off” and it asks your agent to check the earlier work and go on from the first unfinished step. For small talk it mostly stays silent. If you cancel a poster and ask for slides instead, only the new request should guide the match.
+You can also just say what is wrong, in Thai or English, like “The export button does nothing” or “เครื่องเต็มอีกแล้ว”. The helper asks your agent to find the cause, fix it and check it the way you use it. It also tells the agent to ask you before it sends, publishes, installs, pays or changes real records, and to set things aside in a folder by default. The deletion rule says, “When they tell you to delete files or entries they name, do it without asking again, into the trash if there is one.” Say “don’t change it yet” and the agent is asked to explain and stop. Write “resume where we left off” and it asks your agent to check the earlier work and go on from the first unfinished step. For small talk it mostly stays silent. If you cancel a poster and ask for slides instead, only the new request should guide the match.
 
 For a software project, name the framework and the steps you want. For example, if you have the [Reflex framework guides](https://reflex.dev/docs/ai/integrations/skills/), try “Check the Reflex docs, then run the Reflex app.” The helper looks for matching guides in that order. If a guide is missing, it still suggests what to check for each step. Your AI provider may charge for usage.
 
@@ -237,7 +237,11 @@ An earlier version also looked at the public skills.sh ranking. That was removed
 
 ## Undo
 
-`python3 ~/.skill-reflex/app/skill_reflex.py uninstall` disconnects every agent and removes the library. Then delete `~/.skill-reflex`. For the plugin: `/plugin uninstall skill-reflex`, then delete `~/.skill-reflex`. Files it edited keep a copy of the version before the last change, ending in `.before-skill-reflex`.
+Run `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` to disconnect all agents and remove the library. Then run `rm -rf ~/.skill-reflex/app` and `rmdir ~/.skill-reflex`.
+
+In PowerShell, run `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall`, then `Remove-Item -Recurse -Force "$HOME/.skill-reflex/app"` and `[IO.Directory]::Delete("$HOME/.skill-reflex")`.
+
+The last command refuses if anything remains, including a guide you edited. For the plugin alone, use only `/plugin uninstall skill-reflex`. Files it edited keep a copy of the version before the last change, ending in `.before-skill-reflex`.
 
 ## Questions
 
@@ -362,4 +366,8 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 - เมื่อระบบตรวจรายวันพบโครงการสาธารณะครั้งแรก เราจะรอ 14 วันก่อนรับคู่มือ โครงการ 122 แห่งที่อยู่ในรายการแล้วเมื่อ 29 ธ.ค. 2026 ไม่ต้องรอ แต่คู่มือทุกเล่มต้องตรงกับไฟล์เดิมเมื่อ 14 วันก่อน ถ้าคู่มือเปลี่ยน เราจะเก็บรุ่นเดิมไว้ในรายการจนกว่าข้อความใหม่จะมีอายุครบ 14 วัน เมื่ออัปเดตโปรแกรม คู่มือที่หลุดจากรายการจะไม่แสดงอีก ยกเว้นโครงการที่เพิ่มเองด้วย `add owner/repo` ซึ่งใช้รุ่นปัจจุบันทันทีและเก็บไว้จนกว่าจะสั่ง `add` อีกครั้ง
 - เครื่องมือนี้อ่านเฉพาะข้อความ ไม่รันคำสั่งในคู่มือ ตัวกรองอาจพลาดได้ ควรอ่านก่อนใช้กับงานสำคัญ
 - ติดตั้งครั้งเดียวไม่ต้องลงใหม่ ข้อมูลคลังรีเฟรชเองระหว่างใช้งาน ส่วนการอัปเดตตัวโปรแกรมปิดไว้เป็นค่าเริ่มต้น (เฉพาะการติดตั้งผ่าน Git ใน `~/.skill-reflex/app` บน `main`) ผู้ใช้เดิมรัน `python3 ~/.skill-reflex/app/skill_reflex.py update` ครั้งเดียว แล้วใช้ `auto-update on` / `auto-update off` / `status` / `rollback` (Windows PowerShell ใช้ `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ...`) หรือบอก AI ในเครื่องให้รันแทนได้ เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว `status` จะแสดงรุ่นที่เก็บไว้ คำสั่ง `rollback` จะย้อนเฉพาะตัวโปรแกรมกลับไปรุ่นนั้น ปิดอัปเดตอัตโนมัติ และคงคลังกับการตั้งค่าไว้เหมือนเดิม
-- เลิกใช้: `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วลบโฟลเดอร์ `~/.skill-reflex`
+- เลิกใช้: รัน `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วรัน `rm -rf ~/.skill-reflex/app` และ `rmdir ~/.skill-reflex`
+
+  ถ้าใช้ PowerShell ให้รัน `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall` แล้วรัน `Remove-Item -Recurse -Force "$HOME/.skill-reflex/app"` และ `[IO.Directory]::Delete("$HOME/.skill-reflex")`
+
+  คำสั่งสุดท้ายจะไม่ลบโฟลเดอร์ถ้ายังมีไฟล์อยู่ เช่น คู่มือที่คุณแก้ไข

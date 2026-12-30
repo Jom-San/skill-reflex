@@ -6,6 +6,7 @@ agent which ones fit each message, or stays silent. Python 3.9+, standard librar
 """
 import argparse, base64, collections, hashlib, json, math, os, re, shlex, shutil, subprocess, sys, time, unicodedata, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -246,7 +247,11 @@ def sync(only=(), quiet=False, seconds=0):
     if quiet and not (HOME / 'last.json').exists(): return  # uninstalled before this refresh in the background got going
     if not quiet: HOME.mkdir(parents=True, exist_ok=True)
     # Keep the same inode. Closing the descriptor releases the lock even after a crash.
-    with (HOME / 'sync.lock').open('a+b') as lock:
+    try: lock = (HOME / 'sync.lock').open('r+b' if quiet else 'a+b')
+    except FileNotFoundError:
+        if quiet: return
+        raise
+    with lock:
         if not try_lock(lock):
             if quiet: return
             raise RuntimeError('another refresh is running')
@@ -308,9 +313,11 @@ def sync(only=(), quiet=False, seconds=0):
             if len(meta(text)[1]) < 30: continue
             d = HOME / 'skills' / n
             if d.resolve() != HOME.resolve() / 'skills' / n: raise RuntimeError('linked skill directory: ' + n)
-            atomic_write(d / 'SKILL.md', data)
+            f, sha = d / 'SKILL.md', blob_id(data)
+            if f.is_file() and blob_id(f.read_bytes()) not in (state.get(n, {}).get('sha'), sha): continue
+            atomic_write(f, data)
             bad.pop(n, None)
-            state[n] = dict(repo=row['repo'], branch=row['branch'], path=row['path'], sha=blob_id(data), stars=row['stars'], updated=time.strftime('%Y-%m-%d'))
+            state[n] = dict(repo=row['repo'], branch=row['branch'], path=row['path'], sha=sha, stars=row['stars'], updated=time.strftime('%Y-%m-%d'))
             saved.add(row['repo'])
             new += 1
         save('state.json', state); save('quarantine.json', bad)
@@ -683,10 +690,13 @@ def words_ok(name, raw):
     except (ValueError, KeyError, TypeError, AttributeError, re.error): return False
 
 
+def word_files(): return ['brief.txt', 'tools.json'] + ['lang/' + f.name for f in (HERE / 'lang').glob('*.json')]
+
+
 def own_words():
     """The word lists, tool sets and brief of this tool, from its own repository, so an installed copy keeps getting better. Text only. Program updates are separate."""
     if not cfg()['words']: return
-    for name in ['brief.txt', 'tools.json'] + ['lang/' + f.name for f in (HERE / 'lang').glob('*.json')]:
+    for name in word_files():
         if (HOME / 'stop').exists(): return
         try: raw = get(raw_url('Jom-San/skill-reflex', 'main', name))
         except RuntimeError: continue
@@ -1312,6 +1322,7 @@ def refresh_if_old(force=False):
     c = cfg(); last = load('last.json', {}).get('at', 0)
     if force or c['refresh_minutes'] and time.time() - last > c['refresh_minutes'] * 60:
         save('last.json', {**load('last.json', {}), 'at': time.time() - c['refresh_minutes'] * 60 + 600})  # if it fails, try again in ten minutes
+        (HOME / 'sync.lock').touch()  # the first plugin refresh has no lock yet
         subprocess.Popen([sys.executable, str(Path(__file__).resolve()), 'sync', '--quiet'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **({'creationflags': 0x08000200} if os.name == 'nt' else {'start_new_session': True}))  # no window, not stopped with its parent
 
 
@@ -1425,20 +1436,26 @@ def clear():
     """Removes what this tool made in its folder, and nothing else."""
     if not HOME.is_dir(): return
     (HOME / 'stop').touch()  # a running refresh sees this and lets go
-    with (HOME / 'sync.lock').open('a+b') as lock:
+    with ExitStack() as stack:
+        stack.callback(remove, HOME / 'stop')
+        lock = stack.enter_context((HOME / 'sync.lock').open('a+b'))
         for wait in [.1] * 300 + [0]:
             if try_lock(lock): break
-            if not wait: remove(HOME / 'stop'); raise RuntimeError('a refresh of the guides is still running: try again in a minute')
+            if not wait: raise RuntimeError('a refresh of the guides is still running: try again in a minute')
             time.sleep(wait)
         for n, row in load('state.json', {}).items():
-            if not NAME.fullmatch(n): continue
+            if not NAME.fullmatch(n) or not isinstance(row, dict): continue
             f = HOME / 'skills' / n / 'SKILL.md'
             if f.is_file() and blob_id(f.read_bytes()) != row.get('sha'): continue  # the person changed it: theirs now
-            remove(f); empty(f.parent)
+            remove(f)
+        if not (HOME / 'skills').is_symlink():
+            for d in (HOME / 'skills').glob('*'): empty(d)
         for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer', 'updates'): remove(HOME / (n + '.json'))
-        for f in (HOME / 'words').rglob('*'):
-            if f.is_file(): remove(f)
-    for n in ('stop', 'sync.lock'): remove(HOME / n)
+        for f in HOME.glob('.sr-tmp-*'): remove(f)
+        for name in word_files():
+            f = HOME / 'words' / name
+            if f.is_file() and f.resolve() == HOME.resolve() / 'words' / name: remove(f)
+    remove(HOME / 'sync.lock')
     for d in (HOME / 'words/lang', HOME / 'words', HOME / 'skills', HOME): empty(d)
 
 
@@ -1560,7 +1577,10 @@ def wire(app, on):
         if p.exists() and 'skill_reflex.py" show' not in p.read_text('utf-8'): raise ValueError('%s was not written by this tool' % p)
         if not on and p.exists():
             plain = lambda t: re.sub(r'(?:(?:py -3|python) )?".*?["/\\]skill_reflex\.py"', 'TOOL', t)
-            if plain(p.read_text('utf-8')) != plain(shared_text()): shutil.copy2(p, str(p) + '.before-skill-reflex')  # someone added to it: keep their words
+            if plain(p.read_text('utf-8')) != plain(shared_text()):
+                kept = Path(str(p) + '.before-skill-reflex')  # someone added to it: keep their words
+                if kept.exists() and kept.read_bytes() != p.read_bytes(): return print('%s: %s has edits and so has %s: remove the one you do not need' % (AGENTS[app], p, kept))
+                shutil.copy2(p, kept)
             p.unlink()
             if not any(p.parent.iterdir()): p.parent.rmdir()
             return print('%s: removed from %s' % (AGENTS[app], p))
