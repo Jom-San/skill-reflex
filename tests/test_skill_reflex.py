@@ -596,6 +596,23 @@ class Reflex(unittest.TestCase):
         """The line for all work that is more than words."""
         self.assertIn(sr.who(text, '_brief') or BRIEF, sr.hint(text)); self.assertFalse(sr.who(text) and sr.who(text) in sr.hint(text), text)
 
+    def test_starting_over_is_an_order(self):
+        for q in ('หน้าเว็บนี้ไม่เอาแล้ว เริ่มใหม่ตั้งแต่ต้นเลย', 'แบบนี้ไม่เอาแล้วนะ ทำใหม่ตั้งแต่แรกเลย',
+                  'โลโก้นี้ไม่เอาแล้ว เริ่มใหม่ตั้งแต่แรกเลย', 'โปสเตอร์นี้ไม่ได้เรื่อง ทำใหม่ตั้งแต่ต้นเลย',
+                  'ทิ้งแบบนี้ไป เริ่มใหม่จากศูนย์เลย', 'this menu is no good, redo it from zero',
+                  'this logo is wrong, start over from zero', 'throw out this layout and start again from scratch',
+                  'this draft is awful, redo it from scratch', 'scrap this poster and start over', 'scrap this poster and make a new one'):
+            with self.subTest(q=q): self.second(q)
+        for q in ('ไม่เอาแล้ว', 'ไม่เอาแล้วเบื่อ', 'งานนี้ไม่ทำแล้ว', 'พรุ่งนี้เริ่มใหม่นะ สู้ ๆ',
+                  'ไม่เอาแล้ว เหนื่อยมาก', 'เมื่อวานต้องเริ่มใหม่ตั้งแต่ต้น เหนื่อยมาก', 'I had to redo it from zero yesterday',
+                  'we started over from scratch last month', 'she threw out the old layout last night',
+                  'I had to start over from scratch today, so tired', 'he scrapped the car last week'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '')
+        for q in ('เริ่มงานใหม่วันจันทร์นี้ ตื่นเต้น', 'ไม่อยากเริ่มใหม่ตั้งแต่แรกเลย'):
+            with self.subTest(q=q): self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q, '_told'))
+        q = 'ไม่อยากทำใหม่ตั้งแต่ต้นเลย เหนื่อย'
+        self.assertEqual(sr.hint(q), '[skill-reflex] ' + sr.who(q))
+
     def test_everyday_orders_get_one_line(self):
         self.library(general_counsel='Legal contract review counsel', content_strategy='Plan content strategy')
         for q in ('ช่วยอ่านสัญญาเช่าบ้านฉบับนี้ แล้วบอกว่ามีตรงไหนต้องระวัง', 'ตอบลูกค้าที่รีวิวหนึ่งดาวให้หน่อย', 'ทำคอนเทนต์ให้ร้านก๋วยเตี๋ยวหน่อย',
