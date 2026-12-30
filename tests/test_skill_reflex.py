@@ -832,7 +832,7 @@ class Reflex(unittest.TestCase):
         for text in (sr.PROBLEM, page):
             self.assertIn('fix it', text)
             for old in ('does not authorize', 'until they say so', 'grants no permission to change'): self.assertNotIn(old, text)
-            ask = ' '.join(re.findall(r'Ask before [^.]*\.', text))
+            ask = ' '.join(re.findall(r'Ask before [^.]*\.|[^.]*do not delete[^.]*\.', text))  # the page deletes only what the person names
             for act in ('delet', 'send', 'install', 'pay', r'publish|post', 'chang(?:e|ing) real records'): self.assertRegex(ask, act)
         self.assertIn('If they only want the cause or say not to change it yet, explain and stop.', sr.PROBLEM)
         en, th = (json.loads(sr.data('lang/%s.json' % n)) for n in ('en', 'th'))
