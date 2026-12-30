@@ -244,12 +244,13 @@ def try_lock(lock):
 def sync(only=(), quiet=False, seconds=0):
     """With `seconds`, only the guides of the list that came with the tool, for that long; the next refresh does the rest."""
     if quiet and not (HOME / 'last.json').exists(): return  # uninstalled before this refresh in the background got going
-    HOME.mkdir(parents=True, exist_ok=True)
+    if not quiet: HOME.mkdir(parents=True, exist_ok=True)
     # Keep the same inode. Closing the descriptor releases the lock even after a crash.
     with (HOME / 'sync.lock').open('a+b') as lock:
         if not try_lock(lock):
             if quiet: return
             raise RuntimeError('another refresh is running')
+        if quiet and not (HOME / 'last.json').exists(): return  # uninstalled between the first look and the lock
         for f in HOME.glob('.sr-tmp-*'):  # some sandboxes let atomic_write make its file but not rename or remove it
             try:
                 if time.time() - f.lstat().st_mtime > 3600: f.unlink()
@@ -1414,6 +1415,11 @@ def present(app):
     return any((Path.home() / f).is_dir() for f in folders) or any(map(shutil.which, {'antigravity': ('agy',), 'shared': ('cursor', 'cursor-agent', 'copilot', 'opencode')}.get(app, (app,)))) or app in ('claude', 'codex') and settings_file(app).parent.is_dir()
 
 
+def empty(folder):
+    try: folder.rmdir()  # only an empty one goes
+    except OSError: pass
+
+
 def clear():
     """Removes what this tool made in its folder, and nothing else."""
     if not HOME.is_dir(): return
@@ -1423,15 +1429,16 @@ def clear():
             if try_lock(lock): break
             if not wait: remove(HOME / 'stop'); raise RuntimeError('a refresh of the guides is still running: try again in a minute')
             time.sleep(wait)
-        guides = [HOME / 'skills' / n for n in load('state.json', {}) if NAME.fullmatch(n)]
-        for d in guides: remove(d / 'SKILL.md')
+        for n, row in load('state.json', {}).items():
+            if not NAME.fullmatch(n): continue
+            f = HOME / 'skills' / n / 'SKILL.md'
+            if f.is_file() and blob_id(f.read_bytes()) != row.get('sha'): continue  # the person changed it: theirs now
+            remove(f); empty(f.parent)
         for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer', 'updates'): remove(HOME / (n + '.json'))
         for f in (HOME / 'words').rglob('*'):
             if f.is_file(): remove(f)
     for n in ('stop', 'sync.lock'): remove(HOME / n)
-    for d in (*guides, HOME / 'words/lang', HOME / 'words', HOME / 'skills', HOME):
-        try: d.rmdir()  # only an empty one goes
-        except OSError: pass
+    for d in (HOME / 'words/lang', HOME / 'words', HOME / 'skills', HOME): empty(d)
 
 
 def shared_text(): return (HERE / 'skills/skill-reflex/SKILL.md').read_text('utf-8').replace('python3 <folder of skill-reflex>/skill_reflex.py', invocation())

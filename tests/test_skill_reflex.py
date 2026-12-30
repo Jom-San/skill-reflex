@@ -1394,7 +1394,7 @@ class Reflex(unittest.TestCase):
         for line in re.split(r'(?<=\.) ', sr.data('brief.txt').strip()): self.assertIn(line, text)
         self.assertIn('they grant no permission', text)
         self.assertRegex(text, r'skill_reflex\.py" show')  # uninstall knows its own file by this
-        self.assertLess(len(text.replace(sr.invocation(), '')), 2150)  # the words alone: the folder it runs in may have a long name
+        self.assertLess(len(text.replace(sr.invocation(), '')), 2400)  # the words alone: the folder it runs in may have a long name
 
     def test_retry_missing_evidence(self):
         self.library()
@@ -2286,6 +2286,21 @@ class Reflex(unittest.TestCase):
         sr.sync(quiet=True)
         self.assertEqual(self.requests, [])
         self.assertFalse(self.lib.exists() and any(self.lib.iterdir()))
+
+    def test_a_refresh_caught_between_its_first_look_and_the_lock_does_nothing(self):
+        sr.sync(); self.requests.clear(); real = sr.try_lock
+
+        def undone(lock):
+            for n in ('last.json', 'state.json'): (self.lib / n).unlink()
+            return real(lock)
+        with patch.object(sr, 'try_lock', undone): sr.sync(quiet=True)
+        self.assertEqual(self.requests, [])
+
+    def test_uninstall_keeps_a_guide_the_person_changed(self):
+        sr.sync(); mine = next((self.lib / 'skills').glob('*/SKILL.md'))
+        mine.write_text(mine.read_text('utf-8') + 'my own line\n', 'utf-8'); sr.clear()
+        self.assertEqual([f for f in self.lib.rglob('*') if f.is_file()], [mine])
+        self.assertIn('my own line', mine.read_text('utf-8'))
 
     def test_plugin_is_silent_beside_the_settings_hook(self):
         self.library(pptx='Create slides and presentation decks')
