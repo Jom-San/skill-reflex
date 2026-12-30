@@ -581,7 +581,7 @@ def topics(text, stages=None, infer=False, said=None):
     # "_ask" is what a request looks like in that language. "The slides went well" names a topic but asks for nothing.
     order = _unquoted(_kept(text))
     disk = not question(text) and not _called_off(text) and any(en == DISK and re.search(pat, order, re.I) for d in files for pat, en in d.items())
-    asks = disk or not covered or any(key in d and re.search(d[key], text, re.I) for d in files for key in ('_ask', '_redo'))
+    asks = disk or not covered or any('_ask' in d and re.search(d['_ask'], text, re.I) for d in files)
     if stages is not None and asks:
         # In "slides from a sheet" the input comes first.
         ends = cuts(text)
@@ -954,7 +954,6 @@ def who(text, key='_who'):
 def only_words(text):
     """Whether words are wanted (a caption, a plan, a recipe), not a thing to look at, print or click and not work on files. The picker learned it from orders: see market/words.mjs."""
     text = _unquoted(text)
-    if re.search(who(text, '_redo') or '(?!)', text, re.I): return False  # The thing to remake may only be named in the discarded step.
     return picked('market/words-%s.json' % tongue(text), text).get('words', 0) > .5
 
 
