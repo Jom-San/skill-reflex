@@ -2246,7 +2246,8 @@ class Reflex(unittest.TestCase):
             self.assertIn('pre_llm_call:', (self.home / '.hermes/config.yaml').read_text('utf-8'))
             self.assertIn('PreInvocation', (self.home / '.gemini/config/hooks.json').read_text('utf-8'))
         else: self.assertFalse((self.home / '.hermes/config.yaml').exists() or (self.home / '.gemini/config/hooks.json').exists())
-        self.assertEqual(sr.main(['uninstall']), 0)
+        with patch('shutil.which', side_effect=lambda name: name == 'gemini' or None):  # the same computer: on Windows the guide names the launcher found there
+            self.assertEqual(sr.main(['uninstall']), 0)
         self.assertEqual(gemini.read_text('utf-8'), '{"theme": "x"}')
         self.assertFalse(any(f.parent.exists() for f in skills))
 
