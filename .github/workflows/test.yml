@@ -30,11 +30,17 @@ jobs:
         run: |
           $env:USERPROFILE = "$env:RUNNER_TEMP\a home"; $env:HOME = $env:USERPROFILE
           New-Item -ItemType Directory "$env:USERPROFILE\.claude", "$env:USERPROFILE\.codex" | Out-Null
+          $claude = "$env:USERPROFILE\.claude\settings.json"
+          $codex = "$env:USERPROFILE\.codex\config.toml"
+          $lib = "$env:USERPROFILE\.skill-reflex"
+          Set-Content $claude '{"theme":"dark"}' -NoNewline
+          Set-Content $codex '# mine' -NoNewline
           python skill_reflex.py install; if ($LASTEXITCODE) { exit 1 }
-          Get-Content "$env:USERPROFILE\.claude\settings.json", "$env:USERPROFILE\.codex\config.toml"
+          Get-Content $claude, $codex
           python skill_reflex.py show frontend-slides | Select-Object -First 3
           python skill_reflex.py tools receipt printer
+          $files = Get-ChildItem $lib -Recurse -File -Force -Exclude '.sr-tmp-*'
           python skill_reflex.py uninstall; if ($LASTEXITCODE) { exit 1 }
-          foreach ($i in 1..60) { if (-not (Test-Path "$env:USERPROFILE\.skill-reflex")) { break }; Start-Sleep 1 }  # the refresh in the background stops by itself
-          $left = @(Get-ChildItem -Recurse -File -Name "$env:USERPROFILE"); "after $i s: $left"
-          if ($left.Count -ne 2 -or (Test-Path "$env:USERPROFILE\.skill-reflex")) { exit 1 }
+          if ((Get-Item "$lib\stop" -ErrorAction Stop).Length -ne 0) { exit 1 }
+          foreach ($file in $files) { if (-not (Test-Path -LiteralPath $file.FullName)) { exit 1 } }
+          if ((Get-Content $claude -Raw) -cne '{"theme":"dark"}' -or (Get-Content $codex -Raw) -cne '# mine') { exit 1 }

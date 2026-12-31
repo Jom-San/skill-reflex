@@ -6,7 +6,6 @@ agent which ones fit each message, or stays silent. Python 3.9+, standard librar
 """
 import argparse, base64, collections, hashlib, json, math, os, re, shlex, shutil, subprocess, sys, time, unicodedata, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import ExitStack
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -43,28 +42,26 @@ def load(name, default):
     except (OSError, ValueError): return default
 
 
+def stopped(): return (HOME / 'stop').exists()
+
+
 def atomic_write(path, data, mode_from=None):
     import tempfile
+    library_file = HOME in path.parents
+    if library_file and stopped(): return
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = tempfile.NamedTemporaryFile(prefix='.sr-tmp-', dir=path.parent, delete=False)
     try:
         with tmp: tmp.write(data)
         if mode_from: shutil.copymode(mode_from, tmp.name)
         for wait in (.05, .1, .2, .4, 0):  # Windows refuses while another process reads the file
+            if library_file and stopped(): return
             try: os.replace(tmp.name, path); break
             except PermissionError:
                 if os.name != 'nt' or not wait: raise
                 time.sleep(wait)
     finally:
         Path(tmp.name).unlink(missing_ok=True)
-
-
-def remove(path):
-    for wait in (.05, .1, .2, .4, .8, 0):  # Windows refuses while another process, such as a virus scanner, reads the file
-        try: return path.unlink(missing_ok=True)
-        except PermissionError:
-            if not wait: raise
-            time.sleep(wait)
 
 
 def save(name, value):
@@ -98,6 +95,7 @@ def valid_id(value):
 
 def get(url, tok=''):
     """Public HTTPS only. Falls back to curl when this Python has no certificate store. The token goes to api.github.com and nowhere else."""
+    if stopped(): return b''
     import urllib.request
     req = urllib.request.Request(url, headers={'User-Agent': 'skill-reflex'})
     auth = tok and url.startswith('https://api.github.com/')
@@ -108,6 +106,7 @@ def get(url, tok=''):
     except urllib.error.HTTPError as e:
         status = e.code
     except (urllib.error.URLError, OSError):
+        if stopped(): return b''
         headers = ('Authorization: Bearer ' + tok + '\n').encode() if auth else b''
         result = subprocess.run(['curl', '-q', '-sg', '-m', '25', '--proto', '=https', '--max-filesize', str(limit),
                                  '-H', '@-', '-w', '%{http_code}', '--url', url], input=headers, capture_output=True)
@@ -244,22 +243,12 @@ def try_lock(lock):
 
 def sync(only=(), quiet=False, seconds=0):
     """With `seconds`, only the guides of the list that came with the tool, for that long; the next refresh does the rest."""
-    if quiet and not (HOME / 'last.json').exists(): return  # uninstalled before this refresh in the background got going
+    if stopped() or quiet and not (HOME / 'last.json').exists(): return
     if not quiet: HOME.mkdir(parents=True, exist_ok=True)
-    # Keep the same inode. Closing the descriptor releases the lock even after a crash.
-    try: lock = (HOME / 'sync.lock').open('r+b' if quiet else 'a+b')
-    except FileNotFoundError:
-        if quiet: return
-        raise
-    with lock:
+    with (HOME / 'sync.lock').open('a+b') as lock:
         if not try_lock(lock):
             if quiet: return
             raise RuntimeError('another refresh is running')
-        if quiet and not (HOME / 'last.json').exists(): return  # uninstalled between the first look and the lock
-        for f in HOME.glob('.sr-tmp-*'):  # some sandboxes let atomic_write make its file but not rename or remove it
-            try:
-                if time.time() - f.lstat().st_mtime > 3600: f.unlink()
-            except OSError: pass
         c, t0 = cfg(), time.time()
         state, bad = load('state.json', {}), load('quarantine.json', {})
         want = {}
@@ -290,7 +279,7 @@ def sync(only=(), quiet=False, seconds=0):
 
         from http.client import HTTPException
         def raw(row):
-            if (HOME / 'stop').exists() or seconds and time.time() - t0 > seconds: return None
+            if stopped() or not HOME.exists() or seconds and time.time() - t0 > seconds: return None
             try: return download(row)
             except (RuntimeError, OSError, HTTPException):
                 if only: raise
@@ -298,10 +287,11 @@ def sync(only=(), quiet=False, seconds=0):
 
         with ThreadPoolExecutor(16 if seconds else 8) as ex:
             downloads = list(ex.map(raw, todo))  # Finish all requests before replacing any clean copy.
+        if stopped() or not HOME.exists(): return
         tried = [x for x in downloads if x is not None]
         if sum(map(bool, tried)) * 2 < len(tried) or todo and not tried: raise RuntimeError('most downloads failed; keeping the library as it is')
         if not only and not seconds: own_words()  # the last thing that waits for the network
-        if (HOME / 'stop').exists(): raise RuntimeError('uninstalled while refreshing')
+        if stopped() or not HOME.exists(): return
         new = 0
         for row, data in zip(todo, downloads):
             if not data: continue
@@ -391,7 +381,6 @@ def _index():
             n = f.parent.name.lower()
             if n != 'skill-reflex': items.append(dict(name=n, about=CONTROL.sub(' ', meta(text)[1])[:600], file=str(f), stars=None, repo='local'))
     for f in sorted((HOME / 'skills').glob('*/SKILL.md')):
-        if (HOME / 'stop').exists(): raise RuntimeError('uninstalled while refreshing')
         n = f.parent.name
         r = state.get(n, {})
         if n in bad or n == 'skill-reflex' or not allowed(n, r, c, bundled): continue
@@ -690,17 +679,14 @@ def words_ok(name, raw):
     except (ValueError, KeyError, TypeError, AttributeError, re.error): return False
 
 
-def word_files(): return ['brief.txt', 'tools.json'] + ['lang/' + f.name for f in (HERE / 'lang').glob('*.json')]
-
-
 def own_words():
     """The word lists, tool sets and brief of this tool, from its own repository, so an installed copy keeps getting better. Text only. Program updates are separate."""
     if not cfg()['words']: return
-    for name in word_files():
-        if (HOME / 'stop').exists(): return
+    for name in ['brief.txt', 'tools.json'] + ['lang/' + f.name for f in (HERE / 'lang').glob('*.json')]:
+        if stopped() or not HOME.exists(): return
         try: raw = get(raw_url('Jom-San/skill-reflex', 'main', name))
         except RuntimeError: continue
-        if raw and words_ok(name, raw): atomic_write(HOME / 'words' / name, raw)
+        if raw and words_ok(name, raw) and HOME.exists(): atomic_write(HOME / 'words' / name, raw)
 
 
 def data(name):
@@ -1318,10 +1304,11 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
 
 
 def refresh_if_old(force=False):
+    if stopped(): return
     c = cfg(); last = load('last.json', {}).get('at', 0)
     if force or c['refresh_minutes'] and time.time() - last > c['refresh_minutes'] * 60:
         save('last.json', {**load('last.json', {}), 'at': time.time() - c['refresh_minutes'] * 60 + 600})  # if it fails, try again in ten minutes
-        (HOME / 'sync.lock').touch()  # the first plugin refresh has no lock yet
+        if stopped(): return
         subprocess.Popen([sys.executable, str(Path(__file__).resolve()), 'sync', '--quiet'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **({'creationflags': 0x08000200} if os.name == 'nt' else {'start_new_session': True}))  # no window, not stopped with its parent
 
 
@@ -1341,6 +1328,7 @@ def agy_would_stop():
 def hook(plugin=False):
     """Never blocks or breaks the chat: any failure means no suggestion."""
     try:
+        if stopped(): return 0
         data = json.loads(getattr(sys.stdin, 'buffer', sys.stdin).read())
         if plugin:  # the settings hook speaks when both are installed
             old = re.search(r'"([^"]*skill_reflex\.py)\\?",?\s*"?hook', settings_file('claude').read_text('utf-8') if settings_file('claude').exists() else '')
@@ -1426,38 +1414,6 @@ def present(app):
     return any((Path.home() / f).is_dir() for f in folders) or any(map(shutil.which, {'antigravity': ('agy',), 'shared': ('cursor', 'cursor-agent', 'copilot', 'opencode')}.get(app, (app,)))) or app in ('claude', 'codex') and settings_file(app).parent.is_dir()
 
 
-def empty(folder):
-    try: folder.rmdir()  # only an empty one goes
-    except OSError: pass
-
-
-def clear():
-    """Removes what this tool made in its folder, and nothing else."""
-    if not HOME.is_dir(): return
-    (HOME / 'stop').touch()  # a running refresh sees this and lets go
-    with ExitStack() as stack:
-        stack.callback(remove, HOME / 'stop')
-        lock = stack.enter_context((HOME / 'sync.lock').open('a+b'))
-        for wait in [.1] * 300 + [0]:
-            if try_lock(lock): break
-            if not wait: raise RuntimeError('a refresh of the guides is still running: try again in a minute')
-            time.sleep(wait)
-        for n, row in load('state.json', {}).items():
-            if not NAME.fullmatch(n) or not isinstance(row, dict): continue
-            f = HOME / 'skills' / n / 'SKILL.md'
-            if f.is_file() and blob_id(f.read_bytes()) != row.get('sha'): continue  # the person changed it: theirs now
-            remove(f)
-        if not (HOME / 'skills').is_symlink():
-            for d in (HOME / 'skills').glob('*'): empty(d)
-        for n in ('state', 'repos', 'quarantine', 'index', 'last', 'config', 'use', 'offer', 'updates'): remove(HOME / (n + '.json'))
-        for f in HOME.glob('.sr-tmp-*'): remove(f)
-        for name in word_files():
-            f = HOME / 'words' / name
-            if f.is_file() and f.resolve() == HOME.resolve() / 'words' / name: remove(f)
-    remove(HOME / 'sync.lock')
-    for d in (HOME / 'words/lang', HOME / 'words', HOME / 'skills', HOME): empty(d)
-
-
 def shared_text(): return (HERE / 'skills/skill-reflex/SKILL.md').read_text('utf-8').replace('python3 <folder of skill-reflex>/skill_reflex.py', invocation())
 
 
@@ -1503,6 +1459,17 @@ def hermes_yaml(old, on):
                 at, block = inside[k][0] + 1, item(' ' * first[1])
     if at and not lines[at - 1].endswith('\n'): lines[at - 1] += nl
     return ''.join(lines[:at] + [x + nl for x in [MARK + ' start', *block, MARK + ' end']] + lines[at:])
+
+
+def keep_edits(p):
+    data = p.read_bytes()
+    if data == shared_text().encode(): return
+    n, kept = 0, Path(str(p) + '.before-skill-reflex')
+    while kept.exists():
+        if kept.read_bytes() == data: return
+        n += 1; kept = Path('%s.%d.before-skill-reflex' % (p, n))
+    with kept.open('xb') as f: f.write(data)
+    shutil.copymode(p, kept)
 
 
 def wire(app, on):
@@ -1551,6 +1518,7 @@ def wire(app, on):
         skill = p.parent / 'skills/productivity/skill-reflex/SKILL.md'  # how this tool used to connect; Hermes did not open it by itself
         if skill.exists() and 'skill_reflex.py" show' in skill.read_text('utf-8'):
             change(p.read_bytes().decode() if p.exists() else '')  # refuse before anything is removed
+            keep_edits(skill)
             skill.unlink()
             if not any(skill.parent.iterdir()): skill.parent.rmdir()
     elif app == 'codex':
@@ -1574,30 +1542,31 @@ def wire(app, on):
             return new
     else:
         if p.exists() and 'skill_reflex.py" show' not in p.read_text('utf-8'): raise ValueError('%s was not written by this tool' % p)
-        if p.exists() and p.read_bytes() != shared_text().encode():  # someone's own words or an older version's: keep them, never over an earlier copy
-            n, kept = 0, Path(str(p) + '.before-skill-reflex')
-            while kept.exists() and kept.read_bytes() != p.read_bytes(): n += 1; kept = Path('%s.%d.before-skill-reflex' % (p, n))
-            shutil.copy2(p, kept)
+        if p.exists(): keep_edits(p)
         if not on and p.exists():
             p.unlink()
             if not any(p.parent.iterdir()): p.parent.rmdir()
-            return print('%s: removed from %s' % (AGENTS[app], p))
+            return '%s: removed from %s' % (AGENTS[app], p)
 
         def change(old, on=on): return shared_text() if on else old
     changed = edit(p, change if on else lambda old: exact(p, old, change(old), change), on and app != 'shared')
-    print('%s: %s %s' % (AGENTS[app], ('connected in' if on else 'removed from') if changed else 'nothing to change in', p))
+    return '%s: %s %s' % (AGENTS[app], ('connected in' if on else 'removed from') if changed else 'nothing to change in', p)
 
 
 def setup(apps, on):
     found, failed = apps or [a for a in AGENTS if not on or present(a)], []
     if not found: raise RuntimeError('found no agent on this computer; name one: install ' + '|'.join(AGENTS))
     for app in found:
-        try: wire(app, on)
+        try:
+            message = wire(app, on)
+            if on or apps: print(message)
         except (OSError, ValueError) as e: failed.append(app); print('%s: left as it was. %s' % (AGENTS[app], e), file=sys.stderr)
-    if not on:
-        if not apps and not failed: clear(); print('Removed the library in %s as well.' % HOME)
-    elif len(failed) < len(found):
-        (HOME / 'stop').unlink(missing_ok=True)  # left when the computer went off during an undo
+    if not on and not apps and not failed:
+        HOME.mkdir(parents=True, exist_ok=True)
+        (HOME / 'stop').touch()
+        print('You can move %s to the Trash now, along with anything you changed inside it.' % HOME.absolute())
+    if on and len(failed) < len(found):
+        (HOME / 'stop').unlink(missing_ok=True)
         index()
         if 'changed' not in load('last.json', {}):
             print('Fetching guides from GitHub, at most a minute ...', flush=True)
@@ -1613,9 +1582,11 @@ def setup(apps, on):
 # ---------------------------------------------------------------- Git installs
 
 OFFICIAL = 'https://github.com/Jom-San/skill-reflex'
+DAILY = {'catalog.md', 'starter.json', 'projects.json', 'tools.json', 'docs/index.html'}  # what .github/workflows/catalog.yml commits, without a test run of its own
 
 
 def git(*args):
+    if stopped(): raise RuntimeError('installation changed during update')
     # A prompt hook may inherit Git variables pointing at the user's project.
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
     env['GIT_TERMINAL_PROMPT'] = '0'
@@ -1630,9 +1601,6 @@ def git(*args):
 def updates():
     state = load('updates.json', {})
     return state if isinstance(state, dict) and state.get('app') == str(HERE) else {'app': str(HERE)}
-
-
-DAILY = {'catalog.md', 'starter.json', 'projects.json', 'tools.json', 'docs/index.html'}  # what .github/workflows/catalog.yml commits, without a test run of its own
 
 
 def checked_main():
@@ -1701,8 +1669,11 @@ def advance(before, state, automatic):
         official()
         target = checked_main()
         if target == before: return 'Already up to date'
-        git('fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main')
-        if set(git('diff', '--name-only', target, 'refs/remotes/origin/main').splitlines()) - DAILY:
+        main = 'refs/remotes/origin/main'
+        git('fetch', '--no-tags', 'origin', '+refs/heads/main:' + main)
+        try: base = git('merge-base', target, main)
+        except RuntimeError: base = None
+        if base != target or set(git('diff', '--name-only', target, main).splitlines()) - DAILY:
             raise RuntimeError('waiting for passing tests on the current main')
     else:
         git('fetch', '--no-tags')
@@ -1714,25 +1685,26 @@ def advance(before, state, automatic):
     with tempfile.TemporaryDirectory() as tmp:
         script = Path(tmp) / 'skill_reflex.py'
         script.write_text(git('show', target + ':skill_reflex.py'), encoding='utf-8')
+        if stopped(): return
         try:
             subprocess.run([sys.executable, '-IB', str(script), '--help'], cwd=tmp, timeout=15, check=True,
                            env=dict(os.environ, SKILL_REFLEX_HOME=tmp), stdin=subprocess.DEVNULL, capture_output=True)
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
             raise RuntimeError('new version failed to start; kept the installed version')
     if automatic: official()
-    if clean_head() != before or updates() != state or (HOME / 'stop').exists():
+    if clean_head() != before or updates() != state or stopped():
         raise RuntimeError('installation changed during update')
     save('updates.json', dict(app=str(HERE), enabled=state.get('enabled') is True, previous=before, installed=target))
     try: git('merge', '--ff-only', '--no-overwrite-ignore', target)
     except (OSError, RuntimeError):
         if git('rev-parse', 'HEAD') == before: save('updates.json', state)
         raise
-    (HOME / 'last.json').unlink(missing_ok=True)
+    if not stopped(): (HOME / 'last.json').unlink(missing_ok=True)
     return 'Updated %s to %s · rollback available' % (before[:12], target[:12])
 
 
 def auto_update(quiet=False):
-    if updates().get('enabled') is not True: return
+    if stopped() or updates().get('enabled') is not True: return
     try:
         result = program('auto')
         if result and not quiet: print(result)

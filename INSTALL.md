@@ -39,20 +39,12 @@ For a one-time upgrade from an older install, check that the checkout is clean a
 
 Use the same command with `auto-update on`, `auto-update off`, `status` or `rollback` as requested. Enabling checks takes effect at the next full refresh. A rollback is available after the new updater has installed a newer version. It restores the saved program revision, disables automatic program updates and leaves the library and preferences in place.
 
-Undo everything:
+## Undo
 
-```bash
-python3 ~/.skill-reflex/app/skill_reflex.py uninstall
-rm -rf ~/.skill-reflex/app
-rmdir ~/.skill-reflex
-```
+Run `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` to disconnect all agents.
 
-In PowerShell, use these commands instead.
+In PowerShell, run `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall` instead.
 
-```powershell
-py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall
-Remove-Item -Recurse -Force "$HOME/.skill-reflex/app"
-[IO.Directory]::Delete("$HOME/.skill-reflex")
-```
+For the plugin, use `/plugin uninstall skill-reflex` instead.
 
-The last command refuses if anything remains, including a guide you edited.
+Then move `.skill-reflex` from your home folder to the Trash. Anything you changed inside it goes with it.

@@ -116,6 +116,16 @@ class Updates(unittest.TestCase):
         self.assertEqual((self.head(), sr.program('auto')), (self.new, 'Already up to date'))
         self.assertNotEqual(listed, self.new)
 
+    def test_tested_commit_must_still_be_on_main(self):
+        sr.program('on')
+        self.git(self.app, 'fetch', '-q', self.origin.as_uri(), 'main')
+        self.git(self.origin, 'checkout', '-qb', 'replacement', self.old)
+        (self.origin / 'starter.json').write_bytes(b'{}')
+        self.publish('print("ready")')
+        self.git(self.origin, 'branch', '-f', 'main')
+        with self.assertRaisesRegex(RuntimeError, 'waiting for passing tests'): sr.program('auto')
+        self.assertEqual(self.head(), self.old)
+
     def test_dirty_tree_never_overwritten(self):
         sr.program('on')
         path = self.app / 'skill_reflex.py'
@@ -140,10 +150,10 @@ class Updates(unittest.TestCase):
         sr.program('off')
         sr.auto_update()
         sr.program('on')
-        sr.clear()
+        (sr.HOME / 'stop').touch()
         sr.auto_update()
         self.api.assert_not_called()
-        self.assertFalse(sr.HOME.exists())
+        self.assertNotIn('error', sr.updates())
 
 
     def test_changed_origin_and_non_boolean_consent(self):
@@ -164,12 +174,12 @@ class Updates(unittest.TestCase):
             sr.auto_update()
             self.api.assert_not_called()
         def cancel(*args):
-            sr.clear()
+            (sr.HOME / 'stop').touch()
             return self.api.return_value
         self.api.side_effect = cancel
         sr.auto_update()
         self.assertEqual(self.head(), self.old)
-        self.assertFalse(sr.HOME.exists())
+        self.assertNotIn('error', sr.updates())
 
     def test_failed_manual_update_returns_failure(self):
         self.git(self.app, 'remote', 'remove', 'origin')
