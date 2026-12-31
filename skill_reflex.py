@@ -1550,15 +1550,18 @@ def wire(app, on):
             return new
     else:
         if p.exists() and 'skill_reflex.py" show' not in p.read_text('utf-8'): raise ValueError('%s was not written by this tool' % p)
+        plain = lambda t: re.sub(r'(?:(?:py -3|python) )?".*?["/\\]skill_reflex\.py"', 'TOOL', t)
+        if p.exists() and plain(p.read_text('utf-8')) != plain(shared_text()):  # someone's own words or an older version's: keep them, never over an earlier copy
+            n, kept = 0, Path(str(p) + '.before-skill-reflex')
+            while kept.exists() and kept.read_bytes() != p.read_bytes(): n += 1; kept = Path('%s.%d.before-skill-reflex' % (p, n))
+            shutil.copy2(p, kept)
         if not on and p.exists():
-            plain = lambda t: re.sub(r'(?:(?:py -3|python) )?".*?["/\\]skill_reflex\.py"', 'TOOL', t)
-            if plain(p.read_text('utf-8')) != plain(shared_text()): shutil.copy2(p, str(p) + '.before-skill-reflex')  # someone added to it: keep their words
             p.unlink()
             if not any(p.parent.iterdir()): p.parent.rmdir()
             return print('%s: removed from %s' % (AGENTS[app], p))
 
         def change(old, on=on): return shared_text() if on else old
-    changed = edit(p, change if on else lambda old: exact(p, old, change(old), change), on)
+    changed = edit(p, change if on else lambda old: exact(p, old, change(old), change), on and app != 'shared')
     print('%s: %s %s' % (AGENTS[app], ('connected in' if on else 'removed from') if changed else 'nothing to change in', p))
 
 

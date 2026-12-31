@@ -2488,6 +2488,22 @@ class Reflex(unittest.TestCase):
         self.assertFalse(file.exists())
         self.assertIn('My edits', file.with_name('SKILL.md.before-skill-reflex').read_text('utf-8'))
 
+    def test_a_new_version_never_writes_over_the_copy_of_an_edited_guide(self):
+        for then in (True, False):
+            with self.subTest(install=then):
+                sr.wire('shared', True)
+                file = sr.settings_file('shared')
+                mine = file.read_bytes() + b'\nMy edits'
+                file.write_bytes(mine)
+                sr.wire('shared', True)
+                kept = file.with_name('SKILL.md.before-skill-reflex')
+                self.assertEqual(kept.read_bytes(), mine)
+                with patch.object(sr, 'shared_text', return_value='the words of the next version, skill_reflex.py" show'):
+                    sr.wire('shared', then)
+                self.assertEqual(kept.read_bytes(), mine)
+                self.assertEqual(file.exists(), then)
+                shutil.rmtree(file.parent)
+
     def test_codex_incompatible_inline_hooks_untouched(self):
         file = self.home / '.codex/config.toml'
         file.parent.mkdir()
