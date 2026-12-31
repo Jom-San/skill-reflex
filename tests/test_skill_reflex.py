@@ -1986,6 +1986,43 @@ class Reflex(unittest.TestCase):
             for request, guides in runs[lang]:
                 self.assertEqual(self.names(request), [name for name, _ in guides], request)
 
+    def test_static_language_pages(self):
+        root = Path(__file__).resolve().parents[1]
+        docs = root / 'docs'
+        base = 'https://jom-san.github.io/skill-reflex/'
+        links = [
+            '<link rel="alternate" hreflang="en" href="%s">' % base,
+            '<link rel="alternate" hreflang="th" href="%sth.html">' % base,
+            '<link rel="alternate" hreflang="zh-Hans" href="%szh.html">' % base,
+            '<link rel="alternate" hreflang="x-default" href="%s">' % base,
+        ]
+        import runpy
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(sys, 'argv', [str(root / 'market/langs.py'), tmp]):
+                runpy.run_path(str(root / 'market/langs.py'), run_name='__main__')
+            self.assertEqual({p.name for p in Path(tmp).iterdir()}, {'th.html', 'zh.html'})
+            for name, lang, title, h1 in (
+                ('th.html', 'th', 'Skill Reflex: ตัวช่วยเลือกสกิล AI สำหรับ Claude Code', 'ไม่ต้องรู้ศัพท์'),
+                ('zh.html', 'zh-Hans', 'Skill Reflex: 自动为 Claude Code 和 Codex 选择 AI 技能', '不用懂术语'),
+            ):
+                page = (docs / name).read_text('utf-8')
+                self.assertEqual(page, (Path(tmp) / name).read_text('utf-8'), name)
+                self.assertIn('<html lang="%s">' % lang, page)
+                self.assertIn('<title>%s</title>' % title, page)
+                self.assertIn('<link rel="canonical" href="%s%s">' % (base, name), page)
+                for link in links:
+                    self.assertIn(link, page)
+                self.assertIn(h1, page)
+                self.assertNotIn('No jargon needed.', page)
+                self.assertNotIn('librarySize', page)
+        # .github/examples.py rewrites these parts of index.html every day and then runs this test
+        render, src = runpy.run_path(str(root / 'market/langs.py'))['render'], (docs / 'index.html').read_text('utf-8')
+        robot = re.sub(r'(?m)^(const librarySize = |const workflowGuides = |const runs = |runs\.zh = ).*$', r'\1[]', src)
+        robot = re.sub(r'(?s)<ol id="stages">.*?</ol>', lambda m: re.sub(r'<code>[^<]*</code>', '<code>new-guide</code>', m[0]), robot)
+        self.assertEqual(sum(a != b for a, b in zip(src.splitlines(), robot.splitlines())), 7)
+        for key in ('th', 'zh'):
+            self.assertEqual(render(robot, key), render(src, key))
+
     def test_site_workflow_with_real_catalog(self):
         sr.save('index.json', STARTER())
         q = 'Design a landing page then check accessibility then run browser tests with Playwright'

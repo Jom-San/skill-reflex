@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Code Not Using Skills? | Skill Reflex AI Picker</title>
+<meta name="description" content="Why Claude Code skips a skill, how to check it, and how Skill Reflex matches your words to 1,440 public guides automatically.">
+<link rel="canonical" href="https://jom-san.github.io/skill-reflex/claude-code-not-using-skills.html">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="skill-reflex">
+<meta property="og:url" content="https://jom-san.github.io/skill-reflex/claude-code-not-using-skills.html">
+<meta property="og:title" content="Claude Code Not Using Skills? | Skill Reflex AI Picker">
+<meta property="og:description" content="Why Claude Code skips a skill, how to check it, and how Skill Reflex matches your words to 1,440 public guides automatically.">
+<meta property="og:image" content="https://jom-san.github.io/skill-reflex/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23275eee%22%20d%3D%22m18%201%2017%209-17%209L1%2010z%22/%3E%3Cpath%20fill%3D%22%237546d9%22%20d%3D%22m1%2015%2017%209%2017-9v6l-17%209-17-9z%22/%3E%3Cpath%20fill%3D%22%23117979%22%20d%3D%22m1%2024%2017%209%2017-9v3L18%2036%201%2027z%22/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Anuphan; src: url(fonts/Anuphan.ttf); font-weight: 100 700; font-display: swap }
+:root { color-scheme: light; --ink: #151920; --soft: #51596a; --mist: #f5f6f9; --line: #d9dde6; --guide: #e6efff; --lead: 1.6; --head: 1.12; --tight: -.03em; --shout: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, Anuphan, sans-serif }
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+body { font: 400 1.125rem/var(--lead) -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Anuphan, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; touch-action: manipulation; overflow-x: clip }
+a { color: #153c9b; text-underline-offset: .22em; display: inline-block; padding-block: .5rem }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px }
+h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 700; text-wrap: balance }
+h1 { font-size: clamp(2rem, 5.5vw, 3.25rem); margin-top: clamp(2rem, 5vw, 3.5rem) }
+h1 span { color: #3751cf; background: linear-gradient(115deg, #0067cd 5%, #5344d7 56%, #932bb5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.15rem); margin-top: clamp(2.5rem, 6vw, 4rem) }
+p { text-wrap: pretty; margin-top: 1rem }
+ol, ul { margin-top: 1rem; padding-left: 1.4rem }
+li + li { margin-top: .65rem }
+code { font: 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--mist); padding: .12rem .38rem; border-radius: 5px; overflow-wrap: anywhere }
+.wrap { width: min(100% - 2rem, 44rem); margin-inline: auto }
+.soft { color: var(--soft) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip { position: absolute; left: 1rem; top: -5rem; background: var(--ink); color: #fff; padding: .7rem 1rem; z-index: 2 }
+.skip:focus { top: 1rem }
+header { display: flex; align-items: center; padding-block: .5rem; border-bottom: 1px solid #e8eaf0 }
+.name { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 .25rem; font-weight: 650; letter-spacing: -.03em; color: var(--ink); text-decoration: none }
+.name svg { width: 1.65rem; height: 1.65rem; flex: none }
+.lead { font-size: clamp(1.125rem, 1.8vw, 1.28rem); color: #343a47; margin-top: 1.15rem }
+.box { margin-top: 1.35rem; padding: 1.15rem 1.25rem; background: var(--mist); border: 1px solid var(--line); border-radius: 1.1rem }
+.box p:first-child { margin-top: 0 }
+.case { margin-top: 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 1.1rem }
+.case p:first-child { margin-top: 0 }
+.tag { display: inline-block; margin-top: .45rem; background: var(--guide); color: #153c9b; font-weight: 650; padding: .2rem .65rem; border-radius: .5rem; font-size: 1rem; overflow-wrap: anywhere }
+.paste { margin-top: 1.25rem; background: #fff; display: flex; align-items: center; gap: .9rem; border: 1px solid #767e90; border-radius: 1.4rem; padding: .65rem .65rem .65rem 1.2rem }
+.paste output { flex: 1; min-width: 0; font-size: 1.0625rem; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
+.go { flex: none; min-height: 52px; min-width: 8.5rem; padding: .5rem 1.4rem; font: 600 1.125rem/1.4 var(--shout); color: #fff; background: #075fd0; border: 0; border-radius: 99px; cursor: pointer }
+.go:hover { background: #044eab }
+.go:active { transform: scale(.98) }
+footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--line); padding-block: 1.5rem calc(2rem + env(safe-area-inset-bottom)); font-size: 1rem }
+@media (max-width: 560px) { .paste { flex-direction: column; align-items: stretch; padding: 1rem .75rem .75rem } .paste output { padding-inline: .35rem } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } .go:active { transform: none } }
+@media (forced-colors: active) { h1 span { -webkit-text-fill-color: currentColor } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><style>#copy{display:none}</style></noscript>
+<header class="wrap">
+ <a class="name" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="#275eee" d="m18 1 17 9-17 9L1 10z"/><path fill="#7546d9" d="m1 15 17 9 17-9v6l-17 9-17-9z"/><path fill="#117979" d="m1 24 17 9 17-9v3L18 36 1 27z"/></svg>Skill Reflex</a>
+</header>
+
+<main id="main" class="wrap">
+ <h1>Claude Code not using skills?<br><span>How to get the right one picked.</span></h1>
+ <p class="lead">Claude Code picks a skill automatically only when your message matches the skill's short description. If it misses, either fix why it skipped yours or let Skill Reflex match your words before Claude replies.</p>
+
+ <h2>First, check why Claude Code skipped it</h2>
+ <ol>
+  <li><strong>Check whether Claude sees it at all.</strong> Ask Claude Code: <code>What skills are available?</code></li>
+  <li><strong>Match the description.</strong> Claude picks skills by their description, not the instructions inside. If the description lacks the words you use, edit it or word your request closer to it.</li>
+  <li><strong>Check the top lines of the file.</strong> The block between the <code>---</code> lines is the header. If its formatting is broken, Claude loads the skill without its description and only runs it when you ask. Start Claude Code with <code>--debug</code> to spot the error.</li>
+  <li><strong>Check who can start it.</strong> If the header contains <code>disable-model-invocation: true</code>, Claude will never start it automatically. If it lists <code>paths</code>, the skill only wakes up for matching files.</li>
+  <li><strong>Start it yourself.</strong> Type <code>/skill-name</code>. This works unless the header says <code>user-invocable: false</code>.</li>
+ </ol>
+ <p class="soft">Source: <a href="https://code.claude.com/docs/en/skills">Claude Code skills guide</a> (section "Skill not triggering").</p>
+
+ <h2>Or let Skill Reflex pick for you</h2>
+ <p>You do not have to remember skill names or rewrite every request. Skill Reflex compares each message with the guides on your computer and a public library, and passes the names that fit to Claude.</p>
+
+ <div class="box">
+  <p><strong>Tested on 31 December 2026</strong> with the 1,440 public guides in its list:</p>
+  <div class="case">
+   <p>“Turn these meeting notes into a 6 slide deck for the quarterly review.”</p>
+   <p><span class="tag">summarize-meeting</span> <span class="tag">pptx-generator</span></p>
+   <p class="soft">Picked in that order.</p>
+  </div>
+  <div class="case">
+   <p>“my shop page looks broken on phones and nobody can press the order button, can you sort it”</p>
+   <p><span class="tag">debugging-and-error-recovery</span></p>
+  </div>
+  <div class="case">
+   <p>“thanks, that looks good”</p>
+   <p class="soft">Nothing added. It usually stays silent on small talk.</p>
+  </div>
+ </div>
+
+ <p>For work requests it also gives Claude a short brief, unless you turn that off: do the work as well as someone who does this for a living, sort out rambling, warn first about anything that could cost money or data, and ask before installing, sending, posting, or paying.</p>
+
+ <h2>Limits to know</h2>
+ <ul>
+  <li>Skill Reflex only suggests; Claude Code still decides whether to open a guide.</li>
+  <li>It cannot start a skill whose owner switched off automatic use.</li>
+  <li>Other guides already on your computer can change the matches.</li>
+  <li>Matching happens on your computer. The plugin can suggest from the whole list at once. The terminal install downloads the guides first.</li>
+ </ul>
+
+ <h2>Get it free in Claude Code</h2>
+ <p>Paste this line into Claude Code:</p>
+ <div class="paste">
+  <output id="line">Install https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> for me and use it from now on.</output>
+  <button class="go" id="copy" type="button">Copy</button>
+ </div>
+ <p class="sr" role="status" id="said"></p>
+ <p>Or, inside Claude Code without opening a terminal, run:</p>
+ <ol>
+  <li><code>/plugin marketplace add Jom-San/skill-reflex</code></li>
+  <li><code>/plugin install skill-reflex@skill-reflex</code></li>
+ </ol>
+ <p class="soft">Free and open source. Needs Python 3.9 or newer.</p>
+</main>
+
+<footer class="wrap soft">
+ Skill Reflex · Free and open source (MIT). <a href="./">Back to home</a>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id)
+async function clip(el, btn) {
+ const s = el.textContent; let ok = true
+ try { await navigator.clipboard.writeText(s) } catch { if (el.textContent !== s) return; getSelection().selectAllChildren(el); try { ok = document.execCommand('copy') } catch { ok = false } }
+ if (el.textContent !== s) return
+ btn.textContent = $('said').textContent = ok ? 'Copied' : 'Selected. Now copy it.'
+ clearTimeout(btn.t); btn.t = setTimeout(() => btn.textContent = 'Copy', 3000)
+}
+$('copy').onclick = () => clip($('line'), $('copy'))
+</script>
+</body>
+</html>

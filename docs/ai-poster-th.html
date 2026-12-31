@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>วิธีสั่ง AI ทำโปสเตอร์ พร้อมคำสั่งฟรี | Skill Reflex</title>
+<meta name="description" content="อยากให้ AI ทำโปสเตอร์ต้องพิมพ์ว่าอะไร ดูตัวอย่างจริง คำสั่งพร้อมคัดลอกไปใช้ฟรีใน ChatGPT, Claude และ Gemini พร้อมจุดเช็กก่อนพิมพ์">
+<link rel="canonical" href="https://jom-san.github.io/skill-reflex/ai-poster-th.html">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="skill-reflex">
+<meta property="og:url" content="https://jom-san.github.io/skill-reflex/ai-poster-th.html">
+<meta property="og:title" content="วิธีสั่ง AI ทำโปสเตอร์ พร้อมคำสั่งฟรี | Skill Reflex">
+<meta property="og:description" content="อยากให้ AI ทำโปสเตอร์ต้องพิมพ์ว่าอะไร ดูตัวอย่างจริง คำสั่งพร้อมคัดลอกไปใช้ฟรีใน ChatGPT, Claude และ Gemini พร้อมจุดเช็กก่อนพิมพ์">
+<meta property="og:image" content="https://jom-san.github.io/skill-reflex/made/aerobic.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23275eee%22%20d%3D%22m18%201%2017%209-17%209L1%2010z%22/%3E%3Cpath%20fill%3D%22%237546d9%22%20d%3D%22m1%2015%2017%209%2017-9v6l-17%209-17-9z%22/%3E%3Cpath%20fill%3D%22%23117979%22%20d%3D%22m1%2024%2017%209%2017-9v3L18%2036%201%2027z%22/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Anuphan; src: url(fonts/Anuphan.ttf); font-weight: 100 700; font-display: swap }
+:root { color-scheme: light; --ink: #151920; --soft: #51596a; --mist: #f5f6f9; --line: #d9dde6; --guide: #e6efff; --lead: 1.7; --head: 1.22; --tight: -.012em; --shout: Anuphan, Thonburi, sans-serif }
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+body { font: 400 1.125rem/var(--lead) -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Anuphan, Thonburi, "Noto Sans Thai Looped", "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; touch-action: manipulation; overflow-x: clip }
+a { color: #153c9b; text-underline-offset: .25em; display: inline-block; padding-block: .5rem }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px }
+h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 700; text-wrap: balance }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin-top: clamp(2rem, 5vw, 3.5rem) }
+h1 span { color: #3751cf; background: linear-gradient(115deg, #0067cd 5%, #5344d7 56%, #932bb5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+h2 { font-size: clamp(1.45rem, 3.5vw, 2.05rem); margin-top: clamp(2.5rem, 6vw, 4rem) }
+p { text-wrap: pretty; margin-top: 1rem }
+ol { margin-top: 1rem; padding-left: 1.4rem }
+li + li { margin-top: .55rem }
+.wrap { width: min(100% - 2rem, 44rem); margin-inline: auto }
+.soft { color: var(--soft) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip { position: absolute; left: 1rem; top: -5rem; background: var(--ink); color: #fff; padding: .7rem 1rem; z-index: 2 }
+.skip:focus { top: 1rem }
+header { display: flex; align-items: center; padding-block: .5rem; border-bottom: 1px solid #e8eaf0 }
+.name { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 .25rem; font-weight: 650; letter-spacing: -.02em; color: var(--ink); text-decoration: none }
+.name svg { width: 1.65rem; height: 1.65rem; flex: none }
+.lead { font-size: clamp(1.125rem, 1.8vw, 1.28rem); color: #343a47; margin-top: 1.15rem }
+.said { margin-top: 1.1rem; padding: 1.1rem 1.25rem; background: var(--guide); border-radius: 1.1rem; overflow-wrap: anywhere }
+.shot { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 1.1rem; padding: 1rem; background: var(--mist) }
+.shot img { display: block; width: min(100%, 20rem); height: auto; margin-inline: auto; border-radius: .8rem; border: 1px solid var(--line) }
+.shot p { text-align: center; margin-top: .75rem }
+.paste { margin-top: 1.25rem; background: #fff; border: 1px solid #767e90; border-radius: 1.25rem; padding: 1.15rem }
+.paste output { display: block; font-size: 1.0625rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
+.go { display: inline-flex; align-items: center; justify-content: center; margin-top: 1rem; min-height: 52px; min-width: 11rem; padding: .5rem 1.75rem; font: 600 1.125rem/1.4 var(--shout); color: #fff; background: #075fd0; border: 0; border-radius: 99px; cursor: pointer }
+.go:hover { background: #044eab }
+.go:active { transform: scale(.98) }
+.fill { margin-top: 1rem; padding: 1.1rem 1.25rem; background: var(--mist); border: 1px solid var(--line); border-radius: 1.1rem; overflow-wrap: anywhere }
+.next { display: block; margin-top: .65rem; padding: .75rem 1rem; background: var(--guide); border-radius: .75rem; font-weight: 600 }
+.out { display: inline-flex; align-items: center; min-height: 52px; padding: .5rem 1.5rem; margin-top: 2rem; border: 2px solid var(--ink); border-radius: .8rem; font-weight: 650; text-decoration: none; color: var(--ink) }
+.out:hover { background: var(--mist) }
+footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--line); padding-block: 1.5rem calc(2rem + env(safe-area-inset-bottom)); font-size: 1rem }
+@media (max-width: 560px) { .go, .out { width: 100% } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } .go:active { transform: none } }
+@media (forced-colors: active) { h1 span { -webkit-text-fill-color: currentColor } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+<noscript><style>#copy{display:none}</style></noscript>
+<header class="wrap">
+ <a class="name" href="th.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="#275eee" d="m18 1 17 9-17 9L1 10z"/><path fill="#7546d9" d="m1 15 17 9 17-9v6l-17 9-17-9z"/><path fill="#117979" d="m1 24 17 9 17-9v3L18 36 1 27z"/></svg>Skill Reflex</a>
+</header>
+
+<main id="main" class="wrap">
+ <h1>อยากให้ AI ทำโปสเตอร์<br><span>ต้องพิมพ์ว่าอะไร</span></h1>
+ <p class="lead">พิมพ์เหมือนเล่าให้เพื่อนฟังครับ บอกแค่ งานอะไร เมื่อไร ที่ไหน ราคาเท่าไร ใครดู อยากได้สีแบบไหน</p>
+
+ <h2>ตัวอย่างจริงจากข้อความเดียว</h2>
+ <p class="said">“ช่วยทำโปสเตอร์คลาสเต้นแอโรบิคของหมู่บ้านหน่อยจ้า ทุกเย็นวันจันทร์ พุธ ศุกร์ 17.30-18.30 ที่ลานหน้าศาลา คนละ 20 บาท เริ่มวันที่ 11 ม.ค. 70 ให้เอาน้ำกับผ้าเช็ดเหงื่อมาเอง อยากได้สีสดๆ ตัวหนังสือใหญ่ๆ คนแก่จะได้อ่านออก”</p>
+ <div class="shot">
+  <img src="made/aerobic.webp" width="390" height="520" alt="โปสเตอร์เต้นแอโรบิคพื้นสีชมพูและเหลือง ตัวหนังสือใหญ่ มีภาพคนเต้นสามคน พร้อมวันจันทร์ พุธ ศุกร์ และเวลา">
+  <p><a href="made/aerobic.html">เปิดดูโปสเตอร์เต็ม →</a></p>
+ </div>
+ <p class="soft">โปสเตอร์นี้ Claude ทำจากคำสั่งเดียว รายละเอียดงานเป็นเรื่องสมมติครับ</p>
+
+ <h2>คำสั่งพร้อมคัดลอกไปใช้</h2>
+ <p>แก้คำใน [ ] ให้เป็นของคุณ ข้อไหนไม่มีก็ลบออกได้</p>
+ <div class="paste">
+  <output id="line">ช่วยทำโปสเตอร์ให้ [ชื่องานหรือชื่อร้าน] หน่อย วันที่และเวลา [วันเวลา] ที่ [สถานที่] ราคา [ราคา] ติดต่อ [เบอร์หรือช่องทางติดต่อ] คนที่จะดูคือ [ใคร เช่น ลูกค้าแถวบ้าน] อยากได้สี [สีที่อยากได้] ขอตัวหนังสือใหญ่อ่านง่ายบนมือถือ
+
+คิดให้ละเอียดก่อนตอบ ทำตามที่ฉันขอให้ดีแบบคนที่ทำเรื่องนี้เป็นอาชีพ ฉันไม่ได้อยู่ในวงการนี้ อ่านบนมือถือ และจะหยิบไปใช้เลย ถ้ามีเรื่องที่ฉันน่าจะไม่รู้แต่ควรรู้ในกรณีนี้ บอกท้ายสุดสั้น ๆ</output>
+  <button class="go" id="copy" type="button">คัดลอกคำสั่ง</button>
+ </div>
+ <p class="sr" role="status" id="said"></p>
+
+ <h2>ตัวอย่างตอนกรอกแล้ว: โปรร้านชานม</h2>
+ <p class="fill">“ช่วยทำโปสเตอร์โปรร้านชานมไข่มุกบ้านชาหน่อย วันศุกร์ถึงอาทิตย์นี้ 10.00–19.00 น. ที่หน้าร้านปากซอยสุขใจ 3 แก้วละ 35 บาท ซื้อ 2 แถม 1 ติดต่อไลน์ @bancha-demo หรือโทร 000-000-0000 คนดูคือคนทำงานและนักเรียนแถวซอย อยากได้สีชานมกับน้ำตาลเข้ม ขอตัวหนังสือใหญ่อ่านง่ายบนมือถือ”</p>
+ <p class="soft">ตัวอย่างนี้สมมติชื่อร้าน ราคา และช่องทางติดต่อขึ้นมาครับ</p>
+
+ <h2>เอาไปวางที่ไหน</h2>
+ <ol>
+  <li>เปิด <strong>ChatGPT</strong>, <strong>Claude</strong> หรือ <strong>Gemini</strong> แล้ววางคำสั่งลงไป</li>
+  <li>ถ้า AI ตอบเป็นแค่ข้อความ ยังไม่ได้ทำโปสเตอร์ให้ ให้พิมพ์ต่อสั้น ๆ บรรทัดเดียวว่า <span class="next">ทำเป็นรูปภาพหรือหน้าเว็บที่เปิดดูบนมือถือแล้วบันทึกไปพิมพ์ได้เลย</span></li>
+ </ol>
+
+ <h2>เช็กก่อนพิมพ์หรือโพสต์</h2>
+ <ol>
+  <li>ชื่อร้านหรือชื่องาน</li>
+  <li>ราคาและเงื่อนไขโปร</li>
+  <li>วันและเวลา</li>
+  <li>ตัวสะกดไทย</li>
+  <li>เบอร์โทร</li>
+  <li>ลองเปิดดูบนมือถือว่าอ่านชัด ไม่ตกขอบ</li>
+ </ol>
+
+ <a class="out" href="market.html">อยากได้งานอื่น ดูที่ตลาดสกิล →</a>
+</main>
+
+<footer class="wrap soft">
+ Skill Reflex · ฟรีและเปิดโค้ดทั้งหมด
+</footer>
+
+<script>
+const $ = id => document.getElementById(id)
+async function clip(el, btn) {
+ const s = el.textContent; let ok = true
+ try { await navigator.clipboard.writeText(s) } catch { if (el.textContent !== s) return; getSelection().selectAllChildren(el); try { ok = document.execCommand('copy') } catch { ok = false } }
+ if (el.textContent !== s) return
+ btn.textContent = $('said').textContent = ok ? 'คัดลอกแล้ว' : 'เลือกให้แล้ว กดคัดลอกได้เลย'
+ clearTimeout(btn.t); btn.t = setTimeout(() => btn.textContent = 'คัดลอกคำสั่ง', 3000)
+}
+$('copy').onclick = () => clip($('line'), $('copy'))
+</script>
+</body>
+</html>

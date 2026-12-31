@@ -3,30 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Skill Reflex · One request, the right skills in order</title>
-<meta name="description" content="Describe the result once. Skill Reflex finds your AI the right guides and tools and asks it to work like someone who does this for a living. Free and open source.">
+<title>Skill Reflex: AI Skill Picker for Claude Code &amp; Codex</title>
+<meta name="description" content="Just say what you want. Skill Reflex picks local SKILL.md guides and writes a brief for Claude Code, Codex, Gemini CLI and more. Free, no API key.">
 <link rel="canonical" href="https://jom-san.github.io/skill-reflex/">
+<link rel="alternate" hreflang="en" href="https://jom-san.github.io/skill-reflex/">
+<link rel="alternate" hreflang="th" href="https://jom-san.github.io/skill-reflex/th.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://jom-san.github.io/skill-reflex/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://jom-san.github.io/skill-reflex/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="skill-reflex">
 <meta property="og:url" content="https://jom-san.github.io/skill-reflex/">
-<meta property="og:title" content="Skill Reflex · One request, the right skills in order">
-<meta property="og:description" content="Describe the result once. Skill Reflex finds your AI the right guides and tools and asks it to work like someone who does this for a living. Free and open source.">
+<meta property="og:title" content="Skill Reflex: AI Skill Picker for Claude Code &amp; Codex">
+<meta property="og:description" content="Just say what you want. Skill Reflex picks local SKILL.md guides and writes a brief for Claude Code, Codex, Gemini CLI and more. Free, no API key.">
 <meta property="og:image" content="https://jom-san.github.io/skill-reflex/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Skill Reflex shows how one website request connects design, accessibility and browser tests.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Skill Reflex · One request, the right skills in order">
-<meta name="twitter:description" content="Describe the result once. Skill Reflex finds your AI the right guides and tools and asks it to work like someone who does this for a living. Free and open source.">
+<meta name="twitter:title" content="Skill Reflex: AI Skill Picker for Claude Code &amp; Codex">
+<meta name="twitter:description" content="Just say what you want. Skill Reflex picks local SKILL.md guides and writes a brief for Claude Code, Codex, Gemini CLI and more. Free, no API key.">
 <meta name="twitter:image" content="https://jom-san.github.io/skill-reflex/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23275eee%22%20d%3D%22m18%201%2017%209-17%209L1%2010z%22/%3E%3Cpath%20fill%3D%22%237546d9%22%20d%3D%22m1%2015%2017%209%2017-9v6l-17%209-17-9z%22/%3E%3Cpath%20fill%3D%22%23117979%22%20d%3D%22m1%2024%2017%209%2017-9v3L18%2036%201%2027z%22/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
- "name": "skill-reflex",
- "description": "A free helper for Claude Code, Codex, Antigravity, Hermes and other AI agents. Type a few words, and it hands your agent the right skills, a proper brief and the free tools for the job.",
+ "name": "Skill Reflex",
+ "alternateName": ["skill-reflex", "Skill Reflex AI Skill Picker"],
+ "description": "Just say what you want. Skill Reflex picks local SKILL.md guides and writes a brief for Claude Code, Codex, Gemini CLI and more. Free, no API key.",
  "url": "https://jom-san.github.io/skill-reflex/",
  "image": "https://jom-san.github.io/skill-reflex/og.png",
  "sameAs": "https://github.com/Jom-San/skill-reflex",
@@ -76,6 +81,7 @@ h1 span { color:#3751cf; background:linear-gradient(115deg,#0067cd 5%,#5344d7 56
 .hero .intro p { max-width:37em; margin:1.2rem auto 0; font-size:clamp(1.06rem,1.6vw,1.33rem); color:#454955; font-weight:450; line-height:1.5; text-wrap:balance }
 .intro .go { display:inline-flex; min-width:0; align-items:center; gap:1rem; text-decoration:none; margin-top:1.35rem; font-size:1.1rem; min-height:52px }
 .market { display:none } :root[lang=th] .market[lang=th], :root[lang=en] .market[lang=en] { display:block; width:fit-content; margin:1rem auto 0; padding:.6rem 0; color:#153c9b; font-weight:650; text-underline-offset:.25em }
+:root[lang] a.market.quiet { margin-top:0; font-size:.95rem; font-weight:500; color:var(--soft) }
 .intro small, .flow small { display:block; margin-top:.8rem; font-size:.93rem; color:var(--soft) }
 .flow { max-width:65rem; margin:clamp(2rem,4vw,3.6rem) auto 0; padding:clamp(1.4rem,3vw,2.25rem) 1.5rem; border-radius:2.2rem; background:radial-gradient(ellipse at 24% 5%,#dceaff 0,transparent 60%),radial-gradient(ellipse at 90% 0%,#efdeff 0,transparent 62%),linear-gradient(#ebf0ff,#f6f8fc) }
 #jobs { width:fit-content; margin:0 auto; gap:0; padding:4px; background:#e0e5f4; border-radius:2rem; justify-content:center }
@@ -304,11 +310,13 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
 <main id="main">
 <div class="hero wrap">
  <div class="intro">
-  <h1 data-t="h1">One request.<br><span>Skills in the right order.</span></h1>
-  <p data-t="what">Describe the result you want. Skill Reflex finds your AI the right guides and tools and asks it to work like someone who does this for a living.</p>
+  <h1 data-t="h1">No jargon needed.<br><span>Just say what you want.</span></h1>
+  <p data-t="what">Skill Reflex is a free AI skill picker for Claude Code, Codex and more. It finds the right guides and tools, then asks your AI to work like someone who does this for a living.</p>
   <a href="#start" class="go"><span data-t="start">Get started free</span><span aria-hidden="true">↓</span></a>
   <a class="market" lang="en" href="market-en.html">Not a coder? Go to the Skill Market →</a>
   <a class="market" lang="th" href="market.html">ไม่ได้เขียนโค้ด เข้าตลาดสกิลเลย →</a>
+  <a class="market quiet" lang="en" href="claude-code-not-using-skills.html">Claude Code not using your skills? →</a>
+  <a class="market quiet" lang="th" href="ai-poster-th.html">วิธีสั่ง AI ทำโปสเตอร์ →</a>
   <small data-t="agents">Claude Code · Codex · Gemini CLI · Hermes &amp; more</small>
  </div>
  <div class="flow">
@@ -494,7 +502,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <a class="out" href="https://github.com/Jom-San/skill-reflex" data-t="gh">View on GitHub</a>
 </section>
 </main>
-<footer class="wrap soft" data-t="foot">Created by Jom-San with Codex and AI collaborators. MIT license. No trackers.</footer>
+<footer class="wrap soft"><p data-t="foot">Created by Jom-San with Codex and AI collaborators. MIT license. No trackers.</p>
+<p><a lang="en" href="./?lang=en">English</a> · <a lang="th" href="th.html">ภาษาไทย</a> · <a lang="zh-Hans" href="zh.html">简体中文</a></p></footer>
 
 <dialog id="report" aria-labelledby="subject">
  <div class="top"><h2 id="subject"></h2><button type="button" id="close" aria-label="Close" autofocus>×</button></div>
@@ -512,9 +521,9 @@ Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Co
 const th = {
  web:'ทำเว็บ', salesJob:'รายงานยอดขาย', fix:'แก้บั๊ก', detail:'ดูคำสั่งเต็มที่ใช้ทดสอบ', recorded:'เราเริ่มจากเป้าหมายสั้น ๆ แล้วขยายเป็นคำสั่งด้านบนเพื่อทดสอบกับคลังเริ่มต้น ขั้นตอนที่ได้อาจต่างกันตาม AI และคลังที่คุณใช้',
  worked:'คำตอบนี้มาจากไหน', workedText:'เปิดรายงานเพื่อตรวจตัวเลขทีละรายการ หรือเลือกเทียบใบเสนอราคาแล้วลองเปลี่ยนวันรับของ ดูว่าเจ้าไหนยังส่งทัน',
- title: 'Skill Reflex · สั่งครั้งเดียว ให้ AI เลือกวิธีทำ', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย', lineAuto: ' และเปิดอัปเดตโปรแกรมอัตโนมัติด้วย',
- skip: 'ข้ามไปที่เนื้อหา', h1: 'สั่งครั้งเดียว<br><span>ให้ AI เลือกวิธีทำ</span>',
- what: 'บอกแค่ว่าอยากได้อะไร Skill Reflex หาสกิลและเครื่องมือให้ แล้วบอก AI ให้ทำแบบคนที่ทำเรื่องนี้เป็นอาชีพ',
+ title: 'Skill Reflex: ตัวช่วยเลือกสกิล AI สำหรับ Claude Code', desc: 'ไม่ต้องรู้ศัพท์ แค่บอกว่าอยากได้อะไร Skill Reflex จะเลือกสกิลในเครื่องแล้วเขียนคำสั่งให้ Claude Code, Codex และ Gemini CLI ใช้ฟรี', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย', lineAuto: ' และเปิดอัปเดตโปรแกรมอัตโนมัติด้วย',
+ skip: 'ข้ามไปที่เนื้อหา', h1: 'ไม่ต้องรู้ศัพท์<br><span>แค่บอกว่าอยากได้อะไร</span>',
+ what: 'Skill Reflex คือตัวช่วยเลือกสกิล AI ใช้ฟรี หาสกิลกับเครื่องมือที่เหมาะให้ แล้วบอก AI ให้ทำแบบคนที่ทำเรื่องนี้เป็นอาชีพ',
  start:'เริ่มใช้ฟรี', agents:'Claude Code · Codex · Gemini CLI · Hermes',
  setup:'คุณใช้ AI ที่ไหน',agent:'AI เขียนโค้ด',browser:'แชตบนเว็บ',own:'ผู้ช่วยที่สร้างเอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
@@ -563,8 +572,8 @@ const zh = {
  "web":"设计网页", "salesJob":"销售报告", "fix":"修复错误", "detail":"查看实际测试指令", "recorded":"我们把简短的目标展开成以上指令，用内置技能库测试匹配结果。你的 AI 和技能库可能给出不同的步骤。",
  "worked":"答案从哪里来？", "workedText":"打开报告，逐项核对数字。也可以切换到报价对比，修改交货期限，看看哪些供应商还能按时交货。",
  "skip": "跳至正文",
- "h1": "说出目标，<br><span>让 AI 选好每一步。</span>",
- "what": "只需说明你想要的结果。Skill Reflex 帮 AI 找到合适的技能和工具，并让它像内行一样把事情做好。",
+ "h1": "不用懂术语，<br><span>说出你想要的就行。</span>",
+ "what": "Skill Reflex 是免费的 AI 技能选择助手。它帮 AI 找到合适的技能和工具，并让它像内行一样把事情做好。",
  "start": "免费开始",
  "agents": "Claude Code · Codex · Gemini CLI · Hermes",
  "setup": "你在哪里使用 AI？",
@@ -653,7 +662,8 @@ const zh = {
  "endt": "欢迎阅读代码、反馈失手案例，或贡献你的语言。如果它帮你省去了挑选的麻烦，点颗星能让更多人找到它。",
  "gh": "在 GitHub 上查看",
  "foot": "由 Jom-San 与 Codex 及 AI 协作者共同打造。MIT 协议。无追踪器。",
- "title": "Skill Reflex · 让 AI 助手选对技能，按顺序完成任务",
+ "title": "Skill Reflex: 自动为 Claude Code 和 Codex 选择 AI 技能",
+ "desc": "不懂专业术语也没关系。只要说出你想做什么，Skill Reflex 就会从本地技能库中挑选合适的技能（SKILL.md），写好任务说明。免费使用，无需 API 密钥。",
  "copied": "已复制",
  "failed": "已选中，请复制文本",
  "pick": "选一条消息"
@@ -864,7 +874,7 @@ function speak(to) {
  updates($('os').lastElementChild.getAttribute('aria-pressed')==='true')
  turn++; fill(!seen && !still.matches && 'IntersectionObserver' in window)
 }
-$('lang').onchange = () => { speak($('lang').value); history.replaceState(null, '', '?lang=' + lang + location.hash) }
+$('lang').onchange = () => { const v = $('lang').value; location.href = (v === 'en' ? './?lang=en' : v + '.html') + location.hash }
 
 async function clip(el, btn) {
  const words = locales[lang], s = el.textContent; let ok = true
@@ -881,7 +891,8 @@ addEventListener('hashchange', open); open()
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); const el = a && $(a.getAttribute('href').slice(1)); if (el?.tagName === 'DETAILS') el.open = true })
 
 if (!still.matches && 'IntersectionObserver' in window) new IntersectionObserver(([x]) => { if (x.isIntersecting) $('film').play().catch(() => {}); else $('film').pause() }, { threshold: .5 }).observe($('film')) // no loop, and it has a pause button
-const preferred=(new URLSearchParams(location.search).get('lang') || navigator.language).toLowerCase().split('-')[0]
+const ownLang = document.documentElement.lang.split('-')[0]
+const preferred = ownLang !== 'en' ? ownLang : (new URLSearchParams(location.search).get('lang') || navigator.language).toLowerCase().split('-')[0]
 speak(['th','zh'].includes(preferred)?preferred:'en')
 if (!seen && 'IntersectionObserver' in window) new IntersectionObserver((all, me) => { if (all.some(x => x.isIntersecting)) { me.disconnect(); if (!seen) play() } }, { threshold: .3 }).observe($('chat'))
 </script>

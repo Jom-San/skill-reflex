@@ -1,6 +1,6 @@
-# skill-reflex: automatic skill picker for Claude Code, Codex, Gemini CLI and other AI agents
+# Skill Reflex: AI skill picker for Claude Code, Codex, Gemini CLI and other AI agents
 
-We built skill-reflex as a free, open-source project for everyone to use and share. You type a few words, as badly as you like. It looks at each message and quietly hands your AI agent three things:
+Skill Reflex is a free AI skill picker for Claude Code, Codex, Gemini CLI and other coding agents. No jargon needed, just say what you want. Write in English, Thai or Chinese, even with typos. It looks at each message and quietly hands your AI agent three things:
 
 - **The skills that fit.** Agent Skills (`SKILL.md` guides), picked for you from a large public library.
 - **A short brief.** It asks the agent to do the job as well as someone who does it for a living, to hand over something you can use as it is, and to say briefly at the end what you may not know but should. For something to look at, print or click it asks for one file that opens with one tap: a PDF to print, a picture to send on, a web page to click.
@@ -20,7 +20,7 @@ Try the updated café demo in [English](https://jom-san.github.io/skill-reflex/e
 
 ## Install
 
-[简体中文 · 查看示例和使用方法](https://jom-san.github.io/skill-reflex/?lang=zh) · [ภาษาไทย · ลองใช้](https://jom-san.github.io/skill-reflex/?lang=th) · [ตลาดสกิล พิมพ์สั่งงานได้เลย](https://jom-san.github.io/skill-reflex/market.html)
+[简体中文 · 查看示例和使用方法](https://jom-san.github.io/skill-reflex/zh.html) · [ภาษาไทย · ลองใช้](https://jom-san.github.io/skill-reflex/th.html) · [ตลาดสกิล พิมพ์สั่งงานได้เลย](https://jom-san.github.io/skill-reflex/market.html)
 
 **Any AI agent.** Paste this into the one you use:
 
@@ -328,7 +328,7 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 
 ## ภาษาไทย
 
-**เราทำ skill-reflex เพื่อให้ทุกคนใช้และแบ่งปันกันได้ฟรี** เครื่องมือนี้เลือกสกิลให้ AI อัตโนมัติ ใช้กับ Claude Code, Codex, Gemini CLI และ AI ตัวอื่น สำหรับคนที่ขี้เกียจเลือก skill เอง พิมพ์งานตามปกติ แล้ว AI จะทำให้แบบคนที่ทำเรื่องนี้เป็นอาชีพ พร้อมคู่มือที่ตรงกับงานนั้นถ้ามี
+Skill Reflex ช่วยเลือกสกิลให้ Claude Code, Codex, Gemini CLI และ AI ตัวอื่น ๆ ใช้ฟรี ไม่ต้องรู้ศัพท์ แค่บอกว่าอยากได้อะไร จะพิมพ์ไทย อังกฤษ หรือจีนก็ได้ พิมพ์ผิดบ้างก็ได้เหมือนกัน พิมพ์งานตามปกติ แล้ว AI จะทำให้แบบคนที่ทำเรื่องนี้เป็นอาชีพ พร้อมคู่มือที่ตรงกับงานนั้นถ้ามี
 
 **AI ตัวไหนก็ได้** วางประโยคนี้ลงไป:
 
