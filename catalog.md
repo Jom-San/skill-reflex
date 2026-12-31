@@ -22,10 +22,6 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 
 - [api-breaking-change-detector](https://raw.githubusercontent.com/github/awesome-copilot/ea868734db309b254d2aad21a2e6bc04b71f2304/skills/api-breaking-change-detector/SKILL.md) Cross-references C# Web API controllers/DTOs against their TypeScript/JavaScript consumers (React, Angular, Vue, Svelte, Node.js, or hand-written/auto-generated (42540 stars)
 
-## api design
-
-- [api-design](https://raw.githubusercontent.com/affaan-m/ECC/b5aa19e15c8fd370319ea22f8d1104d42aa0af34/skills/api-design/SKILL.md) REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production (331461 stars)
-
 ## app mvp product requirements prd
 
 - [create-prd](https://raw.githubusercontent.com/phuryn/pm-skills/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/create-prd/SKILL.md) Create a lean, decision-ready Product Requirements Document with an 8-section template: summary, contacts, background, objective, market segments, (29105 stars)
@@ -86,6 +82,12 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 ## code review quality
 
 - [code-review-and-quality](https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/code-review-and-quality/SKILL.md) Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, another agent, or a human. Use when (127343 stars)
+
+## codebase understand knowledge map
+
+- [understand-knowledge](https://raw.githubusercontent.com/KnowifyLab/Understand-Anything/c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a/understand-anything-plugin/skills/understand-knowledge/SKILL.md) Analyze a Karpathy-pattern LLM wiki knowledge base and generate an interactive knowledge graph with entity extraction, implicit relationships, (98494 stars)
+- [understand-chat](https://raw.githubusercontent.com/KnowifyLab/Understand-Anything/c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a/understand-anything-plugin/skills/understand-chat/SKILL.md) Use when you need to ask questions about a codebase or understand code using a knowledge graph (98494 stars)
+- [understand-dashboard](https://raw.githubusercontent.com/KnowifyLab/Understand-Anything/c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a/understand-anything-plugin/skills/understand-dashboard/SKILL.md) Launch the interactive web dashboard to visualize a codebase's knowledge graph (98494 stars)
 
 ## cohort retention churn analysis
 
@@ -162,7 +164,7 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 ## docx word document
 
 - [docx](https://raw.githubusercontent.com/nexu-io/openmotion/7390abc9237e80bf1846d5975f00a532c5c5466c/library/design/skills/docx/SKILL.md) Create, edit, and analyze Word documents with tracked changes, comments, and formatting. Useful for design briefs, copy docs, and review-ready (21379 stars)
-- [docx-zh](https://raw.githubusercontent.com/agentscope-ai/QwenPaw/4b29ee6552d38831fe0695390a92319335d2ff1b/src/qwenpaw/agents/skills/docx-zh/SKILL.md) 当用户需要创建、读取、编辑或处理 Word 文档（.docx 文件）或 Word 模板（.dotx 文件）时，使用此技能。触发场景包括提到“Word 文档”“word document”“.docx”“.dotx”，或要求生成带目录、标题、页码、信头等格式的专业文档；也包括从 .docx (38830 stars)
+- [docx-en](https://raw.githubusercontent.com/agentscope-ai/QwenPaw/f1489f0daef7396e40e1fb9b1ca8a9f9ce4266a8/src/qwenpaw/agents/skills/docx-en/SKILL.md) Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers (38847 stars)
 - [minimax-docx](https://raw.githubusercontent.com/MiniMax-AI/skills/02853d885acb1abc157477ce00c4d98a8ed14a71/skills/minimax-docx/SKILL.md) Professional DOCX document creation, editing, and formatting using OpenXML SDK (.NET). Three pipelines: (A) create new documents from scratch, (14036 stars)
 
 ## email draft reply drafter
@@ -359,7 +361,6 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 ## security review hardening secrets
 
 - [security-and-hardening](https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/security-and-hardening/SKILL.md) Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data (127343 stars)
-- [skill-security-auditor](https://raw.githubusercontent.com/eigent-ai/eigent/c00dcb63d64fd34004ad7f2024de69f04c098625/resources/example-skills/skill-security-auditor/SKILL.md) Security auditing for code, configs, and infrastructure. Use when the user wants to audit or improve security: scan for vulnerabilities (SQL (16091 stars)
 
 ## seo content page copy
 
