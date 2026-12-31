@@ -107,6 +107,15 @@ class Updates(unittest.TestCase):
         sr.auto_update()
         self.assertEqual(self.head(), self.old)
 
+    def test_the_daily_list_does_not_hold_up_a_tested_version(self):
+        """The robot's commit of the list gets no test run of its own, and until 31 December 2026 it kept every automatic update waiting."""
+        sr.program('on')
+        (self.origin / 'starter.json').write_text('{}\n', 'utf-8')
+        listed = self.publish('print("ready")')
+        self.assertIn('Updated', sr.program('auto'))
+        self.assertEqual((self.head(), sr.program('auto')), (self.new, 'Already up to date'))
+        self.assertNotEqual(listed, self.new)
+
     def test_dirty_tree_never_overwritten(self):
         sr.program('on')
         path = self.app / 'skill_reflex.py'

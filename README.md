@@ -237,7 +237,11 @@ An earlier version also looked at the public skills.sh ranking. That was removed
 
 ## Undo
 
-`python3 ~/.skill-reflex/app/skill_reflex.py uninstall` disconnects every agent and removes the library. Then delete `~/.skill-reflex`. For the plugin: `/plugin uninstall skill-reflex`, then delete `~/.skill-reflex`. Files it edited keep a copy of the version before the last change, ending in `.before-skill-reflex`.
+Run `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` to disconnect all agents and remove the library. Then run `rm -rf ~/.skill-reflex/app` and `rmdir ~/.skill-reflex`.
+
+In PowerShell, run `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall`, then `Remove-Item -Recurse -Force "$HOME/.skill-reflex/app"` and `[IO.Directory]::Delete("$HOME/.skill-reflex")`.
+
+The last command refuses if anything remains, including a guide you edited. For the plugin alone, use only `/plugin uninstall skill-reflex`. Files it edited keep a copy of the version before the last change, ending in `.before-skill-reflex`.
 
 ## Questions
 
@@ -362,4 +366,8 @@ MIT. Guides are not included here: the list holds names, short descriptions and 
 - เมื่อระบบตรวจรายวันพบโครงการสาธารณะครั้งแรก เราจะรอ 14 วันก่อนรับคู่มือ โครงการ 122 แห่งที่อยู่ในรายการแล้วเมื่อ 29 ธ.ค. 2026 ไม่ต้องรอ แต่คู่มือทุกเล่มต้องตรงกับไฟล์เดิมเมื่อ 14 วันก่อน ถ้าคู่มือเปลี่ยน เราจะเก็บรุ่นเดิมไว้ในรายการจนกว่าข้อความใหม่จะมีอายุครบ 14 วัน เมื่ออัปเดตโปรแกรม คู่มือที่หลุดจากรายการจะไม่แสดงอีก ยกเว้นโครงการที่เพิ่มเองด้วย `add owner/repo` ซึ่งใช้รุ่นปัจจุบันทันทีและเก็บไว้จนกว่าจะสั่ง `add` อีกครั้ง
 - เครื่องมือนี้อ่านเฉพาะข้อความ ไม่รันคำสั่งในคู่มือ ตัวกรองอาจพลาดได้ ควรอ่านก่อนใช้กับงานสำคัญ
 - ติดตั้งครั้งเดียวไม่ต้องลงใหม่ ข้อมูลคลังรีเฟรชเองระหว่างใช้งาน ส่วนการอัปเดตตัวโปรแกรมปิดไว้เป็นค่าเริ่มต้น (เฉพาะการติดตั้งผ่าน Git ใน `~/.skill-reflex/app` บน `main`) ผู้ใช้เดิมรัน `python3 ~/.skill-reflex/app/skill_reflex.py update` ครั้งเดียว แล้วใช้ `auto-update on` / `auto-update off` / `status` / `rollback` (Windows PowerShell ใช้ `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" ...`) หรือบอก AI ในเครื่องให้รันแทนได้ เมื่อระบบนี้อัปเดตโปรแกรมสำเร็จแล้ว `status` จะแสดงรุ่นที่เก็บไว้ คำสั่ง `rollback` จะย้อนเฉพาะตัวโปรแกรมกลับไปรุ่นนั้น ปิดอัปเดตอัตโนมัติ และคงคลังกับการตั้งค่าไว้เหมือนเดิม
-- เลิกใช้: `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วลบโฟลเดอร์ `~/.skill-reflex`
+- เลิกใช้: รัน `python3 ~/.skill-reflex/app/skill_reflex.py uninstall` แล้วรัน `rm -rf ~/.skill-reflex/app` และ `rmdir ~/.skill-reflex`
+
+  ถ้าใช้ PowerShell ให้รัน `py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall` แล้วรัน `Remove-Item -Recurse -Force "$HOME/.skill-reflex/app"` และ `[IO.Directory]::Delete("$HOME/.skill-reflex")`
+
+  คำสั่งสุดท้ายจะไม่ลบโฟลเดอร์ถ้ายังมีไฟล์อยู่ เช่น คู่มือที่คุณแก้ไข

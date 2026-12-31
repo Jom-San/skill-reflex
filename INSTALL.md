@@ -43,5 +43,16 @@ Undo everything:
 
 ```bash
 python3 ~/.skill-reflex/app/skill_reflex.py uninstall
-rm -rf ~/.skill-reflex
+rm -rf ~/.skill-reflex/app
+rmdir ~/.skill-reflex
 ```
+
+In PowerShell, use these commands instead.
+
+```powershell
+py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall
+Remove-Item -Recurse -Force "$HOME/.skill-reflex/app"
+[IO.Directory]::Delete("$HOME/.skill-reflex")
+```
+
+The last command refuses if anything remains, including a guide you edited.

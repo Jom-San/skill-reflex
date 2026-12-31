@@ -453,6 +453,18 @@ class Reflex(unittest.TestCase):
         sr.sync()
         self.assertEqual([f.exists() for f in (old, fresh, *own)], [False] + [True] * 5)  # a write under way elsewhere is left alone
 
+    def test_sync_keeps_local_edits(self):
+        sr.sync()
+        file = self.lib / 'skills/slides/SKILL.md'
+        old = sr.load('state.json', {})
+        file.write_bytes(b'my edits')
+        self.update('2', 'Revision two')
+        self.assertEqual(file.read_bytes(), b'my edits')
+        self.assertEqual(sr.load('state.json', {}), old)
+        file.write_bytes(self.body.encode())
+        sr.sync()
+        self.assertEqual(sr.load('state.json', {})['slides']['branch'], self.head)
+
     def test_sync_lifecycle(self):
         file = self.lib / 'skills/slides/SKILL.md'
         sr.sync()
@@ -835,6 +847,13 @@ class Reflex(unittest.TestCase):
     def test_deletion_requires_an_order(self):
         for text in (BRIEF, sr.shared_text(), json.loads(sr.data('lang/en.json'))['_who'], sr.data('README.md')):
             self.assertIn('When they tell you to delete files or entries they name, do it without asking again, into the trash if there is one.', text)
+
+    def test_uninstall_docs_keep_nonempty_folders(self):
+        for file in sr.HERE.rglob('*'):
+            if file.suffix not in ('.md', '.html', '.txt') or not file.is_file(): continue
+            text = re.sub(r'<code>|</code>|[`"]', '', file.read_text('utf-8').replace('\\"', '"'))
+            with self.subTest(file=file):
+                self.assertNotRegex(text, r'(?i)(?:rm -\w*r\w*|Remove-Item(?: -\w+)*|delete(?: the folder)?|ลบโฟลเดอร์|删除)\s*(?:~|\$HOME)[/\\]\.skill-reflex(?![/\\\w-])')
 
     def test_a_described_problem_may_be_fixed(self):
         """The rule "a report alone does not authorize changes" made agents name the cause and change nothing, from the note and from the page alike."""
@@ -2290,11 +2309,74 @@ class Reflex(unittest.TestCase):
         self.assertFalse(self.lib.exists() and any(self.lib.iterdir()))
         with patch.object(sr.Path, 'unlink', side_effect=PermissionError(13, 'not yours')), patch.object(sr.time, 'sleep'), self.assertRaises(PermissionError): sr.remove(self.lib / 'x')  # it does not wait for ever
 
+    def test_clear_only_removes_fetched_words(self):
+        folder = self.lib / 'words'
+        (folder / 'lang').mkdir(parents=True)
+        for name in ('brief.txt', 'tools.json', 'lang/en.json', 'notes.txt', 'lang/mine.json'): (folder / name).touch()
+        sr.clear()
+        self.assertEqual(sorted(f.name for f in folder.rglob('*') if f.is_file()), ['mine.json', 'notes.txt'])
+
+    def test_clear_removes_unlisted_empty_guide_folders(self):
+        (self.lib / 'skills/forgotten').mkdir(parents=True)
+        sr.clear()
+        self.assertFalse(self.lib.exists())
+
+    def test_clear_lifts_stop_on_failure(self):
+        sr.sync()
+        unlink = Path.unlink
+        def busy(path, **kw):
+            if path.name == 'SKILL.md': raise PermissionError('busy')
+            return unlink(path, **kw)
+        with patch.object(Path, 'unlink', busy), patch.object(sr.time, 'sleep'), self.assertRaises(PermissionError): sr.clear()
+        self.assertFalse((self.lib / 'stop').exists())
+
+    def test_clear_skips_malformed_rows(self):
+        sr.sync()
+        mine = self.lib / 'skills/mine/SKILL.md'
+        mine.parent.mkdir(); mine.write_bytes(b'mine')
+        sr.save('state.json', {'mine': None, **sr.load('state.json', {})})
+        sr.clear()
+        self.assertEqual(mine.read_bytes(), b'mine')
+        self.assertFalse((self.lib / 'skills/slides').exists())
+
+    def test_quiet_sync_undo_before_open(self):
+        for keep in (False, True):
+            with self.subTest(keep=keep):
+                sr.refresh_if_old(force=True)
+                sr.sync(quiet=True)
+                self.assertTrue(self.requests)
+                self.requests.clear()
+                if keep: (self.lib / 'notes').touch()
+                exists = Path.exists
+                def undo(path):
+                    result = exists(path)
+                    if path == self.lib / 'last.json' and result: sr.clear()
+                    return result
+                with patch.object(Path, 'exists', undo): sr.sync(quiet=True)
+                self.assertEqual(self.requests, [])
+                self.assertEqual(self.lib.exists(), keep)
+                self.assertFalse((self.lib / 'sync.lock').exists())
+
     def test_a_refresh_that_starts_after_the_undo_does_nothing(self):
         sr.sync(); sr.clear(); self.requests.clear()
         sr.sync(quiet=True)
         self.assertEqual(self.requests, [])
         self.assertFalse(self.lib.exists() and any(self.lib.iterdir()))
+
+    def test_a_refresh_caught_between_its_first_look_and_the_lock_does_nothing(self):
+        sr.sync(); self.requests.clear(); real = sr.try_lock
+
+        def undone(lock):
+            for n in ('last.json', 'state.json'): (self.lib / n).unlink()
+            return real(lock)
+        with patch.object(sr, 'try_lock', undone): sr.sync(quiet=True)
+        self.assertEqual(self.requests, [])
+
+    def test_uninstall_keeps_a_guide_the_person_changed(self):
+        sr.sync(); mine = next((self.lib / 'skills').glob('*/SKILL.md'))
+        mine.write_text(mine.read_text('utf-8') + 'my own line\n', 'utf-8'); sr.clear()
+        self.assertEqual([f for f in self.lib.rglob('*') if f.is_file()], [mine])
+        self.assertIn('my own line', mine.read_text('utf-8'))
 
     def test_plugin_is_silent_beside_the_settings_hook(self):
         self.library(pptx='Create slides and presentation decks')
