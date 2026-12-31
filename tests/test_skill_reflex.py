@@ -2493,7 +2493,7 @@ class Reflex(unittest.TestCase):
             with self.subTest(install=then):
                 sr.wire('shared', True)
                 file = sr.settings_file('shared')
-                mine = file.read_bytes() + b'\nMy edits'
+                mine = file.read_bytes().replace(b'" "', b'" -I "').replace(b'\n', b'\r\n')  # an edit inside the command and its line ends count too
                 file.write_bytes(mine)
                 sr.wire('shared', True)
                 kept = file.with_name('SKILL.md.before-skill-reflex')

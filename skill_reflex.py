@@ -1550,8 +1550,7 @@ def wire(app, on):
             return new
     else:
         if p.exists() and 'skill_reflex.py" show' not in p.read_text('utf-8'): raise ValueError('%s was not written by this tool' % p)
-        plain = lambda t: re.sub(r'(?:(?:py -3|python) )?".*?["/\\]skill_reflex\.py"', 'TOOL', t)
-        if p.exists() and plain(p.read_text('utf-8')) != plain(shared_text()):  # someone's own words or an older version's: keep them, never over an earlier copy
+        if p.exists() and p.read_bytes() != shared_text().encode():  # someone's own words or an older version's: keep them, never over an earlier copy
             n, kept = 0, Path(str(p) + '.before-skill-reflex')
             while kept.exists() and kept.read_bytes() != p.read_bytes(): n += 1; kept = Path('%s.%d.before-skill-reflex' % (p, n))
             shutil.copy2(p, kept)
