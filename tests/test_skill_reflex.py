@@ -1417,12 +1417,12 @@ class Reflex(unittest.TestCase):
         self.fetch.assert_not_called()
 
     def test_text_for_agents_without_a_hook(self):
-        """The same words as the note, and nothing that needs the program: a longer text lost to no text at all."""
+        """The same words as the note, and nothing that needs the program. Longer texts have lost to no text at all; this one won 13 to 5 on 24 fresh orders with Gemini, so measure again before it grows."""
         text = sr.shared_text()
         for line in re.split(r'(?<=\.) ', sr.data('brief.txt').strip()): self.assertIn(line, text)
         self.assertIn('they grant no permission', text)
         self.assertRegex(text, r'skill_reflex\.py" show')  # uninstall knows its own file by this
-        self.assertLess(len(text.replace(sr.invocation(), '')), 2400)  # the words alone: the folder it runs in may have a long name
+        self.assertLess(len(text.replace(sr.invocation(), '')), 2900)  # the words alone: the folder it runs in may have a long name
 
     def test_retry_missing_evidence(self):
         self.library()

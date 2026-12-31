@@ -1633,6 +1633,9 @@ def updates():
     return state if isinstance(state, dict) and state.get('app') == str(HERE) else {'app': str(HERE)}
 
 
+DAILY = {'catalog.md', 'starter.json', 'projects.json', 'tools.json', 'docs/index.html'}  # what .github/workflows/catalog.yml commits, without a test run of its own
+
+
 def checked_main():
     response = api('repos/Jom-San/skill-reflex/actions/workflows/test.yml/runs?branch=main&event=push&status=success&per_page=1', '')
     rows = response.get('workflow_runs') if isinstance(response, dict) else None
@@ -1700,7 +1703,7 @@ def advance(before, state, automatic):
         target = checked_main()
         if target == before: return 'Already up to date'
         git('fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main')
-        if git('rev-parse', 'refs/remotes/origin/main') != target:
+        if set(git('diff', '--name-only', target, 'refs/remotes/origin/main').splitlines()) - DAILY:
             raise RuntimeError('waiting for passing tests on the current main')
     else:
         git('fetch', '--no-tags')
