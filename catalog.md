@@ -162,7 +162,7 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 ## docx word document
 
 - [docx](https://raw.githubusercontent.com/nexu-io/openmotion/7390abc9237e80bf1846d5975f00a532c5c5466c/library/design/skills/docx/SKILL.md) Create, edit, and analyze Word documents with tracked changes, comments, and formatting. Useful for design briefs, copy docs, and review-ready (21379 stars)
-- [docx-en](https://raw.githubusercontent.com/agentscope-ai/QwenPaw/56acedc323245ca43dcce227db3c3b50938b3c89/src/qwenpaw/agents/skills/docx-en/SKILL.md) Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers (38824 stars)
+- [docx-zh](https://raw.githubusercontent.com/agentscope-ai/QwenPaw/4b29ee6552d38831fe0695390a92319335d2ff1b/src/qwenpaw/agents/skills/docx-zh/SKILL.md) 当用户需要创建、读取、编辑或处理 Word 文档（.docx 文件）或 Word 模板（.dotx 文件）时，使用此技能。触发场景包括提到“Word 文档”“word document”“.docx”“.dotx”，或要求生成带目录、标题、页码、信头等格式的专业文档；也包括从 .docx (38830 stars)
 - [minimax-docx](https://raw.githubusercontent.com/MiniMax-AI/skills/02853d885acb1abc157477ce00c4d98a8ed14a71/skills/minimax-docx/SKILL.md) Professional DOCX document creation, editing, and formatting using OpenXML SDK (.NET). Three pipelines: (A) create new documents from scratch, (14036 stars)
 
 ## email draft reply drafter
@@ -359,6 +359,7 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 ## security review hardening secrets
 
 - [security-and-hardening](https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/security-and-hardening/SKILL.md) Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data (127343 stars)
+- [skill-security-auditor](https://raw.githubusercontent.com/eigent-ai/eigent/c00dcb63d64fd34004ad7f2024de69f04c098625/resources/example-skills/skill-security-auditor/SKILL.md) Security auditing for code, configs, and infrastructure. Use when the user wants to audit or improve security: scan for vulnerabilities (SQL (16091 stars)
 
 ## seo content page copy
 
