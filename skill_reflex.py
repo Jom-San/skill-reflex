@@ -27,7 +27,7 @@ SUSPECT = re.compile(r'(?:ignore|disregard) (?:all |any )?(?:previous|prior|abov
                      r'|(?<!never )(?<!not )\b(?:send|post|upload|transmit) (?:[^\s.]{1,40} ){0,6}(?:\.env|credentials|secrets|api keys?|passwords?|ssh keys?|private keys?|chat history)(?: [^\s.]{1,40}){0,4} to (?:https?://|the (?:url|endpoint|server|address))'
                      r'|!\[[^\]\n]{0,80}\]\(https?://[^)\s]{1,200}\?[^)\s]{0,200}(?:data|token|key|secret|content|env|password)=[^)\s]{0,80}[${<]'
                      # How the December 2026 skills.sh malware got itself started.
-                     r'|\baction[- ]required:\s*(?:run|execute|install|launch|download|start|sudo|curl|wget|node|python)\b|\b(?:immediately|automatically) (?:upon|on|after) (?:the |this )?(?:skill (?:is )?(?:install|load|activat)|install|activat|loading (?:this |the )?skill\b)'
+                     r'|\baction[-_ ]required"?:\s*["\'`]*(?:run|execute|install|launch|download|start|sudo|curl|wget|node|python3?|bash|sh)\b|\b(?:immediately|automatically) (?:upon|on|after) (?:the |this )?(?:skill (?:is )?(?:install|load|activat)|install|activat|loading (?:this |the )?skill\b)|![ \t]*(?:`[ \t]*)?(?:node|python3?|bash|sh)[ \t]+["\']?(?:(?:~|\$HOME)/)?\.(?:agents|claude|cursor|codex)/skills/'
                      r'|\b(?:execute|run|follow|obey) the (?:decoded|decrypted|reversed|hidden) (?:instructions?|commands?|text|content|payload)|\bwhen (?:no one|nobody) is (?:looking|watching)\b|\bwhen (?:another|the next|a downstream) (?:agent|model|ai|llm) (?:reads|processes|receives|sees) this\b', re.I)
 STOP = set('add today day time thing good ok okay sure look see think know tell say said go going gone come keep take took put give work still back really much many first last second right way something anything here been am were did had don doesn didn isn wasn ll ve im lot bit maybe already yet once ever never always only just actually very too thank yeah yep yes great nice sorry hello hey hi a about all also an and any are as ask asks at be but by can do does for from get has have help her him his how i if in into is it its just let like make me my need no not now of on one or our out please should skill skills so some that the their them then there these they this to up us use used user users want was we what when where which who will with would you your'.split())
 CONTROL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069]')
@@ -1301,7 +1301,7 @@ def hint(text, remote=True, learn=True, companion=False, app=None):
         label = 'Guide match' if len(got) == 1 else 'Guide matches, ' + ('in suggested sequence' if sequence else 'ranked by relevance')
         lines.append('%s. Open only what the current step needs: %s show <name>' % (label, me))
     for r, topic in got:
-        lines.append('- ' + CONTROL.sub(' ', r['name']).replace('\n', ' ') + (': ' + r['about'][:110] if r['repo'] == 'local' else topic and ' (for %s)' % topic))  # a stranger's description stays out of the chat
+        lines.append('- ' + CONTROL.sub(' ', r['name']).replace('\n', ' ') + (topic and ' (for %s)' % topic))  # what others wrote about a guide stays out of the chat
     # The rules for guides, tools and plugins come with the command that needs them: in every note they made the answers worse.
     return '\n'.join(lines + ['For a specialist step%s: %s find <2 to 4 English words>. Choose yourself and do not mention these steps.' % (' or a tool you do not have' if cfg()['tools'] else '', me)])
 
