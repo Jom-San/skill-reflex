@@ -14,6 +14,10 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 - [accessibility-engineering](https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/accessibility-engineering/SKILL.md) Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, (127343 stars)
 - [fixing-accessibility](https://raw.githubusercontent.com/ibelick/skills/301548b627b2415413756e85203f1cd1d47b77b4/skills/fixing-accessibility/SKILL.md) Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when (3885 stars)
 
+## ads paid creative
+
+- [ads](https://raw.githubusercontent.com/coreyhaines31/marketingskills/47035bbd89c1b472dc54c011189d234d68e9c234/skills/ads/SKILL.md) When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel (70470 stars)
+
 ## agent llm context evaluation
 
 - [agent-evaluation](https://raw.githubusercontent.com/davila7/claude-code-templates/343c3cfbc3fa563d72765388dfc94c24dae64ba8/cli-tool/components/skills/ai-research/agent-evaluation/SKILL.md) Testing and benchmarking LLM agents including behavioral testing, capability assessment, reliability metrics, and production monitoring—where (35303 stars)
@@ -56,6 +60,10 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 - [brainstorm](https://raw.githubusercontent.com/Donchitos/Claude-Code-Game-Studios/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/brainstorm/SKILL.md) Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore (44993 stars)
 - [product-name](https://raw.githubusercontent.com/phuryn/pm-skills/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-marketing-growth/skills/product-name/SKILL.md) Brainstorm 5 unique, memorable product names with rationale aligned to brand values and target audience. Use when naming a new product, rebranding, (29105 stars)
 - [brainstorming](https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md) You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything (345392 stars)
+
+## brand logo identity
+
+- [brand-mark](https://raw.githubusercontent.com/Leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/subskills/brand-mark/SKILL.md) Construct a one-colour logo, wordmark, lockups and favicon for a client whose page has no existing identity. (136077 stars)
 
 ## budget planner finance
 
@@ -107,6 +115,7 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 
 - [copywriting](https://raw.githubusercontent.com/coreyhaines31/marketingskills/47035bbd89c1b472dc54c011189d234d68e9c234/skills/copywriting/SKILL.md) When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead (69303 stars)
 - [landing-page-design](https://raw.githubusercontent.com/elayadesign/ai-design-skills/456d9e0d3e2d84c748bb143c6ca3d90c45e16213/skills/landing-page-design/SKILL.md) Complete system for building high converting landing pages: intake questions, page structure, layout selection, conversion copywriting, SEO, (18043 stars)
+- [taste-copywriting](https://raw.githubusercontent.com/Leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-copywriting/SKILL.md) Write or edit website and interface copy in ordinary language. Use for landing pages, portfolios, product descriptions, navigation, buttons, (136077 stars)
 
 ## customer feedback research sentiment
 
@@ -145,10 +154,10 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 
 ## design taste website prototype
 
-- [taste-design](https://raw.githubusercontent.com/google-labs-code/stitch-skills/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-utilities/skills/taste-design/SKILL.md) Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict (19152 stars)
+- [taste-skill](https://raw.githubusercontent.com/Leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/SKILL.md) Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, (136077 stars)
 - [prototype](https://raw.githubusercontent.com/mattpocock/skills/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md) Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, (360224 stars)
-- [extract-taste](https://raw.githubusercontent.com/ibelick/skills/301548b627b2415413756e85203f1cd1d47b77b4/skills/extract-taste/SKILL.md) Turn any visual reference (a website, image, video or app) into a canvas of its taste in real code: palette, fonts, type scale, signature moment (3885 stars)
-- [learn-taste](https://raw.githubusercontent.com/emilkowalski/skills/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/learn-taste/SKILL.md) Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check. (69118 stars)
+- [taste-design](https://raw.githubusercontent.com/google-labs-code/stitch-skills/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-utilities/skills/taste-design/SKILL.md) Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict (19152 stars)
+- [taste-copywriting](https://raw.githubusercontent.com/Leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-copywriting/SKILL.md) Write or edit website and interface copy in ordinary language. Use for landing pages, portfolios, product descriptions, navigation, buttons, (136077 stars)
 
 ## diagram flowchart sequence
 
@@ -164,8 +173,12 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 ## docx word document
 
 - [docx](https://raw.githubusercontent.com/nexu-io/openmotion/7390abc9237e80bf1846d5975f00a532c5c5466c/library/design/skills/docx/SKILL.md) Create, edit, and analyze Word documents with tracked changes, comments, and formatting. Useful for design briefs, copy docs, and review-ready (21379 stars)
-- [docx-en](https://raw.githubusercontent.com/agentscope-ai/QwenPaw/f1489f0daef7396e40e1fb9b1ca8a9f9ce4266a8/src/qwenpaw/agents/skills/docx-en/SKILL.md) Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers (38847 stars)
+- [docx-zh](https://raw.githubusercontent.com/agentscope-ai/QwenPaw/f1489f0daef7396e40e1fb9b1ca8a9f9ce4266a8/src/qwenpaw/agents/skills/docx-zh/SKILL.md) 当用户需要创建、读取、编辑或处理 Word 文档（.docx 文件）或 Word 模板（.dotx 文件）时，使用此技能。触发场景包括提到“Word 文档”“word document”“.docx”“.dotx”，或要求生成带目录、标题、页码、信头等格式的专业文档；也包括从 .docx (38860 stars)
 - [minimax-docx](https://raw.githubusercontent.com/MiniMax-AI/skills/02853d885acb1abc157477ce00c4d98a8ed14a71/skills/minimax-docx/SKILL.md) Professional DOCX document creation, editing, and formatting using OpenXML SDK (.NET). Three pipelines: (A) create new documents from scratch, (14036 stars)
+
+## e2e browser testing
+
+- [e2e-testing](https://raw.githubusercontent.com/affaan-m/ECC/229a81add4eb409e1f2ad102782ebcb6a29530ae/skills/e2e-testing/SKILL.md) Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when (332867 stars)
 
 ## email draft reply drafter
 
@@ -189,10 +202,9 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 
 ## frontend design website taste
 
-- [taste-design](https://raw.githubusercontent.com/google-labs-code/stitch-skills/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-utilities/skills/taste-design/SKILL.md) Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict (19152 stars)
+- [taste-skill](https://raw.githubusercontent.com/Leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/SKILL.md) Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, (136077 stars)
 - [frontend-design](https://raw.githubusercontent.com/anthropics/claude-plugins-official/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/frontend-design/skills/frontend-design/SKILL.md) Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, (50893 stars)
-- [extract-taste](https://raw.githubusercontent.com/ibelick/skills/301548b627b2415413756e85203f1cd1d47b77b4/skills/extract-taste/SKILL.md) Turn any visual reference (a website, image, video or app) into a canvas of its taste in real code: palette, fonts, type scale, signature moment (3885 stars)
-- [learn-taste](https://raw.githubusercontent.com/emilkowalski/skills/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/learn-taste/SKILL.md) Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check. (69118 stars)
+- [taste-design](https://raw.githubusercontent.com/google-labs-code/stitch-skills/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-utilities/skills/taste-design/SKILL.md) Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict (19152 stars)
 
 ## git workflow commit
 
@@ -213,9 +225,14 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 - [image-edit](https://raw.githubusercontent.com/yikart/AiToEarn/625d43846ee5e1315e1177f166c9084540d075ee/skills/claude-plugin-aitoearn/skills/image-edit/SKILL.md) Edit an existing image with deterministic pixel operations via image_edit — rotate, flip, crop (free/ratio/circle), resize, compress/format-convert, (31375 stars)
 - [image](https://raw.githubusercontent.com/coreyhaines31/marketingskills/47035bbd89c1b472dc54c011189d234d68e9c234/skills/image/SKILL.md) When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photograph): (69303 stars)
 
+## infographic poster print
+
+- [print](https://raw.githubusercontent.com/Leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/subskills/print/SKILL.md) Use with print directions in Taste Skill for posters, publications and invitations. (136077 stars)
+
 ## interface copy copywriting
 
 - [copywriting](https://raw.githubusercontent.com/coreyhaines31/marketingskills/47035bbd89c1b472dc54c011189d234d68e9c234/skills/copywriting/SKILL.md) When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead (69303 stars)
+- [taste-copywriting](https://raw.githubusercontent.com/Leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-copywriting/SKILL.md) Write or edit website and interface copy in ordinary language. Use for landing pages, portfolios, product descriptions, navigation, buttons, (136077 stars)
 
 ## investor pitch deck
 
@@ -246,6 +263,7 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 
 ## mcp server
 
+- [mcp-server](https://raw.githubusercontent.com/phuryn/product-engineering/4ab262f89183eb571e04ed7e46df9a743639fe8c/app-stack/skills/mcp-server/SKILL.md) Before adding a remote MCP server or tool to a web product, adding OAuth to it, listing it in a directory, or building, submitting or changing (1335 stars)
 - [build-mcp-server](https://raw.githubusercontent.com/anthropics/claude-plugins-official/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md) This skill should be used when the user asks to "build an MCP server", "create an MCP", "make an MCP integration", "wrap an API for Claude", (50893 stars)
 - [mcp-server-patterns](https://raw.githubusercontent.com/affaan-m/ECC/b5aa19e15c8fd370319ea22f8d1104d42aa0af34/skills/mcp-server-patterns/SKILL.md) Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP. Use Context7 or official MCP (331461 stars)
 
@@ -358,8 +376,13 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 
 - [sales-forecast](https://raw.githubusercontent.com/genspark-ai/genoffice/639a07e15d3ddbf178d527eb607726bbaf0c6390/skills/recommended/sales-forecast/SKILL.md) Forecast sales from historical data using trend and seasonality, with confidence bands, scenarios, sensitivity analysis and an assumptions note, (16156 stars)
 
+## security review auth
+
+- [security-review](https://raw.githubusercontent.com/affaan-m/ECC/229a81add4eb409e1f2ad102782ebcb6a29530ae/skills/security-review/SKILL.md) Security review checklist and patterns for adding authentication, handling user input, managing secrets, creating API endpoints, or implementing (332867 stars)
+
 ## security review hardening secrets
 
+- [security-review](https://raw.githubusercontent.com/affaan-m/ECC/229a81add4eb409e1f2ad102782ebcb6a29530ae/skills/security-review/SKILL.md) Security review checklist and patterns for adding authentication, handling user input, managing secrets, creating API endpoints, or implementing (332867 stars)
 - [security-and-hardening](https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/security-and-hardening/SKILL.md) Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data (127343 stars)
 
 ## seo content page copy
