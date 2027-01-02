@@ -152,6 +152,10 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 
 - [shipping-and-launch](https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/shipping-and-launch/SKILL.md) Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. Use when (127343 stars)
 
+## deprecation migration database schema column
+
+- [cognee-migrations](https://raw.githubusercontent.com/topoteretes/cognee/847de5bcbb5371ed49cb460c3308b83f1a28ba8a/.agents/skills/cognee-migrations/SKILL.md) Use when dealing with cognee database migrations — understanding when they run automatically, checking or repairing migration state with cognee-cli (34365 stars)
+
 ## design taste website prototype
 
 - [taste-skill](https://raw.githubusercontent.com/Leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/SKILL.md) Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, (136077 stars)
@@ -173,7 +177,7 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 ## docx word document
 
 - [docx](https://raw.githubusercontent.com/nexu-io/openmotion/7390abc9237e80bf1846d5975f00a532c5c5466c/library/design/skills/docx/SKILL.md) Create, edit, and analyze Word documents with tracked changes, comments, and formatting. Useful for design briefs, copy docs, and review-ready (21379 stars)
-- [docx-zh](https://raw.githubusercontent.com/agentscope-ai/QwenPaw/f1489f0daef7396e40e1fb9b1ca8a9f9ce4266a8/src/qwenpaw/agents/skills/docx-zh/SKILL.md) 当用户需要创建、读取、编辑或处理 Word 文档（.docx 文件）或 Word 模板（.dotx 文件）时，使用此技能。触发场景包括提到“Word 文档”“word document”“.docx”“.dotx”，或要求生成带目录、标题、页码、信头等格式的专业文档；也包括从 .docx (38860 stars)
+- [docx-en](https://raw.githubusercontent.com/agentscope-ai/QwenPaw/f1489f0daef7396e40e1fb9b1ca8a9f9ce4266a8/src/qwenpaw/agents/skills/docx-en/SKILL.md) Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers (38871 stars)
 - [minimax-docx](https://raw.githubusercontent.com/MiniMax-AI/skills/02853d885acb1abc157477ce00c4d98a8ed14a71/skills/minimax-docx/SKILL.md) Professional DOCX document creation, editing, and formatting using OpenXML SDK (.NET). Three pipelines: (A) create new documents from scratch, (14036 stars)
 
 ## e2e browser testing
@@ -271,6 +275,10 @@ For an AI that reads this: choose up to three relevant guides. Open each when ne
 
 - [summarize-meeting](https://raw.githubusercontent.com/phuryn/pm-skills/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/summarize-meeting/SKILL.md) Summarize a meeting transcript into structured notes with date, participants, topic, key decisions, summary points, and action items. Use when (29105 stars)
 - [meeting-minutes](https://raw.githubusercontent.com/genspark-ai/genoffice/639a07e15d3ddbf178d527eb607726bbaf0c6390/skills/recommended/meeting-minutes/SKILL.md) Turn a transcript, chat log or loose notes into structured meeting minutes with decisions and action items, delivered as a Word document (16156 stars)
+
+## migration deprecation modernize upgrade
+
+- [cognee-migrations](https://raw.githubusercontent.com/topoteretes/cognee/847de5bcbb5371ed49cb460c3308b83f1a28ba8a/.agents/skills/cognee-migrations/SKILL.md) Use when dealing with cognee database migrations — understanding when they run automatically, checking or repairing migration state with cognee-cli (34365 stars)
 
 ## observability instrumentation logging monitoring
 
