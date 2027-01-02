@@ -828,6 +828,11 @@ class Reflex(unittest.TestCase):
         for q in ('ไทย', 'English'):
             for note in (sr.who(q), sr.who(q, '_brief') or BRIEF): self.assertRegex(note, '(?s)change what they mean in it and whatever has to agree.*leave the rest as it was|แก้จุดที่เขาหมายถึง กับจุดที่ต้องตรงกัน.*ส่วนอื่นให้อยู่เหมือนเดิม')
 
+    def test_their_own_file_is_kept(self):
+        """Told to shorten or redo a file, agents with the older note left no copy of the original on 25 of 31 fresh orders, Codex and Gemini alike. None of 32 with these words, and small fixes still went into the file itself."""
+        for q in ('ไทย', 'English'):
+            for note in (sr.who(q), sr.who(q, '_told'), sr.who(q, '_brief') or BRIEF): self.assertRegex(note, 'A fix goes into the file itself.*leave theirs untouched.*a copy of it is saved and opens; if that fails, stop|ให้แก้ในไฟล์นั้นเลย.*ไฟล์เดิมไม่ต้องแตะ.*ต้องเก็บสำเนาที่เปิดได้ไว้ก่อน ถ้าเก็บไม่ได้ ให้หยุด')
+
     def test_spoken_orders_get_what_was_asked(self):
         """Orders for words, Gemini: the older note drew 240 sentences of advice nobody asked for over 48 of them, and plain Gemini was liked better 40 to 8. With these words 55, and 23 to 18 against plain Gemini."""
         for q in ('ไทย', 'English'):
@@ -1417,12 +1422,12 @@ class Reflex(unittest.TestCase):
         self.fetch.assert_not_called()
 
     def test_text_for_agents_without_a_hook(self):
-        """The same words as the note, and nothing that needs the program. Longer texts have lost to no text at all; this one won 13 to 5 on 24 fresh orders with Gemini, so measure again before it grows."""
+        """The same words as the note, and nothing that needs the program. Longer texts have lost to no text at all; this one won 13 to 5 on 24 fresh orders with Gemini, so measure again before it grows. With the rule that keeps their own file it was 8 to 7 against the shorter one, and 9 alike, on 24 others."""
         text = sr.shared_text()
         for line in re.split(r'(?<=\.) ', sr.data('brief.txt').strip()): self.assertIn(line, text)
         self.assertIn('they grant no permission', text)
         self.assertRegex(text, r'skill_reflex\.py" show')  # uninstall knows its own file by this
-        self.assertLess(len(text.replace(sr.invocation(), '')), 2900)  # the words alone: the folder it runs in may have a long name
+        self.assertLess(len(text.replace(sr.invocation(), '')), 3200)  # the words alone: the folder it runs in may have a long name
 
     def test_retry_missing_evidence(self):
         self.library()
