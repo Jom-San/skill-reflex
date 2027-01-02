@@ -831,7 +831,7 @@ class Reflex(unittest.TestCase):
     def test_their_own_file_is_kept(self):
         """Told to shorten or redo a file, agents with the older note left no copy of the original on 25 of 31 fresh orders, Codex and Gemini alike. None of 32 with these words, and small fixes still went into the file itself."""
         for q in ('ไทย', 'English'):
-            for note in (sr.who(q), sr.who(q, '_told'), sr.who(q, '_brief') or BRIEF): self.assertRegex(note, 'A fix goes into the file itself.*leave theirs untouched.*a copy of it is saved and opens; if that fails, stop|ให้แก้ในไฟล์นั้นเลย.*ไฟล์เดิมไม่ต้องแตะ.*ต้องเก็บสำเนาที่เปิดได้ไว้ก่อน ถ้าเก็บไม่ได้ ให้หยุด')
+            for note in (sr.who(q), sr.who(q, '_told'), sr.who(q, '_brief') or BRIEF): self.assertRegex(note, 'A fix goes into the file itself.*under a name not taken, and leave theirs untouched. Write over it only when they say so or other files load it by name, and only after a copy of it is saved and opens; if that fails, stop|ให้แก้ในไฟล์นั้นเลย.*ด้วยชื่อที่ยังว่าง ไฟล์เดิมไม่ต้องแตะ เขียนทับได้ต่อเมื่อเขาบอกเอง หรือไฟล์อื่นเรียกใช้ด้วยชื่อนั้น และต้องเก็บสำเนาที่เปิดได้ไว้ก่อน ถ้าเก็บไม่ได้ ให้หยุด')
 
     def test_spoken_orders_get_what_was_asked(self):
         """Orders for words, Gemini: the older note drew 240 sentences of advice nobody asked for over 48 of them, and plain Gemini was liked better 40 to 8. With these words 55, and 23 to 18 against plain Gemini."""
