@@ -16,10 +16,10 @@ PAGE = 'market-en.html' if WORDS else 'market.html'
 # shortcut: a word list, so some will slip through. The foot of the page says where the text goes.
 HUSH = [
     'หมอ(?![นก])|แพทย์|พยาบาล|ป่วย|ไข้|โรค|อาการ|ปวด|เจ็บ|บวม|อักเสบ|ติดเชื้อ|เลือด(?!หมู)|ความดัน|เบาหวาน|มะเร็ง|ผ่าตัด|ผื่น|ภูมิแพ้|แพ้(?:ยา|ท้อง|อาหาร)|เวียนหัว|ไมเกรน|คลื่นไส้|อาเจียน|น้ำมูก|ใจสั่น|หายใจไม่|แน่นหน้าอก|ตัวร้อน|ตุ่ม(?:แดง|ใส)|เต้านม'
-    '|ท้อง(?:เสีย|ผูก|ได้| ?\\d)|ครรภ์|แท้ง|ประจำเดือน|เมนส์|เพศสัมพันธ์|ซึมเศร้า|แพนิค|นอนไม่หลับ|ฆ่าตัวตาย|อยากตาย|ไม่อยากอยู่|ทำร้ายตัวเอง|วัคซีน|เอดส์|(?:กิน|ทาน|ฉีด|เม็ด)ยา|ยา(?:แก้|คุม|นอนหลับ|พารา|ความดัน)',
-    r'\b(?:doctors?|hospital|symptoms?|pain(?:s|ful|killers?)?|(?:head|stomach|tooth|back|ear|belly) ?aches?|hurts?|sick(?:ness)?|illness|fever|cough\w*|rash|dizz\w*|nause\w*|vomit\w*|throwing up|diarrh\w*|bleed\w*|blood|migraines?|allerg\w*|asthma|pills?|meds|medicines?|medications?'
+    '|ท้อง(?:เสีย|ผูก|ได้| ?\\d)|ครรภ์|แท้ง|ประจำเดือน|เมนส์|เพศสัมพันธ์|ซึมเศร้า|แพนิค|นอนไม่หลับ|ฆ่าตัวตาย|อยากตาย|ไม่อยากอยู่|ทำร้ายตัวเอง|วัคซีน|เอดส์|เภสัช|กรดไหลย้อน|สโตรก|(?:กิน|ทาน|ฉีด|เม็ด)ยา|ยา(?:แก้|คุม|นอนหลับ|พารา|ความดัน)',
+    r'\b(?:doctors?|nurses?|hospital|stroke|x-?rays?|symptoms?|pain(?:s|ful|killers?)?|(?:head|stomach|tooth|back|ear|belly) ?aches?|hurts?|sick(?:ness)?|illness|fever|cough\w*|rash|dizz\w*|nause\w*|vomit\w*|throwing up|diarrh\w*|bleed\w*|blood|migraines?|allerg\w*|asthma|pills?|meds|medicines?|medications?'
     r'|antibiotics?|prescri\w*|vaccin\w*|surgery|injur\w*|pregnan\w*|miscarr\w*|abortion|my period|menopause|depress\w*|anxi\w*|insomnia|can.?t sleep|lump|panic attacks?|cancer|diabet\w*|hiv|therap\w*|diagnos\w*|diseases?|infect\w*|suicid\w*|kill myself|self-harm)\b',
-    r'(?!(?:0[ \u00a0()–-]{0,2}){9})[\d\u0e50-\u0e59](?:[ \u00a0()–-]{0,2}[\d\u0e50-\u0e59]){8,}|\d{3}\.\d{3}\.\d{4}',  # nine digits or more, but not the all-zero ones in our samples
+    r'(?!(?:0[ \u00a0()./\u2010-\u2014-]{0,3}){9})[\d\u0e50-\u0e59\uff10-\uff19](?:[ \u00a0()./\u2010-\u2014-]{0,3}[\d\u0e50-\u0e59\uff10-\uff19]){8,}',  # nine digits or more, but not the all-zero ones in our samples
     r'\S@\S+\.\w',
 ]
 

@@ -53,7 +53,7 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 .logo{font-weight:700;font-size:19px}.logo svg{width:28px;height:28px;background:#fff;border-radius:8px;padding:4px}
 .hin{padding-block:14px 30px;max-width:calc(820px + 2*max(5vw,18px))}
 .hin p{font-size:clamp(17px,1.6vw,21px);margin:8px 0 20px;color:#eaf0ff}
-#ask img{position:absolute;right:18px;bottom:calc(100% - 10px);width:clamp(122px,20vw,216px);height:auto;pointer-events:none}
+#ask picture{display:contents}#ask img{--w:clamp(136px,22vw,232px);position:absolute;right:12px;bottom:calc(100% - .1165*var(--w));width:var(--w);height:auto;pointer-events:none}
 #ask{position:relative;background:var(--L,#fff) var(--D,#1b2342);color:var(--ink);border-radius:22px;padding:14px 14px 14px 18px;box-shadow:0 18px 40px -16px #0008;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 #ask label{grid-column:1/-1;font-weight:650}
 #ask textarea{border:0;background:none;resize:none;font-size:19px;line-height:1.55;outline:0;width:100%;min-height:62px;padding:0;field-sizing:content;max-height:220px}
@@ -93,7 +93,7 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 .piece{width:236px}.piece img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--paper);box-shadow:0 1px 2px #0003,0 18px 28px -18px #0009;transition:transform .25s cubic-bezier(.2,.8,.3,1.2)}
 .piece:hover img,.piece:focus-visible img{transform:translateY(-8px)}.piece .tag span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 
-.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.jump{background:var(--bg)}.tabs .jump~.stall:not(.on){display:none}
 .jump div{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding-block:9px;padding-right:72px;-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(90deg,#000 calc(100% - 72px),#0000 calc(100% - 12px))}.jump div:has(:focus-visible){--m:none}.jump div::-webkit-scrollbar{display:none}
 .jump a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
 .jump a:hover,.jump a.on{background:var(--L,#edf1f8) var(--D,#1d2541)}.jump i{width:11px;height:11px;border-radius:50%;background:var(--c)}
@@ -108,15 +108,15 @@ a{color:var(--act)}button,textarea,input{font:inherit;color:inherit}button{curso
 .stall::after{content:"";display:block;height:14px;background:linear-gradient(#0002,#0000 50%),var(--L,color-mix(in srgb,var(--c) 34%,#fff)) var(--D,color-mix(in srgb,var(--c) 42%,#0b0f1d))}
 
 .band{padding-block:clamp(44px,6vw,84px)}
-.band h2+p{color:var(--soft);max-width:40em;margin-top:8px}
+.band h2+p,#proof summary+p{color:var(--soft);max-width:40em;margin-top:8px}#proof details{border-top:1px solid var(--line);padding-top:10px}#proof summary{color:inherit}#proof{padding-top:0}
 .take{background:var(--L,#151920) var(--D,#05070f);color:#fff}.take h2+p{color:#c3cad9}
-.take .cols{display:grid;gap:28px;margin-top:34px}.take h3{font-size:20px;margin-bottom:6px}.take p,.take li{color:#d5dae6}.take ol{padding-left:1.2em}
+.take{margin-bottom:28px}.take .cols{margin-top:30px}.take details{border-top:1px solid #ffffff2e;padding-block:6px}.take summary{color:#fff;font-size:19px}.take summary::after,#proof summary::after{content:'+';margin-left:auto;padding-left:16px;font-size:28px;font-weight:400;line-height:1}.take [open]>summary::after,#proof [open]>summary::after{content:'–'}.take details[open]{padding-bottom:20px}.take p,.take li{color:#d5dae6}.take ol{padding-left:1.2em}
 .take a{color:#a9c8ff;display:inline-flex;align-items:center;min-height:44px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;background:var(--neon);color:#151920!important;font-weight:650;text-decoration:none;border:0;margin-top:14px}
 .take code,.take pre{font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#ffffff14;border-radius:8px}.take pre{padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}#line{font:inherit;font-size:18px;padding:18px 20px;border-radius:16px;margin-top:22px;max-width:44em}
 .why{display:grid;gap:30px 48px;margin-top:30px}.why .big{font-size:clamp(34px,4.4vw,54px);line-height:1.2;color:var(--act)}.why p{max-width:32em}
 .vs{display:grid;gap:26px;margin-top:28px}.vs figure{display:flex;flex-direction:column}.vs figcaption{font-weight:650;font-size:18px;margin-bottom:10px}
 .paper{background:var(--paper);color:#1c212b;border-radius:4px;padding:22px 22px 14px;box-shadow:0 1px 2px #0003,0 18px 30px -20px #0007;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
-.vs figure>p{margin-top:12px;color:var(--soft)}.ask{font-size:21px;margin-top:22px!important;color:var(--ink)!important}#proof .wrap+.wrap{margin-top:clamp(44px,6vw,84px)}
+.vs figure>p{margin-top:12px;color:var(--soft)}.ask{font-size:21px;margin-top:22px!important;color:var(--ink)!important}#proof .wrap .wrap{padding-inline:0;margin-top:clamp(44px,6vw,84px)}
 .paper mark{background:#ffd9d3;color:inherit;padding:.1em .15em;border-radius:3px}.vs figure+figure mark{background:#d8f5cf}
 footer.end{border-top:1px solid var(--line);padding-block:30px 44px;font-size:16px;color:var(--soft)}footer.end p+p{margin-top:8px}
 
@@ -145,7 +145,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .bar div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bar a{display:grid;place-content:center;text-align:center;line-height:1.3;min-height:56px;border-radius:14px;background:var(--act);color:var(--on);text-decoration:none;font-weight:650;font-size:17px}
 .bar small{display:block;font-size:13px;font-weight:400}.bar .btn{grid-column:1/-1;margin:0;background:var(--act);color:var(--on)!important}.bar button:not(.btn){grid-column:1/-1;min-height:46px;border:0;background:none;color:var(--act);font-weight:600}
 @media(min-width:760px){
- .take .cols,.why,.vs{grid-template-columns:1fr 1fr}.take .cols{gap:48px}
+ .why,.vs{grid-template-columns:1fr 1fr}
  dialog{width:min(1080px,94vw);height:min(820px,92dvh);margin:auto;border-radius:24px}
  .in{grid-template-columns:1.05fr .95fr;gap:36px;padding:24px 30px}.quick{width:min(680px,94vw);height:fit-content;margin:auto}.quick .in{grid-template-columns:1fr}
  #real .bar{display:flex;align-items:center;gap:20px;padding:12px 24px}#real .bar p{margin:0;flex:1;text-align:left}#real .bar div{display:flex}#sheet:not(.quick) .bar div{grid-template-columns:1fr 1fr 1fr auto}#sheet:not(.quick) #copy{grid-column:auto;padding:0 14px}
@@ -165,7 +165,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
  <div class="wrap hin">
   <h1>อยากได้อะไร<br>สั่งเลย</h1>
   <p>พิมพ์เหมือนคุยกับเพื่อน<br>แล้วเลือก AI มาทำให้ ฟรี</p>
-  <form id="ask"><img src="sati-peek.webp" width="315" height="281" alt="น้องสติ หมีน้อยเฝ้าตลาด"><label for="q">วันนี้ให้ช่วยอะไรดี</label><textarea id="q" rows="2" placeholder="เช่น แคปชั่นขายเสื้อมือสอง ตัวละ 150 ลงไอจี" enterkeyhint="go"></textarea><button class="go1">เลือก AI</button></form>
+  <form id="ask"><picture><source srcset="sati-hello.avif" type="image/avif" media="(prefers-reduced-motion:no-preference)"><img src="sati-hello.webp" width="352" height="352" alt="น้องสติ หมีน้อยเฝ้าตลาด" onload="setTimeout(()=>this.previousElementSibling?.remove(),5e3)"></picture><label for="q">วันนี้ให้ช่วยอะไรดี</label><textarea id="q" rows="2" placeholder="เช่น แคปชั่นขายเสื้อมือสอง ตัวละ 150 ลงไอจี" enterkeyhint="go"></textarea><button class="go1">เลือก AI</button></form>
   <div class="try"><button type="button">ลูกค้าโมโหว่าของส่งช้า ตอบยังไงดี</button><button type="button" id="lost">ยังนึกไม่ออก</button></div>
  </div>
 </header>
@@ -174,24 +174,23 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <nav class="jump" aria-label="แผงในตลาด"><div class="wrap">{{JUMP}}</div></nav>
 {{STALLS}}
 {{SETS}}
-<section class="band" id="proof">{{VS}}<div class="wrap">
- <h2>ของทุกอย่างลองก่อนวางแผง</h2><p>กระดาษบนแผงคือคำตอบจริงที่ AI ทำจากโจทย์ตัวอย่าง ไม่ได้แต่งขึ้น</p>
- {{WHY}}
-</div></section>
 <section class="band take" id="once"><div class="wrap">
  <h2>ตั้งครั้งเดียว ใช้ได้ทุกแชต</h2><p>วางข้อความนี้ในตั้งค่าของแอปที่ใช้ ต่อไปพิมพ์สั่งสั้น ๆ ได้เลย ไม่ต้องกลับมาหน้านี้</p>
  <pre id="line">{{ONCE}}</pre><button class="btn" type="button" data-copy="line">คัดลอก</button>
  <div class="cols">
-  <div><h3>ChatGPT</h3><p>Settings › Personalization › Custom instructions<br>ในมือถือ Settings › Customize ChatGPT</p><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener">ดูวิธีจาก OpenAI</a></div>
-  <div><h3>Claude</h3><p>กดชื่อย่อมุมล่างซ้าย › Settings › Instructions</p><a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features" target="_blank" rel="noopener">ดูวิธีจาก Claude</a></div>
-  <div><h3>Gemini</h3><p>รูปโปรไฟล์ › Personal Intelligence › Instructions for Gemini › Add</p><a href="https://support.google.com/gemini/answer/16598625" target="_blank" rel="noopener">ดูวิธีจาก Google</a></div>
-  <div><h3>Claude Code, Codex, Antigravity</h3><p>วางประโยคนี้ให้ AI ของคุณ มันติดตั้งเอง และหาวิธีทำงานช่างจากคลังสกิลให้ด้วย</p><pre id="inst">Install https://github.com/Jom-San/skill-reflex for me and use it from now on.</pre><button class="btn" type="button" data-copy="inst">คัดลอก</button></div>
+  <details><summary>ChatGPT</summary><p>Settings › Personalization › Custom instructions<br>ในมือถือ Settings › Customize ChatGPT</p><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener">ดูวิธีจาก OpenAI</a></details>
+  <details><summary>Claude</summary><p>กดชื่อย่อมุมล่างซ้าย › Settings › Instructions</p><a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features" target="_blank" rel="noopener">ดูวิธีจาก Claude</a></details>
+  <details><summary>Gemini</summary><p>รูปโปรไฟล์ › Personal Intelligence › Instructions for Gemini › Add</p><a href="https://support.google.com/gemini/answer/16598625" target="_blank" rel="noopener">ดูวิธีจาก Google</a></details>
+  <details><summary>Claude Code, Codex, Antigravity</summary><p>วางประโยคนี้ให้ AI ของคุณ มันติดตั้งเอง และหาวิธีทำงานช่างจากคลังสกิลให้ด้วย</p><pre id="inst">Install https://github.com/Jom-San/skill-reflex for me and use it from now on.</pre><button class="btn" type="button" data-copy="inst">คัดลอก</button></details>
  </div>
 </div></section>
+<section class="band" id="proof"><div class="wrap"><details><summary><h2>ของทุกอย่างลองก่อนวางแผง</h2></summary><p>กระดาษบนแผงคือคำตอบจริงที่ AI ทำจากโจทย์ตัวอย่าง ไม่ได้แต่งขึ้น</p>
+ {{WHY}}
+ {{VS}}</details></div></section>
 </main>
 <footer class="end"><div class="wrap">
  <p>ฟรีและเปิดโค้ดทั้งหมด ไม่เก็บสิ่งที่คุณพิมพ์ ข้อความอยู่ในเครื่องคุณจนกว่าคุณจะกดเปิดแอป แล้วไปกับลิงก์ จึงอาจค้างในประวัติเว็บของเครื่องนั้น</p>
- <p><a href="https://github.com/Jom-San/skill-reflex">โค้ดบน GitHub</a> · <a href="https://github.com/Jom-San/skill-reflex/issues/new?title=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%A1%E0%B8%B5%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%83%E0%B8%99%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94">อยากให้มีงานไหนเพิ่ม บอกเรา</a></p>
+ <p><a href="https://github.com/Jom-San/skill-reflex">โค้ดบน GitHub</a> · <a href="https://github.com/Jom-San/skill-reflex/issues/new">แจ้งปัญหา หรือขอให้เพิ่มงาน (ใช้บัญชี GitHub)</a></p>
  <p>ตลาดสกิลไม่ได้เป็นส่วนหนึ่งของ OpenAI, Anthropic หรือ Google</p>
 </div></footer>
 
@@ -337,8 +336,11 @@ route()
 
 /* แผงเลื่อนข้าง และบอกว่าอยู่แผงไหน */
 for(const s of all('.shelf')){const[p,n]=all('button',s.closest('.stall').querySelector('.arrows')),go=d=>s.scrollBy({left:d*s.clientWidth*.8,behavior:'smooth'});p.onclick=()=>go(-1);n.onclick=()=>go(1);s.addEventListener('keydown',e=>{if(e.target===s&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}})}
-const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of all('.jump a')){const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on){const w=a.parentElement;w.scrollTo({left:a.offsetLeft-w.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}}},{rootMargin:'-30% 0px -65%'})
-for(const s of all('.stall'))seen.observe(s)
+/* ทีละแผง เลือกจากแถบหมวด ไม่มีสคริปต์ก็เห็นครบทุกแผง */
+function tab(id){for(const a of all('.jump a')){const s=$(a.hash.slice(1)),on=s.id===id;s.classList.toggle('on',on);a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');const w=a.parentElement;w.scrollTo({left:a.offsetLeft-w.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')}}
+const stall=()=>{if(all('.jump a').some(a=>a.hash===location.hash))tab(location.hash.slice(1))}
+for(const a of all('.jump a'))a.onclick=e=>{e.preventDefault();history.replaceState(null,'',a.hash);tab(a.hash.slice(1))}
+document.body.classList.add('tabs');tab(all('.jump a')[0].hash.slice(1));stall();addEventListener('hashchange',stall)
 }</script>
 </body>
 </html>
