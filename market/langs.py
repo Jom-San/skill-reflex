@@ -119,6 +119,9 @@ def render(src, key):
     out = sub_once(out, r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % desc_attr)
     out = sub_once(out, r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % title_attr)
     out = sub_once(out, r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % desc_attr)
+    out = sub_once(out, r'placeholder="[^"]*"', 'placeholder="%s"' % html.escape(words['askp'], quote=True))
+    if key == 'th':
+        out = sub_once(out, r'action="market-en.html"', 'action="market.html"')
     out = sub_once(out, r'<option lang="%s" value="%s">' % (lang, key), '<option lang="%s" value="%s" selected>' % (lang, key))
     return out
 

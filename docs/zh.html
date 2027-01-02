@@ -45,20 +45,19 @@
 }
 </script>
 <style>
+@font-face { font-family: Kanit; src: url(fonts/Kanit-ExtraBold.ttf); font-weight: 800; font-display: swap }
 @font-face { font-family: Anuphan; src: url(fonts/Anuphan.ttf); font-weight: 100 700; font-display: swap }
-:root { color-scheme:light; --ink:#151920; --soft:#51596a; --mist:#f5f6f9; --line:#d9dde6; --guide:#e6efff; --lead:1.55; --head:1.08; --tight:-.035em; --shout:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,Anuphan,sans-serif }
-:lang(th) { --lead: 1.7; --head: 1.22; --tight: -.012em; --shout: Anuphan, Thonburi, sans-serif }
+:root { color-scheme:light; --ink:#141821; --soft:#515b70; --mist:#f5f6f9; --line:#d9dde6; --guide:#e6efff; --lead:1.55; --head:1.2; --tight:-.02em; --shout:Kanit,Anuphan,"PingFang SC","Noto Sans SC",sans-serif }
+:lang(th) { --lead: 1.7; --head: 1.35; --tight: 0 }
 * { box-sizing: border-box; margin: 0 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth }
 body { font: 400 1.125rem/var(--lead) -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Anuphan, Thonburi, "Noto Sans Thai Looped", "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; touch-action: manipulation }
 a { color: inherit; text-underline-offset: .2em }
 a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px }
-h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 700; text-wrap: balance }
-h1 { font-size: clamp(3.15rem,5.85vw,5.4rem); line-height: 1.06; letter-spacing: -.041em }
-h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); max-width: 15em }
-:lang(th) h1 { font-size: clamp(3rem,5.55vw,5.1rem); line-height: 1.23; letter-spacing: -.02em }
-:lang(th) h2 { font-size: clamp(2.1rem, 4.8vw, 4.1rem) }
+h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 800; text-wrap: balance }
+h1 { font-size: clamp(2.35rem,4.6vw,3.75rem) }
+h2 { font-size: clamp(1.85rem, 4vw, 3.1rem); max-width: 17em }
 p { text-wrap: pretty }
 h3 { font: 800 1.6rem/1.35 var(--shout); letter-spacing: -.01em }
 code { font: .9em/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere }
@@ -76,8 +75,22 @@ header { display:flex; align-items:center; gap:.5rem; padding-block:.5rem; borde
 header a, header select { min-height:44px; padding:0 .85rem; display:inline-flex; align-items:center; font:inherit; font-size:.95rem; background:none; border:0; color:inherit; text-decoration:none; cursor:pointer }
 header a:hover { text-decoration:underline }
 header select { border-radius:99px; background:var(--mist); max-width:8rem }
-.hero { text-align:center; padding-top:clamp(2.4rem,4.7vw,4rem) }
-h1 span { color:#3751cf; background:linear-gradient(115deg,#0067cd 5%,#5344d7 56%,#932bb5); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent }
+.hero { text-align:center; padding-top:clamp(1.5rem,4vw,3.4rem); padding-bottom:1.5rem }
+.hero form { --sati:clamp(9rem,22vw,12.5rem); position:relative; max-width:37.5rem; margin:calc(var(--sati) * 311 / 352 + .5rem) auto 1rem; text-align:start }
+.hero picture { display:contents }
+.hero form img { position:absolute; left:50%; top:0; width:var(--sati); height:auto; transform:translate(-50%,-88.35%); z-index:1; pointer-events:none }
+.card { padding:calc(var(--sati) * 41 / 352 + .5rem) 1.25rem 1rem; border:1.5px solid var(--line); border-radius:24px; background:#fff; box-shadow:0 18px 42px -18px #2455e62e, 0 4px 14px -6px #1418210f; transition:border-color .18s, box-shadow .18s }
+.card:focus-within { border-color:#2455e6; box-shadow:0 0 0 4px #2455e62e, 0 18px 42px -18px #2455e62e }
+.card label { display:block; font-size:1rem; font-weight:600; color:var(--soft) }
+.card textarea { display:block; width:100%; border:0; padding:0; background:none; font:inherit; line-height:1.55; color:inherit; resize:none; outline:0 }
+.card textarea::placeholder { color:var(--soft); opacity:1 }
+.hero form .go { display:flex; align-items:center; justify-content:center; gap:.5rem; width:100%; min-height:58px; margin-top:.75rem; border-radius:18px; font-size:1.19rem }
+.folds > details > summary { width:min(100% - 2.5rem, 75rem); margin-inline:auto; font:800 clamp(1.35rem,3vw,1.9rem)/1.4 var(--shout) }
+.folds > details[open] > summary { color:#2455e6 }
+.method { padding-block:.5rem 2.5rem; color:var(--soft) } .method p { max-width:42em }
+.end { padding-top:clamp(3.5rem,8vw,6rem) } .end .links { margin-top:1rem } .end .market { margin-inline:0!important }
+.market.start { display:block; width:fit-content; margin:0 auto; padding:.6rem 0; font-size:1rem; color:var(--soft); text-underline-offset:.25em }
+h1 span { color:#2455e6 }
 .hero .intro p { max-width:37em; margin:1.2rem auto 0; font-size:clamp(1.06rem,1.6vw,1.33rem); color:#454955; font-weight:450; line-height:1.5; text-wrap:balance }
 .intro .go { display:inline-flex; min-width:0; align-items:center; gap:1rem; text-decoration:none; margin-top:1.35rem; font-size:1.1rem; min-height:52px }
 .market { display:none } :root[lang=th] .market[lang=th], :root[lang=en] .market[lang=en] { display:block; width:fit-content; margin:1rem auto 0; padding:.6rem 0; color:#153c9b; font-weight:650; text-underline-offset:.25em }
@@ -155,8 +168,8 @@ dialog .soft { font-size:.9rem }
 .install a { font-weight:600 }
 .paste { background: #fff; display: flex; align-items: center; gap: 1rem; border: 1px solid #767e90; border-radius: 1.6rem; padding: .6rem .6rem .6rem 1.4rem }
 .paste output { flex: 1; min-width: 0; font-size: 1.125rem; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
-.go { flex: none; min-height: 64px; min-width: 11.5rem; padding: .5rem 1.6rem; font: 600 1.2rem/1.4 var(--shout); color: #fff; background: #075fd0; border: 0; border-radius: 99px; cursor: pointer }
-.go:hover { background: #044eab } .go:active { transform: scale(.98) }
+.go { flex: none; min-height: 64px; min-width: 11.5rem; padding: .5rem 1.6rem; font: 600 1.2rem/1.4 var(--shout); color: #fff; background: #2455e6; border: 0; border-radius: 18px; cursor: pointer }
+.go:hover { background: #1b45c4 } .go:active { transform: scale(.98) }
 .install p { margin-top: .5rem; font-size: 1rem }
 .install p a:not([hidden]) { display: inline-block; padding-block: .65rem }
 .install p a + a { margin-left: 1rem }
@@ -191,7 +204,7 @@ dialog .soft { font-size:.9rem }
 .wait { opacity: 0 }
 .cards.wait { opacity: 1 } .cards.wait li { opacity: 0; transform: translateY(-3.2rem) scale(.97); transition: none }
 
-section { padding-block: clamp(5rem, 15vh, 10rem) }
+section { padding-block: clamp(4rem, 11vh, 7.5rem) }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); margin-top: clamp(3rem, 8vh, 5rem) }
 .points p { margin-top: .4rem }
 .else { margin-top: clamp(3rem, 8vh, 5rem); padding-top: 1.75rem; border-top: 1px solid var(--line); max-width: 48em }
@@ -206,8 +219,9 @@ section { padding-block: clamp(5rem, 15vh, 10rem) }
 .silent .on { background: var(--ink) }
 .key { font-size: 1rem; margin-top: 1.25rem }
 .score { background: #131620; color: #fff }
-.score p { max-width: 38em; margin-top: 1.5rem; color: #d6d6d6; font-size: 1.2rem }
-.score h2 b { display: block; font-size: clamp(5rem, 30vw, 25rem); line-height: .9; letter-spacing: -.045em; color: #91beff; white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
+.score p { max-width: 38em; margin-top: 1rem; color: #d6d6d6 }
+.score .tally { color: #fff; font-weight: 600 }
+.score h2 b { display: block; font-size: clamp(5rem, 24vw, 15rem); line-height: .9; letter-spacing: -.025em; color: #91beff; white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
 .plain { margin-top: clamp(3rem, 8vh, 5rem); max-width: 42em }
 .plain p + p { margin-top: 1rem }
 .plain .big { font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: max(1.3, calc(var(--head) + .1)); font-weight: 650; letter-spacing: calc(var(--tight) / 2); word-spacing: .04em }
@@ -222,7 +236,13 @@ tbody th { font-size: 1.25rem; font-weight: 650; width: 42% }
 
 details { border-top: 1px solid var(--line) }
 details:last-of-type { border-bottom: 1px solid var(--line) }
-.faq { margin-top: clamp(2rem, 6vh, 4rem); max-width: 56rem }
+.faq { max-width: 56rem }
+.folds > details > section { padding-block: 0 clamp(2rem, 6vw, 4rem) }
+.folds section section, .folds .worked, .folds .film { padding-block: clamp(1.75rem, 4vw, 3.5rem) }
+.folds .demo { padding-block: clamp(2.5rem, 6vw, 4.5rem) }
+.folds .flow { margin-top: .5rem }
+.folds .faqs { padding-block: 0 }
+.points + .faq { margin-top: clamp(2rem, 6vw, 3.5rem) }
 summary { min-height: 44px; padding: 1.2rem 3rem 1.2rem 0; font-size: 1.375rem; line-height: 1.5; font-weight: 650; cursor: pointer; list-style: none; position: relative }
 summary::-webkit-details-marker { display: none }
 summary::after { content: ""; position: absolute; right: .6rem; top: 50%; width: .65rem; height: .65rem; margin-top: -.5rem; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
@@ -240,7 +260,6 @@ details li { padding-block: .2rem }
 .cmdlist button:hover { background: #333 }
 .cmdlist button:active { transform: scale(.98) }
 
-.end { padding-top: 0 }
 .end p { margin-top: 1.25rem; max-width: 34em }
 .out { display: inline-flex; align-items: center; min-height: 56px; padding: .5rem 1.7rem; margin-top: 2rem; border: 2px solid var(--ink); border-radius: .8rem; font-weight: 650; text-decoration: none }
 .out:hover { background: var(--mist) }
@@ -263,6 +282,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  header { gap: .1rem } header a, header select { padding-inline: .7rem }
 }
 @media (max-width: 560px) {
+ .film { padding-bottom:1rem }
+ #mode { gap:6px } .install #mode button { font-size:.94rem; padding-inline:.8rem }
  .pair { grid-template-columns: minmax(0, 1fr) }
  .hero { padding-top:1.6rem }
  h1 { font-size:clamp(2rem,8.4vw,3.4rem) }
@@ -312,14 +333,49 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <div class="intro">
   <h1 data-t="h1">不用懂术语，<br><span>说出你想要的就行。</span></h1>
   <p data-t="what">Skill Reflex 是免费的 AI 技能选择助手。它帮 AI 找到合适的技能和工具，并让它像内行一样把事情做好。</p>
-  <a href="#start" class="go"><span data-t="start">免费开始</span><span aria-hidden="true">↓</span></a>
+ </div>
+ <form data-ask action="market-en.html" onsubmit="event.preventDefault();window.askReady||(this.n=(this.n||0)+1)%20&&setTimeout(()=>this.requestSubmit(),300)">
+  <picture><source srcset="sati-hello.avif" type="image/avif" media="(prefers-reduced-motion:no-preference)"><img src="sati-hello.webp" width="352" height="352" alt="" onload="setTimeout(()=>this.previousElementSibling?.remove(),5e3)"></picture>
+  <div class="card"><label for="q" data-t="askl">想要什么</label><textarea id="q" rows="2" enterkeyhint="go" placeholder="帮我做一份咖啡店菜单"></textarea></div>
+  <button class="go" type="submit"><span data-t="askb">选个 AI 来做</span><span aria-hidden="true">→</span></button>
+ </form>
   <a class="market" lang="en" href="market-en.html">Not a coder? Go to the Skill Market →</a>
   <a class="market" lang="th" href="market.html">ไม่ได้เขียนโค้ด เข้าตลาดสกิลเลย →</a>
-  <a class="market quiet" lang="en" href="claude-code-not-using-skills.html">Claude Code not using your skills? →</a>
-  <a class="market quiet" lang="th" href="ai-poster-th.html">วิธีสั่ง AI ทำโปสเตอร์ →</a>
-  <small data-t="agents">Claude Code · Codex · Gemini CLI · Hermes</small>
+ <a class="market start" href="#start" data-t="start">在 Claude Code、Codex 等工具中使用 ↓</a>
+</div>
+<div class="film wrap" id="coffee">
+ <div>
+  <h2 data-t="film">一句话，走进一家咖啡馆。</h2>
+  <p data-t="filmt">“帮我做个咖啡馆网站。”试试我们继续改进后的示例：选饮品、加浓缩，看价格随之变化。店铺与价格均为虚构。</p>
+  <p data-t="filma"><a href="example/zh.html">试试定制一杯 ↗</a></p>
  </div>
- <div class="flow">
+ <video id="film" muted playsinline controls preload="none" width="720" height="1280" aria-label="Silent café walkthrough"></video>
+</div>
+<div class="install wrap" id="start">
+  <h2 data-t="setup">你在哪里使用 AI？</h2>
+  <div id="mode" class="pick" role="group" aria-label="Choose how to connect">
+   <button type="button" aria-pressed="true" data-t="agent">编程智能体</button>
+   <button type="button" aria-pressed="false" data-t="browser">浏览器聊天</button>
+   <button type="button" aria-pressed="false" data-t="own">自定义助手</button>
+  </div>
+  <label for="line" data-t="paste">粘贴到你的编程智能体</label>
+  <div class="paste">
+   <output id="line" data-t="line">帮我安装 https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span>，以后就用它。</output>
+   <button class="go" id="copy" type="button" data-t="copy">复制</button>
+  </div>
+  <label class="opt" id="optin"><input type="checkbox" id="autoup" autocomplete="off"><span data-t="optin">自动更新程序（仅限 Git 安装）</span></label>
+  <p class="soft"><a id="dev" href="https://github.com/Jom-San/skill-reflex#other-local-assistants" hidden>README ↗</a> <span data-t="needs">无需 API Key。支持 macOS、Windows 和 Linux，需 Python 3.9 或更高版本。</span> <a href="#other" data-t="other">其他安装方式</a> <a href="#updates" data-t="updlink">更新与回滚</a></p>
+ </div>
+ <p class="sr" role="status" id="said"></p>
+<section class="score"><div class="wrap">
+ <h2 data-t="big"><b>98<i>–30</i></b>224 条新指令，用与不用的对比。</h2>
+  <p class="tally" data-t="tally">有它更好 98 · 没有它更好 30 · 不分上下 96</p>
+  <p data-t="pairs0">由另一家公司的模型比较答案，不告诉它哪份是哪份。只是小测试，不能当作证明。</p>
+</div></section>
+<div class="folds">
+<details id="more"><summary data-t="more">更多示例</summary><section>
+<div class="wrap">
+<div class="flow">
   <div class="pick" id="jobs" role="group" aria-label="Example workflows">
    <button type="button" aria-pressed="true" data-t="web">设计网页</button>
    <button type="button" aria-pressed="false" data-t="salesJob">销售报告</button>
@@ -368,32 +424,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <button id="reportBtn" type="button" aria-haspopup="dialog">Open the report ↗</button>
  </div>
 </div>
-<div class="install wrap" id="start">
-  <h2 data-t="setup">你在哪里使用 AI？</h2>
-  <div id="mode" class="pick" role="group" aria-label="Choose how to connect">
-   <button type="button" aria-pressed="true" data-t="agent">编程智能体</button>
-   <button type="button" aria-pressed="false" data-t="browser">浏览器聊天</button>
-   <button type="button" aria-pressed="false" data-t="own">自定义助手</button>
-  </div>
-  <label for="line" data-t="paste">粘贴到你的编程智能体</label>
-  <div class="paste">
-   <output id="line" data-t="line">帮我安装 https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span>，以后就用它。</output>
-   <button class="go" id="copy" type="button" data-t="copy">复制</button>
-  </div>
-  <label class="opt" id="optin"><input type="checkbox" id="autoup" autocomplete="off"><span data-t="optin">自动更新程序（仅限 Git 安装）</span></label>
-  <p class="soft"><a id="dev" href="https://github.com/Jom-San/skill-reflex#other-local-assistants" hidden>README ↗</a> <span data-t="needs">无需 API Key。支持 macOS、Windows 和 Linux，需 Python 3.9 或更高版本。</span> <a href="#other" data-t="other">其他安装方式</a> <a href="#updates" data-t="updlink">更新与回滚</a></p>
- </div>
- <p class="sr" role="status" id="said"></p>
-
-<div class="film wrap" id="coffee">
- <div>
-  <h2 data-t="film">一句话，走进一家咖啡馆。</h2>
-  <p data-t="filmt">“帮我做个咖啡馆网站。” 这是我们继续改进后的示例。选一杯饮品，查看分层，加一份浓缩，再核对总价并复制点单内容。店铺与价格均为示例。</p>
-  <p data-t="filma"><a href="example/zh.html">试试定制一杯 ↗</a></p>
- </div>
- <video id="film" muted playsinline controls preload="none" width="720" height="1280" aria-label="Silent café walkthrough"></video>
-</div>
-
 <div class="film fixed wrap" id="fix">
  <div>
   <h2 data-t="mend">抱怨一句，只改一行。</h2>
@@ -406,12 +436,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <a id="fix-after" href="example/orders-en-after.html"><span data-t="fixc">修改后，点开试试 ↗</span><img src="example/orders-en-after.webp" width="780" height="696" loading="lazy" alt="The same order shows $34"></a>
  </div>
 </div>
-
-<section class="score"><div class="wrap">
- <h2 data-t="big"><b>98<i>–30</i></b>224 条新指令，用与不用的对比。</h2>
-  <p data-t="pairs">我们让 Claude Code 里的 Claude Sonnet 5.6 完成 224 条新指令，分别使用和不使用 Skill Reflex。由另一家公司的模型比较，它不知道哪份是哪份，也不知道提问者是谁：98 次偏好使用的版本，30 次偏好不使用的版本，96 次无差别。在较大的 Claude Opus 5.6 上试了 24 条：11 比 3，10 次无差别。回答耗时约增加一半。统计之后我们改了说明：要打印的请它做成 PDF，要转发的做成图片，要点击使用的做成网页。只是小规模测试，不算定论。</p>
-</div></section>
-
 <div class="demo">
  <div class="wrap">
   <div>
@@ -433,7 +457,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <p class="note soft" data-t="note"></p>
  </div>
 </div>
-
 <section class="wrap">
  <h2 data-t="why">有三件事，你再也不用自己做了。</h2>
  <div class="points">
@@ -453,7 +476,9 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  </div>
  <p class="else" data-t="else">有时别的工具更合适。如果团队项目需要固定、经审核的技能，请用 <a href="https://github.com/midudev/autoskills">autoskills</a>；如果你已经明确想要哪个技能，请用 <a href="https://github.com/vercel-labs/skills">skills</a>。</p>
 </section>
-
+</section></details>
+<details id="tests"><summary data-t="tests">全部测试结果</summary><section>
+<div class="wrap method"><p data-t="pairs">我们让 Claude Code 里的 Claude Sonnet 5.6 完成 224 条新指令，分别使用和不使用 Skill Reflex。由另一家公司的模型比较，它不知道哪份是哪份，也不知道提问者是谁：98 次偏好使用的版本，30 次偏好不使用的版本，96 次无差别。在较大的 Claude Opus 5.6 上试了 24 条：11 比 3，10 次无差别。回答耗时约增加一半。统计之后我们改了说明：要打印的请它做成 PDF，要转发的做成图片，要点击使用的做成网页。只是小规模测试，不算定论。</p></div>
 <section class="numbers wrap" style="padding-top:0">
  <h2 data-t="num">它偶尔也会失手，频率如下。</h2>
  <p class="intro soft" data-t="numt">每个圆点代表一条测试消息。由智能体自行判断某份指南是否适用。多数日常任务并不需要指南，单靠要点提示就能起效。</p>
@@ -464,7 +489,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  </div>
  <p class="key soft" data-t="key">实心点：更好，或该安静时安静。空心点：没有更好，或失手。</p>
 </section>
-
 <section class="agents">
  <div class="wrap">
   <h2 data-t="ag">可接入 8 款智能体，其中 4 款已实测运行。</h2>
@@ -479,9 +503,9 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <p class="soft" data-t="win">Windows：每次都会在真机上测试接入，但尚未完整跑完任一智能体的全流程。</p>
  </div>
 </section>
-
-<section class="wrap">
- <h2 data-t="q">常见问题</h2>
+</section></details>
+<details id="questions"><summary data-t="q">常见问题</summary><section>
+<section class="wrap faqs">
  <div class="faq">
   <details><summary data-t="q1">什么是技能？它和 MCP 有什么不同？</summary><div data-t="q1t"><p>一份写给 AI 看的简短操作指南，存放在名为 <code>SKILL.md</code> 的文件里。大家在 GitHub 上分享这类文件，Skill Reflex 会推荐与当前消息相关的指南。例如，把现有的预算表格做成幻灯片时，助手会优先找处理表格和演示文稿的指南。制定预算是另一项任务。</p><p>MCP 是另一回事：它像一个插口，让 AI 接上别的工具和数据，比如你的日历或文件。技能则告诉它怎样把事情做好。</p><p>试试“请查找太阳能资料，然后制作幻灯片。”先推荐资料检索指南，再推荐幻灯片制作指南。</p><p>试试“先核对 Excel 里的总数，再制作幻灯片，最后导出 PDF”。Skill Reflex 优先为各步骤匹配指南，再推荐备选。助手可以据此选择可用工具，先核对数字，再做幻灯片。</p></div></details>
   <details id="app-plan"><summary data-t="appPlan">有了点子，怎样规划第一版应用？</summary><div data-t="appPlanBody"><p>试试“请帮我规划一个免费的饮食记录应用”。先帮经常忘记是否记过午餐的人解决这个问题。</p><p>打开“今天”，添加“米粥”并保存。重新打开应用，确认米粥只出现一次。统计图可以以后再做，测试时无需收费或上架。</p></div></details>
@@ -495,11 +519,15 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <details><summary data-t="q6">怎么卸载？</summary><div data-t="q6t"><p>运行 <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code> 断开所有智能体的连接。</p><p>如果使用 PowerShell，请改用 <code>py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall</code>。</p><p>如果安装的是插件，请改用 <code>/plugin uninstall skill-reflex</code>。</p><p>然后将主目录下的 <code>.skill-reflex</code> 文件夹移到回收站。你在里面改过的文件也会一起移走。</p></div></details>
  </div>
 </section>
-
+</section></details>
+</div>
 <section class="end wrap">
  <h2 data-t="end">免费且开源。</h2>
  <p class="soft" data-t="endt">欢迎阅读代码、反馈失手案例，或贡献你的语言。如果它帮你省去了挑选的麻烦，点颗星能让更多人找到它。</p>
  <a class="out" href="https://github.com/Jom-San/skill-reflex" data-t="gh">在 GitHub 上查看</a>
+ <p class="links"><a href="https://github.com/Jom-San/skill-reflex/issues/new" data-t="rep">反馈问题（需要 GitHub 账号）</a></p>
+ <a class="market quiet" lang="en" href="claude-code-not-using-skills.html">Claude Code not using your skills? →</a>
+ <a class="market quiet" lang="th" href="ai-poster-th.html">วิธีสั่ง AI ทำโปสเตอร์ →</a>
 </section>
 </main>
 <footer class="wrap soft"><p data-t="foot">由 Jom-San 与 Codex 及 AI 协作者共同打造。MIT 协议。无追踪器。</p>
@@ -514,6 +542,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <p class="soft" id="basis"></p>
  <button type="button" id="print"></button>
 </dialog>
+<script src="ask.js" defer></script>
 <script>
 fetch('./').then(r => { if (!r.ok) throw 0; return r.text() }).then(h => {
  const i = h.lastIndexOf('<script>'), j = h.indexOf('</scr' + 'ipt>', i + 8)

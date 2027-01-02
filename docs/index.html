@@ -45,20 +45,19 @@
 }
 </script>
 <style>
+@font-face { font-family: Kanit; src: url(fonts/Kanit-ExtraBold.ttf); font-weight: 800; font-display: swap }
 @font-face { font-family: Anuphan; src: url(fonts/Anuphan.ttf); font-weight: 100 700; font-display: swap }
-:root { color-scheme:light; --ink:#151920; --soft:#51596a; --mist:#f5f6f9; --line:#d9dde6; --guide:#e6efff; --lead:1.55; --head:1.08; --tight:-.035em; --shout:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,Anuphan,sans-serif }
-:lang(th) { --lead: 1.7; --head: 1.22; --tight: -.012em; --shout: Anuphan, Thonburi, sans-serif }
+:root { color-scheme:light; --ink:#141821; --soft:#515b70; --mist:#f5f6f9; --line:#d9dde6; --guide:#e6efff; --lead:1.55; --head:1.2; --tight:-.02em; --shout:Kanit,Anuphan,"PingFang SC","Noto Sans SC",sans-serif }
+:lang(th) { --lead: 1.7; --head: 1.35; --tight: 0 }
 * { box-sizing: border-box; margin: 0 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth }
 body { font: 400 1.125rem/var(--lead) -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Anuphan, Thonburi, "Noto Sans Thai Looped", "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; touch-action: manipulation }
 a { color: inherit; text-underline-offset: .2em }
 a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px }
-h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 700; text-wrap: balance }
-h1 { font-size: clamp(3.15rem,5.85vw,5.4rem); line-height: 1.06; letter-spacing: -.041em }
-h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); max-width: 15em }
-:lang(th) h1 { font-size: clamp(3rem,5.55vw,5.1rem); line-height: 1.23; letter-spacing: -.02em }
-:lang(th) h2 { font-size: clamp(2.1rem, 4.8vw, 4.1rem) }
+h1, h2 { line-height: var(--head); letter-spacing: var(--tight); font-family: var(--shout); font-weight: 800; text-wrap: balance }
+h1 { font-size: clamp(2.35rem,4.6vw,3.75rem) }
+h2 { font-size: clamp(1.85rem, 4vw, 3.1rem); max-width: 17em }
 p { text-wrap: pretty }
 h3 { font: 800 1.6rem/1.35 var(--shout); letter-spacing: -.01em }
 code { font: .9em/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere }
@@ -76,8 +75,22 @@ header { display:flex; align-items:center; gap:.5rem; padding-block:.5rem; borde
 header a, header select { min-height:44px; padding:0 .85rem; display:inline-flex; align-items:center; font:inherit; font-size:.95rem; background:none; border:0; color:inherit; text-decoration:none; cursor:pointer }
 header a:hover { text-decoration:underline }
 header select { border-radius:99px; background:var(--mist); max-width:8rem }
-.hero { text-align:center; padding-top:clamp(2.4rem,4.7vw,4rem) }
-h1 span { color:#3751cf; background:linear-gradient(115deg,#0067cd 5%,#5344d7 56%,#932bb5); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent }
+.hero { text-align:center; padding-top:clamp(1.5rem,4vw,3.4rem); padding-bottom:1.5rem }
+.hero form { --sati:clamp(9rem,22vw,12.5rem); position:relative; max-width:37.5rem; margin:calc(var(--sati) * 311 / 352 + .5rem) auto 1rem; text-align:start }
+.hero picture { display:contents }
+.hero form img { position:absolute; left:50%; top:0; width:var(--sati); height:auto; transform:translate(-50%,-88.35%); z-index:1; pointer-events:none }
+.card { padding:calc(var(--sati) * 41 / 352 + .5rem) 1.25rem 1rem; border:1.5px solid var(--line); border-radius:24px; background:#fff; box-shadow:0 18px 42px -18px #2455e62e, 0 4px 14px -6px #1418210f; transition:border-color .18s, box-shadow .18s }
+.card:focus-within { border-color:#2455e6; box-shadow:0 0 0 4px #2455e62e, 0 18px 42px -18px #2455e62e }
+.card label { display:block; font-size:1rem; font-weight:600; color:var(--soft) }
+.card textarea { display:block; width:100%; border:0; padding:0; background:none; font:inherit; line-height:1.55; color:inherit; resize:none; outline:0 }
+.card textarea::placeholder { color:var(--soft); opacity:1 }
+.hero form .go { display:flex; align-items:center; justify-content:center; gap:.5rem; width:100%; min-height:58px; margin-top:.75rem; border-radius:18px; font-size:1.19rem }
+.folds > details > summary { width:min(100% - 2.5rem, 75rem); margin-inline:auto; font:800 clamp(1.35rem,3vw,1.9rem)/1.4 var(--shout) }
+.folds > details[open] > summary { color:#2455e6 }
+.method { padding-block:.5rem 2.5rem; color:var(--soft) } .method p { max-width:42em }
+.end { padding-top:clamp(3.5rem,8vw,6rem) } .end .links { margin-top:1rem } .end .market { margin-inline:0!important }
+.market.start { display:block; width:fit-content; margin:0 auto; padding:.6rem 0; font-size:1rem; color:var(--soft); text-underline-offset:.25em }
+h1 span { color:#2455e6 }
 .hero .intro p { max-width:37em; margin:1.2rem auto 0; font-size:clamp(1.06rem,1.6vw,1.33rem); color:#454955; font-weight:450; line-height:1.5; text-wrap:balance }
 .intro .go { display:inline-flex; min-width:0; align-items:center; gap:1rem; text-decoration:none; margin-top:1.35rem; font-size:1.1rem; min-height:52px }
 .market { display:none } :root[lang=th] .market[lang=th], :root[lang=en] .market[lang=en] { display:block; width:fit-content; margin:1rem auto 0; padding:.6rem 0; color:#153c9b; font-weight:650; text-underline-offset:.25em }
@@ -155,8 +168,8 @@ dialog .soft { font-size:.9rem }
 .install a { font-weight:600 }
 .paste { background: #fff; display: flex; align-items: center; gap: 1rem; border: 1px solid #767e90; border-radius: 1.6rem; padding: .6rem .6rem .6rem 1.4rem }
 .paste output { flex: 1; min-width: 0; font-size: 1.125rem; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
-.go { flex: none; min-height: 64px; min-width: 11.5rem; padding: .5rem 1.6rem; font: 600 1.2rem/1.4 var(--shout); color: #fff; background: #075fd0; border: 0; border-radius: 99px; cursor: pointer }
-.go:hover { background: #044eab } .go:active { transform: scale(.98) }
+.go { flex: none; min-height: 64px; min-width: 11.5rem; padding: .5rem 1.6rem; font: 600 1.2rem/1.4 var(--shout); color: #fff; background: #2455e6; border: 0; border-radius: 18px; cursor: pointer }
+.go:hover { background: #1b45c4 } .go:active { transform: scale(.98) }
 .install p { margin-top: .5rem; font-size: 1rem }
 .install p a:not([hidden]) { display: inline-block; padding-block: .65rem }
 .install p a + a { margin-left: 1rem }
@@ -191,7 +204,7 @@ dialog .soft { font-size:.9rem }
 .wait { opacity: 0 }
 .cards.wait { opacity: 1 } .cards.wait li { opacity: 0; transform: translateY(-3.2rem) scale(.97); transition: none }
 
-section { padding-block: clamp(5rem, 15vh, 10rem) }
+section { padding-block: clamp(4rem, 11vh, 7.5rem) }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); margin-top: clamp(3rem, 8vh, 5rem) }
 .points p { margin-top: .4rem }
 .else { margin-top: clamp(3rem, 8vh, 5rem); padding-top: 1.75rem; border-top: 1px solid var(--line); max-width: 48em }
@@ -206,8 +219,9 @@ section { padding-block: clamp(5rem, 15vh, 10rem) }
 .silent .on { background: var(--ink) }
 .key { font-size: 1rem; margin-top: 1.25rem }
 .score { background: #131620; color: #fff }
-.score p { max-width: 38em; margin-top: 1.5rem; color: #d6d6d6; font-size: 1.2rem }
-.score h2 b { display: block; font-size: clamp(5rem, 30vw, 25rem); line-height: .9; letter-spacing: -.045em; color: #91beff; white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
+.score p { max-width: 38em; margin-top: 1rem; color: #d6d6d6 }
+.score .tally { color: #fff; font-weight: 600 }
+.score h2 b { display: block; font-size: clamp(5rem, 24vw, 15rem); line-height: .9; letter-spacing: -.025em; color: #91beff; white-space: nowrap; margin-left: -.03em } .score h2 i { font-style: normal; color: #fff }
 .plain { margin-top: clamp(3rem, 8vh, 5rem); max-width: 42em }
 .plain p + p { margin-top: 1rem }
 .plain .big { font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: max(1.3, calc(var(--head) + .1)); font-weight: 650; letter-spacing: calc(var(--tight) / 2); word-spacing: .04em }
@@ -222,7 +236,13 @@ tbody th { font-size: 1.25rem; font-weight: 650; width: 42% }
 
 details { border-top: 1px solid var(--line) }
 details:last-of-type { border-bottom: 1px solid var(--line) }
-.faq { margin-top: clamp(2rem, 6vh, 4rem); max-width: 56rem }
+.faq { max-width: 56rem }
+.folds > details > section { padding-block: 0 clamp(2rem, 6vw, 4rem) }
+.folds section section, .folds .worked, .folds .film { padding-block: clamp(1.75rem, 4vw, 3.5rem) }
+.folds .demo { padding-block: clamp(2.5rem, 6vw, 4.5rem) }
+.folds .flow { margin-top: .5rem }
+.folds .faqs { padding-block: 0 }
+.points + .faq { margin-top: clamp(2rem, 6vw, 3.5rem) }
 summary { min-height: 44px; padding: 1.2rem 3rem 1.2rem 0; font-size: 1.375rem; line-height: 1.5; font-weight: 650; cursor: pointer; list-style: none; position: relative }
 summary::-webkit-details-marker { display: none }
 summary::after { content: ""; position: absolute; right: .6rem; top: 50%; width: .65rem; height: .65rem; margin-top: -.5rem; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
@@ -240,7 +260,6 @@ details li { padding-block: .2rem }
 .cmdlist button:hover { background: #333 }
 .cmdlist button:active { transform: scale(.98) }
 
-.end { padding-top: 0 }
 .end p { margin-top: 1.25rem; max-width: 34em }
 .out { display: inline-flex; align-items: center; min-height: 56px; padding: .5rem 1.7rem; margin-top: 2rem; border: 2px solid var(--ink); border-radius: .8rem; font-weight: 650; text-decoration: none }
 .out:hover { background: var(--mist) }
@@ -263,6 +282,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  header { gap: .1rem } header a, header select { padding-inline: .7rem }
 }
 @media (max-width: 560px) {
+ .film { padding-bottom:1rem }
+ #mode { gap:6px } .install #mode button { font-size:.94rem; padding-inline:.8rem }
  .pair { grid-template-columns: minmax(0, 1fr) }
  .hero { padding-top:1.6rem }
  h1 { font-size:clamp(2rem,8.4vw,3.4rem) }
@@ -312,14 +333,49 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <div class="intro">
   <h1 data-t="h1">No jargon needed.<br><span>Just say what you want.</span></h1>
   <p data-t="what">Skill Reflex is a free AI skill picker for Claude Code, Codex and more. It finds the right guides and tools, then asks your AI to work like someone who does this for a living.</p>
-  <a href="#start" class="go"><span data-t="start">Get started free</span><span aria-hidden="true">↓</span></a>
+ </div>
+ <form data-ask action="market-en.html" onsubmit="event.preventDefault();window.askReady||(this.n=(this.n||0)+1)%20&&setTimeout(()=>this.requestSubmit(),300)">
+  <picture><source srcset="sati-hello.avif" type="image/avif" media="(prefers-reduced-motion:no-preference)"><img src="sati-hello.webp" width="352" height="352" alt="" onload="setTimeout(()=>this.previousElementSibling?.remove(),5e3)"></picture>
+  <div class="card"><label for="q" data-t="askl">What do you want?</label><textarea id="q" rows="2" enterkeyhint="go" placeholder="Make a menu for my café"></textarea></div>
+  <button class="go" type="submit"><span data-t="askb">Choose an AI to do it</span><span aria-hidden="true">→</span></button>
+ </form>
   <a class="market" lang="en" href="market-en.html">Not a coder? Go to the Skill Market →</a>
   <a class="market" lang="th" href="market.html">ไม่ได้เขียนโค้ด เข้าตลาดสกิลเลย →</a>
-  <a class="market quiet" lang="en" href="claude-code-not-using-skills.html">Claude Code not using your skills? →</a>
-  <a class="market quiet" lang="th" href="ai-poster-th.html">วิธีสั่ง AI ทำโปสเตอร์ →</a>
-  <small data-t="agents">Claude Code · Codex · Gemini CLI · Hermes &amp; more</small>
+ <a class="market start" href="#start" data-t="start">Use it in Claude Code, Codex and more ↓</a>
+</div>
+<div class="film wrap" id="coffee">
+ <div>
+  <h2 data-t="film">One request. <span class="k">A café you can try.</span></h2>
+  <p data-t="filmt">“Build a website for my coffee shop.” Try the example we built on from there: pick a drink, add a shot and watch the price change. The café and prices are made up.</p>
+  <p data-t="filma"><a href="example/en.html">Explore the café ↗</a></p>
  </div>
- <div class="flow">
+ <video id="film" muted playsinline controls preload="none" width="720" height="1280" aria-label="Silent café walkthrough"></video>
+</div>
+<div class="install wrap" id="start">
+  <h2 data-t="setup">Where do you use AI?</h2>
+  <div id="mode" class="pick" role="group" aria-label="Choose how to connect">
+   <button type="button" aria-pressed="true" data-t="agent">Coding AI</button>
+   <button type="button" aria-pressed="false" data-t="browser">Web chat</button>
+   <button type="button" aria-pressed="false" data-t="own">Custom AI</button>
+  </div>
+  <label for="line" data-t="paste">Paste this into your coding agent</label>
+  <div class="paste">
+   <output id="line" data-t="line">Install https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> for me and use it from now on.</output>
+   <button class="go" id="copy" type="button" data-t="copy">Copy</button>
+  </div>
+  <label class="opt" id="optin"><input type="checkbox" id="autoup" autocomplete="off"><span data-t="optin">Automatically update the program (Git install only)</span></label>
+  <p class="soft"><a id="dev" href="https://github.com/Jom-San/skill-reflex#other-local-assistants" hidden>README ↗</a> <span data-t="needs">No API key. macOS, Windows and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a> <a href="#updates" data-t="updlink">Updates &amp; rollback</a></p>
+ </div>
+ <p class="sr" role="status" id="said"></p>
+<section class="score"><div class="wrap">
+ <h2 data-t="big"><b>98<i>–30</i></b>224 new orders, with and without it.</h2>
+  <p class="tally" data-t="tally">Better with it: 98 · Better without it: 30 · No difference: 96</p>
+  <p data-t="pairs0">A model from another company compared the answers, not told which was which. Small tests, not proof.</p>
+</div></section>
+<div class="folds">
+<details id="more"><summary data-t="more">More examples</summary><section>
+<div class="wrap">
+<div class="flow">
   <div class="pick" id="jobs" role="group" aria-label="Example workflows">
    <button type="button" aria-pressed="true" data-t="web">Website</button>
    <button type="button" aria-pressed="false" data-t="salesJob">Sales report</button>
@@ -368,32 +424,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <button id="reportBtn" type="button" aria-haspopup="dialog">Open the report ↗</button>
  </div>
 </div>
-<div class="install wrap" id="start">
-  <h2 data-t="setup">Where do you use AI?</h2>
-  <div id="mode" class="pick" role="group" aria-label="Choose how to connect">
-   <button type="button" aria-pressed="true" data-t="agent">Coding agent</button>
-   <button type="button" aria-pressed="false" data-t="browser">Browser chat</button>
-   <button type="button" aria-pressed="false" data-t="own">Custom assistant</button>
-  </div>
-  <label for="line" data-t="paste">Paste this into your coding agent</label>
-  <div class="paste">
-   <output id="line" data-t="line">Install https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> for me and use it from now on.</output>
-   <button class="go" id="copy" type="button" data-t="copy">Copy</button>
-  </div>
-  <label class="opt" id="optin"><input type="checkbox" id="autoup" autocomplete="off"><span data-t="optin">Automatically update the program (Git install only)</span></label>
-  <p class="soft"><a id="dev" href="https://github.com/Jom-San/skill-reflex#other-local-assistants" hidden>README ↗</a> <span data-t="needs">No API key. macOS, Windows and Linux, Python 3.9 or newer.</span> <a href="#other" data-t="other">Other ways to install</a> <a href="#updates" data-t="updlink">Updates &amp; rollback</a></p>
- </div>
- <p class="sr" role="status" id="said"></p>
-
-<div class="film wrap" id="coffee">
- <div>
-  <h2 data-t="film">One request. A café you can try.</h2>
-  <p data-t="filmt">“Build a website for my coffee shop.” Explore this updated example. Pick a drink, see its layers and add an espresso shot. The price changes before you copy the order. The café and prices are illustrative.</p>
-  <p data-t="filma"><a href="example/en.html">Explore the café ↗</a></p>
- </div>
- <video id="film" muted playsinline controls preload="none" width="720" height="1280" aria-label="Silent café walkthrough"></video>
-</div>
-
 <div class="film fixed wrap" id="fix">
  <div>
   <h2 data-t="mend">One complaint. One line fixed.</h2>
@@ -406,12 +436,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <a id="fix-after" href="example/orders-en-after.html"><span data-t="fixc">After. Try it ↗</span><img src="example/orders-en-after.webp" width="780" height="696" loading="lazy" alt="The same order shows $34"></a>
  </div>
 </div>
-
-<section class="score"><div class="wrap">
- <h2 data-t="big"><b>98<i>–30</i></b>224 new orders, with and without it.</h2>
-  <p data-t="pairs">We gave Claude Sonnet 5.6 in Claude Code 224 new orders, with and without Skill Reflex. A model from another company compared the answers, not told which was which or who was asking. It preferred the ones with Skill Reflex 98 times, the ones without it 30 times, and saw no difference 96 times. On the larger Claude Opus 5.6, 24 orders gave 11 to 3, with 10 ties. Answers take about half again as long. After this count we changed the note: it asks for a PDF for things to print, a picture for things to send on and a web page for things to click. Small tests, not proof.</p>
-</div></section>
-
 <div class="demo">
  <div class="wrap">
   <div>
@@ -433,7 +457,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <p class="note soft" data-t="note">These examples use the bundled library. Your own guides can change the matches.</p>
  </div>
 </div>
-
 <section class="wrap">
  <h2 data-t="why">Three things you never have to do again.</h2>
  <div class="points">
@@ -453,7 +476,9 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  </div>
  <p class="else" data-t="else">Sometimes another tool is the better choice. For fixed, reviewed skills in a team project, use <a href="https://github.com/midudev/autoskills">autoskills</a>. If you already know which skill you want, use <a href="https://github.com/vercel-labs/skills">skills</a>.</p>
 </section>
-
+</section></details>
+<details id="tests"><summary data-t="tests">All the test results</summary><section>
+<div class="wrap method"><p data-t="pairs">We gave Claude Sonnet 5.6 in Claude Code 224 new orders, with and without Skill Reflex. A model from another company compared the answers, not told which was which or who was asking. It preferred the ones with Skill Reflex 98 times, the ones without it 30 times, and saw no difference 96 times. On the larger Claude Opus 5.6, 24 orders gave 11 to 3, with 10 ties. Answers take about half again as long. After this count we changed the note: it asks for a PDF for things to print, a picture for things to send on and a web page for things to click. Small tests, not proof.</p></div>
 <section class="numbers wrap" style="padding-top:0">
  <h2 data-t="num">It misses sometimes. Here is how often.</h2>
  <p class="intro soft" data-t="numt">Each dot is one test message. Your agent decides for itself whether a guide fits. For most everyday jobs it needs none, and the brief does the work.</p>
@@ -464,7 +489,6 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  </div>
  <p class="key soft" data-t="key">Filled dot: better with it, or rightly silent. Empty dot: no better, or a miss.</p>
 </section>
-
 <section class="agents">
  <div class="wrap">
   <h2 data-t="ag">It connects to eight agents. Four have been run for real.</h2>
@@ -479,9 +503,9 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <p class="soft" data-t="win">Windows: the connection is tested on a real machine every time. No agent has been run there from start to end yet.</p>
  </div>
 </section>
-
-<section class="wrap">
- <h2 data-t="q">Questions</h2>
+</section></details>
+<details id="questions"><summary data-t="q">Questions</summary><section>
+<section class="wrap faqs">
  <div class="faq">
   <details><summary data-t="q1">What is a skill, and how is it different from MCP?</summary><div data-t="q1t"><p>A short how-to guide written for an AI, in a file called <code>SKILL.md</code>. People share them on GitHub. Skill Reflex suggests the ones that fit your message. For example, turning an existing budget spreadsheet into slides calls for spreadsheet and presentation guides. Budget planning is a separate task.</p><p>MCP is something else: a plug that connects an AI to other tools and data, such as your calendar or your files. A skill tells it how to do the job well.</p><p>Try “Research solar energy then make slides.” Skill Reflex suggests a research guide first, then a presentation guide.</p><p>Try “Check the totals in Excel, then make slides and export a PDF.” Skill Reflex looks for a guide for each step before suggesting alternatives. Your AI still needs to check its tools and verify the totals.</p></div></details>
   <details id="app-plan"><summary data-t="appPlan">How do I turn an idea into a first app?</summary><div data-t="appPlanBody"><p>Try “Plan a free meal tracker app”. Start with one question people have at lunch. Did I already log this meal?</p><p>Open the “Today” screen, add “rice soup” and save. Reopen the app and check that the meal appears exactly once. Charts can wait. This test needs no payment or store listing.</p></div></details>
@@ -495,11 +519,15 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
   <details><summary data-t="q6">How do I remove it?</summary><div data-t="q6t"><p>Run <code>python3 ~/.skill-reflex/app/skill_reflex.py uninstall</code> to disconnect all agents.</p><p>In PowerShell, run <code>py -3 "$HOME/.skill-reflex/app/skill_reflex.py" uninstall</code> instead.</p><p>For the plugin, use <code>/plugin uninstall skill-reflex</code> instead.</p><p>Then move <code>.skill-reflex</code> from your home folder to the Trash. Anything you changed inside it goes with it.</p></div></details>
  </div>
 </section>
-
+</section></details>
+</div>
 <section class="end wrap">
  <h2 data-t="end">Free and open source.</h2>
  <p class="soft" data-t="endt">Read the code, report a miss, or add your language. If it saves you the choosing, a star helps other people find it.</p>
  <a class="out" href="https://github.com/Jom-San/skill-reflex" data-t="gh">View on GitHub</a>
+ <p class="links"><a href="https://github.com/Jom-San/skill-reflex/issues/new" data-t="rep">Report a problem (needs a GitHub account)</a></p>
+ <a class="market quiet" lang="en" href="claude-code-not-using-skills.html">Claude Code not using your skills? →</a>
+ <a class="market quiet" lang="th" href="ai-poster-th.html">วิธีสั่ง AI ทำโปสเตอร์ →</a>
 </section>
 </main>
 <footer class="wrap soft"><p data-t="foot">Created by Jom-San with Codex and AI collaborators. MIT license. No trackers.</p>
@@ -514,23 +542,25 @@ footer { border-top: 1px solid var(--line); padding-block: 1.75rem calc(2.5rem +
  <p class="soft" id="basis"></p>
  <button type="button" id="print"></button>
 </dialog>
+<script src="ask.js" defer></script>
 <script>
 const $ = id => document.getElementById(id), slots = [...document.querySelectorAll('[data-t]')]
 const en = Object.fromEntries(slots.map(e => [e.dataset.t, e.innerHTML]))
-Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Copied', failed: 'Selected. Now copy it.', lineAuto: ' Also turn on automatic program updates.' })
+Object.assign(en, { title: document.title, pick: 'Choose a message', copied: 'Copied', failed: 'Selected. Now copy it.', askp: 'Make a menu for my café', lineAuto: ' Also turn on automatic program updates.' })
 const th = {
+ askl: 'อยากได้อะไร', askb: 'เลือก AI มาทำให้', askp: 'เช่น ช่วยทำเมนูร้านกาแฟให้หน่อย', pairs0: 'ให้โมเดลของอีกค่ายเทียบคำตอบ โดยไม่บอกว่าอันไหนเป็นอันไหน เป็นการทดสอบเล็ก ๆ ไม่ใช่ข้อพิสูจน์', tally: 'มี Skill Reflex ดีกว่า 98 ข้อ · ไม่มีดีกว่า 30 ข้อ · เสมอ 96 ข้อ', more: 'ดูตัวอย่างเพิ่ม', tests: 'ผลทดสอบทั้งหมด', rep: 'แจ้งปัญหา (ใช้บัญชี GitHub)',
  web:'ทำเว็บ', salesJob:'รายงานยอดขาย', fix:'แก้บั๊ก', detail:'ดูคำสั่งเต็มที่ใช้ทดสอบ', recorded:'เราเริ่มจากเป้าหมายสั้น ๆ แล้วขยายเป็นคำสั่งด้านบนเพื่อทดสอบกับคลังเริ่มต้น ขั้นตอนที่ได้อาจต่างกันตาม AI และคลังที่คุณใช้',
  worked:'คำตอบนี้มาจากไหน', workedText:'เปิดรายงานเพื่อตรวจตัวเลขทีละรายการ หรือเลือกเทียบใบเสนอราคาแล้วลองเปลี่ยนวันรับของ ดูว่าเจ้าไหนยังส่งทัน',
  title: 'Skill Reflex: ตัวช่วยเลือกสกิล AI สำหรับ Claude Code', desc: 'ไม่ต้องรู้ศัพท์ แค่บอกว่าอยากได้อะไร Skill Reflex จะเลือกสกิลในเครื่องแล้วเขียนคำสั่งให้ Claude Code, Codex และ Gemini CLI ใช้ฟรี', pick: 'เลือกข้อความ', copied: 'คัดลอกแล้ว', failed: 'เลือกให้แล้ว กดคัดลอกได้เลย', lineAuto: ' และเปิดอัปเดตโปรแกรมอัตโนมัติด้วย',
  skip: 'ข้ามไปที่เนื้อหา', h1: 'ไม่ต้องรู้ศัพท์<br><span>แค่บอกว่าอยากได้อะไร</span>',
- what: 'Skill Reflex คือตัวช่วยเลือกสกิล AI ใช้ฟรี หาสกิลกับเครื่องมือที่เหมาะให้ แล้วบอก AI ให้ทำแบบคนที่ทำเรื่องนี้เป็นอาชีพ',
- start:'เริ่มใช้ฟรี', agents:'Claude Code · Codex · Gemini CLI · Hermes',
+ what: 'Skill Reflex คือตัวช่วยเลือกสกิล AI <span class="k">ใช้ฟรี</span> หาสกิลกับเครื่องมือที่เหมาะให้ แล้วบอก AI ให้ทำแบบคนที่ทำเรื่องนี้เป็นอาชีพ',
+ start:'ใช้กับ Claude Code, Codex และตัวอื่น ↓',
  setup:'คุณใช้ AI ที่ไหน',agent:'AI เขียนโค้ด',browser:'แชตบนเว็บ',own:'ผู้ช่วยที่สร้างเอง',
  paste: 'วางประโยคนี้ใน AI ที่คุณใช้', line: 'ช่วยติดตั้ง https://github.com/<wbr><span class="one">Jom-San/skill-reflex</span> ให้หน่อย แล้วใช้มันตั้งแต่นี้ไป', copy: 'คัดลอก',
  optin: 'ให้โปรแกรมอัปเดตเองเมื่อติดตั้งผ่าน Git',
  needs: 'ไม่ต้องมี API key ใช้ได้บน macOS, Windows และ Linux ที่มี Python 3.9 ขึ้นไป', other: 'ติดตั้งวิธีอื่น', updlink: 'การอัปเดตและย้อนกลับ',
  mend: 'บ่นประโยคเดียว แก้บรรทัดเดียว', fixq: '“ใส่ค่าส่งทีไร ยอดเงินเพี้ยนทุกที ขนม 300 ค่าส่ง 40 มันขึ้นมาตั้งสามหมื่นกว่า”', fixt: 'พิมพ์ไปแค่นี้ ไม่มีศัพท์เทคนิค ไม่ได้สั่งด้วยซ้ำ Gemini ใน Antigravity ที่มี Skill Reflex หาสาเหตุเอง ไม่แตะส่วนอื่นของแอป แค่เตือนว่าถ้ารีเฟรช ออเดอร์ใหม่จะหาย แล้วรอให้บอกก่อนค่อยแก้', fixs: 'ร้านและออเดอร์สมมติขึ้น เราตั้งใจใส่จุดผิดไว้หนึ่งจุด', fixb: 'ก่อนแก้ ลองกดดู ↗', fixc: 'หลังแก้ ลองกดดู ↗',
- film: 'จากคำสั่งสั้น ๆ สู่เว็บที่ลองเล่นได้', filmt: '“ทำเว็บร้านกาแฟให้หน่อย” ลองดูตัวอย่างที่เราพัฒนาต่อ เลือกเครื่องดื่ม ดูส่วนผสมแต่ละชั้น แล้วเพิ่มช็อตเพื่อดูราคาก่อนคัดลอกคำสั่ง ร้านและราคาเป็นข้อมูลสมมติ', filma: '<a href="example/th.html">ลองจัดแก้วของคุณ ↗</a>',
+ film: 'จากคำสั่งสั้น ๆ สู่เว็บที่ลองเล่นได้', filmt: '“ทำเว็บร้านกาแฟให้หน่อย” ลองกดตัวอย่างที่เราพัฒนาต่อ เลือกเครื่องดื่ม เพิ่มช็อต แล้วดูราคาเปลี่ยนตาม ร้านและราคาเป็นข้อมูลสมมติ', filma: '<a href="example/th.html">ลองจัดแก้วของคุณ ↗</a>',
  demo: '<span class="k">คุณพิมพ์</span> <span class="k">มันหาคู่มือให้</span>', p0: 'ตารางสต็อก', p1: 'สไลด์ประชุม', p2: 'เว็บร้านเบเกอรี่', p3: 'เทสต์ล็อกอิน',
  note: 'ตัวอย่างนี้ทดสอบกับคลังที่มากับโปรแกรม ถ้าคุณมีคู่มือในเครื่อง ผลที่ได้อาจต่างออกไป',
  sees: 'สิ่งที่ AI เห็นเพิ่ม โดยที่คุณไม่เห็น', none: 'แค่คุยเล่น ไม่มีอะไรเพิ่มเข้าไป',
@@ -569,13 +599,20 @@ const th = {
  foot: 'สร้างโดย Jom-San ร่วมกับ Codex และทีม AI · สัญญาอนุญาต MIT · ไม่มีตัวติดตาม'
 }
 const zh = {
+ "askl": "想要什么",
+ "askb": "选个 AI 来做",
+ "askp": "帮我做一份咖啡店菜单",
+ "pairs0": "由另一家公司的模型比较答案，不告诉它哪份是哪份。只是小测试，不能当作证明。",
+ "tally": "有它更好 98 · 没有它更好 30 · 不分上下 96",
+ "more": "更多示例",
+ "tests": "全部测试结果",
+ "rep": "反馈问题（需要 GitHub 账号）",
  "web":"设计网页", "salesJob":"销售报告", "fix":"修复错误", "detail":"查看实际测试指令", "recorded":"我们把简短的目标展开成以上指令，用内置技能库测试匹配结果。你的 AI 和技能库可能给出不同的步骤。",
  "worked":"答案从哪里来？", "workedText":"打开报告，逐项核对数字。也可以切换到报价对比，修改交货期限，看看哪些供应商还能按时交货。",
  "skip": "跳至正文",
  "h1": "不用懂术语，<br><span>说出你想要的就行。</span>",
  "what": "Skill Reflex 是免费的 AI 技能选择助手。它帮 AI 找到合适的技能和工具，并让它像内行一样把事情做好。",
- "start": "免费开始",
- "agents": "Claude Code · Codex · Gemini CLI · Hermes",
+ "start": "在 Claude Code、Codex 等工具中使用 ↓",
  "setup": "你在哪里使用 AI？",
  "agent": "编程智能体",
  "browser": "浏览器聊天",
@@ -595,7 +632,7 @@ const zh = {
  "fixb": "修改前，点开试试 ↗",
  "fixc": "修改后，点开试试 ↗",
  "film": "一句话，走进一家咖啡馆。",
- "filmt": "“帮我做个咖啡馆网站。” 这是我们继续改进后的示例。选一杯饮品，查看分层，加一份浓缩，再核对总价并复制点单内容。店铺与价格均为示例。",
+ "filmt": "“帮我做个咖啡馆网站。”试试我们继续改进后的示例：选饮品、加浓缩，看价格随之变化。店铺与价格均为虚构。",
  "filma": "<a href=\"example/zh.html\">试试定制一杯 ↗</a>",
  "big": "<b>98<i>–30</i></b>224 条新指令，用与不用的对比。",
  "pairs": "我们让 Claude Code 里的 Claude Sonnet 5.6 完成 224 条新指令，分别使用和不使用 Skill Reflex。由另一家公司的模型比较，它不知道哪份是哪份，也不知道提问者是谁：98 次偏好使用的版本，30 次偏好不使用的版本，96 次无差别。在较大的 Claude Opus 5.6 上试了 24 条：11 比 3，10 次无差别。回答耗时约增加一半。统计之后我们改了说明：要打印的请它做成 PDF，要转发的做成图片，要点击使用的做成网页。只是小规模测试，不算定论。",
@@ -857,7 +894,7 @@ function speak(to) {
  lang = to; const words = locales[to]
  document.documentElement.lang = to==='zh' ? 'zh-Hans' : to; document.title = words.title; $('pick').setAttribute('aria-label', words.pick)
  for (const e of slots) e.innerHTML = words[e.dataset.t]
- $('lang').value=to
+ $('lang').value=to; $('q').placeholder=words.askp; $('q').form.action=to==='th'?'market.html':'market-en.html'
  const film=$('film'), name=to==='en'?'film':'film-'+to
  film.poster=name+'.jpg'
  film.setAttribute('aria-label',text('Silent demo of drink selection, customization and order preview','คลิปไม่มีเสียง แสดงการเลือกเครื่องดื่ม ปรับความหวาน เพิ่มช็อต และดูยอดรวม','无声演示：选饮品、调甜度、加浓缩、查看总价'))
@@ -886,9 +923,10 @@ async function clip(el, btn) {
 $('copy').onclick = () => clip($('line'), $('copy'))
 $('cmdlist').onclick = e => { const b = e.target.closest('button'); if (b) clip(b.previousElementSibling, b) }
 $('autoup').onchange = () => setup(0)
-const open = () => { const el = $(location.hash.slice(1)); if (el?.tagName === 'DETAILS') el.open = true }
-addEventListener('hashchange', open); open()
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); const el = a && $(a.getAttribute('href').slice(1)); if (el?.tagName === 'DETAILS') el.open = true })
+const open = id => { const el = $(id); for (let d = el; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true; return el }
+const jump = () => open(location.hash.slice(1))?.scrollIntoView()
+addEventListener('hashchange', jump); if (location.hash) jump()
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) open(a.getAttribute('href').slice(1)) })
 
 if (!still.matches && 'IntersectionObserver' in window) new IntersectionObserver(([x]) => { if (x.isIntersecting) $('film').play().catch(() => {}); else $('film').pause() }, { threshold: .5 }).observe($('film')) // no loop, and it has a pause button
 const ownLang = document.documentElement.lang.split('-')[0]
